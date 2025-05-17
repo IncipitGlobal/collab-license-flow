@@ -1,0 +1,97 @@
+
+import React, { useState } from 'react';
+import Layout from '@/components/Layout';
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Badge } from '@/components/ui/badge';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { FileSearch, Plus, Tag, Clock, FolderPlus, FileText, FileCog } from 'lucide-react';
+import { AgreementList } from '@/components/agreements/AgreementList';
+import { SearchFilters } from '@/components/agreements/SearchFilters';
+
+const AgreementRepository = () => {
+  const [searchQuery, setSearchQuery] = useState('');
+
+  return (
+    <Layout>
+      <div className="flex justify-between items-center mb-6">
+        <h1 className="text-2xl font-bold">Agreement Repository</h1>
+        <div className="flex gap-2">
+          <Button variant="outline">
+            <FolderPlus size={18} className="mr-2" />
+            New Folder
+          </Button>
+          <Button className="bg-brand-purple hover:bg-brand-dark-purple">
+            <Plus size={18} className="mr-2" />
+            New Agreement
+          </Button>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+        {/* Sidebar with filters */}
+        <div className="lg:col-span-1">
+          <Card>
+            <CardHeader className="pb-3">
+              <CardTitle className="text-lg">Filters</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <SearchFilters />
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Main content area */}
+        <div className="lg:col-span-3">
+          <Card className="mb-6">
+            <CardContent className="pt-6">
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Input 
+                  placeholder="Search agreements..." 
+                  className="flex-1"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  startIcon={<FileSearch className="mr-2 h-4 w-4 text-gray-500" />}
+                />
+                <Button variant="outline" className="whitespace-nowrap">
+                  <FileSearch size={18} className="mr-2" />
+                  Advanced Search
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Tabs defaultValue="all">
+            <TabsList className="mb-4">
+              <TabsTrigger value="all">All Agreements</TabsTrigger>
+              <TabsTrigger value="recent">Recently Updated</TabsTrigger>
+              <TabsTrigger value="drafts">Drafts</TabsTrigger>
+              <TabsTrigger value="archived">Archived</TabsTrigger>
+            </TabsList>
+
+            <TabsContent value="all">
+              <AgreementList searchQuery={searchQuery} />
+            </TabsContent>
+            <TabsContent value="recent">
+              <AgreementList searchQuery={searchQuery} filter="recent" />
+            </TabsContent>
+            <TabsContent value="drafts">
+              <AgreementList searchQuery={searchQuery} filter="draft" />
+            </TabsContent>
+            <TabsContent value="archived">
+              <AgreementList searchQuery={searchQuery} filter="archived" />
+            </TabsContent>
+          </Tabs>
+        </div>
+      </div>
+    </Layout>
+  );
+};
+
+export default AgreementRepository;

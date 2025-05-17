@@ -8,6 +8,10 @@ import Dashboard from "@/pages/Dashboard";
 import Projects from "@/pages/Projects";
 import Licensing from "@/pages/Licensing";
 import NotFound from "./pages/NotFound";
+import AgreementRepository from "@/pages/AgreementRepository";
+import AgreementEditor from "@/pages/AgreementEditor";
+import AgreementTemplates from "@/pages/AgreementTemplates";
+import LicensingBuilder from "@/pages/LicensingBuilder";
 
 const queryClient = new QueryClient();
 
@@ -22,6 +26,10 @@ const App = () => (
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/licensing" element={<Licensing />} />
+          <Route path="/agreements" element={<AgreementRepository />} />
+          <Route path="/agreements/editor" element={<AgreementEditor />} />
+          <Route path="/templates" element={<AgreementTemplates />} />
+          <Route path="/builder" element={<LicensingBuilder />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
@@ -31,3 +39,4 @@ const App = () => (
 );
 
 export default App;
+
