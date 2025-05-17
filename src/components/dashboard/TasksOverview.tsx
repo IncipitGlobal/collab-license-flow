@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { BarChart } from '@/components/ui/chart';
+import { BarChart } from '@/components/ui/bar-chart';
 
 const data = [
   { name: 'Mon', value: 20 },
