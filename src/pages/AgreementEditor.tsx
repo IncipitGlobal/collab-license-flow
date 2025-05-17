@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import Layout from '@/components/Layout';
 import { Button } from '@/components/ui/button';
 import {
@@ -28,39 +28,39 @@ import { useToast } from '@/hooks/use-toast';
 
 const AgreementEditor = () => {
   const location = useLocation();
+  const navigate = useNavigate();
   const queryParams = new URLSearchParams(location.search);
   const documentId = queryParams.get('id');
-  const [documentName, setDocumentName] = useState('New Agreement');
+  const documentType = queryParams.get('type') || 'agreement';
+  const [documentName, setDocumentName] = useState(documentType === 'contract' ? 'New Contract' : 'New Agreement');
   const [activeTab, setActiveTab] = useState('editor');
   const { toast } = useToast();
 
   // Sample agreement content for demonstration
   const sampleContent = documentId 
-    ? `LICENSING AGREEMENT
+    ? `${documentType.toUpperCase()} DOCUMENT
 
-THIS LICENSING AGREEMENT (the "Agreement") is made and entered into as of June 15, 2025, by and between ABC Licensing Corp. ("Licensor"), and XYZ Merchandise, Inc. ("Licensee").
+THIS ${documentType.toUpperCase()} is made and entered into as of June 15, 2025, by and between ABC Corp. ("First Party"), and XYZ Inc. ("Second Party").
 
-WHEREAS, Licensor is the owner of certain intellectual property described as: Sports brand logos, marks, and related graphics;
+WHEREAS, First Party is the owner of certain intellectual property described as: Brand assets and related materials;
 
-WHEREAS, Licensee desires to use such intellectual property for the purpose of: manufacturing and distributing licensed merchandise;
+WHEREAS, Second Party desires to use such intellectual property for the purpose of: commercial distribution;
 
 NOW, THEREFORE, in consideration of the mutual covenants and agreements set forth herein, the parties agree as follows:
 
-1. GRANT OF LICENSE
+1. GRANT OF RIGHTS
 
-1.1 License Grant. Subject to the terms and conditions of this Agreement, Licensor hereby grants to Licensee a non-exclusive license to use the Licensed Content for the purpose set forth above.
+1.1 Grant. Subject to the terms and conditions of this Agreement, First Party hereby grants to Second Party a non-exclusive license to use the Licensed Content for the purpose set forth above.
 
 1.2 Territory. The territory for this license shall be worldwide.
 
 1.3 Term. The term of this Agreement shall be for 2 years and 0 months, commencing on July 1, 2025.
 
-2. ROYALTIES AND PAYMENTS
+2. PAYMENTS
 
-2.1 Royalty Rate. Licensee shall pay Licensor royalties equal to 7% of Net Receipts derived from the exploitation of the Licensed Content.
+2.1 Fee Structure. Second Party shall pay First Party according to the following schedule: $50,000, payable as follows: $25,000 upon execution and $25,000 within 90 days.
 
-2.2 "Net Receipts" shall mean all amounts actually received by Licensee from the exploitation of the Licensed Content, less any applicable taxes, distribution fees, and third-party payment processing fees.
-
-2.3 Minimum Guarantee. Licensee shall pay Licensor a non-refundable minimum guarantee of $50,000, recoupable against future royalties, payable as follows: $25,000 upon execution and $25,000 within 90 days.`
+2.2 "Net Receipts" shall mean all amounts actually received by Second Party from the exploitation of the Licensed Content, less any applicable taxes, distribution fees, and third-party payment processing fees.`
     : '';
 
   // If a document ID is provided, fetch the document name
@@ -73,15 +73,37 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
           ? 'Character Licensing for Toys'
           : documentId === 'agr-003'
             ? 'Music Distribution Rights'
-            : 'Untitled Agreement');
+            : documentId === 'cont-001'
+              ? 'Service Agreement'
+              : documentId === 'cont-002'
+                ? 'Supply Chain Contract'
+                : documentId === 'cont-003'
+                  ? 'Non-Disclosure Agreement'
+                  : documentId === 'cont-004'
+                    ? 'Employment Contract'
+                    : `Untitled ${documentType === 'contract' ? 'Contract' : 'Agreement'}`);
     }
-  }, [documentId]);
+  }, [documentId, documentType]);
 
   const handleInsertClause = (clause: string) => {
     toast({
       title: "Clause inserted",
       description: "The selected clause has been inserted into the document.",
     });
+  };
+
+  const handleSave = () => {
+    toast({
+      title: `${documentType === 'contract' ? 'Contract' : 'Agreement'} saved`,
+      description: "All changes have been saved successfully.",
+    });
+    
+    // For new documents, redirect to the repository after saving
+    if (!documentId) {
+      setTimeout(() => {
+        navigate(documentType === 'contract' ? '/contracts' : '/agreements');
+      }, 1500);
+    }
   };
 
   return (
@@ -99,7 +121,7 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
             <Download size={18} className="mr-2" />
             Export
           </Button>
-          <Button className="bg-brand-purple hover:bg-brand-dark-purple">
+          <Button className="bg-brand-purple hover:bg-brand-dark-purple" onClick={handleSave}>
             <Save size={18} className="mr-2" />
             Save
           </Button>
@@ -158,7 +180,10 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
                   <CardTitle>Clause Library</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <ClauseLibrary onInsertClause={handleInsertClause} />
+                  <ClauseLibrary 
+                    onInsertClause={handleInsertClause} 
+                    documentType={documentType}
+                  />
                 </CardContent>
               </Card>
             </div>

@@ -74,7 +74,8 @@ const Sidebar = () => {
   const isInLicensingSection = currentPath.includes('/licensing') || 
                               currentPath.includes('/agreements') || 
                               currentPath.includes('/templates') || 
-                              currentPath.includes('/builder');
+                              currentPath.includes('/builder') ||
+                              currentPath.includes('/contracts');
 
   return (
     <aside className="w-64 h-screen bg-white border-r border-gray-200">
@@ -133,6 +134,9 @@ const Sidebar = () => {
           </Link>
           <Link to="/builder" className={`sidebar-item py-1.5 ${currentPath === '/builder' ? 'text-primary font-medium' : ''}`}>
             Agreement Builder
+          </Link>
+          <Link to="/contracts" className={`sidebar-item py-1.5 ${currentPath === '/contracts' ? 'text-primary font-medium' : ''}`}>
+            Contract Repository
           </Link>
         </SidebarAccordion>
         

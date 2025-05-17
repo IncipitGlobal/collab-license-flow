@@ -30,12 +30,13 @@ import {
   Files,
   Library,
   FolderArchive,
-  Wand
+  Wand,
+  Briefcase
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 
 const Licensing = () => {
-  const tabs = ['Agreements', 'Templates', 'Repository'];
+  const tabs = ['Agreements', 'Contracts', 'Templates', 'Repository'];
   const [activeTab, setActiveTab] = useState(tabs[0]);
   
   const agreements = [
@@ -62,6 +63,25 @@ const Licensing = () => {
       status: 'Draft',
       created: 'June 1, 2025',
       expires: 'N/A'
+    }
+  ];
+  
+  const contracts = [
+    {
+      id: 'CONT-001',
+      title: 'Service Agreement',
+      type: 'Service',
+      status: 'Active',
+      created: 'May 15, 2025',
+      expires: 'May 15, 2026'
+    },
+    {
+      id: 'CONT-002',
+      title: 'Supply Chain Contract',
+      type: 'Supply',
+      status: 'In Review',
+      created: 'May 10, 2025',
+      expires: 'May 10, 2027'
     }
   ];
   
@@ -106,6 +126,13 @@ const Licensing = () => {
       icon: <Wand size={24} />,
       color: "bg-amber-500",
       link: "/builder"
+    },
+    {
+      title: "Contract Repository",
+      description: "Manage all your contracts in one centralized location",
+      icon: <Briefcase size={24} />,
+      color: "bg-teal-500",
+      link: "/contracts"
     }
   ];
   
@@ -113,16 +140,24 @@ const Licensing = () => {
     <Layout>
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-2xl font-bold">Licensing</h1>
-        <Link to="/agreements/editor">
-          <Button className="bg-brand-purple hover:bg-brand-dark-purple">
-            <Plus size={18} className="mr-2" />
-            Create Agreement
-          </Button>
-        </Link>
+        <div className="flex gap-2">
+          <Link to="/agreements/editor">
+            <Button variant="outline">
+              <Plus size={18} className="mr-2" />
+              New Agreement
+            </Button>
+          </Link>
+          <Link to="/agreements/editor?type=contract">
+            <Button className="bg-brand-purple hover:bg-brand-dark-purple">
+              <Plus size={18} className="mr-2" />
+              New Contract
+            </Button>
+          </Link>
+        </div>
       </div>
 
       {/* Feature Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 mb-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-6 mb-8">
         {featureCards.map((card) => (
           <Link to={card.link} key={card.title} className="block h-full">
             <Card className="h-full transition-all hover:shadow-md">
@@ -154,53 +189,127 @@ const Licensing = () => {
         onChange={setActiveTab}
       />
       
-      <Card>
-        <CardHeader className="pb-3">
-          <CardTitle>Recent Agreements</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>ID</TableHead>
-                <TableHead>Title</TableHead>
-                <TableHead>Type</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>Created</TableHead>
-                <TableHead>Expires</TableHead>
-                <TableHead className="w-[100px]">Actions</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {agreements.map((agreement) => (
-                <TableRow key={agreement.id}>
-                  <TableCell>{agreement.id}</TableCell>
-                  <TableCell className="font-medium">
-                    <div className="flex items-center">
-                      <FileText size={16} className="mr-2 text-gray-500" />
-                      {agreement.title}
-                    </div>
-                  </TableCell>
-                  <TableCell>{agreement.type}</TableCell>
-                  <TableCell>{getStatusBadge(agreement.status)}</TableCell>
-                  <TableCell>{agreement.created}</TableCell>
-                  <TableCell>{agreement.expires}</TableCell>
-                  <TableCell>
-                    <div className="flex gap-2">
-                      <button className="p-1 text-gray-500 hover:text-gray-700">
-                        <Download size={16} />
-                      </button>
-                      <button className="p-1 text-gray-500 hover:text-gray-700">
-                        <MoreHorizontal size={16} />
-                      </button>
-                    </div>
-                  </TableCell>
+      {activeTab === 'Agreements' && (
+        <Card>
+          <CardHeader className="pb-3">
+            <CardTitle>Recent Agreements</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>ID</TableHead>
+                  <TableHead>Title</TableHead>
+                  <TableHead>Type</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead>Created</TableHead>
+                  <TableHead>Expires</TableHead>
+                  <TableHead className="w-[100px]">Actions</TableHead>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </CardContent>
-      </Card>
+              </TableHeader>
+              <TableBody>
+                {agreements.map((agreement) => (
+                  <TableRow key={agreement.id}>
+                    <TableCell>{agreement.id}</TableCell>
+                    <TableCell className="font-medium">
+                      <div className="flex items-center">
+                        <FileText size={16} className="mr-2 text-gray-500" />
+                        {agreement.title}
+                      </div>
+                    </TableCell>
+                    <TableCell>{agreement.type}</TableCell>
+                    <TableCell>{getStatusBadge(agreement.status)}</TableCell>
+                    <TableCell>{agreement.created}</TableCell>
+                    <TableCell>{agreement.expires}</TableCell>
+                    <TableCell>
+                      <div className="flex gap-2">
+                        <button className="p-1 text-gray-500 hover:text-gray-700">
+                          <Download size={16} />
+                        </button>
+                        <button className="p-1 text-gray-500 hover:text-gray-700">
+                          <MoreHorizontal size={16} />
+                        </button>
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </CardContent>
+        </Card>
+      )}
+      
+      {activeTab === 'Contracts' && (
+        <Card>
+          <CardHeader className="pb-3">
+            <CardTitle>Recent Contracts</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>ID</TableHead>
+                  <TableHead>Title</TableHead>
+                  <TableHead>Type</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead>Created</TableHead>
+                  <TableHead>Expires</TableHead>
+                  <TableHead className="w-[100px]">Actions</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {contracts.map((contract) => (
+                  <TableRow key={contract.id}>
+                    <TableCell>{contract.id}</TableCell>
+                    <TableCell className="font-medium">
+                      <div className="flex items-center">
+                        <Briefcase size={16} className="mr-2 text-gray-500" />
+                        {contract.title}
+                      </div>
+                    </TableCell>
+                    <TableCell>{contract.type}</TableCell>
+                    <TableCell>{getStatusBadge(contract.status)}</TableCell>
+                    <TableCell>{contract.created}</TableCell>
+                    <TableCell>{contract.expires}</TableCell>
+                    <TableCell>
+                      <div className="flex gap-2">
+                        <button className="p-1 text-gray-500 hover:text-gray-700">
+                          <Download size={16} />
+                        </button>
+                        <button className="p-1 text-gray-500 hover:text-gray-700">
+                          <MoreHorizontal size={16} />
+                        </button>
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </CardContent>
+        </Card>
+      )}
+
+      {activeTab === 'Templates' && (
+        <Card>
+          <CardHeader className="pb-3">
+            <CardTitle>Templates</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="py-8 text-center text-gray-500">Templates content will be displayed here.</p>
+          </CardContent>
+        </Card>
+      )}
+
+      {activeTab === 'Repository' && (
+        <Card>
+          <CardHeader className="pb-3">
+            <CardTitle>Repository</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="py-8 text-center text-gray-500">Repository content will be displayed here.</p>
+          </CardContent>
+        </Card>
+      )}
     </Layout>
   );
 };
