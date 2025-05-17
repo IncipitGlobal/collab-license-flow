@@ -9,7 +9,7 @@ import {
 } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { Clock } from 'lucide-react';
+import { Clock, Plus, MoreHorizontal } from 'lucide-react';
 
 interface KanbanCardProps {
   title: string;
@@ -29,7 +29,11 @@ const KanbanCard = ({ title, description, tags, assignees, dueDate }: KanbanCard
         <p className="text-xs text-gray-500 mb-2">{description}</p>
         <div className="flex flex-wrap gap-1 mb-3">
           {tags.map((tag, index) => (
-            <Badge key={index} variant="outline" className={`text-xs bg-${tag.color}-50 text-${tag.color}-600 border-${tag.color}-200`}>
+            <Badge 
+              key={index} 
+              variant="outline" 
+              className={`text-xs bg-${tag.color}-50 text-${tag.color}-600 border-${tag.color}-200`}
+            >
               {tag.label}
             </Badge>
           ))}
@@ -82,8 +86,6 @@ const KanbanColumn = ({ title, count, children }: KanbanColumnProps) => {
   );
 };
 
-import { Plus } from 'lucide-react';
-
 const KanbanBoard = () => {
   const columns = [
     {
@@ -100,6 +102,18 @@ const KanbanBoard = () => {
             { name: 'John Doe', initials: 'JD' }
           ],
           dueDate: 'Jun 15'
+        },
+        {
+          title: 'Animated Series Merchandise',
+          description: 'Children\'s clothing line featuring cartoon characters',
+          tags: [
+            { label: 'Creative', color: 'blue' },
+            { label: 'Marketing', color: 'green' }
+          ],
+          assignees: [
+            { name: 'Jane Smith', initials: 'JS' }
+          ],
+          dueDate: 'Jun 20'
         }
       ]
     },
@@ -117,24 +131,89 @@ const KanbanBoard = () => {
             { name: 'Alex Johnson', initials: 'AJ' }
           ],
           dueDate: 'Jun 20'
+        },
+        {
+          title: 'Digital App Branding',
+          description: 'Mobile app featuring licensed characters',
+          tags: [
+            { label: 'Digital', color: 'teal' },
+            { label: 'Legal', color: 'purple' }
+          ],
+          assignees: [
+            { name: 'Alex Johnson', initials: 'AJ' }
+          ],
+          dueDate: 'Jun 25'
         }
       ]
     },
     {
       title: 'Legal Review',
-      tasks: []
+      tasks: [
+        {
+          title: 'Food & Beverage Contract',
+          description: 'Restaurant chain character usage rights',
+          tags: [
+            { label: 'Legal', color: 'purple' },
+            { label: 'Finance', color: 'emerald' }
+          ],
+          assignees: [
+            { name: 'John Doe', initials: 'JD' },
+            { name: 'Jane Smith', initials: 'JS' }
+          ],
+          dueDate: 'May 28'
+        }
+      ]
     },
     {
       title: 'Agreement',
-      tasks: []
+      tasks: [
+        {
+          title: 'Book Publishing Deal',
+          description: 'Children\'s book series featuring licensed characters',
+          tags: [
+            { label: 'Publishing', color: 'amber' },
+            { label: 'Finance', color: 'emerald' }
+          ],
+          assignees: [
+            { name: 'Alex Johnson', initials: 'AJ' }
+          ],
+          dueDate: 'May 30'
+        }
+      ]
     },
     {
       title: 'Execution',
-      tasks: []
+      tasks: [
+        {
+          title: 'Video Game Licensing',
+          description: 'Mobile game featuring brand characters',
+          tags: [
+            { label: 'Digital', color: 'teal' },
+            { label: 'Finance', color: 'emerald' }
+          ],
+          assignees: [
+            { name: 'John Doe', initials: 'JD' }
+          ],
+          dueDate: 'Jun 5'
+        }
+      ]
     },
     {
       title: 'Launched',
-      tasks: []
+      tasks: [
+        {
+          title: 'Home Decor Line',
+          description: 'Branded pillows and bedding products',
+          tags: [
+            { label: 'Product', color: 'pink' },
+            { label: 'Completed', color: 'green' }
+          ],
+          assignees: [
+            { name: 'Jane Smith', initials: 'JS' }
+          ],
+          dueDate: 'Completed'
+        }
+      ]
     }
   ];
 
