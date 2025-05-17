@@ -144,13 +144,15 @@ export const ClauseLibrary: React.FC<ClauseLibraryProps> = ({ onInsertClause }) 
     <div className="space-y-4">
       <div className="space-y-2">
         <div className="flex gap-2">
-          <Input 
-            placeholder="Search clauses..." 
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="flex-1"
-            startIcon={<Search className="h-4 w-4 text-gray-500 mr-1" />}
-          />
+          <div className="flex flex-1 relative">
+            <Search className="absolute left-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-500" />
+            <Input 
+              placeholder="Search clauses..." 
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="flex-1 pl-8"
+            />
+          </div>
         </div>
         
         <div className="flex items-center gap-2">

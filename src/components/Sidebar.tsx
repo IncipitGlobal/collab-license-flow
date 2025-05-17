@@ -1,7 +1,22 @@
 
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { LayoutDashboard, Briefcase, FileText, Package2, Users, ShoppingCart, BarChart3, Cog, ChevronDown, ChevronRight } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
+import { 
+  LayoutDashboard, 
+  Briefcase, 
+  FileText, 
+  Package2, 
+  Users, 
+  ShoppingCart, 
+  BarChart3, 
+  Cog, 
+  ChevronDown, 
+  ChevronRight,
+  FileEdit,
+  Files,
+  FolderArchive,
+  Wand
+} from 'lucide-react';
 
 interface SidebarItemProps {
   icon: React.ReactNode;
@@ -52,6 +67,15 @@ const SidebarAccordion = ({ icon, text, active = false, isNew = false, children 
 };
 
 const Sidebar = () => {
+  const location = useLocation();
+  const currentPath = location.pathname;
+  
+  // Check if the current path is in a specific section
+  const isInLicensingSection = currentPath.includes('/licensing') || 
+                              currentPath.includes('/agreements') || 
+                              currentPath.includes('/templates') || 
+                              currentPath.includes('/builder');
+
   return (
     <aside className="w-64 h-screen bg-white border-r border-gray-200">
       <div className="h-16 flex items-center px-6 border-b border-gray-200">
@@ -62,7 +86,7 @@ const Sidebar = () => {
         <SidebarItem 
           icon={<LayoutDashboard size={18} />} 
           text="Dashboard" 
-          active={true}
+          active={currentPath === '/dashboard' || currentPath === '/'}
           path="/dashboard"
         />
         <SidebarItem 
@@ -92,19 +116,23 @@ const Sidebar = () => {
         <SidebarAccordion 
           icon={<FileText size={18} />} 
           text="Licensing" 
-          active={true}
+          active={isInLicensingSection}
+          isNew={false}
         >
-          <Link to="/licensing/agreements" className="sidebar-item py-1.5">
-            Agreements Repository
+          <Link to="/licensing" className={`sidebar-item py-1.5 ${currentPath === '/licensing' ? 'text-primary font-medium' : ''}`}>
+            Overview
           </Link>
-          <Link to="/licensing/contracts" className="sidebar-item py-1.5">
-            Contracts Repository
+          <Link to="/agreements" className={`sidebar-item py-1.5 ${currentPath === '/agreements' ? 'text-primary font-medium' : ''}`}>
+            Agreement Repository
           </Link>
-          <Link to="/licensing/templates" className="sidebar-item py-1.5">
+          <Link to="/agreements/editor" className={`sidebar-item py-1.5 ${currentPath === '/agreements/editor' ? 'text-primary font-medium' : ''}`}>
+            Agreement Editor
+          </Link>
+          <Link to="/templates" className={`sidebar-item py-1.5 ${currentPath === '/templates' ? 'text-primary font-medium' : ''}`}>
             Templates
           </Link>
-          <Link to="/licensing/requests" className="sidebar-item py-1.5">
-            Signature Requests
+          <Link to="/builder" className={`sidebar-item py-1.5 ${currentPath === '/builder' ? 'text-primary font-medium' : ''}`}>
+            Agreement Builder
           </Link>
         </SidebarAccordion>
         
