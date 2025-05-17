@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { Progress } from '@/components/ui/progress';
+import { CustomProgress } from '@/components/ui/custom-progress';
 
 const ActiveProjects = () => {
   return (
@@ -32,7 +32,7 @@ const ActiveProjects = () => {
             <div className="h-2 w-2 bg-gray-200 rounded-full"></div>
           </div>
           
-          <Progress value={65} className="h-2 bg-gray-100" indicatorClassName="bg-brand-purple" />
+          <CustomProgress value={65} className="h-2 bg-gray-100" indicatorClassName="bg-brand-purple" />
           
           <div className="flex justify-end mt-1">
             <span className="text-sm text-gray-500">65%</span>
