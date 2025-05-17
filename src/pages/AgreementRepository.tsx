@@ -52,13 +52,15 @@ const AgreementRepository = () => {
           <Card className="mb-6">
             <CardContent className="pt-6">
               <div className="flex flex-col sm:flex-row gap-4">
-                <Input 
-                  placeholder="Search agreements..." 
-                  className="flex-1"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  startIcon={<FileSearch className="mr-2 h-4 w-4 text-gray-500" />}
-                />
+                <div className="flex flex-1 relative">
+                  <FileSearch className="absolute left-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-500" />
+                  <Input 
+                    placeholder="Search agreements..." 
+                    className="flex-1 pl-8"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                  />
+                </div>
                 <Button variant="outline" className="whitespace-nowrap">
                   <FileSearch size={18} className="mr-2" />
                   Advanced Search

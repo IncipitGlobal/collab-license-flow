@@ -125,13 +125,15 @@ const AgreementTemplates = () => {
       <Card className="mb-6">
         <CardContent className="pt-6">
           <div className="flex flex-col sm:flex-row gap-4">
-            <Input 
-              placeholder="Search templates..." 
-              className="flex-1"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              startIcon={<Search className="mr-2 h-4 w-4 text-gray-500" />}
-            />
+            <div className="flex flex-1 relative">
+              <Search className="absolute left-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-500" />
+              <Input 
+                placeholder="Search templates..." 
+                className="flex-1 pl-8"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+              />
+            </div>
             <Button variant="outline" className="whitespace-nowrap">
               <Filter size={18} className="mr-2" />
               Filter

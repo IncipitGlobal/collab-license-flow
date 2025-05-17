@@ -49,13 +49,12 @@ export const FileTree = ({
     const hasChildren = isFolder && item.children && item.children.length > 0;
     const isItemExpanded = isExpanded(item.id);
 
-    const Icon = isFolder
-      ? isItemExpanded
-        ? FolderOpen
-        : Folder
-      : item.icon
-      ? item.icon
-      : FileText;
+    let IconComponent;
+    if (isFolder) {
+      IconComponent = isItemExpanded ? FolderOpen : Folder;
+    } else {
+      IconComponent = item.icon ? item.icon : FileText;
+    }
 
     return (
       <div key={item.id}>
@@ -86,7 +85,7 @@ export const FileTree = ({
             <div className="w-4 mr-1"></div>
           )}
           <div className="text-gray-500 mr-2">
-            {React.isValidElement(Icon) ? Icon : <Icon size={16} />}
+            <IconComponent size={16} />
           </div>
           <span>{item.name}</span>
         </div>

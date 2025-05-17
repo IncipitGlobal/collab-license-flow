@@ -10,7 +10,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
-import { Tag, FolderTree, Calendar, User } from 'lucide-react';
+import { Tag, FolderTree, Calendar, User, CheckCircle } from 'lucide-react';
 
 export const SearchFilters = () => {
   const agreementTypes = [
@@ -72,7 +72,7 @@ export const SearchFilters = () => {
           <AccordionItem value="type">
             <AccordionTrigger className="text-sm">
               <span className="flex items-center">
-                <FileTree size={16} className="mr-2" /> Agreement Type
+                <FolderTree size={16} className="mr-2" /> Agreement Type
               </span>
             </AccordionTrigger>
             <AccordionContent>
@@ -118,7 +118,7 @@ export const SearchFilters = () => {
           <AccordionItem value="status">
             <AccordionTrigger className="text-sm">
               <span className="flex items-center">
-                <CircleCheck size={16} className="mr-2" /> Status
+                <CheckCircle size={16} className="mr-2" /> Status
               </span>
             </AccordionTrigger>
             <AccordionContent>
