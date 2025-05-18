@@ -1,68 +1,29 @@
 
 import React from 'react';
-import { Search, Bell, Globe } from 'lucide-react';
-import { 
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger
-} from '@/components/ui/dropdown-menu';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
-const Navbar = () => {
+interface NavbarProps {
+  children?: React.ReactNode;
+}
+
+const Navbar: React.FC<NavbarProps> = ({ children }) => {
   return (
-    <header className="bg-white border-b border-gray-200 h-16 flex items-center px-6">
-      <div className="flex-1 flex">
-        <div className="relative w-72">
-          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={16} />
-          <input
-            type="text"
-            placeholder="Search..."
-            className="w-full pl-10 pr-4 py-2 bg-gray-100 rounded-md text-sm border-none focus:outline-none focus:ring-2 focus:ring-brand-purple"
-          />
-        </div>
+    <header className="h-16 bg-white border-b border-gray-200 flex items-center px-6">
+      <div className="flex items-center">
+        {children}
       </div>
-      
-      <div className="flex items-center gap-4">
-        <button className="p-2 rounded-full hover:bg-gray-100">
-          <Bell size={20} className="text-gray-500" />
-          <span className="absolute top-3 right-0 transform translate-x-1 -translate-y-1 bg-red-500 w-2 h-2 rounded-full"></span>
-        </button>
-        
-        <DropdownMenu>
-          <DropdownMenuTrigger className="flex items-center gap-2 hover:bg-gray-100 px-3 py-1 rounded-md">
-            <Globe size={20} className="text-gray-500" />
-            <span className="text-sm font-medium">English</span>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <DropdownMenuItem>English</DropdownMenuItem>
-            <DropdownMenuItem>Spanish</DropdownMenuItem>
-            <DropdownMenuItem>French</DropdownMenuItem>
-            <DropdownMenuItem>German</DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-        
-        <div className="flex items-center gap-2 text-amber-600">
-          <span className="font-semibold">1,085 IGL</span>
+      <div className="flex-1"></div>
+      <div className="flex items-center space-x-4">
+        <div className="relative">
+          <button className="text-gray-500 hover:text-gray-700">
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+            </svg>
+          </button>
+          <span className="absolute top-0 right-0 block h-2 w-2 rounded-full bg-red-400"></span>
         </div>
-        
-        <DropdownMenu>
-          <DropdownMenuTrigger>
-            <Avatar>
-              <AvatarFallback className="bg-gray-200">JD</AvatarFallback>
-            </Avatar>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <DropdownMenuLabel>My Account</DropdownMenuLabel>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem>Profile</DropdownMenuItem>
-            <DropdownMenuItem>Settings</DropdownMenuItem>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem>Sign Out</DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
+        <div className="h-8 w-8 rounded-full bg-gray-200 flex items-center justify-center">
+          <span className="text-sm font-medium">JD</span>
+        </div>
       </div>
     </header>
   );
