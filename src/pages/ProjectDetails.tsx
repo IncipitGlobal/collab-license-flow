@@ -4,7 +4,7 @@ import { useParams } from 'react-router-dom';
 import Layout from '@/components/Layout';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { CustomProgress } from '@/components/ui/custom-progress';
@@ -24,10 +24,18 @@ import {
   BellRing,
   CheckCircle,
   X,
+  Coins,
+  Activity,
+  BarChart,
+  ChartGantt
 } from 'lucide-react';
 import ProjectChat from '@/components/projects/ProjectChat';
 import ProjectTeam from '@/components/projects/ProjectTeam';
 import ProjectMilestones from '@/components/projects/ProjectMilestones';
+import ProjectFinance from '@/components/projects/ProjectFinance';
+import BudgetAnalyzer from '@/components/projects/BudgetAnalyzer';
+import ActivityInsights from '@/components/projects/ActivityInsights';
+import TimelineAnalytics from '@/components/projects/TimelineAnalytics';
 
 const ProjectDetails = () => {
   const { id } = useParams<{id: string}>();
@@ -168,6 +176,10 @@ const ProjectDetails = () => {
             <TabsTrigger value="team">Team</TabsTrigger>
             <TabsTrigger value="documents">Documents</TabsTrigger>
             <TabsTrigger value="milestones">Milestones</TabsTrigger>
+            <TabsTrigger value="finance">Finance</TabsTrigger>
+            <TabsTrigger value="budget">Budget Analysis</TabsTrigger>
+            <TabsTrigger value="insights">Insights</TabsTrigger>
+            <TabsTrigger value="timeline">Timeline</TabsTrigger>
             <TabsTrigger value="chat">Communications</TabsTrigger>
           </TabsList>
           
@@ -335,6 +347,22 @@ const ProjectDetails = () => {
                 <ProjectMilestones />
               </CardContent>
             </Card>
+          </TabsContent>
+          
+          <TabsContent value="finance" className="mt-0">
+            <ProjectFinance projectId={Number(id)} />
+          </TabsContent>
+          
+          <TabsContent value="budget" className="mt-0">
+            <BudgetAnalyzer projectId={Number(id)} />
+          </TabsContent>
+          
+          <TabsContent value="insights" className="mt-0">
+            <ActivityInsights projectId={Number(id)} />
+          </TabsContent>
+          
+          <TabsContent value="timeline" className="mt-0">
+            <TimelineAnalytics projectId={Number(id)} />
           </TabsContent>
           
           <TabsContent value="chat" className="mt-0">
