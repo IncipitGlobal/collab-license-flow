@@ -13,7 +13,7 @@ import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { FileSearch, Plus, FolderPlus, FileText, Briefcase } from 'lucide-react';
 import { SearchFilters } from '@/components/agreements/SearchFilters';
-import { FileTree } from '@/components/ui/file-tree';
+import { FileTree, FileTreeItem } from '@/components/ui/file-tree';
 import { useNavigate } from 'react-router-dom';
 import { ScrollArea } from '@/components/ui/scroll-area';
 
@@ -62,7 +62,7 @@ const ContractRepository = () => {
   ];
   
   // Sample file structure for contract repository
-  const folderStructure = [
+  const folderStructure: FileTreeItem[] = [
     {
       id: 'service',
       name: 'Service Contracts',
@@ -97,7 +97,7 @@ const ContractRepository = () => {
     }
   ];
   
-  const getStatusBadge = (status) => {
+  const getStatusBadge = (status: string) => {
     switch (status) {
       case 'Active':
         return <Badge className="bg-green-100 text-green-800 hover:bg-green-200">{status}</Badge>;
@@ -114,7 +114,7 @@ const ContractRepository = () => {
     navigate('/agreements/editor?type=contract');
   };
   
-  const handleSelectFile = (item) => {
+  const handleSelectFile = (item: FileTreeItem) => {
     if (item.type === 'file') {
       navigate(`/agreements/editor?id=${item.id}&type=contract`);
     }
@@ -155,7 +155,7 @@ const ContractRepository = () => {
               <CardTitle className="text-lg">Filters</CardTitle>
             </CardHeader>
             <CardContent>
-              <SearchFilters isContractFilter={true} />
+              <SearchFilters />
             </CardContent>
           </Card>
 

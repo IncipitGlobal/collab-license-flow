@@ -49,11 +49,12 @@ export const FileTree = ({
     const hasChildren = isFolder && item.children && item.children.length > 0;
     const isItemExpanded = isExpanded(item.id);
 
-    let IconComponent;
+    // Use default icons or custom icon if provided
+    let iconComponent;
     if (isFolder) {
-      IconComponent = isItemExpanded ? FolderOpen : Folder;
+      iconComponent = isItemExpanded ? <FolderOpen size={16} /> : <Folder size={16} />;
     } else {
-      IconComponent = item.icon ? item.icon : FileText;
+      iconComponent = item.icon || <FileText size={16} />;
     }
 
     return (
@@ -85,7 +86,7 @@ export const FileTree = ({
             <div className="w-4 mr-1"></div>
           )}
           <div className="text-gray-500 mr-2">
-            <IconComponent size={16} />
+            {iconComponent}
           </div>
           <span>{item.name}</span>
         </div>

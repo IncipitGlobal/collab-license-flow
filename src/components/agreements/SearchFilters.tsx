@@ -12,7 +12,11 @@ import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
 import { Tag, FolderTree, Calendar, User, CheckCircle } from 'lucide-react';
 
-export const SearchFilters = () => {
+interface SearchFiltersProps {
+  // You can add optional props here if needed in the future
+}
+
+export const SearchFilters = ({}: SearchFiltersProps) => {
   const agreementTypes = [
     { id: 'licensing', label: 'Licensing' },
     { id: 'legal', label: 'Legal' },
