@@ -31,12 +31,17 @@ import {
   Library,
   FolderArchive,
   Wand,
-  Briefcase
+  Briefcase,
+  Mail,
+  BrainCircuit,
+  MessageSquare,
+  BarChart
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
+import { toast } from '@/hooks/use-toast';
 
 const Licensing = () => {
-  const tabs = ['Agreements', 'Contracts', 'Templates', 'Repository'];
+  const tabs = ['Agreements', 'Contracts', 'Templates', 'Repository', 'AI Assistant'];
   const [activeTab, setActiveTab] = useState(tabs[0]);
   
   const agreements = [
@@ -135,6 +140,66 @@ const Licensing = () => {
       link: "/contracts"
     }
   ];
+
+  const aiFeatureCards = [
+    {
+      title: "Email Assistant",
+      description: "Generate professional emails for licensing proposals, updates, and negotiations",
+      icon: <Mail size={24} />,
+      color: "bg-indigo-500",
+      action: () => handleAIFeature("email")
+    },
+    {
+      title: "Smart Agreement Drafting",
+      description: "Get AI-suggested clauses and auto-fill terms based on your IP data",
+      icon: <BrainCircuit size={24} />,
+      color: "bg-rose-500",
+      action: () => handleAIFeature("agreement")
+    },
+    {
+      title: "Budget Insights",
+      description: "Predict budget overages and get AI recommendations on cost optimization",
+      icon: <BarChart size={24} />,
+      color: "bg-emerald-500",
+      action: () => handleAIFeature("budget")
+    },
+    {
+      title: "Progress Assistant",
+      description: "Get AI-powered recommendations on next steps based on project status",
+      icon: <MessageSquare size={24} />,
+      color: "bg-sky-500",
+      action: () => handleAIFeature("progress")
+    }
+  ];
+
+  const handleAIFeature = (featureType: string) => {
+    switch (featureType) {
+      case "email":
+        toast({
+          title: "Email Assistant Activated",
+          description: "AI is generating personalized email templates based on your project data..."
+        });
+        break;
+      case "agreement":
+        toast({
+          title: "Smart Agreement Drafting",
+          description: "Analyzing your IP data to suggest optimized clauses for your agreements..."
+        });
+        break;
+      case "budget":
+        toast({
+          title: "Budget Insights Processing",
+          description: "AI is analyzing financial data to provide budget optimization recommendations..."
+        });
+        break;
+      case "progress":
+        toast({
+          title: "Progress Assistant",
+          description: "Generating personalized next steps based on your current project status..."
+        });
+        break;
+    }
+  };
   
   return (
     <Layout>
@@ -309,6 +374,71 @@ const Licensing = () => {
             <p className="py-8 text-center text-gray-500">Repository content will be displayed here.</p>
           </CardContent>
         </Card>
+      )}
+
+      {activeTab === 'AI Assistant' && (
+        <div className="space-y-6">
+          <Card>
+            <CardHeader>
+              <CardTitle>AI-Powered Assistance</CardTitle>
+              <p className="text-gray-500">Intelligent features to enhance your licensing workflow</p>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                {aiFeatureCards.map((feature, index) => (
+                  <Card key={index} className="border-none shadow-sm hover:shadow-md transition-shadow">
+                    <CardContent className="p-6">
+                      <div className={`w-12 h-12 rounded-lg ${feature.color} flex items-center justify-center text-white mb-4`}>
+                        {feature.icon}
+                      </div>
+                      <h3 className="text-lg font-medium mb-2">{feature.title}</h3>
+                      <p className="text-gray-500 text-sm mb-4">{feature.description}</p>
+                      <Button 
+                        onClick={feature.action}
+                        className="w-full bg-brand-purple hover:bg-brand-dark-purple"
+                      >
+                        Use Feature
+                      </Button>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+          
+          <Card>
+            <CardHeader>
+              <CardTitle>Recently Generated</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                <div className="p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                  <div className="flex items-center gap-2 mb-2">
+                    <Mail size={16} className="text-brand-purple" />
+                    <p className="font-medium">Follow-up Email: Sports Brand Licensing</p>
+                  </div>
+                  <p className="text-sm text-gray-500 mb-3">Generated on May 18, 2025</p>
+                  <div className="flex gap-2">
+                    <Button variant="outline" size="sm">View</Button>
+                    <Button size="sm" variant="outline">Edit</Button>
+                  </div>
+                </div>
+                
+                <div className="p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                  <div className="flex items-center gap-2 mb-2">
+                    <BrainCircuit size={16} className="text-brand-purple" />
+                    <p className="font-medium">Clause Suggestions: Distribution Agreement</p>
+                  </div>
+                  <p className="text-sm text-gray-500 mb-3">Generated on May 16, 2025</p>
+                  <div className="flex gap-2">
+                    <Button variant="outline" size="sm">View</Button>
+                    <Button size="sm" variant="outline">Edit</Button>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
       )}
     </Layout>
   );

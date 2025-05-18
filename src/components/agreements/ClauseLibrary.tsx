@@ -3,8 +3,11 @@ import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Search, PlusCircle, FileText } from 'lucide-react';
+import { Search, PlusCircle, FileText, Sparkles, ThumbsUp, ThumbsDown } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
+import { toast } from '@/hooks/use-toast';
 
 interface ClauseLibraryProps {
   onInsertClause: (clause: string) => void;
@@ -21,11 +24,19 @@ interface Clause {
   content: string;
 }
 
+interface AIClause extends Clause {
+  confidence: number;
+}
+
 export const ClauseLibrary: React.FC<ClauseLibraryProps> = ({ 
   onInsertClause,
   documentType = 'agreement'
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
+  const [activeTab, setActiveTab] = useState('library');
+  const [generating, setGenerating] = useState(false);
+  const [generatedClauses, setGeneratedClauses] = useState<AIClause[]>([]);
+  
   const isContract = documentType === 'contract';
   
   // Mock data for agreement clauses
@@ -142,61 +153,196 @@ export const ClauseLibrary: React.FC<ClauseLibraryProps> = ({
       })).filter(category => category.clauses.length > 0)
     : categories;
 
+  // Mock AI clause generation
+  const generateAIClauses = () => {
+    setGenerating(true);
+    toast({
+      title: "Analyzing Agreement",
+      description: "AI is generating optimized clauses based on project data..."
+    });
+    
+    // Simulate AI processing time
+    setTimeout(() => {
+      setGeneratedClauses([
+        {
+          title: 'Licensing Territory',
+          content: `1.4 Territory. The license granted herein applies to the following territories: North America, Europe, and Asia (the "Territory"). Any distribution or commercialization outside the Territory requires separate written agreement from Licensor.`,
+          confidence: 94
+        },
+        {
+          title: 'Quality Control',
+          content: `4.1 Quality Standards. Licensee shall ensure that all Licensed Products meet or exceed the quality standards set forth in Exhibit A. Licensor reserves the right to inspect and test the Licensed Products at any time to ensure compliance with such standards.`,
+          confidence: 87
+        },
+        {
+          title: 'Digital Rights',
+          content: `5.3 Digital Distribution Rights. Licensee may distribute the Licensed Products through digital platforms and e-commerce channels within the Territory, subject to the following restrictions: (a) Licensee shall implement appropriate digital rights management to prevent unauthorized copying; (b) Licensee shall ensure that all digital versions include Licensor's copyright notices and trademarks; and (c) Licensee shall provide Licensor with monthly reports on digital sales.`,
+          confidence: 91
+        }
+      ]);
+      setGenerating(false);
+    }, 2000);
+  };
+
+  const handleFeedback = (positive: boolean, clauseTitle: string) => {
+    toast({
+      title: positive ? "Feedback Recorded" : "Feedback Noted",
+      description: positive ? 
+        "This will help improve future clause suggestions" : 
+        "We'll work to improve these suggestions"
+    });
+  };
+
   return (
     <div className="space-y-4">
-      <div className="relative">
-        <Search className="absolute left-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-500" />
-        <Input
-          type="search"
-          placeholder={`Search ${isContract ? 'contract' : 'agreement'} clauses...`}
-          className="pl-8"
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-        />
-      </div>
-      
-      <ScrollArea className="h-[450px] pr-4">
-        <div className="space-y-4">
-          {filteredCategories.map((category) => (
-            <div key={category.name}>
-              <h3 className="text-sm font-medium mb-2">{category.name}</h3>
-              <div className="space-y-2">
-                {category.clauses.map((clause) => (
-                  <Card key={clause.title} className="overflow-hidden hover:border-brand-purple transition-colors">
-                    <CardContent className="p-3">
-                      <div className="flex justify-between items-center mb-1">
-                        <h4 className="text-sm font-medium">{clause.title}</h4>
+      <Tabs value={activeTab} onValueChange={setActiveTab}>
+        <TabsList className="grid grid-cols-2">
+          <TabsTrigger value="library">Clause Library</TabsTrigger>
+          <TabsTrigger value="ai-suggestions" className="flex items-center gap-1">
+            <Sparkles className="h-3.5 w-3.5" /> AI Suggestions
+          </TabsTrigger>
+        </TabsList>
+        
+        <TabsContent value="library" className="space-y-4 pt-4">
+          <div className="relative">
+            <Search className="absolute left-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-500" />
+            <Input
+              type="search"
+              placeholder={`Search ${isContract ? 'contract' : 'agreement'} clauses...`}
+              className="pl-8"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
+          </div>
+          
+          <ScrollArea className="h-[450px] pr-4">
+            <div className="space-y-4">
+              {filteredCategories.map((category) => (
+                <div key={category.name}>
+                  <h3 className="text-sm font-medium mb-2">{category.name}</h3>
+                  <div className="space-y-2">
+                    {category.clauses.map((clause) => (
+                      <Card key={clause.title} className="overflow-hidden hover:border-brand-purple transition-colors">
+                        <CardContent className="p-3">
+                          <div className="flex justify-between items-center mb-1">
+                            <h4 className="text-sm font-medium">{clause.title}</h4>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              className="h-6 w-6 p-0"
+                              onClick={() => onInsertClause(clause.content)}
+                            >
+                              <PlusCircle className="h-4 w-4" />
+                              <span className="sr-only">Add</span>
+                            </Button>
+                          </div>
+                          <p className="text-xs text-gray-500 line-clamp-2">{clause.content}</p>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+                </div>
+              ))}
+              
+              {filteredCategories.length === 0 && (
+                <div className="flex flex-col items-center justify-center py-8 text-center">
+                  <FileText className="h-8 w-8 text-gray-400 mb-2" />
+                  <p className="text-gray-500">No clauses found matching your search.</p>
+                </div>
+              )}
+            </div>
+          </ScrollArea>
+          
+          <Button variant="outline" className="w-full">
+            <PlusCircle className="h-4 w-4 mr-2" />
+            Create Custom Clause
+          </Button>
+        </TabsContent>
+        
+        <TabsContent value="ai-suggestions" className="space-y-4 pt-4">
+          <div className="flex items-center justify-between mb-4">
+            <div>
+              <h3 className="text-sm font-medium">AI-Generated Clauses</h3>
+              <p className="text-xs text-gray-500">Intelligent suggestions based on your document context</p>
+            </div>
+            <Button 
+              onClick={generateAIClauses} 
+              className="bg-brand-purple hover:bg-brand-dark-purple"
+              disabled={generating}
+            >
+              <Sparkles className="h-4 w-4 mr-2" />
+              {generating ? "Generating..." : "Generate Clauses"}
+            </Button>
+          </div>
+          
+          {generatedClauses.length > 0 ? (
+            <ScrollArea className="h-[450px] pr-4">
+              <div className="space-y-4">
+                {generatedClauses.map((clause, index) => (
+                  <Card key={index} className="overflow-hidden border-brand-light-purple">
+                    <CardContent className="p-4">
+                      <div className="flex justify-between items-center mb-2">
+                        <div className="flex items-center">
+                          <Sparkles className="h-4 w-4 text-brand-purple mr-2" />
+                          <h4 className="text-sm font-medium">{clause.title}</h4>
+                        </div>
+                        <Badge className="bg-brand-light-purple text-brand-dark-purple">
+                          {clause.confidence}% match
+                        </Badge>
+                      </div>
+                      <p className="text-xs text-gray-700 mb-3">{clause.content}</p>
+                      <div className="flex justify-between items-center">
+                        <div className="flex space-x-2">
+                          <Button 
+                            variant="ghost" 
+                            size="sm"
+                            className="h-8 text-green-600"
+                            onClick={() => handleFeedback(true, clause.title)}
+                          >
+                            <ThumbsUp className="h-4 w-4 mr-1" />
+                            Helpful
+                          </Button>
+                          <Button 
+                            variant="ghost" 
+                            size="sm"
+                            className="h-8 text-red-600"
+                            onClick={() => handleFeedback(false, clause.title)}
+                          >
+                            <ThumbsDown className="h-4 w-4 mr-1" />
+                            Not helpful
+                          </Button>
+                        </div>
                         <Button
-                          variant="ghost"
                           size="sm"
-                          className="h-6 w-6 p-0"
+                          className="bg-brand-purple hover:bg-brand-dark-purple"
                           onClick={() => onInsertClause(clause.content)}
                         >
-                          <PlusCircle className="h-4 w-4" />
-                          <span className="sr-only">Add</span>
+                          Insert Clause
                         </Button>
                       </div>
-                      <p className="text-xs text-gray-500 line-clamp-2">{clause.content}</p>
                     </CardContent>
                   </Card>
                 ))}
               </div>
-            </div>
-          ))}
-          
-          {filteredCategories.length === 0 && (
-            <div className="flex flex-col items-center justify-center py-8 text-center">
-              <FileText className="h-8 w-8 text-gray-400 mb-2" />
-              <p className="text-gray-500">No clauses found matching your search.</p>
+            </ScrollArea>
+          ) : (
+            <div className="flex flex-col items-center justify-center py-16 text-center border rounded-lg">
+              <Sparkles className="h-10 w-10 text-gray-300 mb-2" />
+              <p className="text-gray-500 mb-1">No AI suggestions generated yet</p>
+              <p className="text-xs text-gray-400 mb-4">Click "Generate Clauses" to create custom suggestions</p>
+              <Button 
+                onClick={generateAIClauses} 
+                className="bg-brand-purple hover:bg-brand-dark-purple"
+                disabled={generating}
+              >
+                {generating ? "Generating..." : "Generate Now"}
+              </Button>
             </div>
           )}
-        </div>
-      </ScrollArea>
-      
-      <Button variant="outline" className="w-full">
-        <PlusCircle className="h-4 w-4 mr-2" />
-        Create Custom Clause
-      </Button>
+        </TabsContent>
+      </Tabs>
     </div>
   );
 };
+
+export default ClauseLibrary;

@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import Layout from '@/components/Layout';
@@ -27,7 +26,8 @@ import {
   Coins,
   Activity,
   BarChart,
-  ChartGantt
+  ChartGantt,
+  BrainCircuit
 } from 'lucide-react';
 import ProjectChat from '@/components/projects/ProjectChat';
 import ProjectTeam from '@/components/projects/ProjectTeam';
@@ -36,6 +36,7 @@ import ProjectFinance from '@/components/projects/ProjectFinance';
 import BudgetAnalyzer from '@/components/projects/BudgetAnalyzer';
 import ActivityInsights from '@/components/projects/ActivityInsights';
 import TimelineAnalytics from '@/components/projects/TimelineAnalytics';
+import ProjectAIAssistant from '@/components/projects/ProjectAIAssistant';
 
 const ProjectDetails = () => {
   const { id } = useParams<{id: string}>();
@@ -181,6 +182,9 @@ const ProjectDetails = () => {
             <TabsTrigger value="insights">Insights</TabsTrigger>
             <TabsTrigger value="timeline">Timeline</TabsTrigger>
             <TabsTrigger value="chat">Communications</TabsTrigger>
+            <TabsTrigger value="ai-assistant" className="flex items-center">
+              <BrainCircuit className="mr-1 h-3.5 w-3.5" /> AI Assistant
+            </TabsTrigger>
           </TabsList>
           
           <TabsContent value="overview" className="mt-0">
@@ -367,6 +371,10 @@ const ProjectDetails = () => {
           
           <TabsContent value="chat" className="mt-0">
             <ProjectChat projectId={project.id} team={project.team} />
+          </TabsContent>
+          
+          <TabsContent value="ai-assistant" className="mt-0">
+            <ProjectAIAssistant projectId={Number(id)} projectTitle={project.title} />
           </TabsContent>
         </Tabs>
       </div>
