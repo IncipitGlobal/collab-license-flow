@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Layout from '@/components/Layout';
 import {
   Card,
@@ -7,6 +7,7 @@ import {
   CardHeader,
   CardTitle,
   CardFooter,
+  CardDescription,
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -48,14 +49,17 @@ import {
   CheckCircle2,
   FileSearch,
   Wand,
+  Sparkles,
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { AIRecommendations } from '@/components/agreements/AIRecommendations';
 
 const LicensingBuilder = () => {
   const { toast } = useToast();
   const [activeTab, setActiveTab] = useState('basic');
   const [formStep, setFormStep] = useState(1);
   const [generatedContent, setGeneratedContent] = useState<string | null>(null);
+  const [showAI, setShowAI] = useState(false);
   
   const [formData, setFormData] = useState({
     agreementName: 'New Licensing Agreement',
@@ -186,6 +190,26 @@ Date:                                                      Date:`;
     }
     return false;
   };
+
+  const toggleAI = () => {
+    setShowAI(!showAI);
+    if (!showAI) {
+      toast({
+        title: "AI Recommendations enabled",
+        description: "The AI is analyzing your agreement details...",
+      });
+    }
+  };
+
+  useEffect(() => {
+    // If form has enough data, automatically show AI recommendations
+    if (formData.licensorName && 
+        formData.licenseeName && 
+        formData.licensedContent && 
+        !showAI) {
+      setShowAI(true);
+    }
+  }, [formData.licensorName, formData.licenseeName, formData.licensedContent]);
   
   return (
     <Layout>
@@ -194,16 +218,27 @@ Date:                                                      Date:`;
           <h1 className="text-2xl font-bold">Licensing Agreement Builder</h1>
           <p className="text-gray-500">Create a custom licensing agreement step by step</p>
         </div>
-        {generatedContent && (
-          <Button className="bg-brand-purple hover:bg-brand-dark-purple">
-            <FileText size={18} className="mr-2" />
-            Save Agreement
+        <div className="flex gap-2">
+          <Button 
+            variant="outline" 
+            onClick={toggleAI}
+            className={showAI ? "border-brand-purple text-brand-purple" : ""}
+          >
+            <Sparkles size={18} className="mr-2" />
+            AI Recommendations
+            {showAI && <Badge variant="secondary" className="ml-2">On</Badge>}
           </Button>
-        )}
+          {generatedContent && (
+            <Button className="bg-brand-purple hover:bg-brand-dark-purple">
+              <FileText size={18} className="mr-2" />
+              Save Agreement
+            </Button>
+          )}
+        </div>
       </div>
       
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
-        <div className={`xl:col-span-${generatedContent ? '6' : '12'}`}>
+        <div className={`xl:col-span-${showAI ? '8' : generatedContent ? '6' : '12'}`}>
           <Card>
             <CardHeader className="pb-4">
               <div className="flex items-center justify-between">
@@ -609,8 +644,17 @@ Date:                                                      Date:`;
           </Card>
         </div>
         
+        {showAI && !generatedContent && (
+          <div className="xl:col-span-4">
+            <AIRecommendations 
+              formData={formData}
+              onApplyRecommendation={handleInputChange}
+            />
+          </div>
+        )}
+        
         {generatedContent && (
-          <div className="xl:col-span-6">
+          <div className={`xl:col-span-${showAI ? '4' : '6'}`}>
             <Card>
               <CardHeader>
                 <CardTitle>Generated Agreement</CardTitle>

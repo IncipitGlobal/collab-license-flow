@@ -8,6 +8,8 @@ import {
   CardContent,
   CardHeader,
   CardTitle,
+  CardFooter,
+  CardDescription,
 } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { 
@@ -19,12 +21,17 @@ import {
   CheckSquare, 
   Settings,
   FileSearch,
-  Copy
+  Copy,
+  Sparkles,
+  Wand
 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { Badge } from '@/components/ui/badge';
 import { ClauseLibrary } from '@/components/agreements/ClauseLibrary';
 import { CollaborativeEditor } from '@/components/agreements/CollaborativeEditor';
 import { useToast } from '@/hooks/use-toast';
+import { AIAssistant } from '@/components/agreements/AIAssistant';
 
 const AgreementEditor = () => {
   const location = useLocation();
@@ -34,6 +41,7 @@ const AgreementEditor = () => {
   const documentType = queryParams.get('type') || 'agreement';
   const [documentName, setDocumentName] = useState(documentType === 'contract' ? 'New Contract' : 'New Agreement');
   const [activeTab, setActiveTab] = useState('editor');
+  const [showAI, setShowAI] = useState(false);
   const { toast } = useToast();
 
   // Sample agreement content for demonstration
@@ -106,129 +114,179 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
     }
   };
 
+  const toggleAIAssistant = () => {
+    setShowAI(!showAI);
+    if (!showAI) {
+      toast({
+        title: "AI Assistant activated",
+        description: "The assistant is analyzing your document...",
+      });
+    }
+  };
+
   return (
     <Layout>
-      <div className="flex justify-between items-center mb-6">
+      <div className="flex justify-between items-center mb-4">
         <div className="flex items-center gap-2">
-          <FileText size={24} className="text-brand-purple" />
+          <div className="p-2 bg-brand-purple/10 rounded-md">
+            <FileText size={24} className="text-brand-purple" />
+          </div>
           <div>
             <h1 className="text-2xl font-bold">{documentName}</h1>
             <p className="text-sm text-gray-500">Last edited 10 minutes ago</p>
           </div>
         </div>
         <div className="flex gap-2">
-          <Button variant="outline">
-            <Download size={18} className="mr-2" />
+          <Button
+            variant="outline"
+            size="sm"
+            className="gap-1"
+            onClick={toggleAIAssistant}
+          >
+            <Sparkles size={16} className={showAI ? "text-brand-purple" : ""} />
+            AI Assistant
+            {showAI && <Badge variant="secondary" className="h-5 ml-1">Active</Badge>}
+          </Button>
+          <Button variant="outline" size="sm">
+            <Download size={16} className="mr-2" />
             Export
           </Button>
-          <Button className="bg-brand-purple hover:bg-brand-dark-purple" onClick={handleSave}>
-            <Save size={18} className="mr-2" />
+          <Button 
+            size="sm"
+            className="bg-brand-purple hover:bg-brand-dark-purple" 
+            onClick={handleSave}
+          >
+            <Save size={16} className="mr-2" />
             Save
           </Button>
         </div>
       </div>
 
-      <Tabs 
-        value={activeTab}
-        onValueChange={setActiveTab}
-        className="space-y-4"
-      >
-        <div className="flex justify-between items-center">
-          <TabsList>
-            <TabsTrigger value="editor" className="gap-2">
-              <FileText size={16} />
-              Editor
-            </TabsTrigger>
-            <TabsTrigger value="review" className="gap-2">
-              <CheckSquare size={16} />
-              Review
-            </TabsTrigger>
-            <TabsTrigger value="history" className="gap-2">
-              <History size={16} />
-              Version History
-            </TabsTrigger>
-            <TabsTrigger value="settings" className="gap-2">
-              <Settings size={16} />
-              Settings
-            </TabsTrigger>
-          </TabsList>
+      <div className="grid grid-cols-1 gap-4">
+        <Card className="shadow-sm">
+          <Tabs 
+            value={activeTab}
+            onValueChange={setActiveTab}
+            className="w-full"
+          >
+            <div className="flex justify-between items-center px-4 pt-2">
+              <TabsList className="grid-cols-4">
+                <TabsTrigger value="editor" className="gap-2">
+                  <FileText size={14} />
+                  Editor
+                </TabsTrigger>
+                <TabsTrigger value="review" className="gap-2">
+                  <CheckSquare size={14} />
+                  Review
+                </TabsTrigger>
+                <TabsTrigger value="history" className="gap-2">
+                  <History size={14} />
+                  Version History
+                </TabsTrigger>
+                <TabsTrigger value="settings" className="gap-2">
+                  <Settings size={14} />
+                  Settings
+                </TabsTrigger>
+              </TabsList>
 
-          <div className="flex items-center gap-2">
-            <Button variant="ghost" size="sm" className="gap-1">
-              <Copy size={14} />
-              Duplicate
-            </Button>
-            <Button variant="ghost" size="sm" className="gap-1">
-              <Users size={14} />
-              Share
-            </Button>
-          </div>
-        </div>
-
-        <TabsContent value="editor" className="mt-0">
-          <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-            <div className="lg:col-span-3">
-              <CollaborativeEditor 
-                initialContent={sampleContent} 
-                documentId={documentId || undefined}
-                documentName={documentName}
-              />
+              <div className="flex items-center gap-2">
+                <Button variant="ghost" size="sm" className="gap-1 h-8">
+                  <Copy size={14} />
+                  Duplicate
+                </Button>
+                <Button variant="ghost" size="sm" className="gap-1 h-8">
+                  <Users size={14} />
+                  Share
+                </Button>
+              </div>
             </div>
-            <div className="lg:col-span-1">
-              <Card>
+
+            <TabsContent value="editor" className="mt-0 px-0 pt-0 pb-0">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                <div className="lg:col-span-9 lg:border-r">
+                  <CollaborativeEditor 
+                    initialContent={sampleContent} 
+                    documentId={documentId || undefined}
+                    documentName={documentName}
+                  />
+                </div>
+                
+                <div className="lg:col-span-3 px-4 pb-4">
+                  {showAI ? (
+                    <div className="space-y-4">
+                      <Card>
+                        <CardHeader className="pb-2">
+                          <CardTitle className="text-lg flex items-center gap-2">
+                            <Sparkles size={16} className="text-brand-purple" />
+                            AI Assistant
+                          </CardTitle>
+                          <CardDescription>
+                            Get intelligent suggestions for your document
+                          </CardDescription>
+                        </CardHeader>
+                        <CardContent className="pt-0">
+                          <AIAssistant documentType={documentType} />
+                        </CardContent>
+                      </Card>
+                    </div>
+                  ) : (
+                    <Card>
+                      <CardHeader className="pb-2">
+                        <CardTitle className="text-lg">Clause Library</CardTitle>
+                      </CardHeader>
+                      <CardContent className="pt-0">
+                        <ClauseLibrary 
+                          onInsertClause={handleInsertClause} 
+                          documentType={documentType}
+                        />
+                      </CardContent>
+                    </Card>
+                  )}
+                </div>
+              </div>
+            </TabsContent>
+
+            <TabsContent value="review">
+              <Card className="border-0 shadow-none">
                 <CardHeader>
-                  <CardTitle>Clause Library</CardTitle>
+                  <CardTitle>Document Review</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <ClauseLibrary 
-                    onInsertClause={handleInsertClause} 
-                    documentType={documentType}
-                  />
+                  <p>Review features will be available soon.</p>
                 </CardContent>
               </Card>
-            </div>
-          </div>
-        </TabsContent>
+            </TabsContent>
 
-        <TabsContent value="review">
-          <Card>
-            <CardHeader>
-              <CardTitle>Document Review</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p>Review features will be available soon.</p>
-            </CardContent>
-          </Card>
-        </TabsContent>
+            <TabsContent value="history">
+              <Card className="border-0 shadow-none">
+                <CardHeader>
+                  <CardTitle>Version History</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p>Version history will be available soon.</p>
+                </CardContent>
+              </Card>
+            </TabsContent>
 
-        <TabsContent value="history">
-          <Card>
-            <CardHeader>
-              <CardTitle>Version History</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p>Version history will be available soon.</p>
-            </CardContent>
-          </Card>
-        </TabsContent>
-
-        <TabsContent value="settings">
-          <Card>
-            <CardHeader>
-              <CardTitle>Document Settings</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div>
-                <label className="text-sm font-medium">Document Name</label>
-                <Input 
-                  value={documentName}
-                  onChange={(e) => setDocumentName(e.target.value)}
-                />
-              </div>
-            </CardContent>
-          </Card>
-        </TabsContent>
-      </Tabs>
+            <TabsContent value="settings">
+              <Card className="border-0 shadow-none">
+                <CardHeader>
+                  <CardTitle>Document Settings</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div>
+                    <label className="text-sm font-medium">Document Name</label>
+                    <Input 
+                      value={documentName}
+                      onChange={(e) => setDocumentName(e.target.value)}
+                    />
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+          </Tabs>
+        </Card>
+      </div>
     </Layout>
   );
 };
