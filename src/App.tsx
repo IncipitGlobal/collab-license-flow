@@ -6,6 +6,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Dashboard from "@/pages/Dashboard";
 import Projects from "@/pages/Projects";
+import ProjectDetails from "@/pages/ProjectDetails";
 import Licensing from "@/pages/Licensing";
 import NotFound from "./pages/NotFound";
 import AgreementRepository from "@/pages/AgreementRepository";
@@ -26,6 +27,7 @@ const App = () => (
           <Route path="/" element={<Dashboard />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/projects" element={<Projects />} />
+          <Route path="/project-details/:id" element={<ProjectDetails />} />
           <Route path="/licensing" element={<Licensing />} />
           <Route path="/agreements" element={<AgreementRepository />} />
           <Route path="/agreements/editor" element={<AgreementEditor />} />

@@ -1,0 +1,349 @@
+
+import React, { useState } from 'react';
+import { useParams } from 'react-router-dom';
+import Layout from '@/components/Layout';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Badge } from '@/components/ui/badge';
+import { CustomProgress } from '@/components/ui/custom-progress';
+import { toast } from '@/hooks/use-toast';
+import { FileTree, FileTreeItem } from '@/components/ui/file-tree';
+import {
+  Calendar,
+  Clock,
+  FileText,
+  MessageSquare,
+  Users,
+  Plus,
+  Share2,
+  Mail,
+  Phone,
+  File,
+  BellRing,
+  CheckCircle,
+  X,
+} from 'lucide-react';
+import ProjectChat from '@/components/projects/ProjectChat';
+import ProjectTeam from '@/components/projects/ProjectTeam';
+import ProjectMilestones from '@/components/projects/ProjectMilestones';
+
+const ProjectDetails = () => {
+  const { id } = useParams<{id: string}>();
+  const [activeTab, setActiveTab] = useState('overview');
+  
+  // Mock project data (in a real app, you would fetch this based on the id)
+  const project = {
+    id: Number(id),
+    title: "Incipit Licensing Program",
+    description: "Global merchandise licensing program with retail distribution and e-commerce channels. This project involves multiple stakeholders across different regions and requires careful coordination of licensing agreements, legal compliance, and distribution logistics.",
+    progress: 65,
+    startDate: "2025-01-15",
+    dueDate: "2025-06-30",
+    team: [
+      { id: 1, name: "Jane Doe", role: "Project Lead", avatar: "JD" },
+      { id: 2, name: "Alex Rivera", role: "Legal Advisor", avatar: "AR" },
+      { id: 3, name: "Mike Kim", role: "Marketing Director", avatar: "MK" }
+    ],
+    tags: ["Merchandise", "Global", "Retail"],
+    status: "In Progress"
+  };
+  
+  // Mock files structure
+  const files: FileTreeItem[] = [
+    {
+      id: "agreements",
+      name: "Agreements",
+      type: "folder",
+      children: [
+        { id: "licensing-1", name: "Master Licensing Agreement.docx", type: "file" },
+        { id: "distribution-1", name: "Distribution Agreement.pdf", type: "file" }
+      ]
+    },
+    {
+      id: "contracts",
+      name: "Contracts",
+      type: "folder",
+      children: [
+        { id: "contract-1", name: "Manufacturer Contract.docx", type: "file" },
+        { id: "contract-2", name: "Retailer Terms.pdf", type: "file" }
+      ]
+    },
+    {
+      id: "assets",
+      name: "Assets",
+      type: "folder",
+      children: [
+        { id: "branding", name: "Brand Guidelines.pdf", type: "file" },
+        { id: "logo", name: "Logo Pack.zip", type: "file" }
+      ]
+    }
+  ];
+  
+  const handleInviteTeam = () => {
+    toast({
+      title: "Invitation Sent",
+      description: "Team members have been invited to the project."
+    });
+  };
+  
+  const handleOpenFile = (item: FileTreeItem) => {
+    if (item.type === 'file') {
+      toast({
+        title: "Opening File",
+        description: `${item.name} is being opened.`
+      });
+    }
+  };
+  
+  const handleShareProject = () => {
+    toast({
+      title: "Share Options",
+      description: "Project sharing options displayed."
+    });
+  };
+
+  return (
+    <Layout>
+      <div className="mb-6">
+        <div className="flex justify-between items-start mb-4">
+          <div>
+            <div className="flex items-center gap-2 mb-2">
+              <h1 className="text-2xl font-bold">{project.title}</h1>
+              <Badge className="bg-amber-100 text-amber-800">{project.status}</Badge>
+            </div>
+            <p className="text-gray-500">{project.description}</p>
+          </div>
+          
+          <div className="flex gap-2">
+            <Button variant="outline" onClick={handleShareProject}>
+              <Share2 size={16} className="mr-2" />
+              Share
+            </Button>
+            <Button className="bg-brand-purple hover:bg-brand-dark-purple">
+              <Plus size={16} className="mr-2" />
+              Add Task
+            </Button>
+          </div>
+        </div>
+        
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+          <Card>
+            <CardContent className="p-4 flex flex-col items-center justify-center">
+              <Calendar className="text-brand-purple mb-1" size={20} />
+              <p className="text-xs text-gray-500">Start Date</p>
+              <p className="font-medium">{new Date(project.startDate).toLocaleDateString()}</p>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent className="p-4 flex flex-col items-center justify-center">
+              <Calendar className="text-brand-purple mb-1" size={20} />
+              <p className="text-xs text-gray-500">Due Date</p>
+              <p className="font-medium">{new Date(project.dueDate).toLocaleDateString()}</p>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent className="p-4 flex flex-col items-center justify-center">
+              <Users className="text-brand-purple mb-1" size={20} />
+              <p className="text-xs text-gray-500">Team</p>
+              <p className="font-medium">{project.team.length} Members</p>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent className="p-4 flex flex-col items-center justify-center">
+              <Clock className="text-brand-purple mb-1" size={20} />
+              <p className="text-xs text-gray-500">Progress</p>
+              <div className="w-full mt-1">
+                <CustomProgress value={project.progress} className="h-2 bg-gray-100" indicatorClassName="bg-brand-purple" />
+                <p className="text-xs text-center mt-1">{project.progress}%</p>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+        
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+          <TabsList className="bg-gray-100 p-1 mb-4 rounded-md">
+            <TabsTrigger value="overview">Overview</TabsTrigger>
+            <TabsTrigger value="team">Team</TabsTrigger>
+            <TabsTrigger value="documents">Documents</TabsTrigger>
+            <TabsTrigger value="milestones">Milestones</TabsTrigger>
+            <TabsTrigger value="chat">Communications</TabsTrigger>
+          </TabsList>
+          
+          <TabsContent value="overview" className="mt-0">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="md:col-span-2">
+                <Card className="mb-6">
+                  <CardHeader>
+                    <CardTitle>Project Timeline</CardTitle>
+                    <CardDescription>Track project progress against milestones</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <ProjectMilestones />
+                  </CardContent>
+                </Card>
+                
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Recent Activity</CardTitle>
+                    <CardDescription>Latest project updates and changes</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      {[1, 2, 3].map((i) => (
+                        <div key={i} className="flex gap-3 pb-4 border-b border-gray-100">
+                          <Avatar className="w-8 h-8">
+                            <AvatarFallback>{project.team[i % 3].avatar}</AvatarFallback>
+                          </Avatar>
+                          <div>
+                            <p className="text-sm"><span className="font-medium">{project.team[i % 3].name}</span> updated the <span className="text-brand-purple">Distribution Agreement</span></p>
+                            <p className="text-xs text-gray-500">{i} hour{i > 1 ? 's' : ''} ago</p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+              
+              <div>
+                <Card className="mb-6">
+                  <CardHeader>
+                    <CardTitle>Team</CardTitle>
+                    <CardDescription>Project participants</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-3">
+                      {project.team.map((member) => (
+                        <div key={member.id} className="flex items-center gap-2 p-2 rounded-md hover:bg-gray-50">
+                          <Avatar>
+                            <AvatarFallback className="bg-brand-light-purple text-brand-dark-purple">
+                              {member.avatar}
+                            </AvatarFallback>
+                          </Avatar>
+                          <div>
+                            <p className="font-medium text-sm">{member.name}</p>
+                            <p className="text-xs text-gray-500">{member.role}</p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    <Button variant="outline" className="w-full mt-3" onClick={handleInviteTeam}>
+                      <Plus size={16} className="mr-1" /> Invite Member
+                    </Button>
+                  </CardContent>
+                </Card>
+                
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Quick Actions</CardTitle>
+                    <CardDescription>Common project tasks</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-2">
+                      <Button variant="outline" className="w-full justify-start">
+                        <FileText size={16} className="mr-2" /> Create Agreement
+                      </Button>
+                      <Button variant="outline" className="w-full justify-start">
+                        <MessageSquare size={16} className="mr-2" /> Send Message
+                      </Button>
+                      <Button variant="outline" className="w-full justify-start">
+                        <Mail size={16} className="mr-2" /> Send Email
+                      </Button>
+                      <Button variant="outline" className="w-full justify-start">
+                        <File size={16} className="mr-2" /> Upload Document
+                      </Button>
+                      <Button variant="outline" className="w-full justify-start">
+                        <BellRing size={16} className="mr-2" /> Set Reminder
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+          </TabsContent>
+          
+          <TabsContent value="team" className="mt-0">
+            <ProjectTeam team={project.team} onInvite={handleInviteTeam} />
+          </TabsContent>
+          
+          <TabsContent value="documents" className="mt-0">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="col-span-1">
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Project Files</CardTitle>
+                    <CardDescription>Browse project documents</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <FileTree
+                      items={files}
+                      onSelect={handleOpenFile}
+                      initialExpanded={["agreements"]}
+                      className="max-h-[500px] overflow-auto"
+                    />
+                    <Button className="w-full mt-4">
+                      <Plus size={16} className="mr-2" /> Upload File
+                    </Button>
+                  </CardContent>
+                </Card>
+              </div>
+              <div className="md:col-span-2">
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Recent Documents</CardTitle>
+                    <CardDescription>Recently updated files</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-3">
+                      {[
+                        { name: "Master Licensing Agreement.docx", type: "Agreement", date: "2 days ago", user: "JD" },
+                        { name: "Distribution Agreement.pdf", type: "Agreement", date: "1 week ago", user: "AR" },
+                        { name: "Brand Guidelines.pdf", type: "Asset", date: "2 weeks ago", user: "MK" }
+                      ].map((doc, i) => (
+                        <div key={i} className="flex justify-between items-center p-3 rounded-md bg-gray-50 hover:bg-gray-100 cursor-pointer">
+                          <div className="flex items-center gap-3">
+                            <FileText className="text-brand-purple" size={20} />
+                            <div>
+                              <p className="font-medium">{doc.name}</p>
+                              <div className="flex items-center gap-2 text-xs text-gray-500">
+                                <Badge variant="outline" className="text-xs">{doc.type}</Badge>
+                                <span>Updated {doc.date}</span>
+                              </div>
+                            </div>
+                          </div>
+                          <Avatar className="w-6 h-6">
+                            <AvatarFallback className="text-xs">{doc.user}</AvatarFallback>
+                          </Avatar>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+          </TabsContent>
+          
+          <TabsContent value="milestones" className="mt-0">
+            <Card>
+              <CardHeader>
+                <CardTitle>Project Milestones</CardTitle>
+                <CardDescription>Track key project deliverables</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <ProjectMilestones />
+              </CardContent>
+            </Card>
+          </TabsContent>
+          
+          <TabsContent value="chat" className="mt-0">
+            <ProjectChat projectId={project.id} team={project.team} />
+          </TabsContent>
+        </Tabs>
+      </div>
+    </Layout>
+  );
+};
+
+export default ProjectDetails;
