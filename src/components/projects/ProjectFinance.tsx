@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -6,7 +5,7 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { Badge } from '@/components/ui/badge';
 import { BarChart } from '@/components/ui/bar-chart';
 import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell } from '@/components/ui/table';
-import { Coins, FileText, Percent, Invoice, Calendar } from 'lucide-react';
+import { Coins, FileText, Percent, Receipt, Calendar } from 'lucide-react';
 
 interface ProjectFinanceProps {
   projectId: number;
@@ -157,7 +156,7 @@ const ProjectFinance: React.FC<ProjectFinanceProps> = ({ projectId }) => {
                 <CardDescription>Monitor payment status</CardDescription>
               </div>
               <Button>
-                <Invoice size={16} className="mr-2" />
+                <Receipt size={16} className="mr-2" />
                 New Invoice
               </Button>
             </CardHeader>
