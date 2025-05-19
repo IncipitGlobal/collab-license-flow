@@ -126,166 +126,133 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
 
   return (
     <Layout>
-      <div className="flex justify-between items-center mb-4">
-        <div className="flex items-center gap-2">
-          <div className="p-2 bg-brand-purple/10 rounded-md">
-            <FileText size={24} className="text-brand-purple" />
-          </div>
-          <div>
-            <h1 className="text-2xl font-bold">{documentName}</h1>
-            <p className="text-sm text-gray-500">Last edited 10 minutes ago</p>
-          </div>
-        </div>
-        <div className="flex gap-2">
-          <Button
-            variant="outline"
-            size="sm"
-            className="gap-1"
-            onClick={toggleAIAssistant}
-          >
-            <Sparkles size={16} className={showAI ? "text-brand-purple" : ""} />
-            AI Assistant
-            {showAI && <Badge variant="secondary" className="h-5 ml-1">Active</Badge>}
-          </Button>
-          <Button variant="outline" size="sm">
-            <Download size={16} className="mr-2" />
-            Export
-          </Button>
-          <Button 
-            size="sm"
-            className="bg-brand-purple hover:bg-brand-dark-purple" 
-            onClick={handleSave}
-          >
-            <Save size={16} className="mr-2" />
-            Save
-          </Button>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 gap-4">
-        <Card className="shadow-sm">
-          <Tabs 
-            value={activeTab}
-            onValueChange={setActiveTab}
-            className="w-full"
-          >
-            <div className="flex justify-between items-center px-4 pt-2">
-              <TabsList className="grid-cols-4">
-                <TabsTrigger value="editor" className="gap-2">
-                  <FileText size={14} />
-                  Editor
-                </TabsTrigger>
-                <TabsTrigger value="review" className="gap-2">
-                  <CheckSquare size={14} />
-                  Review
-                </TabsTrigger>
-                <TabsTrigger value="history" className="gap-2">
-                  <History size={14} />
-                  Version History
-                </TabsTrigger>
-                <TabsTrigger value="settings" className="gap-2">
-                  <Settings size={14} />
-                  Settings
-                </TabsTrigger>
-              </TabsList>
-
-              <div className="flex items-center gap-2">
-                <Button variant="ghost" size="sm" className="gap-1 h-8">
-                  <Copy size={14} />
-                  Duplicate
-                </Button>
-                <Button variant="ghost" size="sm" className="gap-1 h-8">
-                  <Users size={14} />
-                  Share
-                </Button>
-              </div>
+      <div className="w-full transition-all duration-300">
+        <div className="flex justify-between items-center mb-4 flex-wrap gap-3">
+          <div className="flex items-center gap-2">
+            <div className="p-2 bg-brand-purple/10 rounded-md">
+              <FileText size={24} className="text-brand-purple" />
             </div>
+            <div>
+              <h1 className="text-2xl font-bold">{documentName}</h1>
+              <p className="text-sm text-gray-500">Last edited 10 minutes ago</p>
+            </div>
+          </div>
+          <div className="flex gap-2 flex-wrap">
+            <Button
+              variant="outline"
+              size="sm"
+              className="gap-1"
+              onClick={toggleAIAssistant}
+            >
+              <Sparkles size={16} className={showAI ? "text-brand-purple" : ""} />
+              AI Assistant
+              {showAI && <Badge variant="secondary" className="h-5 ml-1">Active</Badge>}
+            </Button>
+            <Button variant="outline" size="sm">
+              <Download size={16} className="mr-2" />
+              Export
+            </Button>
+            <Button 
+              size="sm"
+              className="bg-brand-purple hover:bg-brand-dark-purple" 
+              onClick={handleSave}
+            >
+              <Save size={16} className="mr-2" />
+              Save
+            </Button>
+          </div>
+        </div>
 
-            <TabsContent value="editor" className="mt-0 px-0 pt-0 pb-0">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-                <div className="lg:col-span-9 lg:border-r">
+        <div className="grid grid-cols-1 gap-4 w-full">
+          <Card className="shadow-sm w-full">
+            <Tabs 
+              value={activeTab}
+              onValueChange={setActiveTab}
+              className="w-full"
+            >
+              <div className="flex justify-between items-center px-4 pt-2 flex-wrap gap-2">
+                <TabsList className="grid grid-cols-2 sm:grid-cols-4">
+                  <TabsTrigger value="editor" className="gap-2">
+                    <FileText size={14} />
+                    <span className="hidden sm:inline">Editor</span>
+                  </TabsTrigger>
+                  <TabsTrigger value="review" className="gap-2">
+                    <CheckSquare size={14} />
+                    <span className="hidden sm:inline">Review</span>
+                  </TabsTrigger>
+                  <TabsTrigger value="history" className="gap-2">
+                    <History size={14} />
+                    <span className="hidden sm:inline">Version History</span>
+                  </TabsTrigger>
+                  <TabsTrigger value="settings" className="gap-2">
+                    <Settings size={14} />
+                    <span className="hidden sm:inline">Settings</span>
+                  </TabsTrigger>
+                </TabsList>
+
+                <div className="flex items-center gap-2">
+                  <Button variant="ghost" size="sm" className="gap-1 h-8">
+                    <Copy size={14} />
+                    <span className="hidden sm:inline">Duplicate</span>
+                  </Button>
+                  <Button variant="ghost" size="sm" className="gap-1 h-8">
+                    <Users size={14} />
+                    <span className="hidden sm:inline">Share</span>
+                  </Button>
+                </div>
+              </div>
+
+              <TabsContent value="editor" className="mt-0 px-0 pt-0 pb-0">
+                <div className="w-full">
                   <CollaborativeEditor 
                     initialContent={sampleContent} 
                     documentId={documentId || undefined}
                     documentName={documentName}
                   />
                 </div>
-                
-                <div className="lg:col-span-3 px-4 pb-4">
-                  {showAI ? (
-                    <div className="space-y-4">
-                      <Card>
-                        <CardHeader className="pb-2">
-                          <CardTitle className="text-lg flex items-center gap-2">
-                            <Sparkles size={16} className="text-brand-purple" />
-                            AI Assistant
-                          </CardTitle>
-                          <CardDescription>
-                            Get intelligent suggestions for your document
-                          </CardDescription>
-                        </CardHeader>
-                        <CardContent className="pt-0">
-                          <AIAssistant documentType={documentType} />
-                        </CardContent>
-                      </Card>
+              </TabsContent>
+
+              <TabsContent value="review">
+                <Card className="border-0 shadow-none">
+                  <CardHeader>
+                    <CardTitle>Document Review</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p>Review features will be available soon.</p>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+
+              <TabsContent value="history">
+                <Card className="border-0 shadow-none">
+                  <CardHeader>
+                    <CardTitle>Version History</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p>Version history will be available soon.</p>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+
+              <TabsContent value="settings">
+                <Card className="border-0 shadow-none">
+                  <CardHeader>
+                    <CardTitle>Document Settings</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div>
+                      <label className="text-sm font-medium">Document Name</label>
+                      <Input 
+                        value={documentName}
+                        onChange={(e) => setDocumentName(e.target.value)}
+                      />
                     </div>
-                  ) : (
-                    <Card>
-                      <CardHeader className="pb-2">
-                        <CardTitle className="text-lg">Clause Library</CardTitle>
-                      </CardHeader>
-                      <CardContent className="pt-0">
-                        <ClauseLibrary 
-                          onInsertClause={handleInsertClause} 
-                          documentType={documentType}
-                        />
-                      </CardContent>
-                    </Card>
-                  )}
-                </div>
-              </div>
-            </TabsContent>
-
-            <TabsContent value="review">
-              <Card className="border-0 shadow-none">
-                <CardHeader>
-                  <CardTitle>Document Review</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p>Review features will be available soon.</p>
-                </CardContent>
-              </Card>
-            </TabsContent>
-
-            <TabsContent value="history">
-              <Card className="border-0 shadow-none">
-                <CardHeader>
-                  <CardTitle>Version History</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p>Version history will be available soon.</p>
-                </CardContent>
-              </Card>
-            </TabsContent>
-
-            <TabsContent value="settings">
-              <Card className="border-0 shadow-none">
-                <CardHeader>
-                  <CardTitle>Document Settings</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div>
-                    <label className="text-sm font-medium">Document Name</label>
-                    <Input 
-                      value={documentName}
-                      onChange={(e) => setDocumentName(e.target.value)}
-                    />
-                  </div>
-                </CardContent>
-              </Card>
-            </TabsContent>
-          </Tabs>
-        </Card>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+            </Tabs>
+          </Card>
+        </div>
       </div>
     </Layout>
   );
