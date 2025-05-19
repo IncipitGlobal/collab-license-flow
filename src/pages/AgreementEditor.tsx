@@ -25,6 +25,7 @@ import {
   Sparkles,
   Wand,
   FileSymlink,
+  ArrowLeft,
 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -154,52 +155,70 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
   const handleBrowseTemplates = () => {
     navigate('/agreements/templates');
   };
+  
+  const handleBackToRepository = () => {
+    navigate(documentType === 'contract' ? '/contracts' : '/agreements');
+  };
 
   return (
     <Layout>
       <div className="w-full transition-all duration-300">
-        <div className="flex justify-between items-center mb-4 flex-wrap gap-3">
+        <div className="flex flex-col gap-2 mb-4">
           <div className="flex items-center gap-2">
-            <div className="p-2 bg-brand-purple/10 rounded-md">
-              <FileText size={24} className="text-brand-purple" />
-            </div>
-            <div>
-              <h1 className="text-2xl font-bold">{documentName}</h1>
-              <p className="text-sm text-gray-500">Last edited 10 minutes ago</p>
-            </div>
-          </div>
-          <div className="flex gap-2 flex-wrap">
-            <Button
-              variant="outline"
-              size="sm"
-              className="gap-1"
-              onClick={handleBrowseTemplates}
-            >
-              <FileSymlink size={16} className="mr-1" />
-              <span className="hidden sm:inline">Templates</span>
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              className="gap-1"
-              onClick={toggleAIAssistant}
-            >
-              <Sparkles size={16} className={showAI ? "text-brand-purple" : ""} />
-              AI Assistant
-              {showAI && <Badge variant="secondary" className="h-5 ml-1">Active</Badge>}
-            </Button>
-            <Button variant="outline" size="sm">
-              <Download size={16} className="mr-2" />
-              Export
-            </Button>
             <Button 
-              size="sm"
-              className="bg-brand-purple hover:bg-brand-dark-purple" 
-              onClick={handleSave}
+              variant="ghost" 
+              size="sm" 
+              className="gap-2 text-gray-500"
+              onClick={handleBackToRepository}
             >
-              <Save size={16} className="mr-2" />
-              Save
+              <ArrowLeft size={16} />
+              <span>Back to {documentType === 'contract' ? 'Contracts' : 'Agreements'}</span>
             </Button>
+          </div>
+          
+          <div className="flex justify-between items-center flex-wrap gap-3">
+            <div className="flex items-center gap-2">
+              <div className="p-2 bg-brand-purple/10 rounded-md">
+                <FileText size={24} className="text-brand-purple" />
+              </div>
+              <div>
+                <h1 className="text-2xl font-bold">{documentName}</h1>
+                <p className="text-sm text-gray-500">Last edited 10 minutes ago</p>
+              </div>
+            </div>
+            <div className="flex gap-2 flex-wrap">
+              <Button
+                variant="outline"
+                size="sm"
+                className="gap-1"
+                onClick={handleBrowseTemplates}
+              >
+                <FileSymlink size={16} className="mr-1" />
+                <span className="hidden sm:inline">Templates</span>
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                className="gap-1"
+                onClick={toggleAIAssistant}
+              >
+                <Sparkles size={16} className={showAI ? "text-brand-purple" : ""} />
+                AI Assistant
+                {showAI && <Badge variant="secondary" className="h-5 ml-1">Active</Badge>}
+              </Button>
+              <Button variant="outline" size="sm">
+                <Download size={16} className="mr-2" />
+                Export
+              </Button>
+              <Button 
+                size="sm"
+                className="bg-brand-purple hover:bg-brand-dark-purple" 
+                onClick={handleSave}
+              >
+                <Save size={16} className="mr-2" />
+                Save
+              </Button>
+            </div>
           </div>
         </div>
 

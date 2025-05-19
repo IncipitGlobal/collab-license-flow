@@ -31,7 +31,7 @@ const App = () => (
           <Route path="/licensing" element={<Licensing />} />
           <Route path="/agreements" element={<AgreementRepository />} />
           <Route path="/agreements/editor" element={<AgreementEditor />} />
-          <Route path="/templates" element={<AgreementTemplates />} />
+          <Route path="/agreements/templates" element={<AgreementTemplates />} />
           <Route path="/builder" element={<LicensingBuilder />} />
           <Route path="/contracts" element={<ContractRepository />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

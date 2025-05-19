@@ -54,9 +54,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
         />
       )}
       
-      <div className={`flex-1 flex flex-col overflow-hidden w-full transition-all duration-300 ${
-        sidebarOpen ? 'md:ml-0' : 'md:ml-0'
-      }`}>
+      <div className={`flex-1 flex flex-col overflow-hidden w-full transition-all duration-300 ease-in-out`}>
         <Navbar>
           <Button 
             variant="ghost" 
@@ -70,7 +68,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
         </Navbar>
         
         <main className="flex-1 overflow-y-auto p-4 md:p-6 transition-all duration-300">
-          <div className="container mx-auto">
+          <div className="container mx-auto max-w-7xl">
             {children}
           </div>
         </main>

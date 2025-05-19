@@ -16,13 +16,14 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { FileText, Plus, Search, Filter, Eye, Check } from 'lucide-react';
-import AgreementTemplates, { Template } from '@/components/agreements/AgreementTemplates';
+import AgreementTemplates, { Template, TemplateCategory } from '@/components/agreements/AgreementTemplates';
 import { useToast } from '@/hooks/use-toast';
 
 const TemplatesPage = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedTemplate, setSelectedTemplate] = useState<Template | null>(null);
   const [previewOpen, setPreviewOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState<string>('all');
   const navigate = useNavigate();
   const { toast } = useToast();
   
@@ -45,6 +46,10 @@ const TemplatesPage = () => {
       title: "Template Applied",
       description: `${selectedTemplate.name} has been loaded in the editor`,
     });
+  };
+
+  const handleTabChange = (value: string) => {
+    setActiveTab(value);
   };
   
   return (
@@ -80,29 +85,38 @@ const TemplatesPage = () => {
         </CardContent>
       </Card>
       
-      <Tabs defaultValue="all" className="mb-6">
-        <TabsList>
+      <Tabs defaultValue="all" value={activeTab} onValueChange={handleTabChange} className="mb-6">
+        <TabsList className="overflow-x-auto flex-nowrap">
           <TabsTrigger value="all">All Templates</TabsTrigger>
           <TabsTrigger value="licensing">Licensing</TabsTrigger>
           <TabsTrigger value="distribution">Distribution</TabsTrigger>
           <TabsTrigger value="partnership">Partnership</TabsTrigger>
+          <TabsTrigger value="copyright">Copyright</TabsTrigger>
+          <TabsTrigger value="co-branding">Co-Branding</TabsTrigger>
+          <TabsTrigger value="services">Services</TabsTrigger>
         </TabsList>
+        
         <TabsContent value="all" className="pt-4">
           <AgreementTemplates 
             showUseButtons={false}
             showPreviewButtons={true}
             onSelectTemplate={handlePreviewTemplate}
+            searchQuery={searchQuery}
+            filterCategory="all"
           />
         </TabsContent>
-        <TabsContent value="licensing" className="pt-4">
-          <p className="text-center text-gray-500 py-8">Licensing templates coming soon</p>
-        </TabsContent>
-        <TabsContent value="distribution" className="pt-4">
-          <p className="text-center text-gray-500 py-8">Distribution templates coming soon</p>
-        </TabsContent>
-        <TabsContent value="partnership" className="pt-4">
-          <p className="text-center text-gray-500 py-8">Partnership templates coming soon</p>
-        </TabsContent>
+        
+        {['licensing', 'distribution', 'partnership', 'copyright', 'co-branding', 'services'].map((category) => (
+          <TabsContent key={category} value={category} className="pt-4">
+            <AgreementTemplates 
+              showUseButtons={false}
+              showPreviewButtons={true}
+              onSelectTemplate={handlePreviewTemplate}
+              searchQuery={searchQuery}
+              filterCategory={category as TemplateCategory}
+            />
+          </TabsContent>
+        ))}
       </Tabs>
       
       {/* Preview Dialog */}
