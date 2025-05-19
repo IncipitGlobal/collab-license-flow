@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import Layout from '@/components/Layout';
 import {
@@ -213,7 +212,7 @@ Date:                                                      Date:`;
   
   return (
     <Layout>
-      <div className="flex justify-between items-center mb-6">
+      <div className="flex justify-between items-center mb-6 flex-wrap gap-4">
         <div>
           <h1 className="text-2xl font-bold">Licensing Agreement Builder</h1>
           <p className="text-gray-500">Create a custom licensing agreement step by step</p>
@@ -239,9 +238,9 @@ Date:                                                      Date:`;
       
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
         <div className={`xl:col-span-${showAI ? '8' : generatedContent ? '6' : '12'}`}>
-          <Card>
+          <Card className="overflow-hidden">
             <CardHeader className="pb-4">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between flex-wrap gap-2">
                 <CardTitle>Agreement Details</CardTitle>
                 <Badge variant="outline">Step {formStep} of 4</Badge>
               </div>
@@ -258,7 +257,7 @@ Date:                                                      Date:`;
                       <div className="h-5 w-5 rounded-full bg-gray-200 flex items-center justify-center mr-2">
                         <span className="text-xs">{stepCompleted(1) ? '✓' : '1'}</span>
                       </div>
-                      Basic
+                      <span className="hidden sm:inline">Basic</span>
                     </div>
                   </TabsTrigger>
                   <TabsTrigger value="territory" disabled={formStep > 2 && !stepCompleted(2)}>
@@ -266,7 +265,7 @@ Date:                                                      Date:`;
                       <div className="h-5 w-5 rounded-full bg-gray-200 flex items-center justify-center mr-2">
                         <span className="text-xs">{stepCompleted(2) ? '✓' : '2'}</span>
                       </div>
-                      Territory
+                      <span className="hidden sm:inline">Territory</span>
                     </div>
                   </TabsTrigger>
                   <TabsTrigger value="royalties" disabled={formStep > 3 && !stepCompleted(3)}>
@@ -274,7 +273,7 @@ Date:                                                      Date:`;
                       <div className="h-5 w-5 rounded-full bg-gray-200 flex items-center justify-center mr-2">
                         <span className="text-xs">{stepCompleted(3) ? '✓' : '3'}</span>
                       </div>
-                      Royalties
+                      <span className="hidden sm:inline">Royalties</span>
                     </div>
                   </TabsTrigger>
                   <TabsTrigger value="review" disabled={!stepCompleted(1) || !stepCompleted(2) || !stepCompleted(3)}>
@@ -282,350 +281,352 @@ Date:                                                      Date:`;
                       <div className="h-5 w-5 rounded-full bg-gray-200 flex items-center justify-center mr-2">
                         <span className="text-xs">4</span>
                       </div>
-                      Review
+                      <span className="hidden sm:inline">Review</span>
                     </div>
                   </TabsTrigger>
                 </TabsList>
                 
-                <TabsContent value="basic" className="space-y-4">
-                  <div>
-                    <Label htmlFor="agreementName">Agreement Name</Label>
-                    <Input 
-                      id="agreementName"
-                      placeholder="Enter agreement name"
-                      value={formData.agreementName}
-                      onChange={(e) => handleInputChange('agreementName', e.target.value)}
-                    />
-                  </div>
-                  
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="max-w-3xl mx-auto w-full">
+                  <TabsContent value="basic" className="space-y-4">
                     <div>
-                      <Label htmlFor="licensorName">Licensor Name</Label>
+                      <Label htmlFor="agreementName">Agreement Name</Label>
                       <Input 
-                        id="licensorName"
-                        placeholder="Enter licensor name"
-                        value={formData.licensorName}
-                        onChange={(e) => handleInputChange('licensorName', e.target.value)}
+                        id="agreementName"
+                        placeholder="Enter agreement name"
+                        value={formData.agreementName}
+                        onChange={(e) => handleInputChange('agreementName', e.target.value)}
                       />
                     </div>
-                    <div>
-                      <Label htmlFor="licenseeName">Licensee Name</Label>
-                      <Input 
-                        id="licenseeName"
-                        placeholder="Enter licensee name"
-                        value={formData.licenseeName}
-                        onChange={(e) => handleInputChange('licenseeName', e.target.value)}
-                      />
-                    </div>
-                  </div>
-                  
-                  <div>
-                    <Label htmlFor="licensedContent">Licensed Content Description</Label>
-                    <Textarea 
-                      id="licensedContent"
-                      placeholder="Describe the content being licensed"
-                      className="min-h-[100px]"
-                      value={formData.licensedContent}
-                      onChange={(e) => handleInputChange('licensedContent', e.target.value)}
-                    />
-                  </div>
-                  
-                  <div>
-                    <Label htmlFor="licensePurpose">Purpose of License</Label>
-                    <Textarea 
-                      id="licensePurpose"
-                      placeholder="Describe how the licensed content will be used"
-                      className="min-h-[100px]"
-                      value={formData.licensePurpose}
-                      onChange={(e) => handleInputChange('licensePurpose', e.target.value)}
-                    />
-                  </div>
-                  
-                  <div>
-                    <Label htmlFor="exclusivity">Exclusivity</Label>
-                    <Select 
-                      value={formData.exclusivity}
-                      onValueChange={(value) => handleInputChange('exclusivity', value)}
-                    >
-                      <SelectTrigger>
-                        <SelectValue placeholder="Select exclusivity" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="exclusive">Exclusive</SelectItem>
-                        <SelectItem value="non-exclusive">Non-exclusive</SelectItem>
-                        <SelectItem value="sole">Sole</SelectItem>
-                      </SelectContent>
-                    </Select>
-                    <p className="text-xs text-gray-500 mt-1">
-                      An exclusive license grants rights solely to the licensee, while a non-exclusive license allows the licensor to grant similar rights to others.
-                    </p>
-                  </div>
-                  
-                  <div>
-                    <Label htmlFor="industry">Industry</Label>
-                    <Input 
-                      id="industry"
-                      placeholder="Specify the industry for this license (optional)"
-                      value={formData.industry}
-                      onChange={(e) => handleInputChange('industry', e.target.value)}
-                    />
-                  </div>
-                </TabsContent>
-                
-                <TabsContent value="territory" className="space-y-4">
-                  <div className="mb-6">
-                    <div className="flex items-center gap-2 mb-2">
-                      <MapPin size={18} className="text-gray-500" />
-                      <Label htmlFor="territory" className="text-lg font-medium">Territory</Label>
-                    </div>
-                    <p className="text-sm text-gray-500 mb-4">Define the geographic scope of the license</p>
                     
-                    <div className="space-y-4">
-                      <Select 
-                        value={formData.territory}
-                        onValueChange={(value) => handleInputChange('territory', value)}
-                      >
-                        <SelectTrigger>
-                          <SelectValue placeholder="Select territory" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="worldwide">Worldwide</SelectItem>
-                          <SelectItem value="north-america">North America</SelectItem>
-                          <SelectItem value="europe">Europe</SelectItem>
-                          <SelectItem value="asia">Asia</SelectItem>
-                          <SelectItem value="custom">Custom Territory</SelectItem>
-                        </SelectContent>
-                      </Select>
-                      
-                      {formData.territory === 'custom' && (
-                        <div>
-                          <Label htmlFor="customTerritory">Custom Territory Description</Label>
-                          <Textarea 
-                            id="customTerritory"
-                            placeholder="Enter specific countries, regions, or territories"
-                            value={formData.customTerritory}
-                            onChange={(e) => handleInputChange('customTerritory', e.target.value)}
-                          />
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                  
-                  <Separator />
-                  
-                  <div className="mt-6">
-                    <div className="flex items-center gap-2 mb-2">
-                      <Calendar size={18} className="text-gray-500" />
-                      <Label htmlFor="term" className="text-lg font-medium">Term</Label>
-                    </div>
-                    <p className="text-sm text-gray-500 mb-4">Define the duration of the license</p>
-                    
-                    <div className="space-y-4">
-                      <div className="grid grid-cols-2 gap-4">
-                        <div>
-                          <Label htmlFor="termYears">Years</Label>
-                          <Select 
-                            value={formData.termYears}
-                            onValueChange={(value) => handleInputChange('termYears', value)}
-                          >
-                            <SelectTrigger>
-                              <SelectValue placeholder="Select years" />
-                            </SelectTrigger>
-                            <SelectContent>
-                              {Array.from({ length: 21 }, (_, i) => (
-                                <SelectItem key={i} value={i.toString()}>
-                                  {i}
-                                </SelectItem>
-                              ))}
-                            </SelectContent>
-                          </Select>
-                        </div>
-                        <div>
-                          <Label htmlFor="termMonths">Months</Label>
-                          <Select 
-                            value={formData.termMonths}
-                            onValueChange={(value) => handleInputChange('termMonths', value)}
-                          >
-                            <SelectTrigger>
-                              <SelectValue placeholder="Select months" />
-                            </SelectTrigger>
-                            <SelectContent>
-                              {Array.from({ length: 12 }, (_, i) => (
-                                <SelectItem key={i} value={i.toString()}>
-                                  {i}
-                                </SelectItem>
-                              ))}
-                            </SelectContent>
-                          </Select>
-                        </div>
-                      </div>
-                      
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div>
-                        <Label htmlFor="startDate">Start Date</Label>
+                        <Label htmlFor="licensorName">Licensor Name</Label>
                         <Input 
-                          id="startDate"
-                          type="date"
-                          value={formData.startDate}
-                          onChange={(e) => handleInputChange('startDate', e.target.value)}
+                          id="licensorName"
+                          placeholder="Enter licensor name"
+                          value={formData.licensorName}
+                          onChange={(e) => handleInputChange('licensorName', e.target.value)}
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="licenseeName">Licensee Name</Label>
+                        <Input 
+                          id="licenseeName"
+                          placeholder="Enter licensee name"
+                          value={formData.licenseeName}
+                          onChange={(e) => handleInputChange('licenseeName', e.target.value)}
                         />
                       </div>
                     </div>
-                  </div>
-                </TabsContent>
-                
-                <TabsContent value="royalties" className="space-y-4">
-                  <div className="mb-6">
-                    <div className="flex items-center gap-2 mb-2">
-                      <DollarSign size={18} className="text-gray-500" />
-                      <Label htmlFor="royaltyStructure" className="text-lg font-medium">Royalty Structure</Label>
-                    </div>
-                    <p className="text-sm text-gray-500 mb-4">Define how payments will be calculated</p>
                     
-                    <div className="space-y-4">
+                    <div>
+                      <Label htmlFor="licensedContent">Licensed Content Description</Label>
+                      <Textarea 
+                        id="licensedContent"
+                        placeholder="Describe the content being licensed"
+                        className="min-h-[100px]"
+                        value={formData.licensedContent}
+                        onChange={(e) => handleInputChange('licensedContent', e.target.value)}
+                      />
+                    </div>
+                    
+                    <div>
+                      <Label htmlFor="licensePurpose">Purpose of License</Label>
+                      <Textarea 
+                        id="licensePurpose"
+                        placeholder="Describe how the licensed content will be used"
+                        className="min-h-[100px]"
+                        value={formData.licensePurpose}
+                        onChange={(e) => handleInputChange('licensePurpose', e.target.value)}
+                      />
+                    </div>
+                    
+                    <div>
+                      <Label htmlFor="exclusivity">Exclusivity</Label>
                       <Select 
-                        value={formData.royaltyStructure}
-                        onValueChange={(value) => handleInputChange('royaltyStructure', value)}
+                        value={formData.exclusivity}
+                        onValueChange={(value) => handleInputChange('exclusivity', value)}
                       >
                         <SelectTrigger>
-                          <SelectValue placeholder="Select royalty structure" />
+                          <SelectValue placeholder="Select exclusivity" />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="percentage">Percentage of Net Revenue</SelectItem>
-                          <SelectItem value="flat-fee">Flat Fee</SelectItem>
-                          <SelectItem value="tiered">Tiered/Scaled Royalty</SelectItem>
-                          <SelectItem value="per-unit">Per-Unit Royalty</SelectItem>
+                          <SelectItem value="exclusive">Exclusive</SelectItem>
+                          <SelectItem value="non-exclusive">Non-exclusive</SelectItem>
+                          <SelectItem value="sole">Sole</SelectItem>
                         </SelectContent>
                       </Select>
-                      
-                      {formData.royaltyStructure === 'percentage' && (
-                        <div>
-                          <Label htmlFor="royaltyPercentage">Royalty Percentage (%)</Label>
-                          <Input 
-                            id="royaltyPercentage"
-                            type="number"
-                            min="0"
-                            max="100"
-                            placeholder="Enter percentage"
-                            value={formData.royaltyPercentage}
-                            onChange={(e) => handleInputChange('royaltyPercentage', e.target.value)}
-                          />
-                        </div>
-                      )}
-                      
-                      <div>
-                        <Label htmlFor="minimumGuarantee">Minimum Guarantee (Optional)</Label>
-                        <Input 
-                          id="minimumGuarantee"
-                          type="number"
-                          min="0"
-                          placeholder="Enter amount"
-                          value={formData.minimumGuarantee}
-                          onChange={(e) => handleInputChange('minimumGuarantee', e.target.value)}
-                        />
-                        <p className="text-xs text-gray-500 mt-1">
-                          A minimum guarantee is a non-refundable upfront payment that ensures the licensor receives a minimum amount regardless of actual sales.
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                  
-                  <Separator />
-                  
-                  <div className="mt-6">
-                    <div className="flex items-center gap-2 mb-2">
-                      <Shield size={18} className="text-gray-500" />
-                      <Label htmlFor="additionalTerms" className="text-lg font-medium">Additional Terms</Label>
-                    </div>
-                    <Textarea 
-                      id="additionalTerms"
-                      placeholder="Add any additional terms or special provisions (optional)"
-                      className="min-h-[150px]"
-                      value={formData.additionalTerms}
-                      onChange={(e) => handleInputChange('additionalTerms', e.target.value)}
-                    />
-                  </div>
-                </TabsContent>
-                
-                <TabsContent value="review" className="space-y-4">
-                  <div className="space-y-6">
-                    <div className="bg-gray-50 p-4 rounded-md">
-                      <h3 className="font-medium mb-2">Basic Information</h3>
-                      <div className="space-y-2">
-                        <div className="flex justify-between">
-                          <span className="text-sm text-gray-500">Agreement Name:</span>
-                          <span className="text-sm font-medium">{formData.agreementName}</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span className="text-sm text-gray-500">Licensor:</span>
-                          <span className="text-sm font-medium">{formData.licensorName}</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span className="text-sm text-gray-500">Licensee:</span>
-                          <span className="text-sm font-medium">{formData.licenseeName}</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span className="text-sm text-gray-500">Exclusivity:</span>
-                          <span className="text-sm font-medium">{formData.exclusivity}</span>
-                        </div>
-                      </div>
+                      <p className="text-xs text-gray-500 mt-1">
+                        An exclusive license grants rights solely to the licensee, while a non-exclusive license allows the licensor to grant similar rights to others.
+                      </p>
                     </div>
                     
-                    <div className="bg-gray-50 p-4 rounded-md">
-                      <h3 className="font-medium mb-2">Territory & Term</h3>
-                      <div className="space-y-2">
-                        <div className="flex justify-between">
-                          <span className="text-sm text-gray-500">Territory:</span>
-                          <span className="text-sm font-medium">
-                            {formData.territory === 'custom' ? formData.customTerritory : formData.territory}
-                          </span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span className="text-sm text-gray-500">Duration:</span>
-                          <span className="text-sm font-medium">
-                            {formData.termYears} years, {formData.termMonths} months
-                          </span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span className="text-sm text-gray-500">Start Date:</span>
-                          <span className="text-sm font-medium">{formData.startDate || "Not specified"}</span>
-                        </div>
-                      </div>
+                    <div>
+                      <Label htmlFor="industry">Industry</Label>
+                      <Input 
+                        id="industry"
+                        placeholder="Specify the industry for this license (optional)"
+                        value={formData.industry}
+                        onChange={(e) => handleInputChange('industry', e.target.value)}
+                      />
                     </div>
-                    
-                    <div className="bg-gray-50 p-4 rounded-md">
-                      <h3 className="font-medium mb-2">Royalties & Payment</h3>
-                      <div className="space-y-2">
-                        <div className="flex justify-between">
-                          <span className="text-sm text-gray-500">Royalty Structure:</span>
-                          <span className="text-sm font-medium">{formData.royaltyStructure}</span>
-                        </div>
-                        {formData.royaltyStructure === 'percentage' && (
-                          <div className="flex justify-between">
-                            <span className="text-sm text-gray-500">Royalty Percentage:</span>
-                            <span className="text-sm font-medium">{formData.royaltyPercentage}%</span>
+                  </TabsContent>
+                  
+                  <TabsContent value="territory" className="space-y-4">
+                    <div className="mb-6">
+                      <div className="flex items-center gap-2 mb-2">
+                        <MapPin size={18} className="text-gray-500" />
+                        <Label htmlFor="territory" className="text-lg font-medium">Territory</Label>
+                      </div>
+                      <p className="text-sm text-gray-500 mb-4">Define the geographic scope of the license</p>
+                      
+                      <div className="space-y-4">
+                        <Select 
+                          value={formData.territory}
+                          onValueChange={(value) => handleInputChange('territory', value)}
+                        >
+                          <SelectTrigger>
+                            <SelectValue placeholder="Select territory" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="worldwide">Worldwide</SelectItem>
+                            <SelectItem value="north-america">North America</SelectItem>
+                            <SelectItem value="europe">Europe</SelectItem>
+                            <SelectItem value="asia">Asia</SelectItem>
+                            <SelectItem value="custom">Custom Territory</SelectItem>
+                          </SelectContent>
+                        </Select>
+                        
+                        {formData.territory === 'custom' && (
+                          <div>
+                            <Label htmlFor="customTerritory">Custom Territory Description</Label>
+                            <Textarea 
+                              id="customTerritory"
+                              placeholder="Enter specific countries, regions, or territories"
+                              value={formData.customTerritory}
+                              onChange={(e) => handleInputChange('customTerritory', e.target.value)}
+                            />
                           </div>
                         )}
-                        <div className="flex justify-between">
-                          <span className="text-sm text-gray-500">Minimum Guarantee:</span>
-                          <span className="text-sm font-medium">
-                            {formData.minimumGuarantee ? `$${formData.minimumGuarantee}` : "None"}
-                          </span>
+                      </div>
+                    </div>
+                    
+                    <Separator />
+                    
+                    <div className="mt-6">
+                      <div className="flex items-center gap-2 mb-2">
+                        <Calendar size={18} className="text-gray-500" />
+                        <Label htmlFor="term" className="text-lg font-medium">Term</Label>
+                      </div>
+                      <p className="text-sm text-gray-500 mb-4">Define the duration of the license</p>
+                      
+                      <div className="space-y-4">
+                        <div className="grid grid-cols-2 gap-4">
+                          <div>
+                            <Label htmlFor="termYears">Years</Label>
+                            <Select 
+                              value={formData.termYears}
+                              onValueChange={(value) => handleInputChange('termYears', value)}
+                            >
+                              <SelectTrigger>
+                                <SelectValue placeholder="Select years" />
+                              </SelectTrigger>
+                              <SelectContent>
+                                {Array.from({ length: 21 }, (_, i) => (
+                                  <SelectItem key={i} value={i.toString()}>
+                                    {i}
+                                  </SelectItem>
+                                ))}
+                              </SelectContent>
+                            </Select>
+                          </div>
+                          <div>
+                            <Label htmlFor="termMonths">Months</Label>
+                            <Select 
+                              value={formData.termMonths}
+                              onValueChange={(value) => handleInputChange('termMonths', value)}
+                            >
+                              <SelectTrigger>
+                                <SelectValue placeholder="Select months" />
+                              </SelectTrigger>
+                              <SelectContent>
+                                {Array.from({ length: 12 }, (_, i) => (
+                                  <SelectItem key={i} value={i.toString()}>
+                                    {i}
+                                  </SelectItem>
+                                ))}
+                              </SelectContent>
+                            </Select>
+                          </div>
+                        </div>
+                        
+                        <div>
+                          <Label htmlFor="startDate">Start Date</Label>
+                          <Input 
+                            id="startDate"
+                            type="date"
+                            value={formData.startDate}
+                            onChange={(e) => handleInputChange('startDate', e.target.value)}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </TabsContent>
+                  
+                  <TabsContent value="royalties" className="space-y-4">
+                    <div className="mb-6">
+                      <div className="flex items-center gap-2 mb-2">
+                        <DollarSign size={18} className="text-gray-500" />
+                        <Label htmlFor="royaltyStructure" className="text-lg font-medium">Royalty Structure</Label>
+                      </div>
+                      <p className="text-sm text-gray-500 mb-4">Define how payments will be calculated</p>
+                      
+                      <div className="space-y-4">
+                        <Select 
+                          value={formData.royaltyStructure}
+                          onValueChange={(value) => handleInputChange('royaltyStructure', value)}
+                        >
+                          <SelectTrigger>
+                            <SelectValue placeholder="Select royalty structure" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="percentage">Percentage of Net Revenue</SelectItem>
+                            <SelectItem value="flat-fee">Flat Fee</SelectItem>
+                            <SelectItem value="tiered">Tiered/Scaled Royalty</SelectItem>
+                            <SelectItem value="per-unit">Per-Unit Royalty</SelectItem>
+                          </SelectContent>
+                        </Select>
+                        
+                        {formData.royaltyStructure === 'percentage' && (
+                          <div>
+                            <Label htmlFor="royaltyPercentage">Royalty Percentage (%)</Label>
+                            <Input 
+                              id="royaltyPercentage"
+                              type="number"
+                              min="0"
+                              max="100"
+                              placeholder="Enter percentage"
+                              value={formData.royaltyPercentage}
+                              onChange={(e) => handleInputChange('royaltyPercentage', e.target.value)}
+                            />
+                          </div>
+                        )}
+                        
+                        <div>
+                          <Label htmlFor="minimumGuarantee">Minimum Guarantee (Optional)</Label>
+                          <Input 
+                            id="minimumGuarantee"
+                            type="number"
+                            min="0"
+                            placeholder="Enter amount"
+                            value={formData.minimumGuarantee}
+                            onChange={(e) => handleInputChange('minimumGuarantee', e.target.value)}
+                          />
+                          <p className="text-xs text-gray-500 mt-1">
+                            A minimum guarantee is a non-refundable upfront payment that ensures the licensor receives a minimum amount regardless of actual sales.
+                          </p>
                         </div>
                       </div>
                     </div>
                     
-                    <div className="flex justify-center">
-                      <Button 
-                        onClick={handleGenerate} 
-                        className="bg-brand-purple hover:bg-brand-dark-purple"
-                        size="lg"
-                      >
-                        <Wand size={18} className="mr-2" />
-                        Generate Agreement
-                      </Button>
+                    <Separator />
+                    
+                    <div className="mt-6">
+                      <div className="flex items-center gap-2 mb-2">
+                        <Shield size={18} className="text-gray-500" />
+                        <Label htmlFor="additionalTerms" className="text-lg font-medium">Additional Terms</Label>
+                      </div>
+                      <Textarea 
+                        id="additionalTerms"
+                        placeholder="Add any additional terms or special provisions (optional)"
+                        className="min-h-[150px]"
+                        value={formData.additionalTerms}
+                        onChange={(e) => handleInputChange('additionalTerms', e.target.value)}
+                      />
                     </div>
-                  </div>
-                </TabsContent>
+                  </TabsContent>
+                  
+                  <TabsContent value="review" className="space-y-4">
+                    <div className="space-y-6">
+                      <div className="bg-gray-50 p-4 rounded-md">
+                        <h3 className="font-medium mb-2">Basic Information</h3>
+                        <div className="space-y-2">
+                          <div className="flex justify-between">
+                            <span className="text-sm text-gray-500">Agreement Name:</span>
+                            <span className="text-sm font-medium">{formData.agreementName}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-sm text-gray-500">Licensor:</span>
+                            <span className="text-sm font-medium">{formData.licensorName}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-sm text-gray-500">Licensee:</span>
+                            <span className="text-sm font-medium">{formData.licenseeName}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-sm text-gray-500">Exclusivity:</span>
+                            <span className="text-sm font-medium">{formData.exclusivity}</span>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <div className="bg-gray-50 p-4 rounded-md">
+                        <h3 className="font-medium mb-2">Territory & Term</h3>
+                        <div className="space-y-2">
+                          <div className="flex justify-between">
+                            <span className="text-sm text-gray-500">Territory:</span>
+                            <span className="text-sm font-medium">
+                              {formData.territory === 'custom' ? formData.customTerritory : formData.territory}
+                            </span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-sm text-gray-500">Duration:</span>
+                            <span className="text-sm font-medium">
+                              {formData.termYears} years, {formData.termMonths} months
+                            </span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-sm text-gray-500">Start Date:</span>
+                            <span className="text-sm font-medium">{formData.startDate || "Not specified"}</span>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <div className="bg-gray-50 p-4 rounded-md">
+                        <h3 className="font-medium mb-2">Royalties & Payment</h3>
+                        <div className="space-y-2">
+                          <div className="flex justify-between">
+                            <span className="text-sm text-gray-500">Royalty Structure:</span>
+                            <span className="text-sm font-medium">{formData.royaltyStructure}</span>
+                          </div>
+                          {formData.royaltyStructure === 'percentage' && (
+                            <div className="flex justify-between">
+                              <span className="text-sm text-gray-500">Royalty Percentage:</span>
+                              <span className="text-sm font-medium">{formData.royaltyPercentage}%</span>
+                            </div>
+                          )}
+                          <div className="flex justify-between">
+                            <span className="text-sm text-gray-500">Minimum Guarantee:</span>
+                            <span className="text-sm font-medium">
+                              {formData.minimumGuarantee ? `$${formData.minimumGuarantee}` : "None"}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <div className="flex justify-center">
+                        <Button 
+                          onClick={handleGenerate} 
+                          className="bg-brand-purple hover:bg-brand-dark-purple"
+                          size="lg"
+                        >
+                          <Wand size={18} className="mr-2" />
+                          Generate Agreement
+                        </Button>
+                      </div>
+                    </div>
+                  </TabsContent>
+                </div>
               </Tabs>
             </CardContent>
             <CardFooter className="flex justify-between">

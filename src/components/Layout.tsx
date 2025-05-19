@@ -39,9 +39,9 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
     <div className="flex h-screen bg-gray-50 overflow-hidden">
       {/* Sidebar with transition */}
       <div 
-        className={`fixed inset-y-0 left-0 z-20 transition-all duration-300 ease-in-out transform ${
+        className={`fixed inset-y-0 left-0 z-30 transition-all duration-300 ease-in-out transform ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
-        } md:relative md:translate-x-0 ${sidebarOpen ? 'md:w-64' : 'md:w-0'}`}
+        } md:relative md:translate-x-0 ${sidebarOpen ? 'md:w-64' : 'md:w-16'}`}
       >
         <Sidebar />
       </div>
@@ -49,12 +49,14 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
       {/* Overlay for mobile */}
       {sidebarOpen && (
         <div 
-          className="fixed inset-0 bg-black bg-opacity-50 z-10 md:hidden"
+          className="fixed inset-0 bg-black bg-opacity-50 z-20 md:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       )}
       
-      <div className="flex-1 flex flex-col overflow-hidden w-full">
+      <div className={`flex-1 flex flex-col overflow-hidden w-full transition-all duration-300 ${
+        sidebarOpen ? 'md:ml-0' : 'md:ml-0'
+      }`}>
         <Navbar>
           <Button 
             variant="ghost" 
@@ -67,8 +69,8 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
           </Button>
         </Navbar>
         
-        <main className="flex-1 overflow-y-auto p-6 transition-all duration-300">
-          <div className="container mx-auto max-w-8xl">
+        <main className="flex-1 overflow-y-auto p-4 md:p-6 transition-all duration-300">
+          <div className="container mx-auto">
             {children}
           </div>
         </main>

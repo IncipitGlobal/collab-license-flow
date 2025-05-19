@@ -115,13 +115,13 @@ export const CollaborativeEditor: React.FC<EditorProps> = ({
   };
 
   return (
-    <div className="w-full grid grid-cols-1 lg:grid-cols-4 gap-6 transition-all duration-300">
+    <div className="w-full grid grid-cols-1 lg:grid-cols-4 gap-4">
       <div className="lg:col-span-3">
-        <Card className="mb-6">
+        <Card className="mb-4 lg:mb-0">
           <CardHeader className="pb-3">
             <div className="flex justify-between items-center flex-wrap gap-2">
               <div>
-                <CardTitle>{documentName}</CardTitle>
+                <CardTitle className="text-xl">{documentName}</CardTitle>
                 <CardDescription>
                   Document ID: {documentId}
                 </CardDescription>
@@ -151,6 +151,13 @@ export const CollaborativeEditor: React.FC<EditorProps> = ({
               onChange={(e) => setContent(e.target.value)} 
               className="min-h-[500px] font-mono w-full"
               placeholder="Start writing your agreement here..."
+              style={{ 
+                lineHeight: '1.6',
+                letterSpacing: '0.01em',
+                padding: '1rem',
+                border: '1px solid #e2e8f0',
+                borderRadius: '0.375rem'
+              }}
             />
           </CardContent>
           <CardFooter className="justify-between flex-wrap gap-2">
@@ -171,7 +178,7 @@ export const CollaborativeEditor: React.FC<EditorProps> = ({
         </Card>
       </div>
 
-      <div className="lg:col-span-1 h-fit">
+      <div className="lg:col-span-1">
         <Card className="sticky top-4">
           <CardHeader className="pb-3">
             <CardTitle className="text-lg">Collaboration</CardTitle>

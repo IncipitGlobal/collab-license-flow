@@ -23,7 +23,8 @@ import {
   FileSearch,
   Copy,
   Sparkles,
-  Wand
+  Wand,
+  FileSymlink,
 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -32,6 +33,7 @@ import { ClauseLibrary } from '@/components/agreements/ClauseLibrary';
 import { CollaborativeEditor } from '@/components/agreements/CollaborativeEditor';
 import { useToast } from '@/hooks/use-toast';
 import { AIAssistant } from '@/components/agreements/AIAssistant';
+import { getTemplateById } from '@/components/agreements/AgreementTemplates';
 
 const AgreementEditor = () => {
   const location = useLocation();
@@ -39,14 +41,23 @@ const AgreementEditor = () => {
   const queryParams = new URLSearchParams(location.search);
   const documentId = queryParams.get('id');
   const documentType = queryParams.get('type') || 'agreement';
+  const templateId = queryParams.get('template');
   const [documentName, setDocumentName] = useState(documentType === 'contract' ? 'New Contract' : 'New Agreement');
   const [activeTab, setActiveTab] = useState('editor');
   const [showAI, setShowAI] = useState(false);
   const { toast } = useToast();
 
-  // Sample agreement content for demonstration
-  const sampleContent = documentId 
-    ? `${documentType.toUpperCase()} DOCUMENT
+  // Get content from template or use default
+  const getInitialContent = () => {
+    if (templateId) {
+      const template = getTemplateById(templateId);
+      if (template) {
+        return template.content;
+      }
+    }
+    
+    if (documentId) {
+      return `${documentType.toUpperCase()} DOCUMENT
 
 THIS ${documentType.toUpperCase()} is made and entered into as of June 15, 2025, by and between ABC Corp. ("First Party"), and XYZ Inc. ("Second Party").
 
@@ -68,11 +79,27 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
 
 2.1 Fee Structure. Second Party shall pay First Party according to the following schedule: $50,000, payable as follows: $25,000 upon execution and $25,000 within 90 days.
 
-2.2 "Net Receipts" shall mean all amounts actually received by Second Party from the exploitation of the Licensed Content, less any applicable taxes, distribution fees, and third-party payment processing fees.`
-    : '';
+2.2 "Net Receipts" shall mean all amounts actually received by Second Party from the exploitation of the Licensed Content, less any applicable taxes, distribution fees, and third-party payment processing fees.`;
+    }
+    
+    return '';
+  };
 
-  // If a document ID is provided, fetch the document name
+  // Set document name based on template or ID
   useEffect(() => {
+    if (templateId) {
+      const template = getTemplateById(templateId);
+      if (template) {
+        setDocumentName(template.name);
+        // Show toast for template selection
+        toast({
+          title: "Template Applied",
+          description: `${template.name} has been loaded in the editor`,
+        });
+        return;
+      }
+    }
+    
     if (documentId) {
       // In a real app, you would fetch the document details here
       setDocumentName(documentId === 'agr-001' 
@@ -91,7 +118,7 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
                     ? 'Employment Contract'
                     : `Untitled ${documentType === 'contract' ? 'Contract' : 'Agreement'}`);
     }
-  }, [documentId, documentType]);
+  }, [documentId, documentType, templateId]);
 
   const handleInsertClause = (clause: string) => {
     toast({
@@ -123,6 +150,10 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
       });
     }
   };
+  
+  const handleBrowseTemplates = () => {
+    navigate('/agreements/templates');
+  };
 
   return (
     <Layout>
@@ -138,6 +169,15 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
             </div>
           </div>
           <div className="flex gap-2 flex-wrap">
+            <Button
+              variant="outline"
+              size="sm"
+              className="gap-1"
+              onClick={handleBrowseTemplates}
+            >
+              <FileSymlink size={16} className="mr-1" />
+              <span className="hidden sm:inline">Templates</span>
+            </Button>
             <Button
               variant="outline"
               size="sm"
@@ -203,12 +243,14 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
               </div>
 
               <TabsContent value="editor" className="mt-0 px-0 pt-0 pb-0">
-                <div className="w-full">
-                  <CollaborativeEditor 
-                    initialContent={sampleContent} 
-                    documentId={documentId || undefined}
-                    documentName={documentName}
-                  />
+                <div className="grid grid-cols-1 gap-0 lg:gap-4">
+                  <div className="w-full">
+                    <CollaborativeEditor 
+                      initialContent={getInitialContent()} 
+                      documentId={documentId || undefined}
+                      documentName={documentName}
+                    />
+                  </div>
                 </div>
               </TabsContent>
 
@@ -253,6 +295,26 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
             </Tabs>
           </Card>
         </div>
+
+        {/* Display AI Assistant if active */}
+        {showAI && (
+          <div className="mt-4">
+            <Card>
+              <CardHeader className="pb-3">
+                <CardTitle className="text-lg flex items-center gap-2">
+                  <Sparkles size={18} className="text-brand-purple" />
+                  AI Assistant
+                </CardTitle>
+                <CardDescription>
+                  Get recommendations and improvements for your document
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <AIAssistant documentType={documentType} />
+              </CardContent>
+            </Card>
+          </div>
+        )}
       </div>
     </Layout>
   );
