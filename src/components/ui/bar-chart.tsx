@@ -17,6 +17,7 @@ interface BarChartProps {
   categories: string[];
   colors?: string[];
   yAxisWidth?: number;
+  valueFormatter?: (value: any) => string;
 }
 
 export function BarChart({
@@ -25,6 +26,7 @@ export function BarChart({
   categories,
   colors = ["#9b87f5"],
   yAxisWidth = 40,
+  valueFormatter,
 }: BarChartProps) {
   return (
     <ChartContainer
@@ -53,7 +55,16 @@ export function BarChart({
           axisLine={false}
           tick={{ fontSize: 12 }}
         />
-        <Tooltip content={<ChartTooltipContent />} />
+        <Tooltip 
+          content={
+            <ChartTooltipContent 
+              formatter={valueFormatter ? 
+                (value: any) => valueFormatter(value) : 
+                undefined
+              } 
+            />
+          }
+        />
         {categories.map((category, i) => (
           <Bar
             key={category}
