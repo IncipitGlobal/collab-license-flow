@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import Layout from '@/components/Layout';
@@ -44,8 +45,71 @@ import {
   ResponsiveContainer
 } from 'recharts';
 
+// Define TypeScript interfaces for our data structures
+interface RecommendationData {
+  name: string;
+  value: number;
+}
+
+interface AlertData {
+  quarter: string;
+  expected: number;
+  actual: number;
+}
+
+interface ForecastData {
+  quarter: string;
+  previous: number;
+  updated: number;
+}
+
+interface DeadlineData {
+  name: string;
+  value: number;
+}
+
+// Define interfaces for each insight type
+interface BaseInsight {
+  id: string;
+  title: string;
+  description: string;
+  type: string;
+  severity: string;
+  impactScore: number;
+  createdAt: string;
+  icon: React.ReactNode;
+  detailedDescription: string;
+  recommendations: string[];
+}
+
+interface RecommendationInsight extends BaseInsight {
+  type: 'recommendation';
+  agreementId: string;
+  data: RecommendationData[];
+}
+
+interface AlertInsight extends BaseInsight {
+  type: 'alert';
+  agreementId: string;
+  data: AlertData[];
+}
+
+interface ForecastInsight extends BaseInsight {
+  type: 'forecast';
+  data: ForecastData[];
+}
+
+interface DeadlineInsight extends BaseInsight {
+  type: 'deadline';
+  agreementId: string;
+  data: DeadlineData[];
+}
+
+// Union type for all insight types
+type InsightType = RecommendationInsight | AlertInsight | ForecastInsight | DeadlineInsight;
+
 // Mock data for AI insights
-const insightData = {
+const insightData: Record<string, InsightType> = {
   recommendation: {
     id: 'insight1',
     title: 'Optimize royalty structure',
@@ -202,7 +266,7 @@ const RoyalFinInsight = () => {
                      insightId?.includes('alert') ? 'alert' :
                      insightId?.includes('deadline') ? 'deadline' : 'recommendation';
   
-  const insight = insightData[insightType as keyof typeof insightData];
+  const insight = insightData[insightType];
   
   const getTypeColor = (type: string) => {
     switch (type) {
@@ -260,6 +324,335 @@ const RoyalFinInsight = () => {
       minimumFractionDigits: 0,
       maximumFractionDigits: 0
     }).format(value);
+  };
+
+  // Helper function to render related agreement section if it exists
+  const renderRelatedAgreement = () => {
+    if ('agreementId' in insight) {
+      return (
+        <div className="bg-gray-50 rounded-lg p-4 flex justify-between items-center">
+          <div>
+            <h3 className="font-medium">Related Agreement</h3>
+            <p className="text-sm text-gray-500">
+              {insight.agreementId} • 
+              {insight.agreementId === 'RA-001' && ' Sports Brand Inc.'}
+              {insight.agreementId === 'RA-002' && ' Digital Content Distribution'}
+              {insight.agreementId === 'RA-003' && ' Character Merchandise'}
+            </p>
+          </div>
+          <Button variant="outline" onClick={() => navigate(`/royalfin/details/agreement/${insight.agreementId}`)}>
+            View Agreement
+            <ChevronRight className="ml-1 h-4 w-4" />
+          </Button>
+        </div>
+      );
+    }
+    return null;
+  };
+
+  // Type-specific chart renderers
+  const renderRecommendationChart = () => {
+    if (insight.type !== 'recommendation') return null;
+    return (
+      <div className="h-80">
+        <ResponsiveContainer width="100%" height="100%">
+          <RechartsBarChart data={insight.data}>
+            <CartesianGrid strokeDasharray="3 3" />
+            <XAxis dataKey="name" />
+            <YAxis />
+            <Tooltip formatter={(value) => formatCurrency(Number(value))} />
+            <Legend />
+            <Bar dataKey="value" fill="#8884d8" name="Royalty Value" />
+          </RechartsBarChart>
+        </ResponsiveContainer>
+        <div className="text-center mt-4">
+          <p className="text-sm text-gray-500">
+            Projected increase of {formatCurrency(insight.data[1].value - insight.data[0].value)} ({((insight.data[1].value / insight.data[0].value) * 100 - 100).toFixed(1)}%) with optimized royalty structure
+          </p>
+        </div>
+      </div>
+    );
+  };
+
+  const renderAlertChart = () => {
+    if (insight.type !== 'alert') return null;
+    return (
+      <div className="h-80">
+        <ResponsiveContainer width="100%" height="100%">
+          <RechartsLineChart data={insight.data}>
+            <CartesianGrid strokeDasharray="3 3" />
+            <XAxis dataKey="quarter" />
+            <YAxis />
+            <Tooltip formatter={(value) => formatCurrency(Number(value))} />
+            <Legend />
+            <Line type="monotone" dataKey="expected" stroke="#8884d8" name="Expected" />
+            <Line type="monotone" dataKey="actual" stroke="#82ca9d" name="Actual" />
+          </RechartsLineChart>
+        </ResponsiveContainer>
+        <div className="text-center mt-4">
+          <p className="text-sm text-gray-500">
+            Q1 2025 payment shortfall: {formatCurrency(insight.data[4].expected - insight.data[4].actual)} ({((insight.data[4].actual / insight.data[4].expected) * 100 - 100).toFixed(1)}%)
+          </p>
+        </div>
+      </div>
+    );
+  };
+
+  const renderForecastChart = () => {
+    if (insight.type !== 'forecast') return null;
+    return (
+      <div className="h-80">
+        <ResponsiveContainer width="100%" height="100%">
+          <RechartsLineChart data={insight.data}>
+            <CartesianGrid strokeDasharray="3 3" />
+            <XAxis dataKey="quarter" />
+            <YAxis />
+            <Tooltip formatter={(value) => formatCurrency(Number(value))} />
+            <Legend />
+            <Line type="monotone" dataKey="previous" stroke="#8884d8" name="Previous Forecast" />
+            <Line type="monotone" dataKey="updated" stroke="#82ca9d" name="Updated Forecast" />
+          </RechartsLineChart>
+        </ResponsiveContainer>
+        <div className="text-center mt-4">
+          <p className="text-sm text-gray-500">
+            Total forecast increase: {formatCurrency((insight.data[2].updated - insight.data[2].previous) + (insight.data[3].updated - insight.data[3].previous))} for Q3-Q4
+          </p>
+        </div>
+      </div>
+    );
+  };
+
+  const renderDeadlineChart = () => {
+    if (insight.type !== 'deadline') return null;
+    return (
+      <div className="flex flex-col items-center justify-center py-8">
+        <div className="w-36 h-36 rounded-full bg-amber-50 border-8 border-amber-100 flex items-center justify-center mb-4">
+          <div className="text-center">
+            <div className="text-4xl font-bold text-amber-600">45</div>
+            <div className="text-sm text-amber-600">days remaining</div>
+          </div>
+        </div>
+        <div className="mt-4 text-center">
+          <p className="text-gray-600">Contract expiration: <span className="font-semibold">July 4, 2025</span></p>
+          <p className="text-gray-600">Renewal notice required by: <span className="font-semibold">June 4, 2025</span></p>
+        </div>
+      </div>
+    );
+  };
+
+  // Render financial impact sections based on insight type
+  const renderFinancialImpact = () => {
+    if (insight.type === 'recommendation') {
+      return (
+        <div className="bg-purple-50 rounded-lg p-4">
+          <h3 className="font-medium text-purple-800 mb-2 flex items-center">
+            <TrendingUp className="h-4 w-4 mr-2" />
+            Financial Impact
+          </h3>
+          <div className="space-y-3">
+            <div className="flex justify-between items-center">
+              <span className="text-sm">Current Annual Royalty</span>
+              <span className="font-semibold">{formatCurrency(114800)}</span>
+            </div>
+            <div className="flex justify-between items-center">
+              <span className="text-sm">Projected Annual Royalty</span>
+              <span className="font-semibold">{formatCurrency(157300)}</span>
+            </div>
+            <div className="flex justify-between items-center">
+              <span className="text-sm">Net Annual Increase</span>
+              <span className="font-semibold text-green-600">{formatCurrency(42500)}</span>
+            </div>
+            <div className="flex justify-between items-center">
+              <span className="text-sm">5-Year Projected Impact</span>
+              <span className="font-semibold text-green-600">{formatCurrency(42500 * 5)}</span>
+            </div>
+          </div>
+        </div>
+      );
+    } else if (insight.type === 'alert') {
+      return (
+        <div className="bg-red-50 rounded-lg p-4">
+          <h3 className="font-medium text-red-800 mb-2 flex items-center">
+            <AlertTriangle className="h-4 w-4 mr-2" />
+            Financial Impact
+          </h3>
+          <div className="space-y-3">
+            <div className="flex justify-between items-center">
+              <span className="text-sm">Expected Q1 Payment</span>
+              <span className="font-semibold">{formatCurrency(35000)}</span>
+            </div>
+            <div className="flex justify-between items-center">
+              <span className="text-sm">Actual Q1 Payment</span>
+              <span className="font-semibold">{formatCurrency(29750)}</span>
+            </div>
+            <div className="flex justify-between items-center">
+              <span className="text-sm">Current Shortfall</span>
+              <span className="font-semibold text-red-600">{formatCurrency(5250)}</span>
+            </div>
+            <div className="flex justify-between items-center">
+              <span className="text-sm">Annual Impact (if trend continues)</span>
+              <span className="font-semibold text-red-600">{formatCurrency(5250 * 4)}</span>
+            </div>
+          </div>
+        </div>
+      );
+    }
+    return null;
+  };
+
+  // Render action buttons based on insight type
+  const renderActionButtons = () => {
+    if (insight.type === 'recommendation') {
+      return (
+        <>
+          <Button className="w-full bg-brand-purple hover:bg-brand-dark-purple" onClick={handleImplement}>
+            <CheckCircle className="mr-2 h-4 w-4" />
+            Implement Recommendation
+          </Button>
+          
+          <Button className="w-full" variant="outline">
+            <FileText className="mr-2 h-4 w-4" />
+            Generate Implementation Plan
+          </Button>
+          
+          <Button className="w-full" variant="outline">
+            <PieChart className="mr-2 h-4 w-4" />
+            Run Detailed Analysis
+          </Button>
+        </>
+      );
+    } else if (insight.type === 'alert') {
+      return (
+        <>
+          <Button className="w-full bg-red-600 hover:bg-red-700 text-white" onClick={handleInvestigate}>
+            <AlertTriangle className="mr-2 h-4 w-4" />
+            Investigate Alert
+          </Button>
+          
+          <Button className="w-full" variant="outline">
+            <FileText className="mr-2 h-4 w-4" />
+            Request Audit Documentation
+          </Button>
+          
+          <Button className="w-full" variant="outline">
+            <LineChart className="mr-2 h-4 w-4" />
+            Run Comparative Analysis
+          </Button>
+        </>
+      );
+    } else if (insight.type === 'forecast') {
+      return (
+        <>
+          <Button className="w-full bg-green-600 hover:bg-green-700 text-white">
+            <CheckCircle className="mr-2 h-4 w-4" />
+            Accept Forecast Update
+          </Button>
+          
+          <Button className="w-full" variant="outline">
+            <FileText className="mr-2 h-4 w-4" />
+            Generate Detailed Report
+          </Button>
+          
+          <Button className="w-full" variant="outline">
+            <LineChart className="mr-2 h-4 w-4" />
+            Modify Forecast Parameters
+          </Button>
+        </>
+      );
+    } else if (insight.type === 'deadline') {
+      return (
+        <>
+          <Button className="w-full bg-amber-600 hover:bg-amber-700 text-white">
+            <CheckCircle className="mr-2 h-4 w-4" />
+            Begin Renewal Process
+          </Button>
+          
+          <Button className="w-full" variant="outline">
+            <FileText className="mr-2 h-4 w-4" />
+            Generate Renewal Plan
+          </Button>
+          
+          <Button className="w-full" variant="outline">
+            <BarChart3 className="mr-2 h-4 w-4" />
+            Analyze Agreement Performance
+          </Button>
+        </>
+      );
+    }
+    return null;
+  };
+
+  // Render related resources section
+  const renderRelatedResources = () => {
+    return (
+      <Card>
+        <CardHeader>
+          <div className="flex items-center gap-2">
+            <Lightbulb className="h-5 w-5 text-amber-500" />
+            <CardTitle>Related Resources</CardTitle>
+          </div>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          {'agreementId' in insight && (
+            <div className="border rounded-lg p-4 hover:bg-gray-50 transition cursor-pointer" 
+                 onClick={() => navigate(`/royalfin/details/agreement/${insight.agreementId}`)}>
+              <div className="flex justify-between items-start">
+                <div>
+                  <h3 className="font-medium">View Agreement Details</h3>
+                  <p className="text-sm text-gray-500 mt-1">
+                    {insight.agreementId === 'RA-001' && 'Sports Brand Inc.'}
+                    {insight.agreementId === 'RA-002' && 'Digital Content Distribution'}
+                    {insight.agreementId === 'RA-003' && 'Character Merchandise'}
+                  </p>
+                </div>
+                <ChevronRight className="h-4 w-4 text-gray-400" />
+              </div>
+            </div>
+          )}
+          
+          <div className="border rounded-lg p-4 hover:bg-gray-50 transition cursor-pointer"
+               onClick={() => navigate('/royalfin/analytics')}>
+            <div className="flex justify-between items-start">
+              <div>
+                <h3 className="font-medium">Performance Analytics</h3>
+                <p className="text-sm text-gray-500 mt-1">
+                  View detailed performance data and analytics
+                </p>
+              </div>
+              <ChevronRight className="h-4 w-4 text-gray-400" />
+            </div>
+          </div>
+          
+          <div className="border rounded-lg p-4 hover:bg-gray-50 transition cursor-pointer"
+               onClick={() => navigate('/royalfin/reports')}>
+            <div className="flex justify-between items-start">
+              <div>
+                <h3 className="font-medium">Generate Report</h3>
+                <p className="text-sm text-gray-500 mt-1">
+                  Create a detailed report on this insight
+                </p>
+              </div>
+              <ChevronRight className="h-4 w-4 text-gray-400" />
+            </div>
+          </div>
+          
+          {insight.type === 'deadline' && (
+            <div className="border rounded-lg p-4 hover:bg-gray-50 transition cursor-pointer"
+                 onClick={() => navigate('/royalfin/agreements')}>
+              <div className="flex justify-between items-start">
+                <div>
+                  <h3 className="font-medium">Agreement Template Library</h3>
+                  <p className="text-sm text-gray-500 mt-1">
+                    Access renewal templates and clauses
+                  </p>
+                </div>
+                <ChevronRight className="h-4 w-4 text-gray-400" />
+              </div>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+    );
   };
 
   return (
@@ -334,23 +727,7 @@ const RoyalFinInsight = () => {
                 {insight.detailedDescription}
               </div>
               
-              {insight.agreementId && (
-                <div className="bg-gray-50 rounded-lg p-4 flex justify-between items-center">
-                  <div>
-                    <h3 className="font-medium">Related Agreement</h3>
-                    <p className="text-sm text-gray-500">
-                      {insight.agreementId} • 
-                      {insight.agreementId === 'RA-001' && ' Sports Brand Inc.'}
-                      {insight.agreementId === 'RA-002' && ' Digital Content Distribution'}
-                      {insight.agreementId === 'RA-003' && ' Character Merchandise'}
-                    </p>
-                  </div>
-                  <Button variant="outline" onClick={() => navigate(`/royalfin/details/agreement/${insight.agreementId}`)}>
-                    View Agreement
-                    <ChevronRight className="ml-1 h-4 w-4" />
-                  </Button>
-                </div>
-              )}
+              {renderRelatedAgreement()}
             </CardContent>
           </Card>
         </TabsContent>
@@ -367,136 +744,11 @@ const RoyalFinInsight = () => {
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
-              {insight.type === 'recommendation' && (
-                <div className="h-80">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <RechartsBarChart data={insight.data}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="name" />
-                      <YAxis />
-                      <Tooltip formatter={(value) => formatCurrency(Number(value))} />
-                      <Legend />
-                      <Bar dataKey="value" fill="#8884d8" name="Royalty Value" />
-                    </RechartsBarChart>
-                  </ResponsiveContainer>
-                  <div className="text-center mt-4">
-                    <p className="text-sm text-gray-500">
-                      Projected increase of {formatCurrency(insight.data[1].value - insight.data[0].value)} ({((insight.data[1].value / insight.data[0].value) * 100 - 100).toFixed(1)}%) with optimized royalty structure
-                    </p>
-                  </div>
-                </div>
-              )}
-              
-              {insight.type === 'alert' && (
-                <div className="h-80">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <RechartsLineChart data={insight.data}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="quarter" />
-                      <YAxis />
-                      <Tooltip formatter={(value) => formatCurrency(Number(value))} />
-                      <Legend />
-                      <Line type="monotone" dataKey="expected" stroke="#8884d8" name="Expected" />
-                      <Line type="monotone" dataKey="actual" stroke="#82ca9d" name="Actual" />
-                    </RechartsLineChart>
-                  </ResponsiveContainer>
-                  <div className="text-center mt-4">
-                    <p className="text-sm text-gray-500">
-                      Q1 2025 payment shortfall: {formatCurrency(insight.data[4].expected - insight.data[4].actual)} ({((insight.data[4].actual / insight.data[4].expected) * 100 - 100).toFixed(1)}%)
-                    </p>
-                  </div>
-                </div>
-              )}
-              
-              {insight.type === 'forecast' && (
-                <div className="h-80">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <RechartsLineChart data={insight.data}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="quarter" />
-                      <YAxis />
-                      <Tooltip formatter={(value) => formatCurrency(Number(value))} />
-                      <Legend />
-                      <Line type="monotone" dataKey="previous" stroke="#8884d8" name="Previous Forecast" />
-                      <Line type="monotone" dataKey="updated" stroke="#82ca9d" name="Updated Forecast" />
-                    </RechartsLineChart>
-                  </ResponsiveContainer>
-                  <div className="text-center mt-4">
-                    <p className="text-sm text-gray-500">
-                      Total forecast increase: {formatCurrency((insight.data[2].updated - insight.data[2].previous) + (insight.data[3].updated - insight.data[3].previous))} for Q3-Q4
-                    </p>
-                  </div>
-                </div>
-              )}
-              
-              {insight.type === 'deadline' && (
-                <div className="flex flex-col items-center justify-center py-8">
-                  <div className="w-36 h-36 rounded-full bg-amber-50 border-8 border-amber-100 flex items-center justify-center mb-4">
-                    <div className="text-center">
-                      <div className="text-4xl font-bold text-amber-600">45</div>
-                      <div className="text-sm text-amber-600">days remaining</div>
-                    </div>
-                  </div>
-                  <div className="mt-4 text-center">
-                    <p className="text-gray-600">Contract expiration: <span className="font-semibold">July 4, 2025</span></p>
-                    <p className="text-gray-600">Renewal notice required by: <span className="font-semibold">June 4, 2025</span></p>
-                  </div>
-                </div>
-              )}
-              
-              {insight.type === 'recommendation' && (
-                <div className="bg-purple-50 rounded-lg p-4">
-                  <h3 className="font-medium text-purple-800 mb-2 flex items-center">
-                    <TrendingUp className="h-4 w-4 mr-2" />
-                    Financial Impact
-                  </h3>
-                  <div className="space-y-3">
-                    <div className="flex justify-between items-center">
-                      <span className="text-sm">Current Annual Royalty</span>
-                      <span className="font-semibold">{formatCurrency(114800)}</span>
-                    </div>
-                    <div className="flex justify-between items-center">
-                      <span className="text-sm">Projected Annual Royalty</span>
-                      <span className="font-semibold">{formatCurrency(157300)}</span>
-                    </div>
-                    <div className="flex justify-between items-center">
-                      <span className="text-sm">Net Annual Increase</span>
-                      <span className="font-semibold text-green-600">{formatCurrency(42500)}</span>
-                    </div>
-                    <div className="flex justify-between items-center">
-                      <span className="text-sm">5-Year Projected Impact</span>
-                      <span className="font-semibold text-green-600">{formatCurrency(42500 * 5)}</span>
-                    </div>
-                  </div>
-                </div>
-              )}
-              
-              {insight.type === 'alert' && (
-                <div className="bg-red-50 rounded-lg p-4">
-                  <h3 className="font-medium text-red-800 mb-2 flex items-center">
-                    <AlertTriangle className="h-4 w-4 mr-2" />
-                    Financial Impact
-                  </h3>
-                  <div className="space-y-3">
-                    <div className="flex justify-between items-center">
-                      <span className="text-sm">Expected Q1 Payment</span>
-                      <span className="font-semibold">{formatCurrency(35000)}</span>
-                    </div>
-                    <div className="flex justify-between items-center">
-                      <span className="text-sm">Actual Q1 Payment</span>
-                      <span className="font-semibold">{formatCurrency(29750)}</span>
-                    </div>
-                    <div className="flex justify-between items-center">
-                      <span className="text-sm">Current Shortfall</span>
-                      <span className="font-semibold text-red-600">{formatCurrency(5250)}</span>
-                    </div>
-                    <div className="flex justify-between items-center">
-                      <span className="text-sm">Annual Impact (if trend continues)</span>
-                      <span className="font-semibold text-red-600">{formatCurrency(5250 * 4)}</span>
-                    </div>
-                  </div>
-                </div>
-              )}
+              {renderRecommendationChart()}
+              {renderAlertChart()}
+              {renderForecastChart()}
+              {renderDeadlineChart()}
+              {renderFinancialImpact()}
             </CardContent>
           </Card>
         </TabsContent>
@@ -647,81 +899,7 @@ const RoyalFinInsight = () => {
                 </div>
               </CardHeader>
               <CardContent className="space-y-4">
-                {insight.type === 'recommendation' && (
-                  <>
-                    <Button className="w-full bg-brand-purple hover:bg-brand-dark-purple" onClick={handleImplement}>
-                      <CheckCircle className="mr-2 h-4 w-4" />
-                      Implement Recommendation
-                    </Button>
-                    
-                    <Button className="w-full" variant="outline">
-                      <FileText className="mr-2 h-4 w-4" />
-                      Generate Implementation Plan
-                    </Button>
-                    
-                    <Button className="w-full" variant="outline">
-                      <PieChart className="mr-2 h-4 w-4" />
-                      Run Detailed Analysis
-                    </Button>
-                  </>
-                )}
-                
-                {insight.type === 'alert' && (
-                  <>
-                    <Button className="w-full bg-red-600 hover:bg-red-700 text-white" onClick={handleInvestigate}>
-                      <AlertTriangle className="mr-2 h-4 w-4" />
-                      Investigate Alert
-                    </Button>
-                    
-                    <Button className="w-full" variant="outline">
-                      <FileText className="mr-2 h-4 w-4" />
-                      Request Audit Documentation
-                    </Button>
-                    
-                    <Button className="w-full" variant="outline">
-                      <LineChart className="mr-2 h-4 w-4" />
-                      Run Comparative Analysis
-                    </Button>
-                  </>
-                )}
-                
-                {insight.type === 'forecast' && (
-                  <>
-                    <Button className="w-full bg-green-600 hover:bg-green-700 text-white">
-                      <CheckCircle className="mr-2 h-4 w-4" />
-                      Accept Forecast Update
-                    </Button>
-                    
-                    <Button className="w-full" variant="outline">
-                      <FileText className="mr-2 h-4 w-4" />
-                      Generate Detailed Report
-                    </Button>
-                    
-                    <Button className="w-full" variant="outline">
-                      <LineChart className="mr-2 h-4 w-4" />
-                      Modify Forecast Parameters
-                    </Button>
-                  </>
-                )}
-                
-                {insight.type === 'deadline' && (
-                  <>
-                    <Button className="w-full bg-amber-600 hover:bg-amber-700 text-white">
-                      <CheckCircle className="mr-2 h-4 w-4" />
-                      Begin Renewal Process
-                    </Button>
-                    
-                    <Button className="w-full" variant="outline">
-                      <FileText className="mr-2 h-4 w-4" />
-                      Generate Renewal Plan
-                    </Button>
-                    
-                    <Button className="w-full" variant="outline">
-                      <BarChart3 className="mr-2 h-4 w-4" />
-                      Analyze Agreement Performance
-                    </Button>
-                  </>
-                )}
+                {renderActionButtons()}
                 
                 <Button className="w-full" variant="secondary">
                   <ArrowRight className="mr-2 h-4 w-4" />
@@ -730,73 +908,7 @@ const RoyalFinInsight = () => {
               </CardContent>
             </Card>
             
-            <Card>
-              <CardHeader>
-                <div className="flex items-center gap-2">
-                  <Lightbulb className="h-5 w-5 text-amber-500" />
-                  <CardTitle>Related Resources</CardTitle>
-                </div>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                {insight.agreementId && (
-                  <div className="border rounded-lg p-4 hover:bg-gray-50 transition cursor-pointer" 
-                       onClick={() => navigate(`/royalfin/details/agreement/${insight.agreementId}`)}>
-                    <div className="flex justify-between items-start">
-                      <div>
-                        <h3 className="font-medium">View Agreement Details</h3>
-                        <p className="text-sm text-gray-500 mt-1">
-                          {insight.agreementId === 'RA-001' && 'Sports Brand Inc.'}
-                          {insight.agreementId === 'RA-002' && 'Digital Content Distribution'}
-                          {insight.agreementId === 'RA-003' && 'Character Merchandise'}
-                        </p>
-                      </div>
-                      <ChevronRight className="h-4 w-4 text-gray-400" />
-                    </div>
-                  </div>
-                )}
-                
-                <div className="border rounded-lg p-4 hover:bg-gray-50 transition cursor-pointer"
-                     onClick={() => navigate('/royalfin/analytics')}>
-                  <div className="flex justify-between items-start">
-                    <div>
-                      <h3 className="font-medium">Performance Analytics</h3>
-                      <p className="text-sm text-gray-500 mt-1">
-                        View detailed performance data and analytics
-                      </p>
-                    </div>
-                    <ChevronRight className="h-4 w-4 text-gray-400" />
-                  </div>
-                </div>
-                
-                <div className="border rounded-lg p-4 hover:bg-gray-50 transition cursor-pointer"
-                     onClick={() => navigate('/royalfin/reports')}>
-                  <div className="flex justify-between items-start">
-                    <div>
-                      <h3 className="font-medium">Generate Report</h3>
-                      <p className="text-sm text-gray-500 mt-1">
-                        Create a detailed report on this insight
-                      </p>
-                    </div>
-                    <ChevronRight className="h-4 w-4 text-gray-400" />
-                  </div>
-                </div>
-                
-                {insight.type === 'deadline' && (
-                  <div className="border rounded-lg p-4 hover:bg-gray-50 transition cursor-pointer"
-                       onClick={() => navigate('/royalfin/agreements')}>
-                    <div className="flex justify-between items-start">
-                      <div>
-                        <h3 className="font-medium">Agreement Template Library</h3>
-                        <p className="text-sm text-gray-500 mt-1">
-                          Access renewal templates and clauses
-                        </p>
-                      </div>
-                      <ChevronRight className="h-4 w-4 text-gray-400" />
-                    </div>
-                  </div>
-                )}
-              </CardContent>
-            </Card>
+            {renderRelatedResources()}
           </div>
         </TabsContent>
       </Tabs>
