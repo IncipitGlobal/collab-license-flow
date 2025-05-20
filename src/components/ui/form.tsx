@@ -1,3 +1,4 @@
+
 import * as React from "react"
 import * as LabelPrimitive from "@radix-ui/react-label"
 import { Slot } from "@radix-ui/react-slot"
@@ -42,12 +43,23 @@ const FormField = <
 const useFormField = () => {
   const fieldContext = React.useContext(FormFieldContext)
   const itemContext = React.useContext(FormItemContext)
-  const { getFieldState, formState } = useFormContext()
+  
+  // Add a check to see if we're within a form context at all
+  const formContext = useFormContext();
 
-  const fieldState = getFieldState(fieldContext.name, formState)
-
-  if (!fieldContext) {
+  // Make sure both contexts exist
+  if (!fieldContext || !Object.keys(fieldContext).length) {
     throw new Error("useFormField should be used within <FormField>")
+  }
+
+  // Safely access the field state only if we have a valid context
+  const fieldState = formContext ? 
+    formContext.getFieldState(fieldContext.name, formContext.formState) : 
+    {};
+
+  // Make sure itemContext exists
+  if (!itemContext || !Object.keys(itemContext).length) {
+    throw new Error("useFormField should be used within <FormItem>")
   }
 
   const { id } = itemContext
