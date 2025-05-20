@@ -51,6 +51,8 @@ import {
 } from '@/components/ui/dialog';
 import { Calendar } from '@/components/ui/calendar';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Separator } from '@/components/ui/separator';
+import { Switch } from '@/components/ui/switch';
 import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
@@ -70,6 +72,11 @@ import {
   User,
   Edit,
   AlertTriangle,
+  ArrowLeft,
+  Save,
+  Users,
+  Calculator,
+  CalendarDays,
 } from 'lucide-react';
 
 const RoyalFinNewAgreement = () => {
