@@ -17,6 +17,10 @@ import ContractRepository from "@/pages/ContractRepository";
 import RoyalFin from "@/pages/RoyalFin";
 import RoyalFinDashboard from "@/pages/RoyalFinDashboard";
 import RoyalFinPayments from "@/pages/RoyalFinPayments";
+import RoyalFinDetails from "@/pages/RoyalFinDetails";
+
+// Create new pages for analytics and other sections
+import RoyalFinAnalytics from "@/pages/RoyalFinAnalytics";
 
 const queryClient = new QueryClient();
 
@@ -42,6 +46,8 @@ const App = () => (
           <Route path="/royalfin" element={<RoyalFin />} />
           <Route path="/royalfin/dashboard" element={<RoyalFinDashboard />} />
           <Route path="/royalfin/payments" element={<RoyalFinPayments />} />
+          <Route path="/royalfin/details/:entityType/:id" element={<RoyalFinDetails />} />
+          <Route path="/royalfin/analytics" element={<RoyalFinAnalytics />} />
           
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />

@@ -7,7 +7,8 @@ import {
   CardContent, 
   CardHeader, 
   CardTitle, 
-  CardDescription 
+  CardDescription,
+  CardFooter
 } from '@/components/ui/card';
 import { 
   Tabs, 
@@ -16,6 +17,7 @@ import {
   TabsTrigger 
 } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
 import {
   Table,
   TableBody,
@@ -36,11 +38,21 @@ import {
   ArrowUpRight,
   ArrowDownRight,
   BarChart,
-  PieChart
+  PieChart,
+  Lightbulb,
+  MessageSquare,
+  Bell,
+  TrendingUp,
+  AlertTriangle,
+  CheckCircle,
+  CalendarClock
 } from 'lucide-react';
+import AIAssistant from '@/components/royalfin/AIAssistant';
+import { useToast } from '@/hooks/use-toast';
 
 const RoyalFinDashboard = () => {
   const navigate = useNavigate();
+  const { toast } = useToast();
   
   const financialStats = [
     {
@@ -120,9 +132,59 @@ const RoyalFinDashboard = () => {
       date: "May 10, 2025",
     },
   ];
+
+  // AI insights and alerts
+  const aiInsights = [
+    {
+      id: 'insight1',
+      type: 'recommendation',
+      title: 'Optimize royalty structure',
+      description: 'Sports Brand agreement could increase returns by 12% with tiered royalty rates',
+      icon: <Lightbulb className="h-5 w-5 text-purple-500" />,
+      action: 'View Details',
+      path: '/royalfin/details/agreement/RA-001'
+    },
+    {
+      id: 'insight2',
+      type: 'alert',
+      title: 'Payment anomaly detected',
+      description: 'Entertainment Group Q1 payment is 15% below historical average',
+      icon: <AlertTriangle className="h-5 w-5 text-red-500" />,
+      action: 'Investigate',
+      path: '/royalfin/payments'
+    },
+    {
+      id: 'insight3',
+      type: 'forecast',
+      title: 'Revenue forecast updated',
+      description: 'Q3-Q4 projections increased by 8.2% based on current performance',
+      icon: <TrendingUp className="h-5 w-5 text-green-500" />,
+      action: 'View Forecast',
+      path: '/royalfin/analytics'
+    },
+    {
+      id: 'insight4',
+      type: 'deadline',
+      title: 'Contract renewal approaching',
+      description: 'Digital Content Distribution agreement expires in 45 days',
+      icon: <CalendarClock className="h-5 w-5 text-amber-500" />,
+      action: 'Begin Renewal',
+      path: '/royalfin/agreements'
+    },
+  ];
+
+  const handleAIAction = (insightId: string) => {
+    toast({
+      title: "AI Action",
+      description: "Processing your request...",
+    });
+  };
   
   return (
     <Layout>
+      {/* AI Assistant component */}
+      <AIAssistant />
+      
       <div className="flex justify-between items-center mb-6">
         <div>
           <h1 className="text-2xl font-bold">RoyalFin Dashboard</h1>
@@ -167,6 +229,54 @@ const RoyalFinDashboard = () => {
         ))}
       </div>
       
+      {/* AI Insights Section */}
+      <Card className="mb-6">
+        <CardHeader className="pb-2">
+          <div className="flex justify-between items-center">
+            <CardTitle>AI Insights & Alerts</CardTitle>
+            <Button variant="ghost" size="sm" className="gap-1 h-8 text-brand-purple" onClick={() => navigate('/royalfin/analytics')}>
+              View All
+              <ChevronRight className="h-4 w-4" />
+            </Button>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {aiInsights.map((insight) => (
+              <div 
+                key={insight.id} 
+                className={`p-4 border rounded-lg ${
+                  insight.type === 'recommendation' ? 'bg-purple-50 border-purple-200' : 
+                  insight.type === 'alert' ? 'bg-red-50 border-red-200' : 
+                  insight.type === 'forecast' ? 'bg-green-50 border-green-200' : 
+                  'bg-amber-50 border-amber-200'
+                }`}
+              >
+                <div className="flex items-start">
+                  <div className="mr-3 mt-1">
+                    {insight.icon}
+                  </div>
+                  <div>
+                    <h3 className="font-medium text-sm">{insight.title}</h3>
+                    <p className="text-xs mt-1 text-gray-600">{insight.description}</p>
+                  </div>
+                </div>
+                <div className="mt-3 text-right">
+                  <Button 
+                    size="sm" 
+                    variant={insight.type === 'alert' ? "destructive" : "outline"} 
+                    className="text-xs h-7"
+                    onClick={() => navigate(insight.path)}
+                  >
+                    {insight.action}
+                  </Button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+
       {/* Main Content */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-6">
@@ -191,7 +301,13 @@ const RoyalFinDashboard = () => {
           {/* Upcoming Payments */}
           <Card>
             <CardHeader className="pb-3">
-              <CardTitle>Upcoming Payments</CardTitle>
+              <div className="flex justify-between items-center">
+                <CardTitle>Upcoming Payments</CardTitle>
+                <Button variant="ghost" size="sm" className="gap-1 h-8" onClick={() => navigate('/royalfin/payments')}>
+                  View All
+                  <ChevronRight className="h-4 w-4" />
+                </Button>
+              </div>
             </CardHeader>
             <CardContent>
               <Table>
@@ -224,7 +340,11 @@ const RoyalFinDashboard = () => {
                         </span>
                       </TableCell>
                       <TableCell className="text-right">
-                        <Button variant="ghost" size="sm" onClick={() => navigate('/royalfin/payments')}>
+                        <Button 
+                          variant="ghost" 
+                          size="sm" 
+                          onClick={() => navigate(`/royalfin/details/payment/${payment.id}`)}
+                        >
                           Details
                           <ChevronRight className="ml-1 h-4 w-4" />
                         </Button>
@@ -245,21 +365,43 @@ const RoyalFinDashboard = () => {
               <CardTitle>Quick Actions</CardTitle>
             </CardHeader>
             <CardContent className="space-y-2">
-              <Button className="w-full justify-start" onClick={() => navigate('/royalfin/payments/new')}>
+              <Button 
+                className="w-full justify-start" 
+                onClick={() => navigate('/royalfin/payments/new')}
+              >
                 <CreditCard className="mr-2 h-4 w-4" />
                 Process New Payment
               </Button>
-              <Button className="w-full justify-start" variant="outline" onClick={() => navigate('/royalfin')}>
+              <Button 
+                className="w-full justify-start" 
+                variant="outline" 
+                onClick={() => navigate('/royalfin/statements/generate')}
+              >
                 <FileText className="mr-2 h-4 w-4" />
                 Generate Statement
               </Button>
-              <Button className="w-full justify-start" variant="outline" onClick={() => navigate('/royalfin')}>
+              <Button 
+                className="w-full justify-start" 
+                variant="outline" 
+                onClick={() => navigate('/royalfin/revenue/record')}
+              >
                 <DollarSign className="mr-2 h-4 w-4" />
                 Record Revenue
               </Button>
-              <Button className="w-full justify-start" variant="outline" onClick={() => navigate('/royalfin')}>
+              <Button 
+                className="w-full justify-start" 
+                variant="outline" 
+                onClick={() => navigate('/royalfin/analytics')}
+              >
                 <BarChart className="mr-2 h-4 w-4" />
                 View Analytics
+              </Button>
+              <Button 
+                className="w-full justify-start bg-brand-purple hover:bg-brand-dark-purple" 
+                onClick={() => document.querySelector('.fixed.bottom-6.right-6.z-50 button')?.dispatchEvent(new MouseEvent('click', { bubbles: true }))}
+              >
+                <MessageSquare className="mr-2 h-4 w-4" />
+                Open AI Assistant
               </Button>
             </CardContent>
           </Card>
@@ -283,7 +425,13 @@ const RoyalFinDashboard = () => {
           {/* Recent Transactions */}
           <Card>
             <CardHeader>
-              <CardTitle>Recent Transactions</CardTitle>
+              <div className="flex justify-between items-center">
+                <CardTitle>Recent Transactions</CardTitle>
+                <Button variant="ghost" size="sm" className="gap-1 h-8" onClick={() => navigate('/royalfin/transactions')}>
+                  View All
+                  <ChevronRight className="h-4 w-4" />
+                </Button>
+              </div>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">

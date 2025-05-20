@@ -19,7 +19,9 @@ import {
   DollarSign,
   Coins,
   Receipt,
-  CreditCard
+  CreditCard,
+  Lightbulb,
+  MessageSquare
 } from 'lucide-react';
 
 interface SidebarItemProps {
@@ -146,7 +148,7 @@ const Sidebar = () => {
           </Link>
         </SidebarAccordion>
 
-        {/* RoyalFin - New Addition */}
+        {/* RoyalFin - Enhanced with AI Features */}
         <SidebarAccordion 
           icon={<Coins size={18} />} 
           text="RoyalFin" 
@@ -161,6 +163,12 @@ const Sidebar = () => {
           </Link>
           <Link to="/royalfin/payments" className={`sidebar-item py-1.5 ${currentPath === '/royalfin/payments' ? 'text-primary font-medium' : ''}`}>
             Payment Management
+          </Link>
+          <Link to="/royalfin/analytics" className={`sidebar-item py-1.5 flex items-center ${currentPath === '/royalfin/analytics' ? 'text-primary font-medium' : ''}`}>
+            <div className="flex items-center">
+              Analytics & Insights
+              <span className="ml-2 px-1.5 py-0.5 rounded text-[10px] bg-purple-100 text-purple-700">AI</span>
+            </div>
           </Link>
         </SidebarAccordion>
         

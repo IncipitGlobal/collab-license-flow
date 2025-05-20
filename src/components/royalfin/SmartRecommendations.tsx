@@ -1,0 +1,306 @@
+
+import React, { useState } from 'react';
+import { 
+  Card, 
+  CardContent, 
+  CardDescription, 
+  CardHeader, 
+  CardTitle, 
+  CardFooter 
+} from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Badge } from "@/components/ui/badge";
+import {
+  ArrowUpRight,
+  BarChart3,
+  FileText,
+  Lightbulb,
+  ChevronRight,
+  CheckCircle,
+  PieChart,
+  AlertCircle,
+  TrendingUp,
+  Calendar
+} from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
+
+interface Recommendation {
+  id: string;
+  title: string;
+  description: string;
+  impact: {
+    text: string;
+    value: string;
+    positive: boolean;
+  };
+  category: 'royalty' | 'contract' | 'payment' | 'audit' | 'forecast';
+  priority: 'high' | 'medium' | 'low';
+  agreements?: string[];
+  timeToImplement?: string;
+}
+
+const SmartRecommendations = () => {
+  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const { toast } = useToast();
+  
+  // Mock recommendations data
+  const recommendations: Recommendation[] = [
+    {
+      id: 'rec1',
+      title: 'Optimize royalty structure for Sports Brand Inc.',
+      description: 'Current flat rate of 8% can be optimized with a tiered structure. Based on historical sales patterns, implementing a tiered rate of 7% for first $250K and 9% thereafter will increase annual revenue.',
+      impact: {
+        text: 'Projected annual increase',
+        value: '$42,500',
+        positive: true
+      },
+      category: 'royalty',
+      priority: 'high',
+      agreements: ['Sports Brand Licensing Agreement'],
+      timeToImplement: '2-4 weeks'
+    },
+    {
+      id: 'rec2',
+      title: 'Add performance clauses to Digital Content agreement',
+      description: 'The upcoming renewal for Digital Content Distribution lacks performance incentives. Adding minimum guarantee and sales targets can drive better performance.',
+      impact: {
+        text: 'Potential protection against underperformance',
+        value: '$65,000',
+        positive: true
+      },
+      category: 'contract',
+      priority: 'medium',
+      agreements: ['Digital Content Distribution Agreement'],
+      timeToImplement: '1-2 weeks'
+    },
+    {
+      id: 'rec3',
+      title: 'Adjust payment schedule for Character Merchandise',
+      description: 'Current biannual payment schedule creates cash flow gaps. Moving to quarterly payments will improve predictability and reduce risk.',
+      impact: {
+        text: 'Cash flow improvement',
+        value: '34%',
+        positive: true
+      },
+      category: 'payment',
+      priority: 'medium',
+      agreements: ['Character Merchandise Licensing'],
+      timeToImplement: '1 week'
+    },
+    {
+      id: 'rec4',
+      title: 'Conduct audit of Game Developer royalty reports',
+      description: 'AI analysis has identified potential discrepancies in reported sales figures from Game Developer across mobile platforms. Historical patterns suggest possible underreporting.',
+      impact: {
+        text: 'Potential recovery',
+        value: '$18,500',
+        positive: true
+      },
+      category: 'audit',
+      priority: 'high',
+      agreements: ['Mobile Game Integration'],
+      timeToImplement: '3-6 weeks'
+    },
+    {
+      id: 'rec5',
+      title: 'Adjust Q3-Q4 revenue forecast',
+      description: 'Based on current growth patterns and seasonal trends, the current forecast for Q3-Q4 is likely 7-9% below actual potential. Consider adjusting financial projections.',
+      impact: {
+        text: 'Forecast adjustment',
+        value: '+8%',
+        positive: true
+      },
+      category: 'forecast',
+      priority: 'low',
+      timeToImplement: 'Immediate'
+    }
+  ];
+  
+  const filteredRecommendations = selectedCategory === 'all' 
+    ? recommendations 
+    : recommendations.filter(rec => rec.category === selectedCategory);
+  
+  const handleApplyRecommendation = (recId: string) => {
+    toast({
+      title: "Recommendation applied",
+      description: "Implementation workflow has been initiated.",
+    });
+  };
+  
+  const getCategoryIcon = (category: string) => {
+    switch (category) {
+      case 'royalty': return <BarChart3 size={20} className="text-purple-500" />;
+      case 'contract': return <FileText size={20} className="text-blue-500" />;
+      case 'payment': return <Calendar size={20} className="text-green-500" />;
+      case 'audit': return <AlertCircle size={20} className="text-amber-500" />;
+      case 'forecast': return <TrendingUp size={20} className="text-indigo-500" />;
+      default: return <Lightbulb size={20} className="text-gray-500" />;
+    }
+  };
+  
+  const getPriorityColor = (priority: string) => {
+    switch (priority) {
+      case 'high': return 'bg-red-100 text-red-800 border-red-200';
+      case 'medium': return 'bg-amber-100 text-amber-800 border-amber-200';
+      case 'low': return 'bg-blue-100 text-blue-800 border-blue-200';
+      default: return 'bg-gray-100 text-gray-800 border-gray-200';
+    }
+  };
+  
+  return (
+    <div>
+      <div className="flex justify-between items-center mb-6">
+        <div>
+          <h2 className="text-xl font-semibold">Smart Recommendations</h2>
+          <p className="text-gray-500">AI-powered insights to optimize your royalty business</p>
+        </div>
+      </div>
+      
+      <div className="overflow-x-auto pb-2 mb-6">
+        <div className="flex gap-3">
+          <Button 
+            variant={selectedCategory === 'all' ? "default" : "outline"} 
+            onClick={() => setSelectedCategory('all')}
+            className="whitespace-nowrap"
+          >
+            All Recommendations
+          </Button>
+          <Button 
+            variant={selectedCategory === 'royalty' ? "default" : "outline"} 
+            onClick={() => setSelectedCategory('royalty')}
+            className="whitespace-nowrap"
+          >
+            <BarChart3 size={16} className="mr-2" />
+            Royalty Structure
+          </Button>
+          <Button 
+            variant={selectedCategory === 'contract' ? "default" : "outline"} 
+            onClick={() => setSelectedCategory('contract')}
+            className="whitespace-nowrap"
+          >
+            <FileText size={16} className="mr-2" />
+            Contract Terms
+          </Button>
+          <Button 
+            variant={selectedCategory === 'payment' ? "default" : "outline"} 
+            onClick={() => setSelectedCategory('payment')}
+            className="whitespace-nowrap"
+          >
+            <Calendar size={16} className="mr-2" />
+            Payment Terms
+          </Button>
+          <Button 
+            variant={selectedCategory === 'audit' ? "default" : "outline"} 
+            onClick={() => setSelectedCategory('audit')}
+            className="whitespace-nowrap"
+          >
+            <AlertCircle size={16} className="mr-2" />
+            Audit Suggestions
+          </Button>
+          <Button 
+            variant={selectedCategory === 'forecast' ? "default" : "outline"} 
+            onClick={() => setSelectedCategory('forecast')}
+            className="whitespace-nowrap"
+          >
+            <TrendingUp size={16} className="mr-2" />
+            Forecasting
+          </Button>
+        </div>
+      </div>
+      
+      <div className="grid grid-cols-1 gap-4">
+        {filteredRecommendations.map((recommendation) => (
+          <Card key={recommendation.id} className="overflow-hidden">
+            <CardHeader className="pb-3">
+              <div className="flex justify-between items-start">
+                <div className="flex items-start gap-2">
+                  <div className={`p-2 rounded-lg ${
+                    recommendation.category === 'royalty' ? 'bg-purple-100' :
+                    recommendation.category === 'contract' ? 'bg-blue-100' :
+                    recommendation.category === 'payment' ? 'bg-green-100' :
+                    recommendation.category === 'audit' ? 'bg-amber-100' :
+                    'bg-indigo-100'
+                  }`}>
+                    {getCategoryIcon(recommendation.category)}
+                  </div>
+                  <div>
+                    <CardTitle className="text-lg">{recommendation.title}</CardTitle>
+                    <CardDescription className="mt-1">
+                      {recommendation.category.charAt(0).toUpperCase() + recommendation.category.slice(1)} Optimization
+                    </CardDescription>
+                  </div>
+                </div>
+                <Badge className={getPriorityColor(recommendation.priority)}>
+                  {recommendation.priority.charAt(0).toUpperCase() + recommendation.priority.slice(1)} Priority
+                </Badge>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <p className="text-gray-600">{recommendation.description}</p>
+              
+              <div className="mt-4 flex flex-col sm:flex-row justify-between">
+                <div className="mt-4 sm:mt-0">
+                  {recommendation.agreements && (
+                    <div className="mt-2">
+                      <p className="text-sm font-medium text-gray-500">Affected Agreements:</p>
+                      <ul className="list-disc list-inside text-sm text-gray-600 mt-1">
+                        {recommendation.agreements.map((agreement, idx) => (
+                          <li key={idx}>{agreement}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+                
+                <div className="mt-4 sm:mt-0">
+                  <div className="flex flex-col items-end">
+                    <div className="flex items-center gap-1 text-sm text-gray-500">
+                      <span>{recommendation.impact.text}:</span>
+                      <span className={`font-bold ${recommendation.impact.positive ? 'text-green-600' : 'text-red-600'}`}>
+                        {recommendation.impact.value}
+                      </span>
+                    </div>
+                    
+                    {recommendation.timeToImplement && (
+                      <div className="text-sm text-gray-500 mt-1">
+                        Implementation time: {recommendation.timeToImplement}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+            <CardFooter className="bg-gray-50 flex justify-end">
+              <Button 
+                variant="outline" 
+                className="mr-2"
+                onClick={() => {}}
+              >
+                View Details
+              </Button>
+              <Button 
+                className="bg-brand-purple hover:bg-brand-dark-purple"
+                onClick={() => handleApplyRecommendation(recommendation.id)}
+              >
+                Apply Recommendation
+              </Button>
+            </CardFooter>
+          </Card>
+        ))}
+      </div>
+      
+      {filteredRecommendations.length === 0 && (
+        <div className="text-center p-8 border rounded-lg bg-gray-50">
+          <Lightbulb className="mx-auto h-12 w-12 text-gray-300" />
+          <h3 className="mt-4 text-lg font-medium">No recommendations found</h3>
+          <p className="mt-2 text-gray-500">
+            There are no recommendations for the selected category at this time.
+          </p>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default SmartRecommendations;
