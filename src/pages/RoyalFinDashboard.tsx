@@ -136,47 +136,58 @@ const RoyalFinDashboard = () => {
   // AI insights and alerts
   const aiInsights = [
     {
-      id: 'insight1',
+      id: 'recommendation',
       type: 'recommendation',
       title: 'Optimize royalty structure',
       description: 'Sports Brand agreement could increase returns by 12% with tiered royalty rates',
       icon: <Lightbulb className="h-5 w-5 text-purple-500" />,
       action: 'View Details',
-      path: '/royalfin/details/agreement/RA-001'
+      path: '/royalfin/insights/recommendation'
     },
     {
-      id: 'insight2',
+      id: 'alert',
       type: 'alert',
       title: 'Payment anomaly detected',
       description: 'Entertainment Group Q1 payment is 15% below historical average',
       icon: <AlertTriangle className="h-5 w-5 text-red-500" />,
       action: 'Investigate',
-      path: '/royalfin/payments'
+      path: '/royalfin/insights/alert'
     },
     {
-      id: 'insight3',
+      id: 'forecast',
       type: 'forecast',
       title: 'Revenue forecast updated',
       description: 'Q3-Q4 projections increased by 8.2% based on current performance',
       icon: <TrendingUp className="h-5 w-5 text-green-500" />,
       action: 'View Forecast',
-      path: '/royalfin/analytics'
+      path: '/royalfin/insights/forecast'
     },
     {
-      id: 'insight4',
+      id: 'deadline',
       type: 'deadline',
       title: 'Contract renewal approaching',
       description: 'Digital Content Distribution agreement expires in 45 days',
       icon: <CalendarClock className="h-5 w-5 text-amber-500" />,
       action: 'Begin Renewal',
-      path: '/royalfin/agreements'
+      path: '/royalfin/insights/deadline'
     },
   ];
 
-  const handleAIAction = (insightId: string) => {
+  const handleGenerateReport = () => {
+    navigate('/royalfin/reports/generate');
+  };
+
+  const handleViewCalendar = () => {
     toast({
-      title: "AI Action",
-      description: "Processing your request...",
+      title: "Calendar View",
+      description: "Opening payment calendar...",
+    });
+  };
+  
+  const handleTransactionClick = (txnId: string) => {
+    toast({
+      title: "Transaction Details",
+      description: `Viewing details for transaction ${txnId}`,
     });
   };
   
@@ -191,11 +202,11 @@ const RoyalFinDashboard = () => {
           <p className="text-gray-500">Financial overview and key metrics</p>
         </div>
         <div className="flex gap-2">
-          <Button variant="outline">
+          <Button variant="outline" onClick={handleViewCalendar}>
             <Calendar className="mr-2 h-4 w-4" />
             View Calendar
           </Button>
-          <Button className="bg-brand-purple hover:bg-brand-dark-purple">
+          <Button className="bg-brand-purple hover:bg-brand-dark-purple" onClick={handleGenerateReport}>
             <FileText className="mr-2 h-4 w-4" />
             Generate Report
           </Button>
@@ -375,7 +386,7 @@ const RoyalFinDashboard = () => {
               <Button 
                 className="w-full justify-start" 
                 variant="outline" 
-                onClick={() => navigate('/royalfin/statements/generate')}
+                onClick={() => navigate('/royalfin/reports/generate')}
               >
                 <FileText className="mr-2 h-4 w-4" />
                 Generate Statement
@@ -436,7 +447,11 @@ const RoyalFinDashboard = () => {
             <CardContent>
               <div className="space-y-4">
                 {recentTransactions.map((txn) => (
-                  <div key={txn.id} className="flex items-center justify-between p-2 hover:bg-gray-50 rounded-lg">
+                  <div 
+                    key={txn.id} 
+                    className="flex items-center justify-between p-2 hover:bg-gray-50 rounded-lg cursor-pointer" 
+                    onClick={() => handleTransactionClick(txn.id)}
+                  >
                     <div>
                       <p className="font-medium">{txn.description}</p>
                       <div className="flex items-center text-sm text-gray-500">
