@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import Layout from '@/components/Layout';
@@ -115,7 +114,7 @@ const insightData = {
       { quarter: 'Q1 2025', expected: 35000, actual: 29750 }
     ],
     recommendations: [
-      'Contact Entertainment Group's accounting department for clarification',
+      'Contact Entertainment Group\'s accounting department for clarification',
       'Request detailed sales reports for Q1 2025',
       'Cross-reference with market performance data',
       'Schedule an audit if discrepancy remains unexplained'
