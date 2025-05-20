@@ -14,6 +14,9 @@ import AgreementEditor from "@/pages/AgreementEditor";
 import AgreementTemplates from "@/pages/AgreementTemplates";
 import LicensingBuilder from "@/pages/LicensingBuilder";
 import ContractRepository from "@/pages/ContractRepository";
+import RoyalFin from "@/pages/RoyalFin";
+import RoyalFinDashboard from "@/pages/RoyalFinDashboard";
+import RoyalFinPayments from "@/pages/RoyalFinPayments";
 
 const queryClient = new QueryClient();
 
@@ -34,6 +37,12 @@ const App = () => (
           <Route path="/agreements/templates" element={<AgreementTemplates />} />
           <Route path="/builder" element={<LicensingBuilder />} />
           <Route path="/contracts" element={<ContractRepository />} />
+
+          {/* RoyalFin Routes */}
+          <Route path="/royalfin" element={<RoyalFin />} />
+          <Route path="/royalfin/dashboard" element={<RoyalFinDashboard />} />
+          <Route path="/royalfin/payments" element={<RoyalFinPayments />} />
+          
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

@@ -15,7 +15,11 @@ import {
   FileEdit,
   Files,
   FolderArchive,
-  Wand
+  Wand,
+  DollarSign,
+  Coins,
+  Receipt,
+  CreditCard
 } from 'lucide-react';
 
 interface SidebarItemProps {
@@ -77,6 +81,8 @@ const Sidebar = () => {
                               currentPath.includes('/builder') ||
                               currentPath.includes('/contracts');
 
+  const isInRoyalFinSection = currentPath.includes('/royalfin');
+
   return (
     <aside className="w-64 h-screen bg-white border-r border-gray-200">
       <div className="h-16 flex items-center px-6 border-b border-gray-200">
@@ -137,6 +143,24 @@ const Sidebar = () => {
           </Link>
           <Link to="/contracts" className={`sidebar-item py-1.5 ${currentPath === '/contracts' ? 'text-primary font-medium' : ''}`}>
             Contract Repository
+          </Link>
+        </SidebarAccordion>
+
+        {/* RoyalFin - New Addition */}
+        <SidebarAccordion 
+          icon={<Coins size={18} />} 
+          text="RoyalFin" 
+          active={isInRoyalFinSection}
+          isNew={true}
+        >
+          <Link to="/royalfin" className={`sidebar-item py-1.5 ${currentPath === '/royalfin' ? 'text-primary font-medium' : ''}`}>
+            Overview
+          </Link>
+          <Link to="/royalfin/dashboard" className={`sidebar-item py-1.5 ${currentPath === '/royalfin/dashboard' ? 'text-primary font-medium' : ''}`}>
+            Financial Dashboard
+          </Link>
+          <Link to="/royalfin/payments" className={`sidebar-item py-1.5 ${currentPath === '/royalfin/payments' ? 'text-primary font-medium' : ''}`}>
+            Payment Management
           </Link>
         </SidebarAccordion>
         
