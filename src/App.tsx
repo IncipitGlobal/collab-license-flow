@@ -24,43 +24,46 @@ import RoyalFinAnalytics from "@/pages/RoyalFinAnalytics";
 import RoyalFinNewAgreement from "@/pages/RoyalFinNewAgreement";
 import RoyalFinPaymentProcess from "@/pages/RoyalFinPaymentProcess";
 
+// Create the QueryClient outside the component
 const queryClient = new QueryClient();
 
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Dashboard />} />
-          <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/project-details/:id" element={<ProjectDetails />} />
-          <Route path="/licensing" element={<Licensing />} />
-          <Route path="/agreements" element={<AgreementRepository />} />
-          <Route path="/agreements/editor" element={<AgreementEditor />} />
-          <Route path="/agreements/templates" element={<AgreementTemplates />} />
-          <Route path="/builder" element={<LicensingBuilder />} />
-          <Route path="/contracts" element={<ContractRepository />} />
+const App = () => {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/projects" element={<Projects />} />
+            <Route path="/project-details/:id" element={<ProjectDetails />} />
+            <Route path="/licensing" element={<Licensing />} />
+            <Route path="/agreements" element={<AgreementRepository />} />
+            <Route path="/agreements/editor" element={<AgreementEditor />} />
+            <Route path="/agreements/templates" element={<AgreementTemplates />} />
+            <Route path="/builder" element={<LicensingBuilder />} />
+            <Route path="/contracts" element={<ContractRepository />} />
 
-          {/* RoyalFin Routes */}
-          <Route path="/royalfin" element={<RoyalFin />} />
-          <Route path="/royalfin/dashboard" element={<RoyalFinDashboard />} />
-          <Route path="/royalfin/payments" element={<RoyalFinPayments />} />
-          <Route path="/royalfin/details/:entityType/:id" element={<RoyalFinDetails />} />
-          <Route path="/royalfin/analytics" element={<RoyalFinAnalytics />} />
-          
-          {/* New RoyalFin Routes */}
-          <Route path="/royalfin/royalty/new" element={<RoyalFinNewAgreement />} />
-          <Route path="/royalfin/payments/process/:id" element={<RoyalFinPaymentProcess />} />
-          
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
-);
+            {/* RoyalFin Routes */}
+            <Route path="/royalfin" element={<RoyalFin />} />
+            <Route path="/royalfin/dashboard" element={<RoyalFinDashboard />} />
+            <Route path="/royalfin/payments" element={<RoyalFinPayments />} />
+            <Route path="/royalfin/details/:entityType/:id" element={<RoyalFinDetails />} />
+            <Route path="/royalfin/analytics" element={<RoyalFinAnalytics />} />
+            
+            {/* New RoyalFin Routes */}
+            <Route path="/royalfin/royalty/new" element={<RoyalFinNewAgreement />} />
+            <Route path="/royalfin/payments/process/:id" element={<RoyalFinPaymentProcess />} />
+            
+            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </BrowserRouter>
+      </TooltipProvider>
+    </QueryClientProvider>
+  );
+};
 
 export default App;
