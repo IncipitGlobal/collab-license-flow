@@ -51,9 +51,8 @@ type UseFormFieldReturn = {
   formItemId: string
   formDescriptionId: string
   formMessageId: string
-  error?: {
-    message?: string
-  }
+  // Make error non-optional but possibly undefined
+  error: { message?: string } | undefined
 }
 
 // Create a safe version of useFormField that checks contexts before accessing them
@@ -133,7 +132,14 @@ const FormLabel = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof LabelPrimitive.Root>
 >(({ className, ...props }, ref) => {
   // Use a try/catch block to handle possible errors when useFormField is called
-  let formField = { error: undefined, formItemId: "" }
+  let formField: UseFormFieldReturn = {
+    id: "",
+    name: "",
+    formItemId: "",
+    formDescriptionId: "",
+    formMessageId: "",
+    error: undefined
+  }
   
   try {
     formField = useFormField()
@@ -159,11 +165,13 @@ const FormControl = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof Slot>
 >(({ ...props }, ref) => {
   // Use a try/catch block to handle possible errors when useFormField is called
-  let formField = { 
-    error: undefined, 
-    formItemId: "", 
-    formDescriptionId: "", 
-    formMessageId: "" 
+  let formField: UseFormFieldReturn = {
+    id: "",
+    name: "",
+    formItemId: "",
+    formDescriptionId: "",
+    formMessageId: "",
+    error: undefined
   }
   
   try {
@@ -195,11 +203,17 @@ const FormDescription = React.forwardRef<
   React.HTMLAttributes<HTMLParagraphElement>
 >(({ className, ...props }, ref) => {
   // Use a try/catch block to handle possible errors when useFormField is called
-  let formDescriptionId = ""
+  let formField: UseFormFieldReturn = {
+    id: "",
+    name: "",
+    formItemId: "",
+    formDescriptionId: "",
+    formMessageId: "",
+    error: undefined
+  }
   
   try {
-    const formField = useFormField()
-    formDescriptionId = formField.formDescriptionId
+    formField = useFormField()
   } catch (e) {
     console.error("Error in FormDescription:", e)
   }
@@ -207,7 +221,7 @@ const FormDescription = React.forwardRef<
   return (
     <p
       ref={ref}
-      id={formDescriptionId}
+      id={formField.formDescriptionId}
       className={cn("text-sm text-muted-foreground", className)}
       {...props}
     />
@@ -220,18 +234,22 @@ const FormMessage = React.forwardRef<
   React.HTMLAttributes<HTMLParagraphElement>
 >(({ className, children, ...props }, ref) => {
   // Use a try/catch block to handle possible errors when useFormField is called
-  let error = undefined
-  let formMessageId = ""
+  let formField: UseFormFieldReturn = {
+    id: "",
+    name: "",
+    formItemId: "",
+    formDescriptionId: "",
+    formMessageId: "",
+    error: undefined
+  }
   
   try {
-    const formField = useFormField()
-    error = formField.error
-    formMessageId = formField.formMessageId
+    formField = useFormField()
   } catch (e) {
     console.error("Error in FormMessage:", e)
   }
   
-  const body = error ? String(error?.message) : children
+  const body = formField.error ? String(formField.error?.message) : children
 
   if (!body) {
     return null
@@ -240,7 +258,7 @@ const FormMessage = React.forwardRef<
   return (
     <p
       ref={ref}
-      id={formMessageId}
+      id={formField.formMessageId}
       className={cn("text-sm font-medium text-destructive", className)}
       {...props}
     >
