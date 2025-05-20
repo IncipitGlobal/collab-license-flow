@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import Layout from '@/components/Layout';
 import MenuTabs from '@/components/dashboard/MenuTabs';
 import { Button } from '@/components/ui/button';
@@ -9,7 +9,8 @@ import {
   CardContent, 
   CardHeader, 
   CardTitle,
-  CardFooter
+  CardFooter,
+  CardDescription
 } from '@/components/ui/card';
 import { 
   Table, 
@@ -35,14 +36,20 @@ import {
   Mail,
   BrainCircuit,
   MessageSquare,
-  BarChart
+  BarChart,
+  DollarSign,
+  ArrowRight,
+  CreditCard,
+  BookOpen
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
-import { toast } from '@/hooks/use-toast';
+import { useToast } from '@/hooks/use-toast';
 
 const Licensing = () => {
   const tabs = ['Agreements', 'Contracts', 'Templates', 'Repository', 'AI Assistant'];
   const [activeTab, setActiveTab] = useState(tabs[0]);
+  const navigate = useNavigate();
+  const { toast } = useToast();
   
   const agreements = [
     {
@@ -172,6 +179,31 @@ const Licensing = () => {
     }
   ];
 
+  // New RoyalFin integration cards
+  const royalFinIntegrationCards = [
+    {
+      title: "Royalty Management",
+      description: "Connect agreements to royalty management in RoyalFin",
+      icon: <DollarSign size={24} />,
+      color: "bg-indigo-500",
+      action: () => navigate('/royalfin/royalty')
+    },
+    {
+      title: "Payment Processing",
+      description: "Process payments for licensing agreements",
+      icon: <CreditCard size={24} />,
+      color: "bg-green-500",
+      action: () => navigate('/royalfin/payments')
+    },
+    {
+      title: "Financial Analytics",
+      description: "View financial performance of your licensing agreements",
+      icon: <BarChart size={24} />,
+      color: "bg-blue-500",
+      action: () => navigate('/royalfin/analytics')
+    }
+  ];
+
   const handleAIFeature = (featureType: string) => {
     switch (featureType) {
       case "email":
@@ -204,8 +236,15 @@ const Licensing = () => {
   return (
     <Layout>
       <div className="flex justify-between items-center mb-6">
-        <h1 className="text-2xl font-bold">Licensing</h1>
+        <div>
+          <h1 className="text-2xl font-bold">Licensing</h1>
+          <p className="text-gray-500">Manage licensing agreements, contracts, and related documents</p>
+        </div>
         <div className="flex gap-2">
+          <Button variant="outline" onClick={() => navigate('/royalfin')}>
+            <DollarSign size={18} className="mr-2" />
+            RoyalFin
+          </Button>
           <Link to="/agreements/editor">
             <Button variant="outline">
               <Plus size={18} className="mr-2" />
@@ -220,6 +259,40 @@ const Licensing = () => {
           </Link>
         </div>
       </div>
+
+      {/* RoyalFin Integration Section */}
+      <Card className="mb-8">
+        <CardHeader>
+          <CardTitle>RoyalFin Integration</CardTitle>
+          <CardDescription>Connect your licensing agreements with royalty management</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {royalFinIntegrationCards.map((card, index) => (
+              <Card key={index} className="border shadow-sm hover:shadow-md transition-all">
+                <CardHeader className="pb-2">
+                  <div className={`w-10 h-10 rounded-lg ${card.color} flex items-center justify-center text-white mb-2`}>
+                    {card.icon}
+                  </div>
+                  <CardTitle className="text-lg">{card.title}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-sm text-gray-500">{card.description}</p>
+                </CardContent>
+                <CardFooter>
+                  <Button 
+                    className="w-full bg-brand-purple hover:bg-brand-dark-purple"
+                    onClick={card.action}
+                  >
+                    Explore
+                    <ArrowRight size={16} className="ml-2" />
+                  </Button>
+                </CardFooter>
+              </Card>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
 
       {/* Feature Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-6 mb-8">
@@ -257,7 +330,17 @@ const Licensing = () => {
       {activeTab === 'Agreements' && (
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle>Recent Agreements</CardTitle>
+            <div className="flex justify-between items-center">
+              <CardTitle>Recent Agreements</CardTitle>
+              <Button 
+                variant="outline" 
+                size="sm" 
+                onClick={() => navigate('/royalfin/royalty')}
+              >
+                <BookOpen size={16} className="mr-2" />
+                Manage Royalties
+              </Button>
+            </div>
           </CardHeader>
           <CardContent>
             <Table>

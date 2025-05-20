@@ -25,7 +25,11 @@ import {
   BarChart,
   PanelRight,
   BookOpen,
-  Receipt
+  Receipt,
+  Link as LinkIcon,
+  ArrowRight,
+  Briefcase,
+  FileSearch
 } from 'lucide-react';
 
 // Import the main dashboard components
@@ -128,6 +132,24 @@ const RoyalFin = () => {
     }
   ];
 
+  // New integration links section
+  const integrationLinks = [
+    {
+      title: "Link to Projects",
+      description: "Connect royalty agreements with specific projects",
+      icon: <Briefcase size={20} />,
+      color: "bg-blue-500",
+      action: () => navigate('/projects')
+    },
+    {
+      title: "Link to Licensing",
+      description: "Associate with licensing agreements and contracts",
+      icon: <FileSearch size={20} />,
+      color: "bg-purple-500",
+      action: () => navigate('/licensing')
+    }
+  ];
+
   return (
     <Layout>
       <div className="flex justify-between items-center mb-6">
@@ -135,10 +157,16 @@ const RoyalFin = () => {
           <h1 className="text-2xl font-bold">RoyalFin</h1>
           <p className="text-gray-500">Royalty, Accounting, and Financial Management</p>
         </div>
-        <Button className="bg-brand-purple hover:bg-brand-dark-purple" onClick={() => navigate('/royalfin/dashboard')}>
-          <PieChart size={18} className="mr-2" />
-          Financial Overview
-        </Button>
+        <div className="flex space-x-2">
+          <Button variant="outline" onClick={() => navigate('/licensing')}>
+            <LinkIcon size={18} className="mr-2" />
+            Licensing
+          </Button>
+          <Button className="bg-brand-purple hover:bg-brand-dark-purple" onClick={() => navigate('/royalfin/dashboard')}>
+            <PieChart size={18} className="mr-2" />
+            Financial Overview
+          </Button>
+        </div>
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
@@ -148,6 +176,7 @@ const RoyalFin = () => {
           <TabsTrigger value="financial">Financial</TabsTrigger>
           <TabsTrigger value="sales">Sales</TabsTrigger>
           <TabsTrigger value="reports">Reports</TabsTrigger>
+          <TabsTrigger value="compliance">Compliance</TabsTrigger>
         </TabsList>
 
         <TabsContent value="dashboard" className="space-y-6 py-4">
@@ -204,6 +233,34 @@ const RoyalFin = () => {
             ))}
           </div>
 
+          {/* Integration Links */}
+          <Card>
+            <CardHeader>
+              <CardTitle>Integrations</CardTitle>
+              <CardDescription>Connect RoyalFin with other modules</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {integrationLinks.map((link, index) => (
+                  <Card key={index} className="border shadow-sm hover:shadow-md transition-shadow">
+                    <CardContent className="p-4 flex items-center">
+                      <div className={`w-10 h-10 rounded-lg ${link.color} flex items-center justify-center text-white mr-4`}>
+                        {link.icon}
+                      </div>
+                      <div className="flex-1">
+                        <h3 className="font-medium">{link.title}</h3>
+                        <p className="text-sm text-gray-500">{link.description}</p>
+                      </div>
+                      <Button variant="ghost" size="sm" onClick={link.action}>
+                        <ArrowRight size={16} />
+                      </Button>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+
           {/* Quick Links */}
           <Card>
             <CardHeader>
@@ -242,6 +299,10 @@ const RoyalFin = () => {
 
         <TabsContent value="reports" className="py-4">
           <Reports />
+        </TabsContent>
+
+        <TabsContent value="compliance" className="py-4">
+          <Compliance />
         </TabsContent>
       </Tabs>
     </Layout>

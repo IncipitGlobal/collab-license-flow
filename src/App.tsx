@@ -18,9 +18,11 @@ import RoyalFin from "@/pages/RoyalFin";
 import RoyalFinDashboard from "@/pages/RoyalFinDashboard";
 import RoyalFinPayments from "@/pages/RoyalFinPayments";
 import RoyalFinDetails from "@/pages/RoyalFinDetails";
-
-// Create new pages for analytics and other sections
 import RoyalFinAnalytics from "@/pages/RoyalFinAnalytics";
+
+// Add new RoyalFin page imports
+import RoyalFinNewAgreement from "@/pages/RoyalFinNewAgreement";
+import RoyalFinPaymentProcess from "@/pages/RoyalFinPaymentProcess";
 
 const queryClient = new QueryClient();
 
@@ -48,6 +50,10 @@ const App = () => (
           <Route path="/royalfin/payments" element={<RoyalFinPayments />} />
           <Route path="/royalfin/details/:entityType/:id" element={<RoyalFinDetails />} />
           <Route path="/royalfin/analytics" element={<RoyalFinAnalytics />} />
+          
+          {/* New RoyalFin Routes */}
+          <Route path="/royalfin/royalty/new" element={<RoyalFinNewAgreement />} />
+          <Route path="/royalfin/payments/process/:id" element={<RoyalFinPaymentProcess />} />
           
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
