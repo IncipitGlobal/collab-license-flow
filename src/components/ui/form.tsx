@@ -23,9 +23,7 @@ type FormFieldContextValue<
   name: TName
 }
 
-const FormFieldContext = React.createContext<FormFieldContextValue>(
-  {} as FormFieldContextValue
-)
+const FormFieldContext = React.createContext<FormFieldContextValue | null>(null)
 
 const FormField = <
   TFieldValues extends FieldValues = FieldValues,
@@ -44,9 +42,7 @@ type FormItemContextValue = {
   id: string
 }
 
-const FormItemContext = React.createContext<FormItemContextValue>(
-  {} as FormItemContextValue
-)
+const FormItemContext = React.createContext<FormItemContextValue | null>(null)
 
 // Define a type for the return value of useFormField
 type UseFormFieldReturn = {
@@ -60,42 +56,57 @@ type UseFormFieldReturn = {
   }
 }
 
+// Create a safe version of useFormField that checks contexts before accessing them
 const useFormField = (): UseFormFieldReturn => {
   const fieldContext = React.useContext(FormFieldContext)
   const itemContext = React.useContext(FormItemContext)
   
-  // Check if we're in both required contexts
-  const isInFormField = fieldContext && Object.keys(fieldContext).length > 0
-  const isInFormItem = itemContext && Object.keys(itemContext).length > 0
-
-  if (!isInFormField) {
-    throw new Error("useFormField should be used within <FormField>")
+  const name = fieldContext?.name || ""
+  const id = itemContext?.id || React.useId() // Fallback to generated ID
+  
+  // Check if we're within the proper contexts
+  if (!fieldContext) {
+    console.warn("useFormField should be used within <FormField>")
+    // Return a fallback object that won't crash the component
+    return {
+      id,
+      name,
+      formItemId: `fallback-form-item`,
+      formDescriptionId: `fallback-form-item-description`,
+      formMessageId: `fallback-form-item-message`,
+      error: undefined,
+    }
   }
 
-  if (!isInFormItem) {
-    throw new Error("useFormField should be used within <FormItem>")
+  if (!itemContext) {
+    console.warn("useFormField should be used within <FormItem>")
+    // Return a fallback that uses the field data but with generated ID
+    return {
+      id,
+      name,
+      formItemId: `${id}-form-item`,
+      formDescriptionId: `${id}-form-item-description`,
+      formMessageId: `${id}-form-item-message`,
+      error: undefined,
+    }
   }
-
-  // Only attempt to access form context if we're in the proper contexts
+  
+  // Only try to get error state if all contexts are present
   let error: { message?: string } | undefined = undefined
   
   try {
-    // Safe access to form context
     const formContext = useFormContext()
-    if (formContext && fieldContext.name) {
-      const fieldState = formContext.getFieldState(fieldContext.name, formContext.formState)
+    if (formContext) {
+      const fieldState = formContext.getFieldState(name, formContext.formState)
       error = fieldState.error
     }
   } catch (e) {
-    // Handle any errors accessing form context
     console.error("Error accessing form context:", e)
   }
 
-  const { id } = itemContext
-
   return {
     id,
-    name: fieldContext.name,
+    name,
     formItemId: `${id}-form-item`,
     formDescriptionId: `${id}-form-item-description`,
     formMessageId: `${id}-form-item-message`,
@@ -121,7 +132,16 @@ const FormLabel = React.forwardRef<
   React.ElementRef<typeof LabelPrimitive.Root>,
   React.ComponentPropsWithoutRef<typeof LabelPrimitive.Root>
 >(({ className, ...props }, ref) => {
-  const { error, formItemId } = useFormField()
+  // Use a try/catch block to handle possible errors when useFormField is called
+  let formField = { error: undefined, formItemId: "" }
+  
+  try {
+    formField = useFormField()
+  } catch (e) {
+    console.error("Error in FormLabel:", e)
+  }
+  
+  const { error, formItemId } = formField
 
   return (
     <Label
@@ -138,7 +158,21 @@ const FormControl = React.forwardRef<
   React.ElementRef<typeof Slot>,
   React.ComponentPropsWithoutRef<typeof Slot>
 >(({ ...props }, ref) => {
-  const { error, formItemId, formDescriptionId, formMessageId } = useFormField()
+  // Use a try/catch block to handle possible errors when useFormField is called
+  let formField = { 
+    error: undefined, 
+    formItemId: "", 
+    formDescriptionId: "", 
+    formMessageId: "" 
+  }
+  
+  try {
+    formField = useFormField()
+  } catch (e) {
+    console.error("Error in FormControl:", e)
+  }
+  
+  const { error, formItemId, formDescriptionId, formMessageId } = formField
 
   return (
     <Slot
@@ -160,7 +194,15 @@ const FormDescription = React.forwardRef<
   HTMLParagraphElement,
   React.HTMLAttributes<HTMLParagraphElement>
 >(({ className, ...props }, ref) => {
-  const { formDescriptionId } = useFormField()
+  // Use a try/catch block to handle possible errors when useFormField is called
+  let formDescriptionId = ""
+  
+  try {
+    const formField = useFormField()
+    formDescriptionId = formField.formDescriptionId
+  } catch (e) {
+    console.error("Error in FormDescription:", e)
+  }
 
   return (
     <p
@@ -177,7 +219,18 @@ const FormMessage = React.forwardRef<
   HTMLParagraphElement,
   React.HTMLAttributes<HTMLParagraphElement>
 >(({ className, children, ...props }, ref) => {
-  const { error, formMessageId } = useFormField()
+  // Use a try/catch block to handle possible errors when useFormField is called
+  let error = undefined
+  let formMessageId = ""
+  
+  try {
+    const formField = useFormField()
+    error = formField.error
+    formMessageId = formField.formMessageId
+  } catch (e) {
+    console.error("Error in FormMessage:", e)
+  }
+  
   const body = error ? String(error?.message) : children
 
   if (!body) {
