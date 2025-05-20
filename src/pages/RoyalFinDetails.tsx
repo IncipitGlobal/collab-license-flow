@@ -40,6 +40,55 @@ import PerformanceTracking from '@/components/royalfin/PerformanceTracking';
 import SmartRecommendations from '@/components/royalfin/SmartRecommendations';
 import PredictiveAnalytics from '@/components/royalfin/PredictiveAnalytics';
 
+// Define proper types for our entity data
+type RoyaltyAgreement = {
+  id: string;
+  name: string;
+  type: string;
+  rate: string;
+  partner: string;
+  startDate: string;
+  endDate: string;
+  ytdRevenue: string;
+  status?: string; // Optional status for agreements
+  lastPayment: {
+    amount: string;
+    date: string;
+    status: string;
+  };
+  nextPayment: {
+    amount: string;
+    date: string;
+    status: string;
+  };
+  performance: {
+    trend: string;
+    percent: string;
+    ytdEarnings: string;
+  };
+};
+
+type Payment = {
+  id: string;
+  recipient: string;
+  agreement: string;
+  amount: string;
+  date: string;
+  status: string;
+  method: string;
+  reference: string;
+  notes: string;
+  calculation: {
+    grossRevenue: string;
+    rate: string;
+    deductions: string;
+    total: string;
+  };
+};
+
+// Create a union type for entity data
+type EntityData = RoyaltyAgreement | Payment;
+
 const RoyalFinDetails = () => {
   const { entityType, id } = useParams();
   const navigate = useNavigate();
@@ -47,7 +96,7 @@ const RoyalFinDetails = () => {
   const [activeTab, setActiveTab] = useState('overview');
   
   // Mock data for different entity types
-  const royaltyAgreement = {
+  const royaltyAgreement: RoyaltyAgreement = {
     id: 'RA-001',
     name: 'Sports Apparel Licensing',
     type: 'Percentage',
@@ -56,6 +105,7 @@ const RoyalFinDetails = () => {
     startDate: 'Jan 15, 2024',
     endDate: 'Jan 14, 2027',
     ytdRevenue: '$324,750',
+    status: 'Active', // Add status to the agreement
     lastPayment: {
       amount: '$42,780',
       date: 'May 15, 2025',
@@ -73,7 +123,7 @@ const RoyalFinDetails = () => {
     }
   };
   
-  const payment = {
+  const payment: Payment = {
     id: 'PAY-001',
     recipient: 'Sports Brand Inc.',
     agreement: 'Sports Apparel Licensing',
@@ -97,13 +147,31 @@ const RoyalFinDetails = () => {
   }, [entityType]);
   
   // Get appropriate data based on entity type
-  const entityData = entityType === 'agreement' ? royaltyAgreement : payment;
+  const entityData: EntityData = entityType === 'agreement' ? royaltyAgreement : payment;
   
   const handleOpenAIAssistant = () => {
     toast({
       title: "AI Analysis",
       description: "Analyzing agreement performance and providing recommendations..."
     });
+  };
+  
+  // Helper function to get the display name for the entity
+  const getEntityName = () => {
+    if (entityType === 'agreement') {
+      return (entityData as RoyaltyAgreement).name;
+    } else {
+      return `Payment for ${(entityData as Payment).agreement}`;
+    }
+  };
+  
+  // Helper function to get the status for display
+  const getEntityStatus = () => {
+    if (entityType === 'agreement') {
+      return (entityData as RoyaltyAgreement).status || 'Active';
+    } else {
+      return (entityData as Payment).status;
+    }
   };
   
   return (
@@ -123,18 +191,18 @@ const RoyalFinDetails = () => {
         
         <div className="flex justify-between items-start">
           <div>
-            <h1 className="text-2xl font-bold">{entityData.name || `${entityType === 'agreement' ? 'Agreement' : 'Payment'} Details`}</h1>
+            <h1 className="text-2xl font-bold">{getEntityName()}</h1>
             <div className="flex items-center gap-2 mt-1">
               <p className="text-gray-500">ID: {entityData.id}</p>
               <Badge 
                 variant="outline" 
                 className={`${
-                  (entityData.status === 'Active' || entityData.status === 'Completed') 
+                  (getEntityStatus() === 'Active' || getEntityStatus() === 'Completed') 
                     ? 'bg-green-50 text-green-700 border-green-200' 
                     : 'bg-blue-50 text-blue-700 border-blue-200'
                 }`}
               >
-                {entityData.status || (entityType === 'agreement' ? 'Active' : 'Completed')}
+                {getEntityStatus()}
               </Badge>
             </div>
           </div>
