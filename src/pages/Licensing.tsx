@@ -44,6 +44,10 @@ import {
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
+import LicensingOverview from '@/components/licensing/LicensingOverview';
+import LicensingTemplates from '@/components/licensing/LicensingTemplates';
+import LicensingRepository from '@/components/licensing/LicensingRepository';
+import LicensingAIAssistant from '@/components/licensing/LicensingAIAssistant';
 
 const Licensing = () => {
   const tabs = ['Agreements', 'Contracts', 'Templates', 'Repository', 'AI Assistant'];
@@ -110,13 +114,14 @@ const Licensing = () => {
     }
   };
   
+  // Feature cards with fixed links
   const featureCards = [
     {
       title: "Agreement Repository",
       description: "Centralized storage for all your agreements with advanced search and filtering",
       icon: <Archive size={24} />,
       color: "bg-blue-500",
-      link: "/agreements"
+      link: "/agreements/repository"
     },
     {
       title: "Agreement Editor",
@@ -130,21 +135,21 @@ const Licensing = () => {
       description: "Pre-built templates for various types of agreements",
       icon: <Files size={24} />,
       color: "bg-green-500",
-      link: "/templates"
+      link: "/agreements/templates"
     },
     {
       title: "Licensing Agreement Builder",
       description: "Interactive tool to create custom licensing agreements",
       icon: <Wand size={24} />,
       color: "bg-amber-500",
-      link: "/builder"
+      link: "/licensing/builder"
     },
     {
       title: "Contract Repository",
       description: "Manage all your contracts in one centralized location",
       icon: <Briefcase size={24} />,
       color: "bg-teal-500",
-      link: "/contracts"
+      link: "/contracts/repository"
     }
   ];
 
@@ -179,28 +184,28 @@ const Licensing = () => {
     }
   ];
 
-  // New RoyalFin integration cards
+  // RoyalFin integration cards with fixed links
   const royalFinIntegrationCards = [
     {
       title: "Royalty Management",
       description: "Connect agreements to royalty management in RoyalFin",
       icon: <DollarSign size={24} />,
       color: "bg-indigo-500",
-      action: () => navigate('/royalfin/royalty')
+      link: "/royalfin/royalty"
     },
     {
       title: "Payment Processing",
       description: "Process payments for licensing agreements",
       icon: <CreditCard size={24} />,
       color: "bg-green-500",
-      action: () => navigate('/royalfin/payments')
+      link: "/royalfin/payments"
     },
     {
       title: "Financial Analytics",
       description: "View financial performance of your licensing agreements",
       icon: <BarChart size={24} />,
       color: "bg-blue-500",
-      action: () => navigate('/royalfin/analytics')
+      link: "/royalfin/analytics"
     }
   ];
 
@@ -231,6 +236,14 @@ const Licensing = () => {
         });
         break;
     }
+  };
+
+  // New function to handle Recently Generated buttons
+  const handleRecentlyGenerated = (action: string, title: string) => {
+    toast({
+      title: `${action} - ${title}`,
+      description: `${action === 'View' ? 'Viewing' : 'Editing'} the generated content for ${title}`
+    });
   };
   
   return (
@@ -280,13 +293,14 @@ const Licensing = () => {
                   <p className="text-sm text-gray-500">{card.description}</p>
                 </CardContent>
                 <CardFooter>
-                  <Button 
-                    className="w-full bg-brand-purple hover:bg-brand-dark-purple"
-                    onClick={card.action}
-                  >
-                    Explore
-                    <ArrowRight size={16} className="ml-2" />
-                  </Button>
+                  <Link to={card.link} className="w-full">
+                    <Button 
+                      className="w-full bg-brand-purple hover:bg-brand-dark-purple"
+                    >
+                      Explore
+                      <ArrowRight size={16} className="ml-2" />
+                    </Button>
+                  </Link>
                 </CardFooter>
               </Card>
             ))}
@@ -297,27 +311,25 @@ const Licensing = () => {
       {/* Feature Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-6 mb-8">
         {featureCards.map((card) => (
-          <Link to={card.link} key={card.title} className="block h-full">
-            <Card className="h-full transition-all hover:shadow-md">
-              <CardHeader className="pb-2">
-                <div className={`w-12 h-12 rounded-lg ${card.color} flex items-center justify-center text-white mb-3`}>
-                  {card.icon}
-                </div>
-                <CardTitle>{card.title}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-gray-500">{card.description}</p>
-              </CardContent>
-              <CardFooter>
-                <Button variant="ghost" className="w-full justify-start px-0">
-                  <span className="mr-auto">Explore</span>
-                  <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M8.14645 3.14645C8.34171 2.95118 8.65829 2.95118 8.85355 3.14645L12.8536 7.14645C13.0488 7.34171 13.0488 7.65829 12.8536 7.85355L8.85355 11.8536C8.65829 12.0488 8.34171 12.0488 8.14645 11.8536C7.95118 11.6583 7.95118 11.3417 8.14645 11.1464L11.2929 8H2.5C2.22386 8 2 7.77614 2 7.5C2 7.22386 2.22386 7 2.5 7H11.2929L8.14645 3.85355C7.95118 3.65829 7.95118 3.34171 8.14645 3.14645Z" fill="currentColor" fillRule="evenodd" clipRule="evenodd"></path>
-                  </svg>
+          <Card key={card.title} className="h-full transition-all hover:shadow-md">
+            <CardHeader className="pb-2">
+              <div className={`w-12 h-12 rounded-lg ${card.color} flex items-center justify-center text-white mb-3`}>
+                {card.icon}
+              </div>
+              <CardTitle>{card.title}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-gray-500">{card.description}</p>
+            </CardContent>
+            <CardFooter>
+              <Link to={card.link} className="w-full">
+                <Button variant="ghost" className="w-full justify-between">
+                  <span>Explore</span>
+                  <ArrowRight size={16} />
                 </Button>
-              </CardFooter>
-            </Card>
-          </Link>
+              </Link>
+            </CardFooter>
+          </Card>
         ))}
       </div>
       
@@ -437,27 +449,9 @@ const Licensing = () => {
         </Card>
       )}
 
-      {activeTab === 'Templates' && (
-        <Card>
-          <CardHeader className="pb-3">
-            <CardTitle>Templates</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="py-8 text-center text-gray-500">Templates content will be displayed here.</p>
-          </CardContent>
-        </Card>
-      )}
+      {activeTab === 'Templates' && <LicensingTemplates />}
 
-      {activeTab === 'Repository' && (
-        <Card>
-          <CardHeader className="pb-3">
-            <CardTitle>Repository</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="py-8 text-center text-gray-500">Repository content will be displayed here.</p>
-          </CardContent>
-        </Card>
-      )}
+      {activeTab === 'Repository' && <LicensingRepository />}
 
       {activeTab === 'AI Assistant' && (
         <div className="space-y-6">
@@ -502,8 +496,20 @@ const Licensing = () => {
                   </div>
                   <p className="text-sm text-gray-500 mb-3">Generated on May 18, 2025</p>
                   <div className="flex gap-2">
-                    <Button variant="outline" size="sm">View</Button>
-                    <Button size="sm" variant="outline">Edit</Button>
+                    <Button 
+                      variant="outline" 
+                      size="sm"
+                      onClick={() => handleRecentlyGenerated('View', 'Follow-up Email: Sports Brand Licensing')}
+                    >
+                      View
+                    </Button>
+                    <Button 
+                      size="sm" 
+                      variant="outline"
+                      onClick={() => handleRecentlyGenerated('Edit', 'Follow-up Email: Sports Brand Licensing')}
+                    >
+                      Edit
+                    </Button>
                   </div>
                 </div>
                 
@@ -514,8 +520,20 @@ const Licensing = () => {
                   </div>
                   <p className="text-sm text-gray-500 mb-3">Generated on May 16, 2025</p>
                   <div className="flex gap-2">
-                    <Button variant="outline" size="sm">View</Button>
-                    <Button size="sm" variant="outline">Edit</Button>
+                    <Button 
+                      variant="outline" 
+                      size="sm"
+                      onClick={() => handleRecentlyGenerated('View', 'Clause Suggestions: Distribution Agreement')}
+                    >
+                      View
+                    </Button>
+                    <Button 
+                      size="sm" 
+                      variant="outline"
+                      onClick={() => handleRecentlyGenerated('Edit', 'Clause Suggestions: Distribution Agreement')}
+                    >
+                      Edit
+                    </Button>
                   </div>
                 </div>
               </div>

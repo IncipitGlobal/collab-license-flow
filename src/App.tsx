@@ -55,6 +55,7 @@ function App() {
           <Route path="/royalfin/payments" element={<RoyalFinPayments />} />
           <Route path="/royalfin/payments/process/:id" element={<RoyalFinPaymentProcess />} />
           <Route path="/royalfin/details/:type/:id" element={<RoyalFinDetails />} />
+          <Route path="/royalfin/royalty" element={<RoyalFinNewAgreement />} />
           <Route path="/royalfin/royalty/new" element={<RoyalFinNewAgreement />} />
           
           {/* New routes for mockups */}

@@ -1,15 +1,46 @@
 
 import React from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { FileText, Users, CreditCard, AlertTriangle } from 'lucide-react';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
+import { FileText, Users, CreditCard, AlertTriangle, Calendar, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Link } from 'react-router-dom';
+import { useToast } from '@/hooks/use-toast';
 
 const LicensingOverview = () => {
+  const { toast } = useToast();
+  
   const contracts = [
     { id: 1, name: 'Sports Brand Licensing', status: 'Active', partners: ['Nike', 'Adidas'], expiryDate: '2024-12-31' },
     { id: 2, name: 'Character Licensing', status: 'Negotiation', partners: ['Disney', 'Warner Bros'], expiryDate: '-' },
     { id: 3, name: 'Music Distribution', status: 'Draft', partners: ['Sony Music'], expiryDate: '-' }
   ];
+
+  const upcomingDeadlines = [
+    { id: 1, title: 'Contract Renewal: Sports Brand', date: 'June 15, 2025', priority: 'high' },
+    { id: 2, title: 'Royalty Payment Due', date: 'June 30, 2025', priority: 'medium' },
+    { id: 3, title: 'Quarterly Review Meeting', date: 'July 10, 2025', priority: 'low' }
+  ];
+  
+  const handleCreateAgreement = () => {
+    toast({
+      title: "Creating new agreement",
+      description: "Opening the agreement editor..."
+    });
+  };
+
+  const getPriorityBadge = (priority: string) => {
+    switch (priority) {
+      case 'high':
+        return <Badge className="bg-red-100 text-red-800 hover:bg-red-200">High</Badge>;
+      case 'medium':
+        return <Badge className="bg-amber-100 text-amber-800 hover:bg-amber-200">Medium</Badge>;
+      case 'low':
+        return <Badge className="bg-blue-100 text-blue-800 hover:bg-blue-200">Low</Badge>;
+      default:
+        return <Badge>Unknown</Badge>;
+    }
+  };
   
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -53,7 +84,9 @@ const LicensingOverview = () => {
             </CardHeader>
             <CardContent>
               <p className="text-sm text-gray-500 mb-4">Create new licensing agreements using predefined templates or custom terms.</p>
-              <Button className="w-full">Create New Agreement</Button>
+              <Link to="/agreements/editor">
+                <Button className="w-full" onClick={handleCreateAgreement}>Create New Agreement</Button>
+              </Link>
             </CardContent>
           </Card>
           
@@ -115,6 +148,36 @@ const LicensingOverview = () => {
             </div>
           </CardContent>
         </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-lg">Upcoming Deadlines</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-3">
+              {upcomingDeadlines.map(deadline => (
+                <div key={deadline.id} className="flex items-center justify-between p-2 border rounded hover:bg-gray-50">
+                  <div className="flex items-start gap-2">
+                    <Calendar size={16} className="text-brand-purple mt-1" />
+                    <div>
+                      <p className="font-medium text-sm">{deadline.title}</p>
+                      <p className="text-xs text-gray-500">{deadline.date}</p>
+                    </div>
+                  </div>
+                  <div>
+                    {getPriorityBadge(deadline.priority)}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+          <CardFooter>
+            <Button variant="outline" size="sm" className="w-full">
+              <Calendar size={16} className="mr-2" />
+              View Calendar
+            </Button>
+          </CardFooter>
+        </Card>
         
         <Card>
           <CardHeader>
@@ -124,10 +187,17 @@ const LicensingOverview = () => {
             <p className="text-sm mb-4">Generate clauses and recommendations based on your licensing needs.</p>
             <div className="bg-gray-50 p-3 rounded-lg text-sm border">
               <p className="font-medium mb-1">Suggestions</p>
-              <ul className="list-disc list-inside text-gray-600 space-y-1">
-                <li>Add territory restrictions to Nike contract</li>
-                <li>Update royalty calculation terms</li>
-                <li>Include social media usage rights</li>
+              <ul className="space-y-1">
+                {[
+                  'Add territory restrictions to Nike contract',
+                  'Update royalty calculation terms',
+                  'Include social media usage rights'
+                ].map((suggestion, idx) => (
+                  <li key={idx} className="flex items-start gap-2">
+                    <Check size={14} className="text-green-600 mt-1" />
+                    <span className="text-gray-600">{suggestion}</span>
+                  </li>
+                ))}
               </ul>
             </div>
           </CardContent>
