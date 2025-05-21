@@ -74,7 +74,7 @@ const Projects = () => {
   };
 
   const handleOpenProject = (projectId: number) => {
-    // Use React Router's navigate function instead of directly modifying window.location
+    // Navigate to the project details page
     navigate(`/project-details/${projectId}`);
   };
   
@@ -140,11 +140,9 @@ const Projects = () => {
         {viewMode === 'grid' ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {projects.map((project) => (
-              <ProjectCard 
-                key={project.id} 
-                project={project} 
-                onClick={() => handleOpenProject(project.id)} 
-              />
+              <div key={project.id} onClick={() => handleOpenProject(project.id)} className="cursor-pointer">
+                <ProjectCard project={project} />
+              </div>
             ))}
           </div>
         ) : (

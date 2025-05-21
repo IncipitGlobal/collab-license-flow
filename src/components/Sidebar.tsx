@@ -7,7 +7,6 @@ import {
   FileText, 
   Package2, 
   Users, 
-  ShoppingCart, 
   BarChart3, 
   Cog, 
   ChevronDown, 
@@ -21,7 +20,12 @@ import {
   Receipt,
   CreditCard,
   Lightbulb,
-  MessageSquare
+  MessageSquare,
+  Globe,
+  Prism,
+  Network,
+  UserRound,
+  BookOpen
 } from 'lucide-react';
 
 interface SidebarItemProps {
@@ -84,6 +88,8 @@ const Sidebar = () => {
                               currentPath.includes('/contracts');
 
   const isInRoyalFinSection = currentPath.includes('/royalfin');
+  
+  const isInIPYieldHubSection = currentPath.includes('/ipyieldhub');
 
   return (
     <aside className="w-64 h-screen bg-white border-r border-gray-200">
@@ -131,19 +137,19 @@ const Sidebar = () => {
           <Link to="/licensing" className={`sidebar-item py-1.5 ${currentPath === '/licensing' ? 'text-primary font-medium' : ''}`}>
             Overview
           </Link>
-          <Link to="/agreements" className={`sidebar-item py-1.5 ${currentPath === '/agreements' ? 'text-primary font-medium' : ''}`}>
+          <Link to="/agreements/repository" className={`sidebar-item py-1.5 ${currentPath === '/agreements/repository' ? 'text-primary font-medium' : ''}`}>
             Agreement Repository
           </Link>
           <Link to="/agreements/editor" className={`sidebar-item py-1.5 ${currentPath === '/agreements/editor' ? 'text-primary font-medium' : ''}`}>
             Agreement Editor
           </Link>
-          <Link to="/templates" className={`sidebar-item py-1.5 ${currentPath === '/templates' ? 'text-primary font-medium' : ''}`}>
+          <Link to="/agreements/templates" className={`sidebar-item py-1.5 ${currentPath === '/agreements/templates' ? 'text-primary font-medium' : ''}`}>
             Templates
           </Link>
-          <Link to="/builder" className={`sidebar-item py-1.5 ${currentPath === '/builder' ? 'text-primary font-medium' : ''}`}>
+          <Link to="/licensing/builder" className={`sidebar-item py-1.5 ${currentPath === '/licensing/builder' ? 'text-primary font-medium' : ''}`}>
             Agreement Builder
           </Link>
-          <Link to="/contracts" className={`sidebar-item py-1.5 ${currentPath === '/contracts' ? 'text-primary font-medium' : ''}`}>
+          <Link to="/contracts/repository" className={`sidebar-item py-1.5 ${currentPath === '/contracts/repository' ? 'text-primary font-medium' : ''}`}>
             Contract Repository
           </Link>
         </SidebarAccordion>
@@ -170,13 +176,35 @@ const Sidebar = () => {
               <span className="ml-2 px-1.5 py-0.5 rounded text-[10px] bg-purple-100 text-purple-700">AI</span>
             </div>
           </Link>
+          <Link to="/royalfin/reports/generate" className={`sidebar-item py-1.5 ${currentPath === '/royalfin/reports/generate' ? 'text-primary font-medium' : ''}`}>
+            Report Generator
+          </Link>
+          <Link to="/royalfin/invoice" className={`sidebar-item py-1.5 ${currentPath === '/royalfin/invoice' ? 'text-primary font-medium' : ''}`}>
+            Invoice Generator
+          </Link>
+          <Link to="/royalfin/proposal" className={`sidebar-item py-1.5 ${currentPath === '/royalfin/proposal' ? 'text-primary font-medium' : ''}`}>
+            Proposal Generator
+          </Link>
         </SidebarAccordion>
         
-        <SidebarItem 
-          icon={<ShoppingCart size={18} />} 
-          text="IP Monetization"
-          path="/monetization" 
-        />
+        {/* IP Yield Hub - New section */}
+        <SidebarAccordion 
+          icon={<Globe size={18} />} 
+          text="IP Yield Hub" 
+          active={isInIPYieldHubSection}
+          isNew={true}
+        >
+          <Link to="/ipyieldhub/marketplace" className={`sidebar-item py-1.5 ${currentPath === '/ipyieldhub/marketplace' ? 'text-primary font-medium' : ''}`}>
+            Marketplace
+          </Link>
+          <Link to="/ipyieldhub/prism" className={`sidebar-item py-1.5 ${currentPath === '/ipyieldhub/prism' ? 'text-primary font-medium' : ''}`}>
+            Prism
+          </Link>
+          <Link to="/ipyieldhub/ipx" className={`sidebar-item py-1.5 ${currentPath === '/ipyieldhub/ipx' ? 'text-primary font-medium' : ''}`}>
+            IPX
+          </Link>
+        </SidebarAccordion>
+        
         <SidebarItem 
           icon={<BarChart3 size={18} />} 
           text="Service Catalog"
@@ -184,23 +212,24 @@ const Sidebar = () => {
         />
         <SidebarItem 
           icon={<Briefcase size={18} />} 
-          text="Compliance"
-          path="/compliance" 
-        />
-        <SidebarItem 
-          icon={<Briefcase size={18} />} 
           text="Projects"
           path="/projects" 
-        />
-        <SidebarItem 
-          icon={<BarChart3 size={18} />} 
-          text="Accounting"
-          path="/accounting" 
         />
       </nav>
       
       <div className="absolute bottom-0 w-64 border-t border-gray-200">
-        <div className="p-4">
+        <div className="p-4 space-y-1.5">
+          {/* User-related links */}
+          <SidebarItem 
+            icon={<UserRound size={18} />} 
+            text="Profile"
+            path="/profile" 
+          />
+          <SidebarItem 
+            icon={<BookOpen size={18} />} 
+            text="Knowledge Base"
+            path="/knowledge-base" 
+          />
           <SidebarItem 
             icon={<Cog size={18} />} 
             text="Settings"

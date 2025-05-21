@@ -24,6 +24,11 @@ import RoyalFinInsight from '@/pages/RoyalFinInsight';
 import InvoiceGenerator from '@/pages/InvoiceGenerator';
 import ProposalGenerator from '@/pages/ProposalGenerator';
 import Index from '@/pages/Index';
+import IPYieldHubMarketplace from '@/pages/IPYieldHubMarketplace';
+import IPYieldHubPrism from '@/pages/IPYieldHubPrism';
+import IPYieldHubIPX from '@/pages/IPYieldHubIPX';
+import Profile from '@/pages/Profile';
+import KnowledgeBase from '@/pages/KnowledgeBase';
 
 function App() {
   return (
@@ -52,6 +57,13 @@ function App() {
         <Route path="/royalfin/insight" element={<RoyalFinInsight />} />
         <Route path="/royalfin/invoice" element={<InvoiceGenerator />} />
         <Route path="/royalfin/proposal" element={<ProposalGenerator />} />
+        {/* IP Yield Hub Routes */}
+        <Route path="/ipyieldhub/marketplace" element={<IPYieldHubMarketplace />} />
+        <Route path="/ipyieldhub/prism" element={<IPYieldHubPrism />} />
+        <Route path="/ipyieldhub/ipx" element={<IPYieldHubIPX />} />
+        {/* User Routes */}
+        <Route path="/profile" element={<Profile />} />
+        <Route path="/knowledge-base" element={<KnowledgeBase />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Toaster />
