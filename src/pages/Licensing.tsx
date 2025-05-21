@@ -12,6 +12,7 @@ import LicensingOverview from '@/components/licensing/LicensingOverview';
 import LicensingTemplates from '@/components/licensing/LicensingTemplates';
 import LicensingRepository from '@/components/licensing/LicensingRepository';
 import LicensingAIAssistant from '@/components/licensing/LicensingAIAssistant';
+
 const Licensing = () => {
   const tabs = ['Agreements', 'Contracts', 'Templates', 'Repository', 'AI Assistant'];
   const [activeTab, setActiveTab] = useState(tabs[0]);
@@ -70,97 +71,115 @@ const Licensing = () => {
   };
 
   // Updated feature cards with fixed links
-  const featureCards = [{
-    title: "Agreement Repository",
-    description: "Centralized storage for all your agreements with advanced search and filtering",
-    icon: <Archive size={24} />,
-    color: "bg-blue-500",
-    link: "/agreements/repository"
-  }, {
-    title: "Agreement Editor",
-    description: "Collaborative editing tools for contracts with version control",
-    icon: <FileCog size={24} />,
-    color: "bg-purple-500",
-    link: "/agreements/editor"
-  }, {
-    title: "Agreement Templates",
-    description: "Pre-built templates for various types of agreements",
-    icon: <Files size={24} />,
-    color: "bg-green-500",
-    link: "/agreements/templates"
-  }, {
-    title: "Licensing Agreement Builder",
-    description: "Interactive tool to create custom licensing agreements",
-    icon: <Wand size={24} />,
-    color: "bg-amber-500",
-    link: "/licensing/builder"
-  }, {
-    title: "Contract Repository",
-    description: "Manage all your contracts in one centralized location",
-    icon: <Briefcase size={24} />,
-    color: "bg-teal-500",
-    link: "/contracts/repository"
-  }];
+  const featureCards = [
+    {
+      title: "Agreement Repository",
+      description: "Centralized storage for all your agreements with advanced search and filtering",
+      icon: <Archive size={24} />,
+      color: "bg-blue-500",
+      link: "/agreements/repository"
+    }, 
+    {
+      title: "Agreement Editor",
+      description: "Collaborative editing tools for contracts with version control",
+      icon: <FileCog size={24} />,
+      color: "bg-purple-500",
+      link: "/agreements/editor"
+    }, 
+    {
+      title: "Agreement Templates",
+      description: "Pre-built templates for various types of agreements",
+      icon: <Files size={24} />,
+      color: "bg-green-500",
+      link: "/agreements/templates"
+    }, 
+    {
+      title: "Licensing Agreement Builder",
+      description: "Interactive tool to create custom licensing agreements",
+      icon: <Wand size={24} />,
+      color: "bg-amber-500",
+      link: "/licensing/builder"
+    }, 
+    {
+      title: "Contract Repository",
+      description: "Manage all your contracts in one centralized location",
+      icon: <Briefcase size={24} />,
+      color: "bg-teal-500",
+      link: "/contracts/repository"
+    }
+  ];
 
   // AI feature cards functionality remains the same
-  const aiFeatureCards = [{
-    title: "Email Assistant",
-    description: "Generate professional emails for licensing proposals, updates, and negotiations",
-    icon: <Mail size={24} />,
-    color: "bg-indigo-500",
-    action: () => handleAIFeature("email")
-  }, {
-    title: "Smart Agreement Drafting",
-    description: "Get AI-suggested clauses and auto-fill terms based on your IP data",
-    icon: <BrainCircuit size={24} />,
-    color: "bg-rose-500",
-    action: () => handleAIFeature("agreement")
-  }, {
-    title: "Budget Insights",
-    description: "Predict budget overages and get AI recommendations on cost optimization",
-    icon: <BarChart size={24} />,
-    color: "bg-emerald-500",
-    action: () => handleAIFeature("budget")
-  }, {
-    title: "Progress Assistant",
-    description: "Get AI-powered recommendations on next steps based on project status",
-    icon: <MessageSquare size={24} />,
-    color: "bg-sky-500",
-    action: () => handleAIFeature("progress")
-  }];
+  const aiFeatureCards = [
+    {
+      title: "Email Assistant",
+      description: "Generate professional emails for licensing proposals, updates, and negotiations",
+      icon: <Mail size={24} />,
+      color: "bg-indigo-500",
+      action: () => handleAIFeature("email")
+    }, 
+    {
+      title: "Smart Agreement Drafting",
+      description: "Get AI-suggested clauses and auto-fill terms based on your IP data",
+      icon: <BrainCircuit size={24} />,
+      color: "bg-rose-500",
+      action: () => handleAIFeature("agreement")
+    }, 
+    {
+      title: "Budget Insights",
+      description: "Predict budget overages and get AI recommendations on cost optimization",
+      icon: <BarChart size={24} />,
+      color: "bg-emerald-500",
+      action: () => handleAIFeature("budget")
+    }, 
+    {
+      title: "Progress Assistant",
+      description: "Get AI-powered recommendations on next steps based on project status",
+      icon: <MessageSquare size={24} />,
+      color: "bg-sky-500",
+      action: () => handleAIFeature("progress")
+    }
+  ];
 
-  // Updated RoyalFin integration cards with Receipt icon instead of FileInvoice
-  const royalFinIntegrationCards = [{
-    title: "Royalty Management",
-    description: "Connect agreements to royalty management in RoyalFin",
-    icon: <DollarSign size={24} />,
-    color: "bg-indigo-500",
-    link: "/royalfin/royalty"
-  }, {
-    title: "Payment Processing",
-    description: "Process payments for licensing agreements",
-    icon: <CreditCard size={24} />,
-    color: "bg-green-500",
-    link: "/royalfin/payments"
-  }, {
-    title: "Financial Analytics",
-    description: "View financial performance of your licensing agreements",
-    icon: <BarChart size={24} />,
-    color: "bg-blue-500",
-    link: "/royalfin/analytics"
-  }, {
-    title: "Invoice Generator",
-    description: "Create professional invoices for your licensing agreements",
-    icon: <Receipt size={24} />,
-    color: "bg-purple-500",
-    link: "/royalfin/invoice"
-  }, {
-    title: "Proposal Generator",
-    description: "Create compelling licensing proposals for new partners",
-    icon: <FileQuestion size={24} />,
-    color: "bg-rose-500",
-    link: "/royalfin/proposal"
-  }];
+  // Updated RoyalFin integration cards with correct links to our new pages
+  const royalFinIntegrationCards = [
+    {
+      title: "Royalty Management",
+      description: "Connect agreements to royalty management in RoyalFin",
+      icon: <DollarSign size={24} />,
+      color: "bg-indigo-500",
+      link: "/royalfin/royalty"
+    }, 
+    {
+      title: "Payment Processing",
+      description: "Process payments for licensing agreements",
+      icon: <CreditCard size={24} />,
+      color: "bg-green-500",
+      link: "/royalfin/payments"
+    }, 
+    {
+      title: "Financial Analytics",
+      description: "View financial performance of your licensing agreements",
+      icon: <BarChart size={24} />,
+      color: "bg-blue-500",
+      link: "/royalfin/analytics"
+    }, 
+    {
+      title: "Invoice Generator",
+      description: "Create professional invoices for your licensing agreements",
+      icon: <Receipt size={24} />,
+      color: "bg-purple-500",
+      link: "/royalfin/invoice"
+    }, 
+    {
+      title: "Proposal Generator",
+      description: "Create compelling licensing proposals for new partners",
+      icon: <FileQuestion size={24} />,
+      color: "bg-rose-500",
+      link: "/royalfin/proposal"
+    }
+  ];
+
   const handleAIFeature = (featureType: string) => {
     switch (featureType) {
       case "email":
@@ -197,6 +216,7 @@ const Licensing = () => {
       description: `${action === 'View' ? 'Viewing' : 'Editing'} the generated content for ${title}`
     });
   };
+
   return <Layout>
       <div className="flex justify-between items-center mb-6">
         <div>
@@ -254,7 +274,7 @@ const Licensing = () => {
         </CardContent>
       </Card>
 
-      {/* Feature Cards - Updated with correct links */}
+      {/* Feature Cards - Keeping the same structure */}
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-6 mb-8">
         {featureCards.map(card => <Card key={card.title} className="h-full transition-all hover:shadow-md">
             <CardHeader className="pb-2">
@@ -378,74 +398,9 @@ const Licensing = () => {
         </Card>}
 
       {activeTab === 'Templates' && <LicensingTemplates />}
-
       {activeTab === 'Repository' && <LicensingRepository />}
-
-      {activeTab === 'AI Assistant' && <div className="space-y-6">
-          <Card>
-            <CardHeader>
-              <CardTitle>AI-Powered Assistance</CardTitle>
-              <p className="text-gray-500">Intelligent features to enhance your licensing workflow</p>
-            </CardHeader>
-            <CardContent>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                {aiFeatureCards.map((feature, index) => <Card key={index} className="border-none shadow-sm hover:shadow-md transition-shadow">
-                    <CardContent className="p-6">
-                      <div className={`w-12 h-12 rounded-lg ${feature.color} flex items-center justify-center text-white mb-4`}>
-                        {feature.icon}
-                      </div>
-                      <h3 className="text-lg font-medium mb-2">{feature.title}</h3>
-                      <p className="text-gray-500 text-sm mb-4">{feature.description}</p>
-                      <Button onClick={feature.action} className="w-full bg-brand-purple hover:bg-brand-dark-purple">
-                        Use Feature
-                      </Button>
-                    </CardContent>
-                  </Card>)}
-              </div>
-            </CardContent>
-          </Card>
-          
-          <Card>
-            <CardHeader>
-              <CardTitle>Recently Generated</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                <div className="p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
-                  <div className="flex items-center gap-2 mb-2">
-                    <Mail size={16} className="text-brand-purple" />
-                    <p className="font-medium">Follow-up Email: Sports Brand Licensing</p>
-                  </div>
-                  <p className="text-sm text-gray-500 mb-3">Generated on May 18, 2025</p>
-                  <div className="flex gap-2">
-                    <Button variant="outline" size="sm" onClick={() => handleRecentlyGenerated('View', 'Follow-up Email: Sports Brand Licensing')}>
-                      View
-                    </Button>
-                    <Button size="sm" variant="outline" onClick={() => handleRecentlyGenerated('Edit', 'Follow-up Email: Sports Brand Licensing')}>
-                      Edit
-                    </Button>
-                  </div>
-                </div>
-                
-                <div className="p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
-                  <div className="flex items-center gap-2 mb-2">
-                    <BrainCircuit size={16} className="text-brand-purple" />
-                    <p className="font-medium">Clause Suggestions: Distribution Agreement</p>
-                  </div>
-                  <p className="text-sm text-gray-500 mb-3">Generated on May 16, 2025</p>
-                  <div className="flex gap-2">
-                    <Button variant="outline" size="sm" onClick={() => handleRecentlyGenerated('View', 'Clause Suggestions: Distribution Agreement')}>
-                      View
-                    </Button>
-                    <Button size="sm" variant="outline" onClick={() => handleRecentlyGenerated('Edit', 'Clause Suggestions: Distribution Agreement')}>
-                      Edit
-                    </Button>
-                  </div>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </div>}
+      {activeTab === 'AI Assistant' && <LicensingAIAssistant />}
     </Layout>;
 };
+
 export default Licensing;

@@ -7,17 +7,20 @@ import ProjectCard from '@/components/projects/ProjectCard';
 import { Button } from '@/components/ui/button';
 import { Plus, Search, Filter, Grid3X3, List } from 'lucide-react';
 import MenuTabs from '@/components/dashboard/MenuTabs';
-import { toast } from '@/hooks/use-toast';
+import { useToast } from '@/hooks/use-toast';
 import { Card } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
+import { useNavigate } from 'react-router-dom';
 
 const Projects = () => {
   const tabs = ['All Projects', 'My Projects', 'Archived'];
   const [activeTab, setActiveTab] = useState(tabs[0]);
   const [createDialogOpen, setCreateDialogOpen] = useState(false);
   const [viewMode, setViewMode] = useState<'grid' | 'kanban'>('grid');
+  const navigate = useNavigate();
+  const { toast } = useToast();
   
   const projects = [
     {
@@ -71,7 +74,8 @@ const Projects = () => {
   };
 
   const handleOpenProject = (projectId: number) => {
-    window.location.href = `/project-details/${projectId}`;
+    // Use React Router's navigate function instead of directly modifying window.location
+    navigate(`/project-details/${projectId}`);
   };
   
   return (
