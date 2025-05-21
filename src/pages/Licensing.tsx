@@ -40,7 +40,7 @@ import {
   ArrowRight,
   CreditCard,
   BookOpen,
-  FileInvoice,
+  Receipt,
   FileQuestion
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
@@ -186,7 +186,7 @@ const Licensing = () => {
     }
   ];
 
-  // Updated RoyalFin integration cards with fixed links
+  // Updated RoyalFin integration cards with Receipt icon instead of FileInvoice
   const royalFinIntegrationCards = [
     {
       title: "Royalty Management",
@@ -212,7 +212,7 @@ const Licensing = () => {
     {
       title: "Invoice Generator",
       description: "Create professional invoices for your licensing agreements",
-      icon: <FileInvoice size={24} />,
+      icon: <Receipt size={24} />,
       color: "bg-purple-500",
       link: "/royalfin/invoice"
     },
