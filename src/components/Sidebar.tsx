@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { 
@@ -150,6 +151,9 @@ const Sidebar = () => {
           <Link to="/contracts/repository" className={`sidebar-item py-1.5 ${currentPath === '/contracts/repository' ? 'text-primary font-medium' : ''}`}>
             Contract Repository
           </Link>
+          <Link to="/licensing/builder" className={`sidebar-item py-1.5 ${currentPath === '/licensing/builder' ? 'text-primary font-medium' : ''}`}>
+            Tokenization Builder
+          </Link>
         </SidebarAccordion>
 
         {/* RoyalFin - Enhanced with AI Features */}
@@ -203,11 +207,6 @@ const Sidebar = () => {
           </Link>
         </SidebarAccordion>
         
-        <SidebarItem 
-          icon={<BarChart3 size={18} />} 
-          text="Service Catalog"
-          path="/service-catalog" 
-        />
         <SidebarItem 
           icon={<Briefcase size={18} />} 
           text="Projects"

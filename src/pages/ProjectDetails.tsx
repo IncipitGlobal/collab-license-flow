@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import Layout from '@/components/Layout';
@@ -37,10 +38,16 @@ import BudgetAnalyzer from '@/components/projects/BudgetAnalyzer';
 import ActivityInsights from '@/components/projects/ActivityInsights';
 import TimelineAnalytics from '@/components/projects/TimelineAnalytics';
 import ProjectAIAssistant from '@/components/projects/ProjectAIAssistant';
+import AddTaskDialog from '@/components/projects/AddTaskDialog';
+import GenerateProposalDialog from '@/components/projects/GenerateProposalDialog';
+import CreateInvoiceDialog from '@/components/projects/CreateInvoiceDialog';
 
 const ProjectDetails = () => {
   const { id } = useParams<{id: string}>();
   const [activeTab, setActiveTab] = useState('overview');
+  const [addTaskDialogOpen, setAddTaskDialogOpen] = useState(false);
+  const [generateProposalDialogOpen, setGenerateProposalDialogOpen] = useState(false);
+  const [createInvoiceDialogOpen, setCreateInvoiceDialogOpen] = useState(false);
   
   // Mock project data (in a real app, you would fetch this based on the id)
   const project = {
@@ -113,6 +120,21 @@ const ProjectDetails = () => {
     });
   };
 
+  const handleAddTask = (task: any) => {
+    toast({
+      title: "Task Added",
+      description: `Task "${task.title}" has been added to the project.`
+    });
+  };
+
+  const handleGenerateProposal = () => {
+    setGenerateProposalDialogOpen(true);
+  };
+
+  const handleCreateInvoice = () => {
+    setCreateInvoiceDialogOpen(true);
+  };
+
   return (
     <Layout>
       <div className="mb-6">
@@ -130,7 +152,10 @@ const ProjectDetails = () => {
               <Share2 size={16} className="mr-2" />
               Share
             </Button>
-            <Button className="bg-brand-purple hover:bg-brand-dark-purple">
+            <Button 
+              className="bg-brand-purple hover:bg-brand-dark-purple"
+              onClick={() => setAddTaskDialogOpen(true)}
+            >
               <Plus size={16} className="mr-2" />
               Add Task
             </Button>
@@ -354,6 +379,25 @@ const ProjectDetails = () => {
           </TabsContent>
           
           <TabsContent value="finance" className="mt-0">
+            <div className="flex items-center justify-between mb-6">
+              <div>
+                <h2 className="text-2xl font-bold">Financial Overview</h2>
+                <p className="text-muted-foreground">Track budget, invoices, and financial milestones</p>
+              </div>
+              <div className="flex gap-2">
+                <Button variant="outline" onClick={handleGenerateProposal}>
+                  <FileText size={16} className="mr-2" />
+                  Generate Proposal
+                </Button>
+                <Button 
+                  className="bg-brand-purple hover:bg-brand-dark-purple"
+                  onClick={handleCreateInvoice}
+                >
+                  <Coins size={16} className="mr-2" />
+                  Create Invoice
+                </Button>
+              </div>
+            </div>
             <ProjectFinance projectId={Number(id)} />
           </TabsContent>
           
@@ -378,6 +422,26 @@ const ProjectDetails = () => {
           </TabsContent>
         </Tabs>
       </div>
+      
+      {/* Dialogs */}
+      <AddTaskDialog 
+        open={addTaskDialogOpen}
+        onOpenChange={setAddTaskDialogOpen}
+        projectTeam={project.team}
+        onSubmit={handleAddTask}
+      />
+      
+      <GenerateProposalDialog 
+        open={generateProposalDialogOpen}
+        onOpenChange={setGenerateProposalDialogOpen}
+        projectId={Number(id)}
+      />
+      
+      <CreateInvoiceDialog 
+        open={createInvoiceDialogOpen}
+        onOpenChange={setCreateInvoiceDialogOpen}
+        projectId={Number(id)}
+      />
     </Layout>
   );
 };
