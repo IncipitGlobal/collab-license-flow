@@ -4,7 +4,8 @@ import Layout from '@/components/Layout';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { LineChart, Layers, BarChart3 } from 'lucide-react';
 
-const IPYieldHubPrism = () => {
+// Renamed the component to avoid naming conflicts with imports
+const IPYieldHubPrismPage = () => {
   return (
     <Layout>
       <div className="flex justify-between items-center mb-6">
@@ -68,4 +69,4 @@ const IPYieldHubPrism = () => {
   );
 };
 
-export default IPYieldHubPrism;
+export default IPYieldHubPrismPage;
