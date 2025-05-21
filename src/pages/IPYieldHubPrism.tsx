@@ -2,7 +2,7 @@
 import React from 'react';
 import Layout from '@/components/Layout';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Prism, LineChart, Layers } from 'lucide-react';
+import { LineChart, Layers, BarChart3 } from 'lucide-react';
 
 const IPYieldHubPrism = () => {
   return (
@@ -18,7 +18,7 @@ const IPYieldHubPrism = () => {
         <Card>
           <CardHeader className="pb-2">
             <div className="w-12 h-12 rounded-lg bg-indigo-500 flex items-center justify-center text-white mb-3">
-              <Prism size={24} />
+              <BarChart3 size={24} />
             </div>
             <CardTitle>Asset Valuation</CardTitle>
             <CardDescription>Advanced AI-powered IP valuation tools</CardDescription>

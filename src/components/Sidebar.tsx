@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { 
@@ -22,7 +21,6 @@ import {
   Lightbulb,
   MessageSquare,
   Globe,
-  Prism,
   Network,
   UserRound,
   BookOpen
