@@ -31,12 +31,19 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import { Badge } from '@/components/ui/badge';
 
+// Define the message type to ensure role is either 'user' or 'assistant'
+type MessageRole = 'user' | 'assistant';
+type Message = {
+  role: MessageRole;
+  content: string;
+};
+
 const LicensingAIAssistant = () => {
   const [emailSubject, setEmailSubject] = useState('');
   const [emailContent, setEmailContent] = useState('');
   const [emailPreview, setEmailPreview] = useState<string | null>(null);
   const [activeFeature, setActiveFeature] = useState<string>('email');
-  const [messages, setMessages] = useState<{role: 'user' | 'assistant', content: string}[]>([
+  const [messages, setMessages] = useState<Message[]>([
     { role: 'assistant', content: 'Hello! How can I help with your licensing agreements today?' }
   ]);
   const [inputMessage, setInputMessage] = useState('');
@@ -102,9 +109,10 @@ Best regards,
   const handleSendMessage = () => {
     if (!inputMessage.trim()) return;
     
-    const newMessages = [
+    // Create a properly typed array of messages
+    const newMessages: Message[] = [
       ...messages,
-      { role: 'user', content: inputMessage }
+      { role: 'user' as MessageRole, content: inputMessage }
     ];
     
     setMessages(newMessages);
@@ -122,7 +130,8 @@ Best regards,
         response = "I can help you optimize your licensing agreements, draft clauses, analyze royalty structures, or generate communication for your partners. What specific aspect would you like assistance with?";
       }
       
-      setMessages([...newMessages, { role: 'assistant', content: response }]);
+      // Make sure we're using the correct type for the response message
+      setMessages([...newMessages, { role: 'assistant' as MessageRole, content: response }]);
     }, 1500);
   };
 
