@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Layout from '@/components/Layout';
@@ -40,7 +39,9 @@ import {
   DollarSign,
   ArrowRight,
   CreditCard,
-  BookOpen
+  BookOpen,
+  FileInvoice,
+  FileQuestion
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
@@ -114,7 +115,7 @@ const Licensing = () => {
     }
   };
   
-  // Feature cards with fixed links
+  // Updated feature cards with fixed links
   const featureCards = [
     {
       title: "Agreement Repository",
@@ -153,6 +154,7 @@ const Licensing = () => {
     }
   ];
 
+  // AI feature cards functionality remains the same
   const aiFeatureCards = [
     {
       title: "Email Assistant",
@@ -184,7 +186,7 @@ const Licensing = () => {
     }
   ];
 
-  // RoyalFin integration cards with fixed links
+  // Updated RoyalFin integration cards with fixed links
   const royalFinIntegrationCards = [
     {
       title: "Royalty Management",
@@ -206,6 +208,20 @@ const Licensing = () => {
       icon: <BarChart size={24} />,
       color: "bg-blue-500",
       link: "/royalfin/analytics"
+    },
+    {
+      title: "Invoice Generator",
+      description: "Create professional invoices for your licensing agreements",
+      icon: <FileInvoice size={24} />,
+      color: "bg-purple-500",
+      link: "/royalfin/invoice"
+    },
+    {
+      title: "Proposal Generator",
+      description: "Create compelling licensing proposals for new partners",
+      icon: <FileQuestion size={24} />,
+      color: "bg-rose-500",
+      link: "/royalfin/proposal"
     }
   ];
 
@@ -273,14 +289,14 @@ const Licensing = () => {
         </div>
       </div>
 
-      {/* RoyalFin Integration Section */}
+      {/* RoyalFin Integration Section - Updated with correct links */}
       <Card className="mb-8">
         <CardHeader>
           <CardTitle>RoyalFin Integration</CardTitle>
           <CardDescription>Connect your licensing agreements with royalty management</CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
             {royalFinIntegrationCards.map((card, index) => (
               <Card key={index} className="border shadow-sm hover:shadow-md transition-all">
                 <CardHeader className="pb-2">
@@ -308,7 +324,7 @@ const Licensing = () => {
         </CardContent>
       </Card>
 
-      {/* Feature Cards */}
+      {/* Feature Cards - Updated with correct links */}
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-6 mb-8">
         {featureCards.map((card) => (
           <Card key={card.title} className="h-full transition-all hover:shadow-md">

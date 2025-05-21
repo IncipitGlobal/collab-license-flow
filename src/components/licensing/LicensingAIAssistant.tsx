@@ -26,7 +26,10 @@ import {
   Download,
   ArrowRight,
   Copy,
-  Clock
+  Clock,
+  FileSpreadsheet,
+  FilePlus,
+  FileQuestion
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { Badge } from '@/components/ui/badge';
@@ -47,6 +50,9 @@ const LicensingAIAssistant = () => {
     { role: 'assistant', content: 'Hello! How can I help with your licensing agreements today?' }
   ]);
   const [inputMessage, setInputMessage] = useState('');
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [generatedClauses, setGeneratedClauses] = useState<string[]>([]);
+  const [selectedTemplate, setSelectedTemplate] = useState<string | null>(null);
   
   const { toast } = useToast();
 
@@ -60,6 +66,7 @@ const LicensingAIAssistant = () => {
       return;
     }
 
+    setIsGenerating(true);
     toast({
       title: "Generating Email",
       description: "AI is drafting your email based on your inputs..."
@@ -67,6 +74,7 @@ const LicensingAIAssistant = () => {
 
     // Simulate AI generating content
     setTimeout(() => {
+      setIsGenerating(false);
       const generatedEmail = `
 Dear Partner,
 
@@ -76,6 +84,7 @@ We would like to discuss the following points:
 - Current performance metrics and royalty calculations
 - Potential expansion opportunities in new markets
 - Updates to the licensing terms for the upcoming quarter
+${emailContent ? `\n${emailContent}` : ''}
 
 Could we schedule a meeting next week to review these items? Please let me know your availability.
 
@@ -92,6 +101,7 @@ Best regards,
   };
 
   const handleGenerateClause = () => {
+    setIsGenerating(true);
     toast({
       title: "Generating Clauses",
       description: "AI is analyzing your agreement to suggest optimal clauses..."
@@ -99,6 +109,12 @@ Best regards,
     
     // Simulate AI generating content
     setTimeout(() => {
+      setIsGenerating(false);
+      setGeneratedClauses([
+        "**Exclusivity Clause:** Licensor grants to Licensee the exclusive right to use the Licensed Property in the Territory for the Term of this Agreement.",
+        "**Royalty Schedule:** Licensee shall pay Licensor a royalty of 10% on the first $500,000 in Net Sales, 12% on Net Sales between $500,001 and $1,000,000, and 15% on Net Sales exceeding $1,000,000.",
+        "**Quality Control:** All Licensed Products must meet or exceed the quality standards set forth in Exhibit A. Licensor reserves the right to inspect and approve all Licensed Products prior to distribution."
+      ]);
       toast({
         title: "Clauses Generated",
         description: "3 new clause recommendations are ready for review"
@@ -139,30 +155,30 @@ Best regards,
     {
       id: 'email',
       title: 'Email Assistant',
-      icon: <Mail size={24} />,
+      icon: <Mail size={24} className="text-white" />,
       color: 'bg-indigo-500',
-      description: 'Draft professional emails for licensing communications'
+      description: 'Generate professional emails for licensing proposals, updates, and negotiations'
     },
     {
       id: 'agreement',
       title: 'Smart Agreement Drafting',
-      icon: <BrainCircuit size={24} />,
+      icon: <BrainCircuit size={24} className="text-white" />,
       color: 'bg-rose-500',
-      description: 'Get AI-suggested clauses and language for your agreements'
+      description: 'Get AI-suggested clauses and auto-fill terms based on your IP data'
     },
     {
       id: 'budget',
       title: 'Budget Insights',
-      icon: <BarChart size={24} />,
+      icon: <BarChart size={24} className="text-white" />,
       color: 'bg-emerald-500',
-      description: 'Analyze financial impact of licensing decisions'
+      description: 'Predict budget overages and get AI recommendations on cost optimization'
     },
     {
       id: 'chat',
-      title: 'AI Chat',
-      icon: <MessageSquare size={24} />,
+      title: 'Progress Assistant',
+      icon: <MessageSquare size={24} className="text-white" />,
       color: 'bg-sky-500',
-      description: 'Ask questions and get expert guidance'
+      description: 'Get AI-powered recommendations on next steps based on project status'
     }
   ];
 
@@ -200,6 +216,82 @@ Best regards,
     }
   ];
 
+  const handleFeatureClick = (featureId: string) => {
+    setActiveFeature(featureId);
+    toast({
+      title: `${featureId.charAt(0).toUpperCase() + featureId.slice(1)} Assistant Activated`,
+      description: "Ready to help with your licensing needs"
+    });
+  };
+
+  const handleSelectTemplate = (template: any) => {
+    setSelectedTemplate(template.name);
+    setEmailSubject(template.name);
+    toast({
+      title: "Template Selected",
+      description: `${template.name} template loaded`
+    });
+  };
+
+  const handleCopyEmail = () => {
+    if (emailPreview) {
+      navigator.clipboard.writeText(emailPreview);
+      toast({
+        title: "Copied to Clipboard",
+        description: "Email content copied successfully"
+      });
+    }
+  };
+
+  const handleDownloadEmail = () => {
+    if (emailPreview) {
+      const element = document.createElement('a');
+      const file = new Blob([emailPreview], {type: 'text/plain'});
+      element.href = URL.createObjectURL(file);
+      element.download = `${emailSubject.replace(/\s+/g, '-').toLowerCase()}-email.txt`;
+      document.body.appendChild(element);
+      element.click();
+      document.body.removeChild(element);
+      
+      toast({
+        title: "Email Downloaded",
+        description: "Email content downloaded as text file"
+      });
+    }
+  };
+
+  const handleBudgetAnalysis = () => {
+    setIsGenerating(true);
+    toast({
+      title: "Analyzing Budget Data",
+      description: "AI is processing financial information to provide insights..."
+    });
+    
+    setTimeout(() => {
+      setIsGenerating(false);
+      toast({
+        title: "Analysis Complete",
+        description: "Budget insights and recommendations are ready"
+      });
+    }, 2000);
+  };
+
+  const handleProgressAssistant = () => {
+    setIsGenerating(true);
+    toast({
+      title: "Analyzing Project Status",
+      description: "Generating personalized recommendations based on your project data..."
+    });
+    
+    setTimeout(() => {
+      setIsGenerating(false);
+      toast({
+        title: "Recommendations Ready",
+        description: "AI has generated next steps for your projects"
+      });
+    }, 2000);
+  };
+
   return (
     <div className="space-y-6">
       {/* Feature Selection */}
@@ -215,19 +307,28 @@ Best regards,
             {aiFeatures.map((feature) => (
               <div 
                 key={feature.id} 
-                onClick={() => setActiveFeature(feature.id)}
+                onClick={() => handleFeatureClick(feature.id)}
                 className={`p-4 rounded-lg border cursor-pointer transition-all ${
                   activeFeature === feature.id ? 'border-brand-purple bg-brand-light-purple/10' : 'hover:bg-gray-50'
                 }`}
               >
-                <div className="flex items-start gap-3">
-                  <div className={`w-10 h-10 rounded-lg ${feature.color} flex items-center justify-center text-white`}>
+                <div className="flex flex-col items-center text-center gap-3">
+                  <div className={`w-16 h-16 rounded-lg ${feature.color} flex items-center justify-center text-white mb-2`}>
                     {feature.icon}
                   </div>
                   <div>
-                    <h3 className="font-medium">{feature.title}</h3>
-                    <p className="text-sm text-gray-500 mt-1">{feature.description}</p>
+                    <h3 className="font-medium text-lg mb-2">{feature.title}</h3>
+                    <p className="text-sm text-gray-500">{feature.description}</p>
                   </div>
+                  <Button 
+                    className="w-full bg-brand-purple hover:bg-brand-dark-purple mt-3"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleFeatureClick(feature.id);
+                    }}
+                  >
+                    Use Feature
+                  </Button>
                 </div>
               </div>
             ))}
@@ -250,14 +351,10 @@ Best regards,
                   {emailTemplates.map((template) => (
                     <div 
                       key={template.id} 
-                      className="p-3 border rounded-lg cursor-pointer hover:bg-gray-50 transition-colors"
-                      onClick={() => {
-                        setEmailSubject(template.name);
-                        toast({
-                          title: "Template Selected",
-                          description: `${template.name} template loaded`
-                        });
-                      }}
+                      className={`p-3 border rounded-lg cursor-pointer hover:bg-gray-50 transition-colors ${
+                        selectedTemplate === template.name ? 'border-brand-purple bg-brand-light-purple/5' : ''
+                      }`}
+                      onClick={() => handleSelectTemplate(template)}
                     >
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
@@ -283,7 +380,33 @@ Best regards,
                           </div>
                           <p className="text-sm text-gray-500 ml-6 mt-1">Used 2 days ago</p>
                         </div>
-                        <Button variant="ghost" size="sm">
+                        <Button variant="ghost" size="sm" onClick={() => {
+                          setEmailSubject("Quarterly Update");
+                          toast({
+                            title: "Template Loaded",
+                            description: "Quarterly Update template has been loaded"
+                          });
+                        }}>
+                          <ArrowRight size={15} />
+                        </Button>
+                      </div>
+                    </div>
+                    <div className="p-3 border rounded-lg">
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <Clock size={16} className="text-gray-500" />
+                            <span className="font-medium">Partnership Proposal</span>
+                          </div>
+                          <p className="text-sm text-gray-500 ml-6 mt-1">Used 5 days ago</p>
+                        </div>
+                        <Button variant="ghost" size="sm" onClick={() => {
+                          setEmailSubject("Partnership Proposal");
+                          toast({
+                            title: "Template Loaded",
+                            description: "Partnership Proposal template has been loaded"
+                          });
+                        }}>
                           <ArrowRight size={15} />
                         </Button>
                       </div>
@@ -313,14 +436,23 @@ Best regards,
                 </div>
                 
                 <div className="flex justify-end gap-2">
-                  <Button variant="outline">
+                  <Button 
+                    variant="outline"
+                    onClick={() => {
+                      setEmailSubject('');
+                      setEmailContent('');
+                      setEmailPreview(null);
+                      setSelectedTemplate(null);
+                    }}
+                  >
                     Reset
                   </Button>
                   <Button 
                     className="bg-brand-purple hover:bg-brand-dark-purple"
                     onClick={handleGenerateEmail}
+                    disabled={isGenerating}
                   >
-                    Generate Email
+                    {isGenerating ? 'Generating...' : 'Generate Email'}
                   </Button>
                 </div>
                 
@@ -331,13 +463,19 @@ Best regards,
                       <div className="flex justify-between items-center mb-3">
                         <h4 className="font-medium">Subject: {emailSubject}</h4>
                         <div className="flex gap-1">
-                          <Button variant="ghost" size="sm">
+                          <Button variant="ghost" size="sm" onClick={handleCopyEmail}>
                             <Copy size={15} />
                           </Button>
-                          <Button variant="ghost" size="sm">
+                          <Button variant="ghost" size="sm" onClick={handleDownloadEmail}>
                             <Download size={15} />
                           </Button>
-                          <Button variant="ghost" size="sm">
+                          <Button variant="ghost" size="sm" onClick={() => {
+                            setEmailPreview(null);
+                            toast({
+                              title: "Edit Mode",
+                              description: "You can now modify your email content"
+                            });
+                          }}>
                             <Pencil size={15} />
                           </Button>
                         </div>
@@ -431,20 +569,63 @@ Best regards,
                     </div>
                     
                     <div className="flex items-center space-x-2">
-                      <label className="block text-sm font-medium">Include Industry-Standard Clauses</label>
-                      <input type="checkbox" className="form-checkbox h-4 w-4 text-brand-purple" defaultChecked />
+                      <input type="checkbox" id="industry-clauses" className="form-checkbox h-4 w-4 text-brand-purple rounded" defaultChecked />
+                      <label htmlFor="industry-clauses" className="block text-sm font-medium">Include Industry-Standard Clauses</label>
                     </div>
                     
                     <div className="flex justify-end">
                       <Button 
                         className="bg-brand-purple hover:bg-brand-dark-purple"
                         onClick={handleGenerateClause}
+                        disabled={isGenerating}
                       >
-                        Generate Clauses
+                        {isGenerating ? 'Generating...' : 'Generate Clauses'}
                       </Button>
                     </div>
                   </div>
                 </div>
+                
+                {generatedClauses.length > 0 && (
+                  <div className="mt-6">
+                    <h3 className="font-medium mb-3">Generated Clauses</h3>
+                    <div className="space-y-3">
+                      {generatedClauses.map((clause, index) => (
+                        <div key={index} className="p-4 border rounded-lg bg-gray-50">
+                          <div className="flex justify-between">
+                            <div className="flex-1">
+                              <div className="markdown-content" dangerouslySetInnerHTML={{ __html: clause.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                            </div>
+                            <div className="flex ml-4">
+                              <Button variant="outline" size="sm" className="mr-1" onClick={() => {
+                                navigator.clipboard.writeText(clause);
+                                toast({
+                                  title: "Copied",
+                                  description: "Clause copied to clipboard"
+                                });
+                              }}>
+                                <Copy size={14} />
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    
+                    <div className="mt-4 flex justify-end">
+                      <Button 
+                        className="bg-brand-purple hover:bg-brand-dark-purple"
+                        onClick={() => {
+                          toast({
+                            title: "Clauses Added",
+                            description: "The generated clauses have been added to your document"
+                          });
+                        }}
+                      >
+                        Add All to Document
+                      </Button>
+                    </div>
+                  </div>
+                )}
                 
                 <div className="mt-6">
                   <h3 className="font-medium mb-3">Recent Suggestions</h3>
@@ -552,8 +733,12 @@ Best regards,
                     </div>
                     
                     <div className="flex justify-end">
-                      <Button className="bg-brand-purple hover:bg-brand-dark-purple">
-                        Generate Analysis
+                      <Button 
+                        className="bg-brand-purple hover:bg-brand-dark-purple"
+                        onClick={handleBudgetAnalysis}
+                        disabled={isGenerating}
+                      >
+                        {isGenerating ? 'Analyzing...' : 'Generate Analysis'}
                       </Button>
                     </div>
                   </div>
@@ -567,14 +752,24 @@ Best regards,
                         <h4 className="font-medium">Sports Brand Financial Projection</h4>
                         <p className="text-sm text-gray-500">Generated on May 15, 2025</p>
                       </div>
-                      <Button variant="outline" size="sm">View</Button>
+                      <Button variant="outline" size="sm" onClick={() => {
+                        toast({
+                          title: "Analysis Loaded",
+                          description: "Sports Brand Financial Projection is ready to view"
+                        });
+                      }}>View</Button>
                     </div>
                     <div className="p-3 border rounded-lg bg-gray-50 flex justify-between items-center">
                       <div>
                         <h4 className="font-medium">Character Licensing ROI Analysis</h4>
                         <p className="text-sm text-gray-500">Generated on May 10, 2025</p>
                       </div>
-                      <Button variant="outline" size="sm">View</Button>
+                      <Button variant="outline" size="sm" onClick={() => {
+                        toast({
+                          title: "Analysis Loaded",
+                          description: "Character Licensing ROI Analysis is ready to view"
+                        });
+                      }}>View</Button>
                     </div>
                   </div>
                 </div>
@@ -587,99 +782,330 @@ Best regards,
       {activeFeature === 'chat' && (
         <Card>
           <CardHeader>
-            <CardTitle>AI Licensing Assistant</CardTitle>
-            <CardDescription>Chat with our AI for licensing expertise and guidance</CardDescription>
+            <CardTitle>Progress Assistant</CardTitle>
+            <CardDescription>Get AI-powered recommendations on next steps based on project status</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="border rounded-lg h-[500px] flex flex-col">
-              <div className="flex-1 p-4 overflow-y-auto space-y-4">
-                {messages.map((message, index) => (
-                  <div 
-                    key={index} 
-                    className={`flex ${message.role === 'assistant' ? 'justify-start' : 'justify-end'}`}
-                  >
-                    <div 
-                      className={`max-w-3/4 p-3 rounded-lg ${
-                        message.role === 'assistant' 
-                          ? 'bg-gray-100 text-gray-800' 
-                          : 'bg-brand-purple text-white'
-                      }`}
-                    >
-                      <p className="text-sm">{message.content}</p>
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <div className="lg:col-span-1">
+                <div className="mb-6">
+                  <h3 className="font-medium mb-3">Active Projects</h3>
+                  <div className="space-y-2">
+                    <div className="p-3 border rounded-lg cursor-pointer hover:bg-gray-50">
+                      <h4 className="font-medium flex items-center">
+                        <FileText size={16} className="text-brand-purple mr-2" />
+                        Sports Brand Licensing
+                      </h4>
+                      <div className="ml-6 mt-1">
+                        <div className="flex justify-between text-sm">
+                          <span className="text-gray-500">Progress:</span>
+                          <span className="text-gray-700">75%</span>
+                        </div>
+                        <div className="w-full bg-gray-200 rounded-full h-1.5 mt-1">
+                          <div className="bg-green-500 h-1.5 rounded-full" style={{width: '75%'}}></div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="p-3 border rounded-lg cursor-pointer hover:bg-gray-50">
+                      <h4 className="font-medium flex items-center">
+                        <FileText size={16} className="text-brand-purple mr-2" />
+                        Character Licensing for Toys
+                      </h4>
+                      <div className="ml-6 mt-1">
+                        <div className="flex justify-between text-sm">
+                          <span className="text-gray-500">Progress:</span>
+                          <span className="text-gray-700">40%</span>
+                        </div>
+                        <div className="w-full bg-gray-200 rounded-full h-1.5 mt-1">
+                          <div className="bg-amber-500 h-1.5 rounded-full" style={{width: '40%'}}></div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="p-3 border rounded-lg cursor-pointer hover:bg-gray-50">
+                      <h4 className="font-medium flex items-center">
+                        <FileText size={16} className="text-brand-purple mr-2" />
+                        Music Distribution Rights
+                      </h4>
+                      <div className="ml-6 mt-1">
+                        <div className="flex justify-between text-sm">
+                          <span className="text-gray-500">Progress:</span>
+                          <span className="text-gray-700">20%</span>
+                        </div>
+                        <div className="w-full bg-gray-200 rounded-full h-1.5 mt-1">
+                          <div className="bg-red-500 h-1.5 rounded-full" style={{width: '20%'}}></div>
+                        </div>
+                      </div>
                     </div>
                   </div>
-                ))}
-              </div>
-              <div className="p-3 border-t">
-                <div className="flex space-x-2">
-                  <Input
-                    type="text"
-                    placeholder="Ask about licensing agreements, royalty calculations, or other questions..."
-                    value={inputMessage}
-                    onChange={(e) => setInputMessage(e.target.value)}
-                    onKeyPress={(e) => e.key === 'Enter' && handleSendMessage()}
-                    className="flex-1"
-                  />
-                  <Button variant="outline" size="icon">
-                    <Paperclip size={18} />
-                  </Button>
-                  <Button onClick={handleSendMessage} className="bg-brand-purple hover:bg-brand-dark-purple">
-                    <Send size={18} />
-                  </Button>
+                </div>
+                
+                <div>
+                  <h3 className="font-medium mb-3">Documents</h3>
+                  <div className="space-y-2">
+                    <Button variant="outline" className="w-full justify-start">
+                      <FileSpreadsheet size={16} className="mr-2" />
+                      Sports Brand Royalty Schedule
+                    </Button>
+                    <Button variant="outline" className="w-full justify-start">
+                      <FilePlus size={16} className="mr-2" />
+                      Character Merch Product List
+                    </Button>
+                    <Button variant="outline" className="w-full justify-start">
+                      <FileQuestion size={16} className="mr-2" />
+                      Music Distribution FAQ
+                    </Button>
+                  </div>
                 </div>
               </div>
-            </div>
-            
-            <div className="mt-4">
-              <h3 className="font-medium mb-2">Suggested Questions</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-                <Button 
-                  variant="outline" 
-                  className="justify-start" 
-                  onClick={() => {
-                    setInputMessage("What's the optimal royalty rate for my licensing agreement?");
-                    handleSendMessage();
-                  }}
-                >
-                  What's the optimal royalty rate for my licensing agreement?
-                </Button>
-                <Button 
-                  variant="outline" 
-                  className="justify-start"
-                  onClick={() => {
-                    setInputMessage("How can I improve my licensing agreement terms?");
-                    handleSendMessage();
-                  }}
-                >
-                  How can I improve my licensing agreement terms?
-                </Button>
-                <Button 
-                  variant="outline" 
-                  className="justify-start"
-                  onClick={() => {
-                    setInputMessage("What clauses should I include in my merchandise licensing agreement?");
-                    handleSendMessage();
-                  }}
-                >
-                  What clauses should I include in my merchandise licensing agreement?
-                </Button>
-                <Button 
-                  variant="outline" 
-                  className="justify-start"
-                  onClick={() => {
-                    setInputMessage("How do I calculate minimum guarantees?");
-                    handleSendMessage();
-                  }}
-                >
-                  How do I calculate minimum guarantees?
-                </Button>
+              
+              <div className="lg:col-span-2">
+                <h3 className="font-medium mb-3">Progress Evaluation</h3>
+                <div className="border rounded-lg p-4">
+                  <div className="space-y-4">
+                    <div>
+                      <label className="block text-sm font-medium mb-1">Select Project</label>
+                      <select className="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-brand-purple">
+                        <option>Sports Brand Licensing</option>
+                        <option>Character Licensing for Toys</option>
+                        <option>Music Distribution Rights</option>
+                      </select>
+                    </div>
+                    
+                    <div>
+                      <label className="block text-sm font-medium mb-1">Areas of Focus (Optional)</label>
+                      <textarea 
+                        className="w-full h-28 px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-brand-purple"
+                        placeholder="Specify particular areas you want recommendations on..."
+                      />
+                    </div>
+                    
+                    <div className="flex items-center space-x-2">
+                      <input type="checkbox" id="include-timeline" className="form-checkbox h-4 w-4 text-brand-purple rounded" defaultChecked />
+                      <label htmlFor="include-timeline" className="block text-sm font-medium">Include Timeline Recommendations</label>
+                    </div>
+                    
+                    <div className="flex justify-end">
+                      <Button 
+                        className="bg-brand-purple hover:bg-brand-dark-purple"
+                        onClick={handleProgressAssistant}
+                        disabled={isGenerating}
+                      >
+                        {isGenerating ? 'Analyzing...' : 'Get Recommendations'}
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="mt-6">
+                  <h3 className="font-medium mb-3">Recent Recommendations</h3>
+                  <div className="space-y-3">
+                    <div className="p-4 border rounded-lg bg-gray-50">
+                      <div className="flex justify-between items-start">
+                        <div>
+                          <h4 className="font-medium">Sports Brand Licensing - Next Steps</h4>
+                          <p className="text-sm text-gray-500 mt-1">Generated on May 18, 2025</p>
+                        </div>
+                        <Badge className="bg-green-100 text-green-800 hover:bg-green-200">75% Complete</Badge>
+                      </div>
+                      <div className="mt-3 space-y-2">
+                        <div className="flex items-center">
+                          <CheckCircle size={16} className="text-green-500 mr-2" />
+                          <p className="text-sm">Initial draft of licensing agreement completed</p>
+                        </div>
+                        <div className="flex items-center">
+                          <CheckCircle size={16} className="text-green-500 mr-2" />
+                          <p className="text-sm">Royalty structure defined and approved</p>
+                        </div>
+                        <div className="flex items-start">
+                          <div className="mt-0.5">
+                            <CheckCircle size={16} className="text-amber-500 mr-2" />
+                          </div>
+                          <p className="text-sm"><span className="font-medium">Next action:</span> Schedule final review meeting with stakeholders (Target: June 1, 2025)</p>
+                        </div>
+                        <div className="flex items-start">
+                          <div className="mt-0.5">
+                            <CheckCircle size={16} className="text-gray-300 mr-2" />
+                          </div>
+                          <p className="text-sm">Finalize territory restrictions and approval processes</p>
+                        </div>
+                      </div>
+                      
+                      <div className="mt-4 flex justify-end">
+                        <Button variant="outline" size="sm" className="text-sm">View Full Report</Button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </CardContent>
         </Card>
       )}
+      
+      {/* Recently Generated Section */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Recently Generated</CardTitle>
+          <CardDescription>Access your recently generated content and recommendations</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-4">
+            <div className="p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+              <div className="flex items-center gap-2 mb-2">
+                <Mail size={16} className="text-brand-purple" />
+                <p className="font-medium">Follow-up Email: Sports Brand Licensing</p>
+              </div>
+              <p className="text-sm text-gray-500 mb-3">Generated on May 18, 2025</p>
+              <div className="flex gap-2">
+                <Button 
+                  variant="outline" 
+                  size="sm"
+                  onClick={() => {
+                    toast({
+                      title: "Email Loaded",
+                      description: "Follow-up Email: Sports Brand Licensing is ready to view"
+                    });
+                  }}
+                >
+                  View
+                </Button>
+                <Button 
+                  size="sm" 
+                  variant="outline"
+                  onClick={() => {
+                    toast({
+                      title: "Email Ready to Edit",
+                      description: "You can now modify the email content"
+                    });
+                  }}
+                >
+                  Edit
+                </Button>
+                <Button 
+                  size="sm" 
+                  variant="outline"
+                  onClick={() => {
+                    toast({
+                      title: "Email Downloaded",
+                      description: "Email content has been downloaded"
+                    });
+                  }}
+                >
+                  Download
+                </Button>
+              </div>
+            </div>
+            
+            <div className="p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+              <div className="flex items-center gap-2 mb-2">
+                <BrainCircuit size={16} className="text-brand-purple" />
+                <p className="font-medium">Clause Suggestions: Distribution Agreement</p>
+              </div>
+              <p className="text-sm text-gray-500 mb-3">Generated on May 16, 2025</p>
+              <div className="flex gap-2">
+                <Button 
+                  variant="outline" 
+                  size="sm"
+                  onClick={() => {
+                    toast({
+                      title: "Clauses Loaded",
+                      description: "Distribution Agreement clauses are ready to view"
+                    });
+                  }}
+                >
+                  View
+                </Button>
+                <Button 
+                  size="sm" 
+                  variant="outline"
+                  onClick={() => {
+                    toast({
+                      title: "Clauses Ready to Edit",
+                      description: "You can now modify the clauses"
+                    });
+                  }}
+                >
+                  Edit
+                </Button>
+                <Button 
+                  size="sm" 
+                  variant="outline"
+                  onClick={() => {
+                    toast({
+                      title: "Added to Agreement",
+                      description: "Clauses have been added to the Distribution Agreement"
+                    });
+                  }}
+                >
+                  Add to Agreement
+                </Button>
+              </div>
+            </div>
+            
+            <div className="p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+              <div className="flex items-center gap-2 mb-2">
+                <BarChart size={16} className="text-brand-purple" />
+                <p className="font-medium">Budget Analysis: Q2 2025 Licensing Projections</p>
+              </div>
+              <p className="text-sm text-gray-500 mb-3">Generated on May 14, 2025</p>
+              <div className="flex gap-2">
+                <Button 
+                  variant="outline" 
+                  size="sm"
+                  onClick={() => {
+                    toast({
+                      title: "Analysis Loaded",
+                      description: "Q2 2025 Licensing Projections are ready to view"
+                    });
+                  }}
+                >
+                  View
+                </Button>
+                <Button 
+                  size="sm" 
+                  variant="outline"
+                  onClick={() => {
+                    toast({
+                      title: "Report Downloaded",
+                      description: "Analysis report has been downloaded as PDF"
+                    });
+                  }}
+                >
+                  Download Report
+                </Button>
+                <Button 
+                  size="sm" 
+                  variant="outline"
+                  onClick={() => {
+                    toast({
+                      title: "Data Exported",
+                      description: "Analysis data has been exported to Excel"
+                    });
+                  }}
+                >
+                  Export Data
+                </Button>
+              </div>
+            </div>
+          </div>
+          
+          <div className="mt-4 text-center">
+            <Button variant="link" onClick={() => {
+              toast({
+                title: "History Loaded",
+                description: "Viewing full generation history"
+              });
+            }}>
+              View Full History
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
     </div>
   );
 };
 
 export default LicensingAIAssistant;
+
