@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { 
@@ -177,6 +176,9 @@ const Sidebar = () => {
           </Link>
           <Link to="/royalfin/proposal" className={`sidebar-item py-1.5 ${currentPath === '/royalfin/proposal' ? 'text-primary font-medium' : ''}`}>
             Proposal Generator
+          </Link>
+          <Link to="/royalfin/new-agreement" className={`sidebar-item py-1.5 ${currentPath === '/royalfin/new-agreement' ? 'text-primary font-medium' : ''}`}>
+            Royalty Builder
           </Link>
         </SidebarAccordion>
         
