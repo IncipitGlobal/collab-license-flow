@@ -26,6 +26,7 @@ import {
   Wand,
   FileSymlink,
   ArrowLeft,
+  Eye,
 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -35,6 +36,10 @@ import { CollaborativeEditor } from '@/components/agreements/CollaborativeEditor
 import { useToast } from '@/hooks/use-toast';
 import { AIAssistant } from '@/components/agreements/AIAssistant';
 import { getTemplateById } from '@/components/agreements/AgreementTemplates';
+import { VersionHistory } from '@/components/agreements/VersionHistory';
+import { ReviewPanel } from '@/components/agreements/ReviewPanel';
+import { DocumentPreview } from '@/components/agreements/DocumentPreview';
+import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 
 const AgreementEditor = () => {
   const location = useLocation();
@@ -46,7 +51,9 @@ const AgreementEditor = () => {
   const [documentName, setDocumentName] = useState(documentType === 'contract' ? 'New Contract' : 'New Agreement');
   const [activeTab, setActiveTab] = useState('editor');
   const [showAI, setShowAI] = useState(false);
+  const [showPreview, setShowPreview] = useState(false);
   const { toast } = useToast();
+  const [documentContent, setDocumentContent] = useState('');
 
   // Get content from template or use default
   const getInitialContent = () => {
@@ -119,6 +126,9 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
                     ? 'Employment Contract'
                     : `Untitled ${documentType === 'contract' ? 'Contract' : 'Agreement'}`);
     }
+    
+    // Initialize document content
+    setDocumentContent(getInitialContent());
   }, [documentId, documentType, templateId]);
 
   const handleInsertClause = (clause: string) => {
@@ -158,6 +168,10 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
   
   const handleBackToRepository = () => {
     navigate(documentType === 'contract' ? '/contracts' : '/agreements');
+  };
+  
+  const handleContentChange = (newContent: string) => {
+    setDocumentContent(newContent);
   };
 
   return (
@@ -265,9 +279,10 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
                 <div className="grid grid-cols-1 gap-0 lg:gap-4">
                   <div className="w-full">
                     <CollaborativeEditor 
-                      initialContent={getInitialContent()} 
+                      initialContent={documentContent}
                       documentId={documentId || undefined}
                       documentName={documentName}
+                      onContentChange={handleContentChange}
                     />
                   </div>
                 </div>
@@ -277,9 +292,10 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
                 <Card className="border-0 shadow-none">
                   <CardHeader>
                     <CardTitle>Document Review</CardTitle>
+                    <CardDescription>Review and annotate the document with comments and suggestions</CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <p>Review features will be available soon.</p>
+                    <ReviewPanel documentContent={documentContent} documentId={documentId} />
                   </CardContent>
                 </Card>
               </TabsContent>
@@ -288,9 +304,10 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
                 <Card className="border-0 shadow-none">
                   <CardHeader>
                     <CardTitle>Version History</CardTitle>
+                    <CardDescription>View and compare previous versions of this document</CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <p>Version history will be available soon.</p>
+                    <VersionHistory />
                   </CardContent>
                 </Card>
               </TabsContent>
@@ -299,6 +316,7 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
                 <Card className="border-0 shadow-none">
                   <CardHeader>
                     <CardTitle>Document Settings</CardTitle>
+                    <CardDescription>Manage document properties and configuration</CardDescription>
                   </CardHeader>
                   <CardContent className="space-y-4">
                     <div>
@@ -308,10 +326,66 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
                         onChange={(e) => setDocumentName(e.target.value)}
                       />
                     </div>
+                    
+                    <div>
+                      <label className="text-sm font-medium">Document Type</label>
+                      <div className="flex mt-1 space-x-2">
+                        <Button 
+                          variant={documentType === 'agreement' ? "default" : "outline"} 
+                          size="sm"
+                          className={documentType === 'agreement' ? "bg-brand-purple hover:bg-brand-dark-purple" : ""}
+                          onClick={() => navigate('/agreements/editor')}
+                        >
+                          Agreement
+                        </Button>
+                        <Button 
+                          variant={documentType === 'contract' ? "default" : "outline"}
+                          size="sm"
+                          className={documentType === 'contract' ? "bg-brand-purple hover:bg-brand-dark-purple" : ""}
+                          onClick={() => navigate('/agreements/editor?type=contract')}
+                        >
+                          Contract
+                        </Button>
+                      </div>
+                    </div>
+                    
+                    <div>
+                      <label className="text-sm font-medium">Privacy Settings</label>
+                      <div className="flex items-center mt-1 space-x-2">
+                        <input type="radio" id="private" name="privacy" defaultChecked />
+                        <label htmlFor="private" className="text-sm">Private</label>
+                        <input type="radio" id="shared" name="privacy" className="ml-4" />
+                        <label htmlFor="shared" className="text-sm">Shared with team</label>
+                      </div>
+                    </div>
+                    
+                    <Button className="mt-2 bg-brand-purple hover:bg-brand-dark-purple">
+                      Save Settings
+                    </Button>
                   </CardContent>
                 </Card>
               </TabsContent>
             </Tabs>
+            
+            {activeTab === "editor" && (
+              <CardFooter className="justify-end gap-2 py-3 border-t">
+                <Sheet>
+                  <SheetTrigger asChild>
+                    <Button variant="outline">
+                      <Eye size={16} className="mr-2" />
+                      Preview
+                    </Button>
+                  </SheetTrigger>
+                  <SheetContent side="right" className="w-full sm:w-3/4 sm:max-w-md overflow-y-auto">
+                    <DocumentPreview content={documentContent} documentName={documentName} />
+                  </SheetContent>
+                </Sheet>
+                <Button onClick={handleSave} className="bg-brand-purple hover:bg-brand-dark-purple">
+                  <Save size={16} className="mr-2" />
+                  Save Changes
+                </Button>
+              </CardFooter>
+            )}
           </Card>
         </div>
 

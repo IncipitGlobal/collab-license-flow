@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Layout from '@/components/Layout';
@@ -45,14 +44,19 @@ import {
   TrendingUp,
   AlertTriangle,
   CheckCircle,
-  CalendarClock
+  CalendarClock,
+  X,
+  Settings
 } from 'lucide-react';
 import AIAssistant from '@/components/royalfin/AIAssistant';
 import { useToast } from '@/hooks/use-toast';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
+import InsightDialog from '@/components/royalfin/InsightDialog';
 
 const RoyalFinDashboard = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
+  const [activeInsight, setActiveInsight] = useState<string | null>(null);
   
   const financialStats = [
     {
@@ -133,7 +137,7 @@ const RoyalFinDashboard = () => {
     },
   ];
 
-  // AI insights and alerts
+  // AI insights and alerts with interactive flows
   const aiInsights = [
     {
       id: 'recommendation',
@@ -172,6 +176,20 @@ const RoyalFinDashboard = () => {
       path: '/royalfin/insights/deadline'
     },
   ];
+
+  const handleInsightAction = (insightId: string) => {
+    setActiveInsight(insightId);
+    
+    // For path-based navigation (alternative to dialog)
+    // const insight = aiInsights.find(i => i.id === insightId);
+    // if (insight) {
+    //   navigate(insight.path);
+    // }
+  };
+
+  const closeInsightDialog = () => {
+    setActiveInsight(null);
+  };
 
   const handleGenerateReport = () => {
     navigate('/royalfin/reports/generate');
@@ -256,12 +274,13 @@ const RoyalFinDashboard = () => {
             {aiInsights.map((insight) => (
               <div 
                 key={insight.id} 
-                className={`p-4 border rounded-lg ${
+                className={`p-4 border rounded-lg cursor-pointer hover:shadow-md transition-all ${
                   insight.type === 'recommendation' ? 'bg-purple-50 border-purple-200' : 
                   insight.type === 'alert' ? 'bg-red-50 border-red-200' : 
                   insight.type === 'forecast' ? 'bg-green-50 border-green-200' : 
                   'bg-amber-50 border-amber-200'
                 }`}
+                onClick={() => handleInsightAction(insight.id)}
               >
                 <div className="flex items-start">
                   <div className="mr-3 mt-1">
@@ -277,7 +296,10 @@ const RoyalFinDashboard = () => {
                     size="sm" 
                     variant={insight.type === 'alert' ? "destructive" : "outline"} 
                     className="text-xs h-7"
-                    onClick={() => navigate(insight.path)}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleInsightAction(insight.id);
+                    }}
                   >
                     {insight.action}
                   </Button>
@@ -473,6 +495,13 @@ const RoyalFinDashboard = () => {
           </Card>
         </div>
       </div>
+      
+      {/* Insight Dialogs */}
+      <InsightDialog 
+        insightType={activeInsight} 
+        isOpen={activeInsight !== null}
+        onClose={closeInsightDialog}
+      />
     </Layout>
   );
 };

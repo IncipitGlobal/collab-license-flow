@@ -114,18 +114,6 @@ const Sidebar = () => {
           text="IP Catalog"
           path="/catalog" 
         />
-        <SidebarItem 
-          icon={<Users size={18} />} 
-          text="Services" 
-          isNew={true}
-          path="/services" 
-        />
-        <SidebarItem 
-          icon={<Users size={18} />} 
-          text="Co-Creation" 
-          isNew={true}
-          path="/co-creation" 
-        />
         
         <SidebarAccordion 
           icon={<FileText size={18} />} 
@@ -151,7 +139,7 @@ const Sidebar = () => {
           <Link to="/contracts/repository" className={`sidebar-item py-1.5 ${currentPath === '/contracts/repository' ? 'text-primary font-medium' : ''}`}>
             Contract Repository
           </Link>
-          <Link to="/licensing/builder" className={`sidebar-item py-1.5 ${currentPath === '/licensing/builder' ? 'text-primary font-medium' : ''}`}>
+          <Link to="/licensing/builder" className={`sidebar-item py-1.5 ${currentPath === '/licensing/tokenization' ? 'text-primary font-medium' : ''}`}>
             Tokenization Builder
           </Link>
         </SidebarAccordion>

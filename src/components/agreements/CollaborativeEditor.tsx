@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -46,12 +45,14 @@ interface EditorProps {
   initialContent?: string;
   documentId?: string;
   documentName?: string;
+  onContentChange?: (content: string) => void;
 }
 
 export const CollaborativeEditor: React.FC<EditorProps> = ({
   initialContent = '',
   documentId = 'tmp-001',
-  documentName = 'Untitled Agreement'
+  documentName = 'Untitled Agreement',
+  onContentChange
 }) => {
   const [content, setContent] = useState(initialContent);
   const [comments, setComments] = useState<Comment[]>([]);
@@ -85,12 +86,25 @@ export const CollaborativeEditor: React.FC<EditorProps> = ({
     
     setComments(sampleComments);
   }, []);
+  
+  // Update content and notify parent
+  const handleContentChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+    const newContent = e.target.value;
+    setContent(newContent);
+    if (onContentChange) {
+      onContentChange(newContent);
+    }
+  };
 
   const handleSave = () => {
     toast({
       title: "Agreement saved",
       description: "All changes have been saved successfully.",
     });
+    
+    if (onContentChange) {
+      onContentChange(content);
+    }
   };
 
   const handleAddComment = () => {
@@ -148,7 +162,7 @@ export const CollaborativeEditor: React.FC<EditorProps> = ({
           <CardContent>
             <Textarea 
               value={content} 
-              onChange={(e) => setContent(e.target.value)} 
+              onChange={handleContentChange} 
               className="min-h-[500px] font-mono w-full"
               placeholder="Start writing your agreement here..."
               style={{ 
