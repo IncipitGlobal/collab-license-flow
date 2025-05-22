@@ -39,7 +39,15 @@ const TemplatesPage = () => {
   const handleUseTemplate = () => {
     if (!selectedTemplate) return;
     
-    navigate(`/agreements/editor?template=${selectedTemplate.id}`);
+    // Determine the editor path based on the template category
+    const isContract = selectedTemplate.category === 'services' || 
+                      selectedTemplate.category === 'partnership';
+    
+    const editorPath = isContract 
+      ? `/contracts/editor?type=contract&template=${selectedTemplate.id}`
+      : `/agreements/editor?template=${selectedTemplate.id}`;
+      
+    navigate(editorPath);
     setPreviewOpen(false);
     
     toast({

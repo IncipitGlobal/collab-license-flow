@@ -1,6 +1,5 @@
-
 import React, { useState, useEffect } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import Layout from '@/components/Layout';
 import { Button } from '@/components/ui/button';
 import {
@@ -44,8 +43,9 @@ import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 const AgreementEditor = () => {
   const location = useLocation();
   const navigate = useNavigate();
+  const { id } = useParams();
   const queryParams = new URLSearchParams(location.search);
-  const documentId = queryParams.get('id');
+  const documentId = id || queryParams.get('id');
   const documentType = queryParams.get('type') || 'agreement';
   const templateId = queryParams.get('template');
   const [documentName, setDocumentName] = useState(documentType === 'contract' ? 'New Contract' : 'New Agreement');
@@ -99,6 +99,8 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
       const template = getTemplateById(templateId);
       if (template) {
         setDocumentName(template.name);
+        setDocumentContent(template.content);
+        
         // Show toast for template selection
         toast({
           title: "Template Applied",
@@ -127,8 +129,10 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
                     : `Untitled ${documentType === 'contract' ? 'Contract' : 'Agreement'}`);
     }
     
-    // Initialize document content
-    setDocumentContent(getInitialContent());
+    // Initialize document content if not set by template
+    if (documentContent === '') {
+      setDocumentContent(getInitialContent());
+    }
   }, [documentId, documentType, templateId]);
 
   const handleInsertClause = (clause: string) => {
@@ -147,7 +151,7 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
     // For new documents, redirect to the repository after saving
     if (!documentId) {
       setTimeout(() => {
-        navigate(documentType === 'contract' ? '/contracts' : '/agreements');
+        navigate(documentType === 'contract' ? '/contracts/repository' : '/agreements/repository');
       }, 1500);
     }
   };
@@ -167,7 +171,7 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
   };
   
   const handleBackToRepository = () => {
-    navigate(documentType === 'contract' ? '/contracts' : '/agreements');
+    navigate(documentType === 'contract' ? '/contracts/repository' : '/agreements/repository');
   };
   
   const handleContentChange = (newContent: string) => {
@@ -342,7 +346,7 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
                           variant={documentType === 'contract' ? "default" : "outline"}
                           size="sm"
                           className={documentType === 'contract' ? "bg-brand-purple hover:bg-brand-dark-purple" : ""}
-                          onClick={() => navigate('/agreements/editor?type=contract')}
+                          onClick={() => navigate('/contracts/editor?type=contract')}
                         >
                           Contract
                         </Button>

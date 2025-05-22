@@ -44,6 +44,8 @@ function App() {
         <Route path="/agreements/templates" element={<AgreementTemplates />} />
         <Route path="/agreements/repository" element={<AgreementRepository />} />
         <Route path="/contracts/repository" element={<ContractRepository />} />
+        <Route path="/contracts/editor" element={<AgreementEditor />} />
+        <Route path="/contracts/editor/:id" element={<AgreementEditor />} />
         <Route path="/licensing/builder" element={<LicensingBuilder />} />
         <Route path="/royalfin" element={<RoyalFin />} />
         <Route path="/royalfin/payments" element={<RoyalFinPayments />} />
