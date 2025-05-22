@@ -130,6 +130,9 @@ const Sidebar = () => {
           <Link to="/agreements/editor" className={`sidebar-item py-1.5 ${currentPath === '/agreements/editor' ? 'text-primary font-medium' : ''}`}>
             Agreement Editor
           </Link>
+          <Link to="/contracts/editor" className={`sidebar-item py-1.5 ${currentPath === '/contracts/editor' ? 'text-primary font-medium' : ''}`}>
+            Contract Editor
+          </Link>
           <Link to="/agreements/templates" className={`sidebar-item py-1.5 ${currentPath === '/agreements/templates' ? 'text-primary font-medium' : ''}`}>
             Templates
           </Link>

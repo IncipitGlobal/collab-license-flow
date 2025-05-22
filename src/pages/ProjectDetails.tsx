@@ -135,6 +135,44 @@ const ProjectDetails = () => {
     setCreateInvoiceDialogOpen(true);
   };
 
+  // New handlers for the quick action buttons
+  const handleCreateAgreement = () => {
+    toast({
+      title: "Create Agreement",
+      description: "Redirecting to Agreement Editor."
+    });
+    window.location.href = '/agreements/editor';
+  };
+
+  const handleSendMessage = () => {
+    toast({
+      title: "Message",
+      description: "Opening message composer."
+    });
+    setActiveTab('chat');
+  };
+
+  const handleSendEmail = () => {
+    toast({
+      title: "Email",
+      description: "Opening email composer."
+    });
+  };
+
+  const handleUploadDocument = () => {
+    toast({
+      title: "Upload Document",
+      description: "File upload dialog opened."
+    });
+  };
+
+  const handleSetReminder = () => {
+    toast({
+      title: "Reminder",
+      description: "Set a reminder for this project."
+    });
+  };
+
   return (
     <Layout>
       <div className="mb-6">
@@ -379,25 +417,6 @@ const ProjectDetails = () => {
           </TabsContent>
           
           <TabsContent value="finance" className="mt-0">
-            <div className="flex items-center justify-between mb-6">
-              <div>
-                <h2 className="text-2xl font-bold">Financial Overview</h2>
-                <p className="text-muted-foreground">Track budget, invoices, and financial milestones</p>
-              </div>
-              <div className="flex gap-2">
-                <Button variant="outline" onClick={handleGenerateProposal}>
-                  <FileText size={16} className="mr-2" />
-                  Generate Proposal
-                </Button>
-                <Button 
-                  className="bg-brand-purple hover:bg-brand-dark-purple"
-                  onClick={handleCreateInvoice}
-                >
-                  <Coins size={16} className="mr-2" />
-                  Create Invoice
-                </Button>
-              </div>
-            </div>
             <ProjectFinance projectId={Number(id)} />
           </TabsContent>
           
