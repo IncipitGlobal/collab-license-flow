@@ -257,6 +257,7 @@ export function RoyaltyRateConfig({ config, onChange }: RoyaltyRateConfigProps) 
             </div>
           </div>
 
+          {/* Tab-based content */}
           <Tabs 
             value={safeConfig.type} 
             onValueChange={(value) => onChange({...config, type: value as 'fixed' | 'variable' | 'milestone'})}
