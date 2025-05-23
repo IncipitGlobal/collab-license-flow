@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { 
   Card, 
@@ -212,8 +213,8 @@ export function RoyaltyRateConfig({ config, onChange }: RoyaltyRateConfigProps) 
             <TabsTrigger value="milestone">Performance Milestones</TabsTrigger>
           </TabsList>
           
+          {/* Common Settings */}
           <div className="mt-6">
-            {/* Common Settings */}
             <div className="grid grid-cols-3 gap-4 mb-6">
               <div>
                 <Label>Revenue Base</Label>
