@@ -40,14 +40,15 @@ import LegalSafeguards from '@/components/royalfin/smartbuilder/LegalSafeguards'
 import IntellectualProperty from '@/components/royalfin/smartbuilder/IntellectualProperty';
 import ReviewFinalization from '@/components/royalfin/smartbuilder/ReviewFinalization';
 import { toast } from 'sonner';
+import { RoyaltyConfig } from '@/components/royalfin/RoyaltyRateConfig';
 
 export type AgreementMode = 'solo' | 'collaborative' | 'template';
 export type AgreementType = 'exclusive' | 'non-exclusive' | 'co-exclusive';
 
 export interface AgreementData {
   // Setup & Mode Selection
-  mode: AgreementMode;
-  agreementType: AgreementType;
+  mode?: AgreementMode;
+  agreementType?: AgreementType;
   collaborationSettings?: {
     realTimeEditing?: boolean;
     approvalWorkflow?: 'sequential' | 'parallel';
@@ -82,8 +83,83 @@ export interface AgreementData {
     role?: string;
     contactInfo?: string;
   }>;
-  
-  // And other sections... to be expanded as needed
+
+  // Scope Definition
+  scope?: {
+    productDescription?: string;
+    serviceDescription?: string;
+    intellectualProperty?: string;
+    territories?: string[];
+    excludedTerritories?: string[];
+    rights?: string[];
+    limitations?: string;
+  };
+
+  // Royalty Structure
+  royaltyStructure?: {
+    config?: RoyaltyConfig;
+    minimumGuarantee?: {
+      enabled?: boolean;
+      amount?: number;
+      period?: string;
+      currency?: string;
+    };
+    revenueDefinition?: {
+      inclusionCriteria?: string;
+      exclusionCriteria?: string;
+      deductionsAllowed?: boolean;
+      deductionTypes?: string[];
+    };
+  };
+
+  // Variable Rates
+  variableRates?: {
+    enablePerformanceTiers?: boolean;
+    enableExpansionTriggers?: boolean;
+    performanceTiers?: Array<{
+      id: string;
+      name: string;
+      threshold: number;
+      rate: number;
+      unit: string;
+      metric: string;
+    }>;
+    expansionTriggers?: Array<{
+      id: string;
+      territory: string;
+      salesThreshold: number;
+      timeFrameMonths: number;
+      bonusRate: number;
+    }>;
+  };
+
+  // Co-Branding
+  coBranding?: {
+    enabled?: boolean;
+    scope?: {
+      allowedProducts?: string;
+      restrictions?: string;
+      approvalRequired?: boolean;
+      qualityStandards?: string;
+    };
+    royaltyStructure?: {
+      baseRate?: number;
+      partnerShare?: number;
+      splitMethod?: string;
+      minimumThreshold?: number;
+    };
+    brandingGuidelines?: {
+      logoUsage?: string;
+      brandPositioning?: string;
+      marketingMaterials?: string;
+      socialMediaGuidelines?: string;
+    };
+    territories?: {
+      allowedRegions?: string;
+      exclusions?: string;
+      expansionRights?: boolean;
+    };
+  };
   
   // Completion tracking
   completedSections: string[];
@@ -189,7 +265,6 @@ const RoyaltySmartBuilder = () => {
                     <CardDescription>Define what is being licensed and where it applies</CardDescription>
                   </>
                 )}
-                {/* Additional headers for other steps */}
                 {activeStep === 4 && (
                   <>
                     <CardTitle>Step 4: Base Royalty Structure</CardTitle>
