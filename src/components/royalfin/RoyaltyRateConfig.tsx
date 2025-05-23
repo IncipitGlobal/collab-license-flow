@@ -196,7 +196,7 @@ export function RoyaltyRateConfig({ config, onChange }: RoyaltyRateConfigProps) 
         <CardDescription>Define how royalties will be calculated and paid</CardDescription>
       </CardHeader>
       <CardContent>
-        <Tabs defaultValue={config.type} onValueChange={(value) => onChange({...config, type: value as any})}>
+        <Tabs value={config.type} onValueChange={(value) => onChange({...config, type: value as any})}>
           <TabsList className="grid w-full grid-cols-3">
             <TabsTrigger value="fixed">Fixed Rate</TabsTrigger>
             <TabsTrigger value="variable">Variable Tiers</TabsTrigger>
