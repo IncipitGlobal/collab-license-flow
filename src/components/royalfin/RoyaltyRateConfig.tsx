@@ -61,6 +61,12 @@ interface RoyaltyRateConfigProps {
 const currencies = ['USD', 'EUR', 'GBP', 'CAD', 'AUD', 'JPY', 'CNY'];
 
 export function RoyaltyRateConfig({ config, onChange }: RoyaltyRateConfigProps) {
+  // Ensure we always have a valid type for the Tabs component
+  const safeConfig = {
+    ...config,
+    type: config.type || 'fixed' // Default to 'fixed' if type is undefined
+  };
+
   const handleFixedRateChange = (value: string) => {
     onChange({
       ...config,
@@ -196,7 +202,11 @@ export function RoyaltyRateConfig({ config, onChange }: RoyaltyRateConfigProps) 
         <CardDescription>Define how royalties will be calculated and paid</CardDescription>
       </CardHeader>
       <CardContent>
-        <Tabs value={config.type} onValueChange={(value) => onChange({...config, type: value as any})}>
+        <Tabs 
+          value={safeConfig.type} 
+          onValueChange={(value) => onChange({...config, type: value as 'fixed' | 'variable' | 'milestone'})}
+          defaultValue="fixed" // Added defaultValue to ensure there's always a value
+        >
           <TabsList className="grid w-full grid-cols-3">
             <TabsTrigger value="fixed">Fixed Rate</TabsTrigger>
             <TabsTrigger value="variable">Variable Tiers</TabsTrigger>
