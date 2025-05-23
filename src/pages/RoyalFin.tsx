@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Layout from '@/components/Layout';
@@ -29,7 +28,8 @@ import {
   Link as LinkIcon,
   ArrowRight,
   Briefcase,
-  FileSearch
+  FileSearch,
+  FileCheck
 } from 'lucide-react';
 
 // Import the main dashboard components
@@ -84,10 +84,10 @@ const RoyalFin = () => {
 
   const actionCards = [
     {
-      title: "New Royalty Agreement",
-      description: "Create a new royalty structure and agreement",
-      icon: <Receipt size={20} />,
-      action: () => navigate('/royalfin/royalty/new')
+      title: "Smart Agreement Builder",
+      description: "Create comprehensive, dynamic royalty agreements",
+      icon: <FileCheck size={20} />,
+      action: () => navigate('/royalfin/smart-agreement')
     },
     {
       title: "Generate Statements",

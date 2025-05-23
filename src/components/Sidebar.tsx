@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { 
@@ -23,7 +24,8 @@ import {
   Globe,
   Network,
   UserRound,
-  BookOpen
+  BookOpen,
+  FileCheck
 } from 'lucide-react';
 
 interface SidebarItemProps {
@@ -179,6 +181,12 @@ const Sidebar = () => {
           </Link>
           <Link to="/royalfin/new-agreement" className={`sidebar-item py-1.5 ${currentPath === '/royalfin/new-agreement' ? 'text-primary font-medium' : ''}`}>
             Royalty Builder
+          </Link>
+          <Link to="/royalfin/smart-agreement" className={`sidebar-item py-1.5 flex items-center ${currentPath === '/royalfin/smart-agreement' ? 'text-primary font-medium' : ''}`}>
+            <div className="flex items-center">
+              Smart Agreement
+              <span className="ml-2 px-1.5 py-0.5 rounded text-[10px] bg-green-100 text-green-700">NEW</span>
+            </div>
           </Link>
         </SidebarAccordion>
         

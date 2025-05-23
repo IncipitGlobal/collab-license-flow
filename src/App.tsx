@@ -29,6 +29,7 @@ import IPYieldHubPrism from '@/pages/IPYieldHubPrism';
 import IPYieldHubIPX from '@/pages/IPYieldHubIPX';
 import Profile from '@/pages/Profile';
 import KnowledgeBase from '@/pages/KnowledgeBase';
+import RoyaltySmartBuilder from '@/pages/RoyaltySmartBuilder';
 
 function App() {
   return (
@@ -56,6 +57,7 @@ function App() {
         <Route path="/royalfin/details" element={<RoyalFinDetails />} />
         <Route path="/royalfin/dashboard" element={<RoyalFinDashboard />} />
         <Route path="/royalfin/new-agreement" element={<RoyalFinNewAgreement />} />
+        <Route path="/royalfin/smart-agreement" element={<RoyaltySmartBuilder />} />
         <Route path="/royalfin/insight" element={<RoyalFinInsight />} />
         <Route path="/royalfin/invoice" element={<InvoiceGenerator />} />
         <Route path="/royalfin/proposal" element={<ProposalGenerator />} />
