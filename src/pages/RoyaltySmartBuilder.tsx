@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import Layout from '@/components/Layout';
 import { 
@@ -9,12 +8,6 @@ import {
   CardDescription,
   CardFooter 
 } from '@/components/ui/card';
-import { 
-  Tabs, 
-  TabsContent, 
-  TabsList, 
-  TabsTrigger 
-} from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
 import { 
   FileText, 
