@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { 
   Card, 
@@ -212,7 +213,7 @@ export function RoyaltyRateConfig({ config, onChange }: RoyaltyRateConfigProps) 
             <TabsTrigger value="milestone">Performance Milestones</TabsTrigger>
           </TabsList>
           
-          {/* Common Settings - Move inside Tabs but outside TabsContent */}
+          {/* Common Settings - Inside Tabs but outside TabsContent */}
           <div className="mt-6">
             <div className="grid grid-cols-3 gap-4 mb-6">
               <div>
