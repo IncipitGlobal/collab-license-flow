@@ -165,8 +165,8 @@ const RoyalFinNewAgreement = () => {
         </div>
 
         <Card>
-          <CardHeader className="border-b px-6">
-            <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+          <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+            <CardHeader className="border-b px-6">
               <TabsList className="grid grid-cols-5 w-full">
                 <TabsTrigger value="basic" className="flex items-center gap-2">
                   <FileText size={16} />
@@ -189,58 +189,59 @@ const RoyalFinNewAgreement = () => {
                   <span className="hidden sm:inline">Review</span>
                 </TabsTrigger>
               </TabsList>
-            </Tabs>
-          </CardHeader>
-          <CardContent className="p-6">
-            <TabsContent value="basic">
-              <AgreementBasicDetails 
-                form={basicDetailsForm} 
-                onNext={handleNextTab} 
-              />
-            </TabsContent>
+            </CardHeader>
+            
+            <CardContent className="p-6">
+              <TabsContent value="basic">
+                <AgreementBasicDetails 
+                  form={basicDetailsForm} 
+                  onNext={handleNextTab} 
+                />
+              </TabsContent>
 
-            <TabsContent value="parties">
-              <AgreementPartiesSection
-                parties={parties}
-                onAddParty={() => setAdditionalPartyOpen(true)}
-                onUpdateParties={handleUpdateParties}
-                onRemoveParty={handleRemoveParty}
-                onNext={handleNextTab}
-              />
-              
-              <AdditionalPartyForm 
-                open={additionalPartyOpen} 
-                onOpenChange={setAdditionalPartyOpen} 
-                onAddParty={handleAddParty} 
-              />
-            </TabsContent>
+              <TabsContent value="parties">
+                <AgreementPartiesSection
+                  parties={parties}
+                  onAddParty={() => setAdditionalPartyOpen(true)}
+                  onUpdateParties={handleUpdateParties}
+                  onRemoveParty={handleRemoveParty}
+                  onNext={handleNextTab}
+                />
+                
+                <AdditionalPartyForm 
+                  open={additionalPartyOpen} 
+                  onOpenChange={setAdditionalPartyOpen} 
+                  onAddParty={handleAddParty} 
+                />
+              </TabsContent>
 
-            <TabsContent value="royalties">
-              <AgreementRoyaltiesSection 
-                royaltyConfig={royaltyConfig}
-                onConfigChange={setRoyaltyConfig}
-                onNext={handleNextTab}
-              />
-            </TabsContent>
+              <TabsContent value="royalties">
+                <AgreementRoyaltiesSection 
+                  royaltyConfig={royaltyConfig}
+                  onConfigChange={setRoyaltyConfig}
+                  onNext={handleNextTab}
+                />
+              </TabsContent>
 
-            <TabsContent value="payment">
-              <AgreementPaymentTerms 
-                form={paymentTermsForm} 
-                onNext={handleNextTab} 
-              />
-            </TabsContent>
+              <TabsContent value="payment">
+                <AgreementPaymentTerms 
+                  form={paymentTermsForm} 
+                  onNext={handleNextTab} 
+                />
+              </TabsContent>
 
-            <TabsContent value="review">
-              <AgreementReviewSection
-                basicDetails={basicDetailsForm.getValues()}
-                parties={parties}
-                royaltyConfig={royaltyConfig}
-                paymentTerms={paymentTermsForm.getValues()}
-                onEditDetails={() => setActiveTab('basic')}
-                onCreateAgreement={onSubmit}
-              />
-            </TabsContent>
-          </CardContent>
+              <TabsContent value="review">
+                <AgreementReviewSection
+                  basicDetails={basicDetailsForm.getValues()}
+                  parties={parties}
+                  royaltyConfig={royaltyConfig}
+                  paymentTerms={paymentTermsForm.getValues()}
+                  onEditDetails={() => setActiveTab('basic')}
+                  onCreateAgreement={onSubmit}
+                />
+              </TabsContent>
+            </CardContent>
+          </Tabs>
         </Card>
       </div>
     </Layout>
