@@ -56,38 +56,38 @@ export interface AgreementData {
   mode: AgreementMode;
   agreementType: AgreementType;
   collaborationSettings?: {
-    realTimeEditing: boolean;
-    approvalWorkflow: 'sequential' | 'parallel';
-    trackChanges: boolean;
+    realTimeEditing?: boolean;
+    approvalWorkflow?: 'sequential' | 'parallel';
+    trackChanges?: boolean;
   };
   versionControl?: {
-    enabled: boolean;
-    majorVersions: boolean;
+    enabled?: boolean;
+    majorVersions?: boolean;
   };
   
   // Parties Identification
   licensor?: {
-    legalName: string;
-    businessAddress: string;
-    registrationDetails: string;
-    taxId: string;
-    authorizedSignatory: string;
-    contactInfo: string;
-    bankingDetails: string;
+    legalName?: string;
+    businessAddress?: string;
+    registrationDetails?: string;
+    taxId?: string;
+    authorizedSignatory?: string;
+    contactInfo?: string;
+    bankingDetails?: string;
   };
   licensee?: {
-    legalName: string;
-    businessAddress: string;
-    registrationDetails: string;
-    taxId: string;
-    authorizedSignatory: string;
-    contactInfo: string;
-    financialReferences: string;
+    legalName?: string;
+    businessAddress?: string;
+    registrationDetails?: string;
+    taxId?: string;
+    authorizedSignatory?: string;
+    contactInfo?: string;
+    financialReferences?: string;
   };
   additionalParties?: Array<{
-    name: string;
-    role: string;
-    contactInfo: string;
+    name?: string;
+    role?: string;
+    contactInfo?: string;
   }>;
   
   // And other sections... to be expanded as needed
