@@ -148,7 +148,7 @@ const Licensing = () => {
       description: "Connect agreements to royalty management in RoyalFin",
       icon: <DollarSign size={24} />,
       color: "bg-indigo-500",
-      link: "/royalfin/royalty"
+      link: "/royalfin"
     }, 
     {
       title: "Payment Processing",
