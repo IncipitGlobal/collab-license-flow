@@ -17,7 +17,10 @@ import {
   BookOpen,
   ArrowRight,
   Briefcase,
-  DollarSign
+  DollarSign,
+  Coins,
+  Package,
+  Award
 } from 'lucide-react';
 import { 
   Tabs, 
@@ -172,11 +175,11 @@ const Dashboard = () => {
               <RecentActivity />
               <ProjectStatus />
               
-              {/* Quick Access Card */}
+              {/* Enhanced Quick Access Card */}
               <Card>
                 <CardHeader>
-                  <CardTitle>Quick Access</CardTitle>
-                  <CardDescription>Access frequently used features</CardDescription>
+                  <CardTitle>Quick Actions</CardTitle>
+                  <CardDescription>Access frequently used features and new IP management tools</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-2">
                   <Button className="w-full justify-start" onClick={() => navigate('/royalfin/analytics')}>
@@ -191,6 +194,23 @@ const Dashboard = () => {
                     <BookOpen size={18} className="mr-2" />
                     New Royalty Agreement
                   </Button>
+                  
+                  {/* New IP Management Actions */}
+                  <div className="border-t pt-3 mt-3">
+                    <p className="text-sm font-medium text-gray-700 mb-2">IP Management</p>
+                    <Button variant="outline" className="w-full justify-start mb-2" onClick={() => navigate('/ip/register')}>
+                      <Award size={18} className="mr-2" />
+                      Register New IP
+                    </Button>
+                    <Button variant="outline" className="w-full justify-start mb-2" onClick={() => navigate('/ip/tokenize-license')}>
+                      <Coins size={18} className="mr-2" />
+                      Tokenize IP License
+                    </Button>
+                    <Button variant="outline" className="w-full justify-start" onClick={() => navigate('/ip/tokenize-product')}>
+                      <Package size={18} className="mr-2" />
+                      Tokenize IP Product
+                    </Button>
+                  </div>
                 </CardContent>
               </Card>
             </div>
