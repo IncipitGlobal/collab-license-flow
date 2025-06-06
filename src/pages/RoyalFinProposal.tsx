@@ -26,9 +26,7 @@ import {
   Brain,
   Lightbulb,
   BarChart3,
-  DollarSign,
-  Award,
-  CheckCircle
+  Award
 } from 'lucide-react';
 
 const RoyalFinProposal = () => {
@@ -44,7 +42,7 @@ const RoyalFinProposal = () => {
     description: ''
   });
 
-  // AI Analytics for Market Intelligence
+  // AI Analytics for Market Intelligence - NEW ADDITION
   const marketInsights = [
     {
       type: 'market',
@@ -154,7 +152,7 @@ const RoyalFinProposal = () => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Main Proposal Form */}
+        {/* Main Proposal Form - ORIGINAL FUNCTIONALITY PRESERVED */}
         <div className="lg:col-span-2 space-y-6">
           <Card>
             <CardHeader>
@@ -244,7 +242,7 @@ const RoyalFinProposal = () => {
             </CardContent>
           </Card>
 
-          {/* Market Intelligence Section */}
+          {/* Market Intelligence Section - NEW ADDITION */}
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center">
@@ -272,7 +270,7 @@ const RoyalFinProposal = () => {
           </Card>
         </div>
 
-        {/* AI Recommendations Sidebar */}
+        {/* AI Recommendations Sidebar - NEW ADDITION */}
         <div className="space-y-6">
           <Card>
             <CardHeader>

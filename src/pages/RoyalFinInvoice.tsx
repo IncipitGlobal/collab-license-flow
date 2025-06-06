@@ -22,11 +22,9 @@ import {
   Calculator,
   TrendingUp,
   AlertCircle,
-  CheckCircle,
   Brain,
   Lightbulb,
-  BarChart3,
-  DollarSign
+  BarChart3
 } from 'lucide-react';
 
 const RoyalFinInvoice = () => {
@@ -40,7 +38,7 @@ const RoyalFinInvoice = () => {
     royaltyRate: ''
   });
 
-  // AI Analytics Mock Data
+  // AI Analytics Mock Data - NEW ADDITION
   const aiInsights = [
     {
       type: 'optimization',
@@ -138,7 +136,7 @@ const RoyalFinInvoice = () => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Main Invoice Form */}
+        {/* Main Invoice Form - ORIGINAL FUNCTIONALITY PRESERVED */}
         <div className="lg:col-span-2 space-y-6">
           <Card>
             <CardHeader>
@@ -201,7 +199,7 @@ const RoyalFinInvoice = () => {
             </CardContent>
           </Card>
 
-          {/* AI Analytics Section */}
+          {/* AI Analytics Section - NEW ADDITION */}
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center">
@@ -235,7 +233,7 @@ const RoyalFinInvoice = () => {
           </Card>
         </div>
 
-        {/* AI Suggestions Sidebar */}
+        {/* AI Suggestions Sidebar - NEW ADDITION */}
         <div className="space-y-6">
           <Card>
             <CardHeader>
