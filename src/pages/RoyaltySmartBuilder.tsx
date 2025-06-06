@@ -160,6 +160,121 @@ export interface AgreementData {
       expansionRights?: boolean;
     };
   };
+
+  // Recoupment Options
+  recoupment?: {
+    hasAdvance?: boolean;
+    advanceAmount?: number;
+    advanceCurrency?: string;
+    recoupmentMethod?: string;
+    recoupmentRate?: number;
+    crossCollateralization?: boolean;
+    crossCollateralizationScope?: string;
+    interestOnAdvance?: boolean;
+    interestRate?: number;
+    recoupmentPeriod?: string;
+    periodMonths?: number;
+    recoupmentPriority?: string;
+    additionalTerms?: string;
+  };
+
+  // Payment Terms
+  paymentTerms?: {
+    paymentSchedule?: string;
+    paymentDelay?: number;
+    paymentMethods?: string[];
+    currency?: string;
+    bankingDetails?: string;
+    latePenalties?: boolean;
+    latePenaltyRate?: number;
+    latePenaltyType?: string;
+    minimumThreshold?: number;
+    escrowRequired?: boolean;
+    escrowTerms?: string;
+    auditRights?: boolean;
+    auditFrequency?: string;
+    auditNotice?: number;
+    recordKeeping?: string;
+    recordRetention?: number;
+    additionalTerms?: string;
+  };
+
+  // Reporting and Audit
+  reportingAudit?: {
+    salesReporting?: {
+      frequency?: string;
+      deadline?: number;
+      requiredMetrics?: string[];
+      format?: string;
+      detailLevel?: string;
+    };
+    auditRights?: {
+      enabled?: boolean;
+      frequency?: string;
+      scope?: string;
+      notice?: number;
+      costResponsibility?: string;
+      thirdPartyAuditor?: boolean;
+    };
+    recordKeeping?: {
+      retention?: number;
+      format?: string;
+      location?: string;
+      access?: string;
+      backup?: boolean;
+    };
+    compliance?: {
+      standardsRequired?: string[];
+      certifications?: string[];
+      monitoring?: string;
+      penalties?: boolean;
+    };
+    additionalTerms?: string;
+  };
+
+  // Performance Standards
+  performanceStandards?: {
+    minimumRequirements?: {
+      salesTargets?: Array<{
+        id: string;
+        name: string;
+        target: number;
+        unit: string;
+        period: string;
+        mandatory: boolean;
+      }>;
+      marketingSpend?: number;
+      territoryExpansion?: boolean;
+      launchDeadline?: string;
+      qualityStandards?: string[];
+    };
+    qualityBrand?: {
+      brandGuidelines?: string;
+      qualityControl?: boolean;
+      approvalProcess?: string;
+      brandProtection?: string[];
+      marketingApproval?: boolean;
+    };
+    territoryObligations?: {
+      exclusiveMarkets?: string[];
+      penetrationTargets?: Array<{
+        territory: string;
+        target: number;
+        timeframe: string;
+      }>;
+      distributionRequirements?: string;
+      localPartnership?: boolean;
+      regulatoryCompliance?: boolean;
+    };
+    remedies?: {
+      warningPeriod?: number;
+      cureTime?: number;
+      terminationRights?: boolean;
+      penaltyStructure?: string;
+      alternativeRemedies?: string[];
+    };
+    additionalTerms?: string;
+  };
   
   // Completion tracking
   completedSections: string[];
