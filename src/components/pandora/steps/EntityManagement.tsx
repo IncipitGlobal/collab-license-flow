@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -15,12 +16,29 @@ interface EntityManagementProps {
   updateData: (data: Partial<PANDORAData>) => void;
 }
 
+type PartyRole = 'licensor' | 'licensee' | 'sub-licensor' | 'distributor' | 'agent' | 'platform' | 'influencer';
+
 export const EntityManagement: React.FC<EntityManagementProps> = ({
   data,
   updateData
 }) => {
-  const [newParty, setNewParty] = useState({
-    role: 'licensee' as const,
+  const [newParty, setNewParty] = useState<{
+    role: PartyRole;
+    legalName: string;
+    registrationNumber: string;
+    country: string;
+    fullAddress: string;
+    revenueShare: number;
+    // Platform-specific
+    platformFeePercent: number;
+    serviceTier: string;
+    settlementFrequency: string;
+    // Influencer-specific
+    engagementSource: string;
+    attributionMethod: string;
+    aiContributionScore: number;
+  }>({
+    role: 'licensee',
     legalName: '',
     registrationNumber: '',
     country: '',
@@ -308,7 +326,7 @@ export const EntityManagement: React.FC<EntityManagementProps> = ({
               </Label>
               <Select
                 value={newParty.role}
-                onValueChange={(value: any) => setNewParty(prev => ({ ...prev, role: value }))}
+                onValueChange={(value: PartyRole) => setNewParty(prev => ({ ...prev, role: value }))}
               >
                 <SelectTrigger>
                   <SelectValue />
