@@ -59,6 +59,23 @@ export interface PANDORAData {
     engagementSource?: string;
     attributionMethod?: string;
     aiContributionScore?: number;
+    channels?: Array<{
+      id: string;
+      platformName: string;
+      channelUrl: string;
+      campaignId?: string;
+      referralId?: string;
+      affiliateTag?: string;
+      utmParams?: {
+        source: string;
+        medium: string;
+        campaign: string;
+      };
+      promoCode?: string;
+      aiEngagementScore?: number;
+      conversionRate?: number;
+      royaltyShare?: number;
+    }>;
   }>;
   
   // IP Asset Management (Multi-Asset Support)

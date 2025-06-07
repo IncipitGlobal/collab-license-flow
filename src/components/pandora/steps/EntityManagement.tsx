@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -7,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
-import { Trash2, Plus, Users, CheckCircle, AlertCircle, Zap, Globe } from 'lucide-react';
+import { Trash2, Plus, Users, CheckCircle, AlertCircle, Zap, Globe, Link, ExternalLink } from 'lucide-react';
 import { PANDORAData } from '@/pages/MultiTokenSLA';
 import { toast } from 'sonner';
 
@@ -17,6 +16,24 @@ interface EntityManagementProps {
 }
 
 type PartyRole = 'licensor' | 'licensee' | 'sub-licensor' | 'distributor' | 'agent' | 'platform' | 'influencer';
+
+interface InfluencerChannel {
+  id: string;
+  platformName: string;
+  channelUrl: string;
+  campaignId?: string;
+  referralId?: string;
+  affiliateTag?: string;
+  utmParams?: {
+    source: string;
+    medium: string;
+    campaign: string;
+  };
+  promoCode?: string;
+  aiEngagementScore?: number;
+  conversionRate?: number;
+  royaltyShare?: number;
+}
 
 export const EntityManagement: React.FC<EntityManagementProps> = ({
   data,
@@ -37,6 +54,7 @@ export const EntityManagement: React.FC<EntityManagementProps> = ({
     engagementSource: string;
     attributionMethod: string;
     aiContributionScore: number;
+    channels: InfluencerChannel[];
   }>({
     role: 'licensee',
     legalName: '',
@@ -44,19 +62,126 @@ export const EntityManagement: React.FC<EntityManagementProps> = ({
     country: '',
     fullAddress: '',
     revenueShare: 0,
-    // Platform-specific
     platformFeePercent: 0,
     serviceTier: '',
     settlementFrequency: '',
-    // Influencer-specific
     engagementSource: '',
     attributionMethod: '',
-    aiContributionScore: 0
+    aiContributionScore: 0,
+    channels: []
   });
+
+  const [newChannel, setNewChannel] = useState<{
+    platformName: string;
+    channelUrl: string;
+    campaignId: string;
+    promoCode: string;
+    royaltyShare: number;
+  }>({
+    platformName: '',
+    channelUrl: '',
+    campaignId: '',
+    promoCode: '',
+    royaltyShare: 0
+  });
+
+  const platformOptions = [
+    'Facebook', 'Instagram', 'TikTok', 'X (Twitter)', 'Snapchat', 'YouTube', 
+    'Substack', 'LinkedIn', 'Pinterest', 'Twitch', 'Discord', 'Other'
+  ];
+
+  const generateAttributionCodes = (channelUrl: string, platformName: string) => {
+    // Mock IGL Nexus Attribution Engine - would be server-side in real implementation
+    const referralId = `REF_${Date.now()}_${Math.random().toString(36).substr(2, 6).toUpperCase()}`;
+    const affiliateTag = `AFF_${platformName.toUpperCase()}_${Math.random().toString(36).substr(2, 4)}`;
+    const utmParams = {
+      source: platformName.toLowerCase().replace(/\s+/g, ''),
+      medium: 'influencer',
+      campaign: `pandora_${Date.now()}`
+    };
+    
+    return { referralId, affiliateTag, utmParams };
+  };
+
+  const validatePromoCode = async (promoCode: string, channelId: string) => {
+    if (!promoCode) return;
+    
+    toast.info("Validating promo code with IGL Promo Service...");
+    
+    // Mock validation - would connect to IGL Promo Service
+    setTimeout(() => {
+      const isValid = Math.random() > 0.3; // 70% success rate for demo
+      if (isValid) {
+        toast.success(`Promo code "${promoCode}" validated successfully`);
+      } else {
+        toast.error(`Promo code "${promoCode}" validation failed - code may be expired or invalid`);
+      }
+    }, 1500);
+  };
+
+  const addChannelToInfluencer = () => {
+    if (!newChannel.platformName || !newChannel.channelUrl) {
+      toast.error("Platform name and channel URL are required");
+      return;
+    }
+
+    const { referralId, affiliateTag, utmParams } = generateAttributionCodes(
+      newChannel.channelUrl, 
+      newChannel.platformName
+    );
+
+    const channel: InfluencerChannel = {
+      id: Date.now().toString(),
+      platformName: newChannel.platformName,
+      channelUrl: newChannel.channelUrl,
+      campaignId: newChannel.campaignId || undefined,
+      referralId,
+      affiliateTag,
+      utmParams,
+      promoCode: newChannel.promoCode || undefined,
+      aiEngagementScore: Math.floor(Math.random() * 40) + 60, // Mock AI score 60-100
+      conversionRate: Math.random() * 0.15, // 0-15% conversion rate
+      royaltyShare: newChannel.royaltyShare || 0
+    };
+
+    setNewParty(prev => ({
+      ...prev,
+      channels: [...prev.channels, channel]
+    }));
+
+    // Validate promo code if provided
+    if (newChannel.promoCode) {
+      validatePromoCode(newChannel.promoCode, channel.id);
+    }
+
+    setNewChannel({
+      platformName: '',
+      channelUrl: '',
+      campaignId: '',
+      promoCode: '',
+      royaltyShare: 0
+    });
+
+    toast.success("Channel added with auto-generated attribution codes");
+  };
+
+  const removeChannelFromInfluencer = (channelId: string) => {
+    setNewParty(prev => ({
+      ...prev,
+      channels: prev.channels.filter(c => c.id !== channelId)
+    }));
+    toast.success("Channel removed");
+  };
 
   const addParty = () => {
     if (!newParty.legalName || !newParty.registrationNumber || !newParty.country || !newParty.fullAddress || newParty.revenueShare <= 0) {
       toast.error("Please fill all required fields");
+      return;
+    }
+
+    // Additional validation for influencers
+    if (newParty.role === 'influencer' && newParty.channels.length === 0) {
+      toast.error("Influencers must have at least one channel");
       return;
     }
 
@@ -87,7 +212,8 @@ export const EntityManagement: React.FC<EntityManagementProps> = ({
       settlementFrequency: '',
       engagementSource: '',
       attributionMethod: '',
-      aiContributionScore: 0
+      aiContributionScore: 0,
+      channels: []
     });
 
     toast.success("Party added successfully");
@@ -237,11 +363,11 @@ export const EntityManagement: React.FC<EntityManagementProps> = ({
                     </div>
                   )}
 
-                  {/* Influencer-specific fields */}
+                  {/* Enhanced Influencer-specific fields with multi-channel support */}
                   {party.role === 'influencer' && (
                     <div className="mt-3 p-3 bg-purple-50 rounded-lg">
                       <div className="flex justify-between items-center mb-2">
-                        <Label className="text-sm font-medium">Influencer Details</Label>
+                        <Label className="text-sm font-medium">Influencer Channels & Attribution</Label>
                         {!party.aiContributionScore && (
                           <Button
                             variant="outline"
@@ -253,14 +379,49 @@ export const EntityManagement: React.FC<EntityManagementProps> = ({
                           </Button>
                         )}
                       </div>
-                      <div className="grid grid-cols-2 gap-2 text-sm">
-                        <div>
-                          <span className="text-gray-600">Source:</span> {party.engagementSource}
+                      
+                      {party.channels && party.channels.length > 0 ? (
+                        <div className="space-y-3">
+                          {party.channels.map((channel) => (
+                            <div key={channel.id} className="border border-purple-200 rounded-lg p-3 bg-white">
+                              <div className="flex justify-between items-start mb-2">
+                                <div className="flex items-center gap-2">
+                                  <Badge variant="outline">{channel.platformName}</Badge>
+                                  {channel.aiEngagementScore && (
+                                    <Badge variant="secondary" className="text-xs">
+                                      Score: {channel.aiEngagementScore}
+                                    </Badge>
+                                  )}
+                                  <a href={channel.channelUrl} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800">
+                                    <ExternalLink className="w-3 h-3" />
+                                  </a>
+                                </div>
+                              </div>
+                              
+                              <div className="grid grid-cols-2 gap-2 text-xs text-gray-600 mb-2">
+                                <div><strong>Referral ID:</strong> {channel.referralId}</div>
+                                <div><strong>Affiliate Tag:</strong> {channel.affiliateTag}</div>
+                                <div><strong>UTM Source:</strong> {channel.utmParams?.source}</div>
+                                <div><strong>UTM Campaign:</strong> {channel.utmParams?.campaign}</div>
+                              </div>
+                              
+                              {channel.promoCode && (
+                                <div className="text-xs">
+                                  <strong>Promo Code:</strong> <Badge variant="outline" className="text-xs">{channel.promoCode}</Badge>
+                                </div>
+                              )}
+                              
+                              {channel.conversionRate && (
+                                <div className="text-xs mt-1">
+                                  <strong>Conversion Rate:</strong> {(channel.conversionRate * 100).toFixed(2)}%
+                                </div>
+                              )}
+                            </div>
+                          ))}
                         </div>
-                        <div>
-                          <span className="text-gray-600">Attribution:</span> {party.attributionMethod}
-                        </div>
-                      </div>
+                      ) : (
+                        <p className="text-sm text-gray-600">No channels added yet</p>
+                      )}
                     </div>
                   )}
 
@@ -450,36 +611,127 @@ export const EntityManagement: React.FC<EntityManagementProps> = ({
               </>
             )}
 
-            {/* Influencer-specific fields */}
+            {/* Enhanced Influencer-specific fields with multi-channel support */}
             {newParty.role === 'influencer' && (
-              <>
-                <div>
-                  <Label htmlFor="engagement-source">Engagement Source</Label>
-                  <Input
-                    id="engagement-source"
-                    value={newParty.engagementSource}
-                    onChange={(e) => setNewParty(prev => ({ ...prev, engagementSource: e.target.value }))}
-                    placeholder="e.g., Instagram, YouTube, TikTok"
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="attribution-method">Attribution Method</Label>
-                  <Select
-                    value={newParty.attributionMethod}
-                    onValueChange={(value) => setNewParty(prev => ({ ...prev, attributionMethod: value }))}
-                  >
-                    <SelectTrigger>
-                      <SelectValue placeholder="Select method" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="referral-id">Referral ID</SelectItem>
-                      <SelectItem value="utm-tracking">UTM Tracking</SelectItem>
-                      <SelectItem value="affiliate-tag">Affiliate Tag</SelectItem>
-                      <SelectItem value="promo-code">Promo Code</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-              </>
+              <div className="md:col-span-2">
+                <Card className="p-4 bg-purple-50">
+                  <CardHeader className="p-0 mb-4">
+                    <CardTitle className="text-lg flex items-center gap-2">
+                      <Link className="w-5 h-5 text-purple-600" />
+                      Multi-Channel & Promo Attribution
+                    </CardTitle>
+                  </CardHeader>
+                  
+                  {/* Existing Channels */}
+                  {newParty.channels.length > 0 && (
+                    <div className="mb-4">
+                      <Label className="text-sm font-medium">Added Channels</Label>
+                      <div className="space-y-2 mt-2">
+                        {newParty.channels.map((channel) => (
+                          <div key={channel.id} className="flex items-center justify-between p-2 bg-white border rounded">
+                            <div className="flex items-center gap-2">
+                              <Badge variant="outline">{channel.platformName}</Badge>
+                              <span className="text-sm truncate max-w-32">{channel.channelUrl}</span>
+                              {channel.promoCode && (
+                                <Badge variant="secondary" className="text-xs">{channel.promoCode}</Badge>
+                              )}
+                            </div>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => removeChannelFromInfluencer(channel.id)}
+                            >
+                              <Trash2 className="w-3 h-3" />
+                            </Button>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  
+                  {/* Add New Channel */}
+                  <div className="space-y-3">
+                    <Label className="text-sm font-medium">Add Channel</Label>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      <div>
+                        <Label htmlFor="platform-name" className="text-xs">Platform Name *</Label>
+                        <Select
+                          value={newChannel.platformName}
+                          onValueChange={(value) => setNewChannel(prev => ({ ...prev, platformName: value }))}
+                        >
+                          <SelectTrigger>
+                            <SelectValue placeholder="Select platform" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {platformOptions.map(platform => (
+                              <SelectItem key={platform} value={platform}>{platform}</SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      
+                      <div>
+                        <Label htmlFor="channel-url" className="text-xs">Channel URL/Handle *</Label>
+                        <Input
+                          id="channel-url"
+                          value={newChannel.channelUrl}
+                          onChange={(e) => setNewChannel(prev => ({ ...prev, channelUrl: e.target.value }))}
+                          placeholder="https://... or @handle"
+                        />
+                      </div>
+                      
+                      <div>
+                        <Label htmlFor="campaign-id" className="text-xs">Campaign ID (Optional)</Label>
+                        <Input
+                          id="campaign-id"
+                          value={newChannel.campaignId}
+                          onChange={(e) => setNewChannel(prev => ({ ...prev, campaignId: e.target.value }))}
+                          placeholder="Campaign identifier"
+                        />
+                      </div>
+                      
+                      <div>
+                        <Label htmlFor="promo-code" className="text-xs">Promo Code (Optional)</Label>
+                        <Input
+                          id="promo-code"
+                          value={newChannel.promoCode}
+                          onChange={(e) => setNewChannel(prev => ({ ...prev, promoCode: e.target.value }))}
+                          placeholder="PROMO2024"
+                        />
+                      </div>
+                      
+                      <div>
+                        <Label htmlFor="channel-royalty" className="text-xs">Channel Royalty Share (%)</Label>
+                        <Input
+                          id="channel-royalty"
+                          type="number"
+                          min="0"
+                          max="100"
+                          step="0.01"
+                          value={newChannel.royaltyShare}
+                          onChange={(e) => setNewChannel(prev => ({ ...prev, royaltyShare: parseFloat(e.target.value) || 0 }))}
+                          placeholder="0"
+                        />
+                      </div>
+                    </div>
+                    
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={addChannelToInfluencer}
+                      className="w-full"
+                    >
+                      <Plus className="w-4 h-4 mr-2" />
+                      Add Channel with Auto-Attribution
+                    </Button>
+                    
+                    <div className="text-xs text-gray-600 mt-2">
+                      <p><strong>Auto-generated:</strong> Referral ID, Affiliate Tag, UTM Parameters</p>
+                      <p><strong>Validation:</strong> Promo codes validated via IGL Promo Service</p>
+                    </div>
+                  </div>
+                </Card>
+              </div>
             )}
 
             <div>
