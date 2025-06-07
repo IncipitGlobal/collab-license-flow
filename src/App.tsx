@@ -16,6 +16,7 @@ import RoyalFinReportGenerator from './pages/RoyalFinReportGenerator';
 import RoyalFinReportPreview from './pages/RoyalFinReportPreview';
 import RoyaltySmartBuilder from './pages/RoyaltySmartBuilder';
 import SmartLicensingAgreement from './pages/SmartLicensingAgreement';
+import MultiTokenSLA from './pages/MultiTokenSLA';
 import AgreementRepository from './pages/AgreementRepository';
 import AgreementTemplates from './pages/AgreementTemplates';
 import AgreementEditor from './pages/AgreementEditor';
@@ -51,6 +52,7 @@ function App() {
         <Route path="/royalfin/reports/preview" element={<RoyalFinReportPreview />} />
         <Route path="/royalfin/smart-agreement" element={<RoyaltySmartBuilder />} />
         <Route path="/royalfin/sla-builder" element={<SmartLicensingAgreement />} />
+        <Route path="/pandora-sla" element={<MultiTokenSLA />} />
         <Route path="/agreements" element={<AgreementRepository />} />
         <Route path="/agreements/templates" element={<AgreementTemplates />} />
         <Route path="/agreements/editor" element={<AgreementEditor />} />
