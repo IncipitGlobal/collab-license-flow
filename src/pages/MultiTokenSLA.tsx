@@ -129,6 +129,13 @@ export interface PANDORAData {
   // Tracking & Analytics
   trackingIds?: string[];
   skuMappings?: Record<string, string>;
+  tokenMetadata?: Array<{
+    assetId: string;
+    tokenId: string;
+    hash: string;
+    generatedAt: string;
+    status: string;
+  }>;
   
   // State management
   completedSteps: string[];
