@@ -34,7 +34,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 
-const AppSidebar = () => {
+const AppSidebar: React.FC = () => {
   const location = useLocation();
   const currentPath = location.pathname;
   const { state } = useSidebar();
