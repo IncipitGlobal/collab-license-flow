@@ -9,24 +9,6 @@ interface StepProps {
   updateData: (data: Partial<PANDORAData>) => void;
 }
 
-export const FinancialTerms: React.FC<StepProps> = ({ data, updateData }) => (
-  <Card>
-    <CardHeader><CardTitle>Financial Terms & Royalty Structure</CardTitle></CardHeader>
-    <CardContent>
-      <p>Advanced multi-asset royalty calculator with AI-powered forecasting coming soon...</p>
-    </CardContent>
-  </Card>
-);
-
-export const PaymentTerms: React.FC<StepProps> = ({ data, updateData }) => (
-  <Card>
-    <CardHeader><CardTitle>Payment Terms & Banking Rails</CardTitle></CardHeader>
-    <CardContent>
-      <p>Multi-platform payment processing with Stripe Connect, PayPal MassPay integration coming soon...</p>
-    </CardContent>
-  </Card>
-);
-
 export const ReportingAudit: React.FC<StepProps> = ({ data, updateData }) => (
   <Card>
     <CardHeader><CardTitle>Reporting & Audit Requirements</CardTitle></CardHeader>

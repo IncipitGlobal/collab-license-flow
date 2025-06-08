@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import Layout from '@/components/Layout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -18,6 +19,8 @@ import { AgreementInitialisation } from '@/components/pandora/steps/AgreementIni
 import { EntityManagement } from '@/components/pandora/steps/EntityManagement';
 import { IPAssetManagement } from '@/components/pandora/steps/IPAssetManagement';
 import { TerritoryMarket } from '@/components/pandora/steps/TerritoryMarket';
+import { FinancialTerms } from '@/components/pandora/steps/FinancialTerms';
+import { PaymentTerms } from '@/components/pandora/steps/PaymentTerms';
 import { DownstreamDistribution } from '@/components/pandora/steps/DownstreamDistribution';
 import { UsageRestrictions } from '@/components/pandora/steps/UsageRestrictions';
 import { PerformanceDashboard } from '@/components/pandora/steps/PerformanceDashboard';
@@ -26,7 +29,7 @@ import { AmendmentTermination } from '@/components/pandora/steps/AmendmentTermin
 
 // Import placeholder components from index
 import { 
-  FinancialTerms, PaymentTerms, ReportingAudit, CoBrandingPartnership, 
+  ReportingAudit, CoBrandingPartnership, 
   LegalSafeguards, RoyaltyDistribution, UsageConditionTriggers, 
   LegacyAssetReplacement, IPGroupLicensing, TokenizationVerification, 
   ScenarioSimulation 
@@ -231,6 +234,18 @@ const MultiTokenSLA = () => {
         if (!pandoraData.assets || pandoraData.assets.length === 0) {
           errors.push('At least one IP asset is required');
         }
+        break;
+      case 4:
+        if (!pandoraData.territories || pandoraData.territories.length === 0) {
+          errors.push('At least one territory must be selected');
+        }
+        break;
+      case 5:
+        if (!pandoraData.royaltyRate) errors.push('Base royalty rate is required');
+        if (!pandoraData.currency) errors.push('Currency selection is required');
+        break;
+      case 6:
+        if (!pandoraData.paymentFrequency) errors.push('Payment frequency is required');
         break;
       // Add validation for other steps...
     }
