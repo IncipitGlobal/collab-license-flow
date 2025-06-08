@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { 
@@ -28,7 +29,6 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
   SidebarFooter,
-  useSidebar,
 } from '@/components/ui/sidebar';
 import { Badge } from '@/components/ui/badge';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
@@ -36,9 +36,6 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/component
 const AppSidebar: React.FC = () => {
   const location = useLocation();
   const currentPath = location.pathname;
-  const { state } = useSidebar();
-  
-  const isCollapsed = state === "collapsed";
   
   const isInLicensingSection = currentPath.includes('/licensing') || 
                               currentPath.includes('/agreements') || 
@@ -113,9 +110,7 @@ const AppSidebar: React.FC = () => {
     <Sidebar collapsible="icon" className="border-r">
       <SidebarHeader className="border-b px-6 py-4">
         <Link to="/dashboard" className="flex items-center">
-          <h1 className="text-xl font-bold text-foreground">
-            {isCollapsed ? "I" : "Incipit"}
-          </h1>
+          <h1 className="text-xl font-bold text-foreground">Incipit</h1>
         </Link>
       </SidebarHeader>
 
@@ -129,7 +124,7 @@ const AppSidebar: React.FC = () => {
                   <Link to={item.url} className="flex items-center">
                     <item.icon className="h-4 w-4" />
                     <span>{item.title}</span>
-                    {item.isNew && !isCollapsed && (
+                    {item.isNew && (
                       <Badge variant="secondary" className="ml-auto text-xs">
                         New
                       </Badge>
@@ -175,11 +170,9 @@ const AppSidebar: React.FC = () => {
                 <SidebarMenuButton>
                   <Coins className="h-4 w-4" />
                   <span>RoyalFin</span>
-                  {!isCollapsed && (
-                    <Badge variant="secondary" className="ml-auto text-xs">
-                      New
-                    </Badge>
-                  )}
+                  <Badge variant="secondary" className="ml-auto text-xs">
+                    New
+                  </Badge>
                   <ChevronDown className="ml-auto h-4 w-4" />
                 </SidebarMenuButton>
               </CollapsibleTrigger>
@@ -190,12 +183,12 @@ const AppSidebar: React.FC = () => {
                       <SidebarMenuSubButton asChild isActive={currentPath === item.url}>
                         <Link to={item.url} className="flex items-center">
                           <span>{item.title}</span>
-                          {item.hasAI && !isCollapsed && (
+                          {item.hasAI && (
                             <Badge variant="outline" className="ml-auto text-[10px] bg-purple-100 text-purple-700">
                               AI
                             </Badge>
                           )}
-                          {item.isNew && !isCollapsed && (
+                          {item.isNew && (
                             <Badge variant="outline" className="ml-auto text-[10px] bg-green-100 text-green-700">
                               NEW
                             </Badge>
@@ -218,11 +211,9 @@ const AppSidebar: React.FC = () => {
                 <SidebarMenuButton>
                   <Globe className="h-4 w-4" />
                   <span>IP Yield Hub</span>
-                  {!isCollapsed && (
-                    <Badge variant="secondary" className="ml-auto text-xs">
-                      New
-                    </Badge>
-                  )}
+                  <Badge variant="secondary" className="ml-auto text-xs">
+                    New
+                  </Badge>
                   <ChevronDown className="ml-auto h-4 w-4" />
                 </SidebarMenuButton>
               </CollapsibleTrigger>
