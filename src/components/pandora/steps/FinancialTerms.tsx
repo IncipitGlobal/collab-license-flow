@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -151,8 +150,8 @@ export const FinancialTerms: React.FC<FinancialTermsProps> = ({
           <div className="flex items-center space-x-2">
             <Checkbox
               id="cpi-escalator"
-              checked={data.cpiEscalator || false}
-              onCheckedChange={(checked) => updateData({ cpiEscalator: checked })}
+              checked={Boolean(data.cpiEscalator)}
+              onCheckedChange={(checked) => updateData({ cpiEscalator: Boolean(checked) })}
             />
             <Label htmlFor="cpi-escalator" className="text-sm">
               Enable CPI (Consumer Price Index) Escalator
