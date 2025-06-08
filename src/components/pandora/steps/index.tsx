@@ -9,15 +9,6 @@ interface StepProps {
   updateData: (data: Partial<PANDORAData>) => void;
 }
 
-export const ReportingAudit: React.FC<StepProps> = ({ data, updateData }) => (
-  <Card>
-    <CardHeader><CardTitle>Reporting & Audit Requirements</CardTitle></CardHeader>
-    <CardContent>
-      <p>KPI tracking, compliance automation, and territory expansion triggers coming soon...</p>
-    </CardContent>
-  </Card>
-);
-
 export const CoBrandingPartnership: React.FC<StepProps> = ({ data, updateData }) => (
   <Card>
     <CardHeader><CardTitle>Co-branding & Partnership Terms</CardTitle></CardHeader>
