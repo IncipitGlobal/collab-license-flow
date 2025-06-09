@@ -54,9 +54,11 @@ function App() {
         <Route path="/royalfin/sla-builder" element={<SmartLicensingAgreement />} />
         <Route path="/pandora-sla" element={<MultiTokenSLA />} />
         <Route path="/agreements" element={<AgreementRepository />} />
+        <Route path="/agreements/repository" element={<AgreementRepository />} />
         <Route path="/agreements/templates" element={<AgreementTemplates />} />
         <Route path="/agreements/editor" element={<AgreementEditor />} />
         <Route path="/contracts" element={<ContractRepository />} />
+        <Route path="/contracts/repository" element={<ContractRepository />} />
         <Route path="/licensing" element={<Licensing />} />
         <Route path="/licensing/builder" element={<LicensingBuilder />} />
         <Route path="/proposals" element={<ProposalGenerator />} />
@@ -64,7 +66,7 @@ function App() {
         <Route path="/ipyieldhub/marketplace" element={<IPYieldHubMarketplace />} />
         <Route path="/ipyieldhub/ipx" element={<IPYieldHubIPX />} />
         <Route path="/ipyieldhub/prism" element={<IPYieldHubPrism />} />
-        <Route path="/knowledge" element={<KnowledgeBase />} />
+        <Route path="/knowledge-base" element={<KnowledgeBase />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="*" element={<NotFound />} />
       </Routes>

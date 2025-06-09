@@ -1,9 +1,11 @@
 
 import React from 'react';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { CheckCircle, AlertCircle, Circle, Zap } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { CheckCircle, AlertCircle, Circle, Zap, Clock } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { ScrollArea } from '@/components/ui/scroll-area';
 
 interface Step {
   id: number;
@@ -66,101 +68,142 @@ export const PANDORASteps: React.FC<PANDORAStepsProps> = ({
       case 'active':
         return <Circle className="w-4 h-4 text-blue-600 fill-current" />;
       default:
-        return <Circle className="w-4 h-4 text-gray-400" />;
+        return <Clock className="w-4 h-4 text-gray-400" />;
     }
   };
 
   const isModuleStep = (stepId: number) => stepId >= 18;
 
+  const completedCount = completedSteps.length;
+  const totalRequired = steps.filter(s => s.required).length;
+  const progressPercentage = (completedCount / totalRequired) * 100;
+
   return (
-    <Card>
-      <CardContent className="p-4">
-        <h3 className="font-semibold mb-4">PANDORA Agreement Steps</h3>
+    <Card className="h-full flex flex-col">
+      <CardHeader className="pb-4">
+        <CardTitle className="text-lg font-semibold">Agreement Steps</CardTitle>
         <div className="space-y-2">
-          {steps.map((step) => {
-            const status = getStepStatus(step.id);
-            const hasErrors = validationErrors[`step${step.id}`]?.length > 0;
-            const isModule = isModuleStep(step.id);
-            
-            return (
-              <div
-                key={step.id}
-                className={cn(
-                  "flex items-center gap-3 p-3 rounded-lg cursor-pointer transition-colors",
-                  status === 'active' && "bg-blue-50 border border-blue-200",
-                  status === 'completed' && "bg-green-50 border border-green-200",
-                  status === 'error' && "bg-red-50 border border-red-200",
-                  status === 'pending' && "hover:bg-gray-50",
-                  isModule && "bg-purple-50 border border-purple-200"
-                )}
-                onClick={() => onStepClick(step.id)}
-              >
-                <div className="flex-shrink-0">
-                  {getStatusIcon(step.id)}
-                </div>
-                
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2">
-                    <span className={cn(
-                      "text-sm font-medium",
-                      status === 'active' && "text-blue-900",
-                      status === 'completed' && "text-green-900",
-                      status === 'error' && "text-red-900",
-                      isModule && "text-purple-900"
-                    )}>
-                      {step.id}. {step.name}
-                    </span>
-                    <div className="flex gap-1">
-                      {step.required && (
-                        <Badge variant="outline" className="text-xs">
-                          Required
-                        </Badge>
-                      )}
-                      {isModule && (
-                        <Badge variant="outline" className="text-xs bg-purple-100">
-                          Module
-                        </Badge>
-                      )}
-                    </div>
-                  </div>
-                  
-                  {hasErrors && (
-                    <div className="mt-1">
-                      {validationErrors[`step${step.id}`].map((error, index) => (
-                        <p key={index} className="text-xs text-red-600">
-                          {error}
-                        </p>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </div>
-            );
-          })}
+          <div className="flex justify-between text-sm text-muted-foreground">
+            <span>Progress</span>
+            <span>{completedCount}/{totalRequired}</span>
+          </div>
+          <div className="w-full bg-secondary rounded-full h-2">
+            <div 
+              className="bg-primary h-2 rounded-full transition-all duration-300"
+              style={{ width: `${progressPercentage}%` }}
+            />
+          </div>
         </div>
+      </CardHeader>
+      
+      <CardContent className="flex-1 px-4 pb-4">
+        <ScrollArea className="h-full">
+          <div className="space-y-1.5">
+            {steps.map((step, index) => {
+              const status = getStepStatus(step.id);
+              const hasErrors = validationErrors[`step${step.id}`]?.length > 0;
+              const isModule = isModuleStep(step.id);
+              const isActive = step.id === activeStep;
+              
+              return (
+                <div key={step.id} className="relative">
+                  {/* Connection line */}
+                  {index < steps.length - 1 && (
+                    <div className="absolute left-[18px] top-10 w-0.5 h-4 bg-border" />
+                  )}
+                  
+                  <Button
+                    variant="ghost"
+                    className={cn(
+                      "w-full justify-start p-3 h-auto text-left relative",
+                      isActive && "bg-primary/10 border border-primary/20",
+                      status === 'completed' && !isActive && "bg-green-50 hover:bg-green-100 dark:bg-green-950 dark:hover:bg-green-900",
+                      status === 'error' && "bg-red-50 hover:bg-red-100 dark:bg-red-950 dark:hover:bg-red-900",
+                      isModule && "bg-purple-50 hover:bg-purple-100 dark:bg-purple-950 dark:hover:bg-purple-900"
+                    )}
+                    onClick={() => onStepClick(step.id)}
+                  >
+                    <div className="flex items-start gap-3 w-full">
+                      <div className="flex-shrink-0 mt-0.5">
+                        {getStatusIcon(step.id)}
+                      </div>
+                      
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-2 mb-1">
+                          <span className="text-xs font-mono text-muted-foreground">
+                            {step.id.toString().padStart(2, '0')}
+                          </span>
+                          <span className={cn(
+                            "text-sm font-medium truncate",
+                            isActive && "text-primary",
+                            status === 'completed' && "text-green-700 dark:text-green-300",
+                            status === 'error' && "text-red-700 dark:text-red-300",
+                            isModule && "text-purple-700 dark:text-purple-300"
+                          )}>
+                            {step.name}
+                          </span>
+                        </div>
+                        
+                        <div className="flex gap-1 flex-wrap">
+                          {step.required && (
+                            <Badge variant="outline" className="text-xs h-5">
+                              Required
+                            </Badge>
+                          )}
+                          {isModule && (
+                            <Badge variant="outline" className="text-xs h-5 bg-purple-100 dark:bg-purple-900">
+                              Module
+                            </Badge>
+                          )}
+                          {status === 'completed' && (
+                            <Badge variant="outline" className="text-xs h-5 bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300">
+                              Complete
+                            </Badge>
+                          )}
+                        </div>
+                        
+                        {hasErrors && (
+                          <div className="mt-2 space-y-1">
+                            {validationErrors[`step${step.id}`].slice(0, 2).map((error, errorIndex) => (
+                              <p key={errorIndex} className="text-xs text-red-600 dark:text-red-400 leading-tight">
+                                • {error}
+                              </p>
+                            ))}
+                            {validationErrors[`step${step.id}`].length > 2 && (
+                              <p className="text-xs text-red-600 dark:text-red-400">
+                                +{validationErrors[`step${step.id}`].length - 2} more errors
+                              </p>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </Button>
+                </div>
+              );
+            })}
+          </div>
+        </ScrollArea>
         
         {/* Module Status Summary */}
-        <div className="mt-4 pt-4 border-t">
-          <h4 className="text-sm font-medium mb-2">External Modules</h4>
-          <div className="space-y-1 text-xs">
-            <div className="flex justify-between">
-              <span>Performance Dashboard:</span>
-              <Badge variant={moduleStates?.performanceDashboard ? "default" : "outline"} className="text-xs">
-                {moduleStates?.performanceDashboard ? 'Active' : 'Inactive'}
-              </Badge>
-            </div>
-            <div className="flex justify-between">
-              <span>Audit Trail:</span>
-              <Badge variant={moduleStates?.auditTrail ? "default" : "outline"} className="text-xs">
-                {moduleStates?.auditTrail ? 'Active' : 'Inactive'}
-              </Badge>
-            </div>
-            <div className="flex justify-between">
-              <span>Amendment Engine:</span>
-              <Badge variant={moduleStates?.amendmentEngine ? "default" : "outline"} className="text-xs">
-                {moduleStates?.amendmentEngine ? 'Active' : 'Inactive'}
-              </Badge>
-            </div>
+        <div className="mt-4 pt-4 border-t space-y-3">
+          <h4 className="text-sm font-semibold">External Modules</h4>
+          <div className="grid grid-cols-1 gap-2">
+            {[
+              { key: 'performanceDashboard', label: 'Performance Dashboard' },
+              { key: 'auditTrail', label: 'Audit Trail' },
+              { key: 'amendmentEngine', label: 'Amendment Engine' }
+            ].map(({ key, label }) => (
+              <div key={key} className="flex items-center justify-between">
+                <span className="text-xs text-muted-foreground">{label}</span>
+                <Badge 
+                  variant={moduleStates?.[key as keyof typeof moduleStates] ? "default" : "outline"} 
+                  className="text-xs h-5"
+                >
+                  {moduleStates?.[key as keyof typeof moduleStates] ? 'Active' : 'Inactive'}
+                </Badge>
+              </div>
+            ))}
           </div>
         </div>
       </CardContent>

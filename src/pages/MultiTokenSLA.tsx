@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import Layout from '@/components/Layout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -19,10 +18,6 @@ import { AgreementInitialisation } from '@/components/pandora/steps/AgreementIni
 import { EntityManagement } from '@/components/pandora/steps/EntityManagement';
 import { IPAssetManagement } from '@/components/pandora/steps/IPAssetManagement';
 import { TerritoryMarket } from '@/components/pandora/steps/TerritoryMarket';
-import { FinancialTerms } from '@/components/pandora/steps/FinancialTerms';
-import { PaymentTerms } from '@/components/pandora/steps/PaymentTerms';
-import { ReportingAudit } from '@/components/pandora/steps/ReportingAudit';
-import { PerformanceCompliance } from '@/components/pandora/steps/PerformanceCompliance';
 import { DownstreamDistribution } from '@/components/pandora/steps/DownstreamDistribution';
 import { UsageRestrictions } from '@/components/pandora/steps/UsageRestrictions';
 import { PerformanceDashboard } from '@/components/pandora/steps/PerformanceDashboard';
@@ -31,9 +26,10 @@ import { AmendmentTermination } from '@/components/pandora/steps/AmendmentTermin
 
 // Import placeholder components from index
 import { 
-  CoBrandingPartnership, LegalSafeguards, RoyaltyDistribution, 
-  UsageConditionTriggers, LegacyAssetReplacement, IPGroupLicensing, 
-  TokenizationVerification, ScenarioSimulation 
+  FinancialTerms, PaymentTerms, ReportingAudit, CoBrandingPartnership, 
+  LegalSafeguards, RoyaltyDistribution, UsageConditionTriggers, 
+  LegacyAssetReplacement, IPGroupLicensing, TokenizationVerification, 
+  ScenarioSimulation 
 } from '@/components/pandora/steps/index';
 
 export interface PANDORAData {
@@ -236,18 +232,6 @@ const MultiTokenSLA = () => {
           errors.push('At least one IP asset is required');
         }
         break;
-      case 4:
-        if (!pandoraData.territories || pandoraData.territories.length === 0) {
-          errors.push('At least one territory must be selected');
-        }
-        break;
-      case 5:
-        if (!pandoraData.royaltyRate) errors.push('Base royalty rate is required');
-        if (!pandoraData.currency) errors.push('Currency selection is required');
-        break;
-      case 6:
-        if (!pandoraData.paymentFrequency) errors.push('Payment frequency is required');
-        break;
       // Add validation for other steps...
     }
 
@@ -341,36 +325,47 @@ const MultiTokenSLA = () => {
 
   return (
     <Layout>
-      <div className="container mx-auto py-6">
-        <div className="flex justify-between items-center mb-6">
-          <div>
-            <h1 className="text-3xl font-bold">Multi Token Smart Licensing Agreement (PANDORA)</h1>
-            <p className="text-muted-foreground">
+      <div className="space-y-6">
+        {/* Header Section */}
+        <div className="flex flex-col lg:flex-row lg:justify-between lg:items-start gap-4">
+          <div className="space-y-2">
+            <h1 className="text-2xl lg:text-3xl font-bold tracking-tight">
+              Multi Token Smart Licensing Agreement
+            </h1>
+            <div className="flex items-center gap-2">
+              <Badge variant="outline" className="text-xs">
+                PANDORA Protocol
+              </Badge>
+              <Badge variant={pandoraData.aiRiskScore! <= 3 ? "default" : pandoraData.aiRiskScore! <= 7 ? "secondary" : "destructive"}>
+                Risk Score: {pandoraData.aiRiskScore}/10
+              </Badge>
+            </div>
+            <p className="text-sm text-muted-foreground max-w-2xl">
               Create, negotiate, and monitor complex multi-asset IP licenses with AI guidance
             </p>
           </div>
-          <div className="flex items-center gap-4">
-            <Badge variant={pandoraData.aiRiskScore! <= 3 ? "default" : pandoraData.aiRiskScore! <= 7 ? "secondary" : "destructive"}>
-              Risk Score: {pandoraData.aiRiskScore}/10
-            </Badge>
+          
+          <div className="flex items-center gap-2 flex-wrap">
             {pandoraData.moduleStates?.performanceDashboard && (
-              <Badge variant="outline" className="text-green-600">
-                📊 Dashboard Active
+              <Badge variant="outline" className="text-green-600 text-xs">
+                📊 Dashboard
               </Badge>
             )}
             {pandoraData.moduleStates?.auditTrail && (
-              <Badge variant="outline" className="text-blue-600">
-                📝 Audit Active
+              <Badge variant="outline" className="text-blue-600 text-xs">
+                📝 Audit
               </Badge>
             )}
             {pandoraData.moduleStates?.amendmentEngine && (
-              <Badge variant="outline" className="text-purple-600">
-                ⚙️ Amendment Active
+              <Badge variant="outline" className="text-purple-600 text-xs">
+                ⚙️ Amendment
               </Badge>
             )}
             <Button
               variant="outline"
+              size="sm"
               onClick={() => setShowAIAssistant(!showAIAssistant)}
+              className="lg:hidden"
             >
               <Brain className="w-4 h-4 mr-2" />
               AI Assistant
@@ -379,80 +374,132 @@ const MultiTokenSLA = () => {
         </div>
 
         {/* Progress Bar */}
-        <Card className="mb-6">
+        <Card>
           <CardContent className="pt-6">
             <div className="flex justify-between items-center mb-2">
-              <span className="text-sm font-medium">Progress</span>
+              <span className="text-sm font-medium">Overall Progress</span>
               <span className="text-sm text-muted-foreground">{Math.round(progress)}% complete</span>
             </div>
-            <Progress value={progress} className="h-2" />
-            <div className="mt-2 text-xs text-muted-foreground">
-              Step {activeStep} of 20: {currentStepData?.name}
+            <Progress value={progress} className="h-3" />
+            <div className="mt-3 flex flex-col sm:flex-row sm:justify-between gap-2">
+              <div className="text-xs text-muted-foreground">
+                Step {activeStep} of {steps.length}: {currentStepData?.name}
+              </div>
+              <div className="flex gap-4 text-xs text-muted-foreground">
+                <span>{pandoraData.completedSteps.length} completed</span>
+                <span>{steps.filter(s => s.required).length} required</span>
+                <span>{steps.length - steps.filter(s => s.required).length} optional</span>
+              </div>
             </div>
           </CardContent>
         </Card>
 
-        <div className="grid grid-cols-12 gap-6">
-          {/* Steps Navigation */}
-          <div className="col-span-12 lg:col-span-3">
-            <PANDORASteps 
-              steps={steps} 
-              activeStep={activeStep} 
-              completedSteps={pandoraData.completedSteps}
-              onStepClick={setActiveStep}
-              validationErrors={pandoraData.validationErrors}
-              moduleStates={pandoraData.moduleStates}
-            />
+        <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
+          {/* Steps Navigation - Hidden on mobile, collapsible on tablet */}
+          <div className="hidden lg:block xl:col-span-3">
+            <div className="sticky top-6">
+              <PANDORASteps 
+                steps={steps} 
+                activeStep={activeStep} 
+                completedSteps={pandoraData.completedSteps}
+                onStepClick={setActiveStep}
+                validationErrors={pandoraData.validationErrors}
+                moduleStates={pandoraData.moduleStates}
+              />
+            </div>
           </div>
 
-          {/* Main Content */}
-          <div className={`col-span-12 ${showAIAssistant ? 'lg:col-span-6' : 'lg:col-span-9'}`}>
+          {/* Mobile Steps Navigation */}
+          <div className="lg:hidden">
             <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  {currentStepData && <currentStepData.icon className="w-5 h-5" />}
-                  Step {activeStep}: {currentStepData?.name}
-                  {currentStepData?.required && <Badge variant="destructive" className="ml-2">Required</Badge>}
-                  {activeStep >= 18 && (
-                    <Badge variant="outline" className="ml-2 text-purple-600">
-                      Module
-                    </Badge>
-                  )}
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                {renderStepContent()}
-                
-                {/* Navigation Buttons */}
-                <div className="flex justify-between mt-8 pt-6 border-t">
-                  <Button
-                    variant="outline"
-                    onClick={handlePreviousStep}
-                    disabled={activeStep === 1}
-                  >
-                    Previous
-                  </Button>
-                  <Button
-                    onClick={handleNextStep}
-                    disabled={activeStep === 20}
-                  >
-                    {activeStep === 16 ? 'Tokenize & Activate Modules' : activeStep === 20 ? 'Complete' : 'Next Step'}
+              <CardContent className="pt-6">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    {currentStepData && <currentStepData.icon className="w-5 h-5 text-primary" />}
+                    <div>
+                      <div className="font-medium">Step {activeStep}</div>
+                      <div className="text-sm text-muted-foreground">{currentStepData?.name}</div>
+                    </div>
+                  </div>
+                  <Button variant="outline" size="sm" onClick={() => {/* Add mobile step selector */}}>
+                    View All Steps
                   </Button>
                 </div>
               </CardContent>
             </Card>
           </div>
 
-          {/* AI Assistant Panel */}
+          {/* Main Content */}
+          <div className={`xl:col-span-${showAIAssistant ? '6' : '9'}`}>
+            <Card className="min-h-[600px]">
+              <CardHeader className="border-b">
+                <CardTitle className="flex items-center gap-2 text-xl">
+                  {currentStepData && <currentStepData.icon className="w-5 h-5" />}
+                  <span className="hidden sm:inline">Step {activeStep}:</span>
+                  <span>{currentStepData?.name}</span>
+                  <div className="flex gap-2 ml-auto">
+                    {currentStepData?.required && (
+                      <Badge variant="destructive" className="text-xs">
+                        Required
+                      </Badge>
+                    )}
+                    {activeStep >= 18 && (
+                      <Badge variant="outline" className="text-xs text-purple-600">
+                        Module
+                      </Badge>
+                    )}
+                  </div>
+                </CardTitle>
+              </CardHeader>
+              
+              <CardContent className="p-6">
+                {renderStepContent()}
+                
+                {/* Navigation Buttons */}
+                <div className="flex flex-col sm:flex-row justify-between gap-4 mt-8 pt-6 border-t">
+                  <Button
+                    variant="outline"
+                    onClick={handlePreviousStep}
+                    disabled={activeStep === 1}
+                    className="order-2 sm:order-1"
+                  >
+                    ← Previous Step
+                  </Button>
+                  
+                  <div className="flex gap-2 order-1 sm:order-2">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setShowAIAssistant(!showAIAssistant)}
+                      className="hidden lg:flex xl:hidden"
+                    >
+                      <Brain className="w-4 h-4" />
+                    </Button>
+                    <Button
+                      onClick={handleNextStep}
+                      disabled={activeStep === 20}
+                      className="flex-1 sm:flex-none"
+                    >
+                      {activeStep === 16 ? 'Tokenize & Activate' : activeStep === 20 ? 'Complete Agreement' : 'Next Step →'}
+                    </Button>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* AI Assistant Panel - Hidden on mobile by default */}
           {showAIAssistant && (
-            <div className="col-span-12 lg:col-span-3">
-              <PANDORAAIAssistant 
-                currentStep={activeStep}
-                pandoraData={pandoraData}
-                onSuggestionApply={(suggestion) => {
-                  toast.success("AI suggestion applied");
-                }}
-              />
+            <div className="hidden xl:block xl:col-span-3">
+              <div className="sticky top-6">
+                <PANDORAAIAssistant 
+                  currentStep={activeStep}
+                  pandoraData={pandoraData}
+                  onSuggestionApply={(suggestion) => {
+                    toast.success("AI suggestion applied");
+                  }}
+                />
+              </div>
             </div>
           )}
         </div>
