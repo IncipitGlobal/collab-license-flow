@@ -1,4 +1,3 @@
-
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Index from './pages/Index';
 import Dashboard from './pages/Dashboard';
@@ -41,6 +40,8 @@ function App() {
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/projects" element={<Projects />} />
         <Route path="/projects/:id" element={<ProjectDetails />} />
+        
+        {/* RoyalFin Routes */}
         <Route path="/royalfin" element={<RoyalFin />} />
         <Route path="/royalfin/dashboard" element={<RoyalFinDashboard />} />
         <Route path="/royalfin/details/:id" element={<RoyalFinDetails />} />
@@ -56,17 +57,27 @@ function App() {
         <Route path="/royalfin/sla-builder" element={<SmartLicensingAgreement />} />
         <Route path="/royalfin/invoice" element={<InvoiceGenerator />} />
         <Route path="/royalfin/proposal" element={<ProposalGenerator />} />
+        
+        {/* PANDORA SLA Routes */}
         <Route path="/pandora-sla" element={<MultiTokenSLA />} />
         <Route path="/sla-pandora" element={<MultiTokenSLA />} />
+        
+        {/* Agreement Routes */}
         <Route path="/agreements" element={<AgreementRepository />} />
         <Route path="/agreements/repository" element={<AgreementRepository />} />
         <Route path="/agreements/templates" element={<AgreementTemplates />} />
         <Route path="/agreements/editor" element={<AgreementEditor />} />
+        
+        {/* Contract Routes */}
         <Route path="/contracts" element={<ContractRepository />} />
         <Route path="/contracts/repository" element={<ContractRepository />} />
         <Route path="/contracts/editor" element={<ContractEditor />} />
+        
+        {/* Licensing Routes */}
         <Route path="/licensing" element={<Licensing />} />
         <Route path="/licensing/builder" element={<LicensingBuilder />} />
+        
+        {/* Other Routes */}
         <Route path="/proposals" element={<ProposalGenerator />} />
         <Route path="/invoices" element={<InvoiceGenerator />} />
         <Route path="/ipyieldhub/marketplace" element={<IPYieldHubMarketplace />} />

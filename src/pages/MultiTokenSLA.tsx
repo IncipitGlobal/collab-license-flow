@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import Layout from '@/components/Layout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -35,6 +34,7 @@ import {
   UsageConditionTriggers, LegacyAssetReplacement, IPGroupLicensing, 
   TokenizationVerification, ScenarioSimulation 
 } from '@/components/pandora/steps/index';
+import { CoBrandingPartnership } from '@/components/pandora/steps/CoBrandingPartnership';
 
 export interface PANDORAData {
   // Agreement Initialisation
@@ -236,6 +236,23 @@ export interface PANDORAData {
     generatedAt: string;
     status: string;
   }>;
+
+  // Co-branding Partnership
+  brandingLevel?: string;
+  brandPlacement?: string;
+  logoUsageGuidelines?: string;
+  brandApprovalRequired?: boolean;
+  minimumMarketingSpend?: number;
+  marketingCurrency?: string;
+  marketingCommitments?: string[];
+  promotionFrequency?: string;
+  contentSharingRights?: string;
+  crossPromotionalTerms?: string[];
+  socialMediaMentions?: boolean;
+  hashtagCampaigns?: boolean;
+  contentCollaboration?: boolean;
+  influencerAccess?: boolean;
+  digitalMarketingGuidelines?: string;
   
   // State management
   completedSteps: string[];
