@@ -57,6 +57,7 @@ function App() {
         <Route path="/royalfin/invoice" element={<InvoiceGenerator />} />
         <Route path="/royalfin/proposal" element={<ProposalGenerator />} />
         <Route path="/pandora-sla" element={<MultiTokenSLA />} />
+        <Route path="/sla-pandora" element={<MultiTokenSLA />} />
         <Route path="/agreements" element={<AgreementRepository />} />
         <Route path="/agreements/repository" element={<AgreementRepository />} />
         <Route path="/agreements/templates" element={<AgreementTemplates />} />

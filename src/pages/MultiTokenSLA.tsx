@@ -123,30 +123,108 @@ export interface PANDORAData {
   automatedReminders?: boolean;
   evidenceTypes?: string[];
 
-  // Performance & Compliance
-  revenueTarget?: number;
-  expectedGrowthRate?: number;
-  revenueMonitoring?: boolean;
-  complianceMonitoring?: boolean;
-  territoryMonitoring?: boolean;
-  performanceAlerts?: boolean;
-  selectedComplianceTokens?: string[];
-  expansionThreshold?: number;
-  autoExpansion?: boolean;
-  
+  // Legal Safeguards & Risk Management
+  liabilityCap?: number;
+  liabilityCurrency?: string;
+  liabilityClauses?: string[];
+  insuranceRequirements?: string[];
+  minimumInsuranceCoverage?: number;
+  coverageCurrency?: string;
+  disputeResolutionMethod?: string;
+  governingLaw?: string;
+  jurisdiction?: string;
+  confidentialProceedings?: boolean;
+  forceMajeureEvents?: string;
+  forceMajeureNoticePeriod?: number;
+  maxSuspensionPeriod?: number;
+
+  // Royalty Distribution
+  distributionMethod?: string;
+  distributionFrequency?: string;
+  automaticDistribution?: boolean;
+  platformFeePercentage?: number;
+  feePriority?: string;
+  waterfallLevels?: Array<{
+    id: string;
+    priority: number;
+    description: string;
+    percentage: number;
+    recipient: string;
+  }>;
+  influencerBaseRate?: number;
+  performanceBonusCap?: number;
+  aiAttributionEnabled?: boolean;
+  minimumDistributionThreshold?: number;
+  holdbackPercentage?: number;
+  escrowEnabled?: boolean;
+  realTimeTracking?: boolean;
+
   // Usage Restrictions & Resale Rights
+  allowedUsageTypes?: string[];
+  usageRestrictions?: string[];
+  exclusiveUsage?: boolean;
+  sublicensingAllowed?: boolean;
+  customRestrictions?: string;
   primarySalePermissions?: boolean;
   secondarySalePermissions?: boolean;
   resaleRoyaltyShare?: number;
-  geographicResaleRestrictions?: string[];
+  resaleGeographicRestrictions?: string;
+  resaleApprovalRequired?: boolean;
+  attributionText?: string;
+  attributionPlacement?: string;
+  attributionSize?: string;
+  attributionRequired?: boolean;
+  maxResolution?: string;
+  modificationRights?: string;
+  watermarkRemovalAllowed?: boolean;
+  aiTrainingProhibited?: boolean;
   
   // Downstream Distribution
+  distributionModel?: string;
+  marketApproach?: string;
+  exclusiveDistribution?: boolean;
+  onlineDistributionAllowed?: boolean;
   downstreamDistributors?: Array<{
     id: string;
     region: string;
     distributorName: string;
     royaltyTier: number;
   }>;
+  distributionChannels?: Array<{
+    id: string;
+    type: string;
+    name: string;
+    region: string;
+    minimumCommitment: number;
+  }>;
+  minimumSalesTarget?: number;
+  targetCurrency?: string;
+  marketPenetrationTarget?: number;
+  performanceReportingFrequency?: string;
+  performanceReviewPeriod?: string;
+  performanceBonusesEnabled?: boolean;
+  territoryConflictResolution?: string;
+  territoryProtection?: boolean;
+  crossTerritorySalesAllowed?: boolean;
+
+  // Performance & Compliance
+  revenueTarget?: number;
+  expectedGrowthRate?: number;
+  performanceEvaluationPeriod?: string;
+  performanceMetrics?: string;
+  revenueMonitoring?: boolean;
+  complianceMonitoring?: boolean;
+  territoryMonitoring?: boolean;
+  performanceAlerts?: boolean;
+  alertThresholds?: string;
+  selectedComplianceTokens?: string[];
+  expansionThreshold?: number;
+  expansionReviewPeriod?: string;
+  autoExpansion?: boolean;
+  expansionCriteria?: string;
+  bonusThreshold?: number;
+  penaltyThreshold?: number;
+  incentiveStructure?: string;
   
   // Tracking & Analytics
   trackingIds?: string[];
