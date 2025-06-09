@@ -21,6 +21,8 @@ import { IPAssetManagement } from '@/components/pandora/steps/IPAssetManagement'
 import { TerritoryMarket } from '@/components/pandora/steps/TerritoryMarket';
 import { FinancialTerms } from '@/components/pandora/steps/FinancialTerms';
 import { PaymentTerms } from '@/components/pandora/steps/PaymentTerms';
+import { ReportingAudit } from '@/components/pandora/steps/ReportingAudit';
+import { PerformanceCompliance } from '@/components/pandora/steps/PerformanceCompliance';
 import { DownstreamDistribution } from '@/components/pandora/steps/DownstreamDistribution';
 import { UsageRestrictions } from '@/components/pandora/steps/UsageRestrictions';
 import { PerformanceDashboard } from '@/components/pandora/steps/PerformanceDashboard';
@@ -29,10 +31,9 @@ import { AmendmentTermination } from '@/components/pandora/steps/AmendmentTermin
 
 // Import placeholder components from index
 import { 
-  ReportingAudit, CoBrandingPartnership, 
-  LegalSafeguards, RoyaltyDistribution, UsageConditionTriggers, 
-  LegacyAssetReplacement, IPGroupLicensing, TokenizationVerification, 
-  ScenarioSimulation 
+  CoBrandingPartnership, LegalSafeguards, RoyaltyDistribution, 
+  UsageConditionTriggers, LegacyAssetReplacement, IPGroupLicensing, 
+  TokenizationVerification, ScenarioSimulation 
 } from '@/components/pandora/steps/index';
 
 export interface PANDORAData {
@@ -114,6 +115,24 @@ export interface PANDORAData {
   recoupmentMethod?: string;
   paymentMethods?: string[];
   latePenalties?: number;
+
+  // Reporting & Audit
+  kpiList?: string[];
+  auditFrequency?: string;
+  nextAuditDate?: string;
+  automatedReminders?: boolean;
+  evidenceTypes?: string[];
+
+  // Performance & Compliance
+  revenueTarget?: number;
+  expectedGrowthRate?: number;
+  revenueMonitoring?: boolean;
+  complianceMonitoring?: boolean;
+  territoryMonitoring?: boolean;
+  performanceAlerts?: boolean;
+  selectedComplianceTokens?: string[];
+  expansionThreshold?: number;
+  autoExpansion?: boolean;
   
   // Usage Restrictions & Resale Rights
   primarySalePermissions?: boolean;
