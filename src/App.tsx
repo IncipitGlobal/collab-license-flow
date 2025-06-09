@@ -21,6 +21,7 @@ import AgreementRepository from './pages/AgreementRepository';
 import AgreementTemplates from './pages/AgreementTemplates';
 import AgreementEditor from './pages/AgreementEditor';
 import ContractRepository from './pages/ContractRepository';
+import ContractEditor from './pages/ContractEditor';
 import Licensing from './pages/Licensing';
 import LicensingBuilder from './pages/LicensingBuilder';
 import ProposalGenerator from './pages/ProposalGenerator';
@@ -49,14 +50,20 @@ function App() {
         <Route path="/royalfin/payments" element={<RoyalFinPayments />} />
         <Route path="/royalfin/payments/process" element={<RoyalFinPaymentProcess />} />
         <Route path="/royalfin/reports" element={<RoyalFinReportGenerator />} />
+        <Route path="/royalfin/reports/generate" element={<RoyalFinReportGenerator />} />
         <Route path="/royalfin/reports/preview" element={<RoyalFinReportPreview />} />
         <Route path="/royalfin/smart-agreement" element={<RoyaltySmartBuilder />} />
         <Route path="/royalfin/sla-builder" element={<SmartLicensingAgreement />} />
+        <Route path="/royalfin/invoice" element={<InvoiceGenerator />} />
+        <Route path="/royalfin/proposal" element={<ProposalGenerator />} />
         <Route path="/pandora-sla" element={<MultiTokenSLA />} />
         <Route path="/agreements" element={<AgreementRepository />} />
+        <Route path="/agreements/repository" element={<AgreementRepository />} />
         <Route path="/agreements/templates" element={<AgreementTemplates />} />
         <Route path="/agreements/editor" element={<AgreementEditor />} />
         <Route path="/contracts" element={<ContractRepository />} />
+        <Route path="/contracts/repository" element={<ContractRepository />} />
+        <Route path="/contracts/editor" element={<ContractEditor />} />
         <Route path="/licensing" element={<Licensing />} />
         <Route path="/licensing/builder" element={<LicensingBuilder />} />
         <Route path="/proposals" element={<ProposalGenerator />} />
