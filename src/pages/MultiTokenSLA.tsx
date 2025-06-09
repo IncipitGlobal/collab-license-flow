@@ -115,24 +115,6 @@ export interface PANDORAData {
   recoupmentMethod?: string;
   paymentMethods?: string[];
   latePenalties?: number;
-
-  // Reporting & Audit
-  kpiList?: string[];
-  auditFrequency?: string;
-  nextAuditDate?: string;
-  automatedReminders?: boolean;
-  evidenceTypes?: string[];
-
-  // Performance & Compliance
-  revenueTarget?: number;
-  expectedGrowthRate?: number;
-  revenueMonitoring?: boolean;
-  complianceMonitoring?: boolean;
-  territoryMonitoring?: boolean;
-  performanceAlerts?: boolean;
-  selectedComplianceTokens?: string[];
-  expansionThreshold?: number;
-  autoExpansion?: boolean;
   
   // Usage Restrictions & Resale Rights
   primarySalePermissions?: boolean;
