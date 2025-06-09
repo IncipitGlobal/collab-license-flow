@@ -27,14 +27,15 @@ import { UsageRestrictions } from '@/components/pandora/steps/UsageRestrictions'
 import { PerformanceDashboard } from '@/components/pandora/steps/PerformanceDashboard';
 import { AuditTrail } from '@/components/pandora/steps/AuditTrail';
 import { AmendmentTermination } from '@/components/pandora/steps/AmendmentTermination';
+import { CoBrandingPartnership } from '@/components/pandora/steps/CoBrandingPartnership';
+import { LegalSafeguards } from '@/components/pandora/steps/LegalSafeguards';
+import { RoyaltyDistribution } from '@/components/pandora/steps/RoyaltyDistribution';
 
 // Import placeholder components from index
 import { 
-  CoBrandingPartnership, LegalSafeguards, RoyaltyDistribution, 
   UsageConditionTriggers, LegacyAssetReplacement, IPGroupLicensing, 
   TokenizationVerification, ScenarioSimulation 
 } from '@/components/pandora/steps/index';
-import { CoBrandingPartnership } from '@/components/pandora/steps/CoBrandingPartnership';
 
 export interface PANDORAData {
   // Agreement Initialisation
