@@ -72,7 +72,6 @@ export interface PANDORAData {
   paymentMethods?: string[];
   latePenalties?: number;
   
-  // Payment Terms - Enhanced
   achPaymentEnabled?: boolean;
   bankAccountDetails?: {
     accountNumber?: string;
@@ -342,7 +341,6 @@ export interface PANDORAData {
   isAgreementActive?: boolean;
   totalSteps: number;
   
-  // Smart Features
   realTimeValidation?: boolean;
   conflictDetection?: boolean;
   aiRevenueOptimization?: boolean;
@@ -355,7 +353,7 @@ export interface PANDORAData {
 
 const initialPANDORAData: PANDORAData = {
   completedSteps: [],
-  totalSteps: 19,
+  totalSteps: 18,
   aiRiskScore: 3,
   moduleStates: {
     performanceDashboard: false,

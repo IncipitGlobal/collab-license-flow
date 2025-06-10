@@ -18,7 +18,7 @@ import { stepDefinitions } from '@/config/pandoraSteps';
 
 const SLAPandora: React.FC = () => {
   const { data, updateData } = usePANDORAData();
-  const { currentStep, setCurrentStep, nextStep, prevStep } = useStepManagement(16);
+  const { currentStep, setCurrentStep, nextStep, prevStep } = useStepManagement(18);
 
   const completionPercentage = (data.completedSteps.length / data.totalSteps) * 100;
   const isTokenizationComplete = data.completedSteps.includes('step16');
