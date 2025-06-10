@@ -42,7 +42,14 @@ export const CoBrandingPartnership: React.FC<CoBrandingPartnershipProps> = ({
   const addMarketingCommitment = () => {
     if (!newMarketingCommitment) return;
     const currentCommitments = data.marketingCommitments || [];
-    updateData({ marketingCommitments: [...currentCommitments, newMarketingCommitment] });
+    const newCommitment = {
+      id: Date.now().toString(),
+      type: newMarketingCommitment,
+      amount: 0,
+      frequency: 'monthly',
+      description: newMarketingCommitment
+    };
+    updateData({ marketingCommitments: [...currentCommitments, newCommitment] });
     setNewMarketingCommitment('');
     toast.success('Marketing commitment added');
   };
@@ -56,7 +63,14 @@ export const CoBrandingPartnership: React.FC<CoBrandingPartnershipProps> = ({
   const addCrossPromotionalTerm = () => {
     if (!newCrossPromotionalTerm) return;
     const currentTerms = data.crossPromotionalTerms || [];
-    updateData({ crossPromotionalTerms: [...currentTerms, newCrossPromotionalTerm] });
+    const newTerm = {
+      id: Date.now().toString(),
+      type: 'general',
+      description: newCrossPromotionalTerm,
+      frequency: 'monthly',
+      requirements: ''
+    };
+    updateData({ crossPromotionalTerms: [...currentTerms, newTerm] });
     setNewCrossPromotionalTerm('');
     toast.success('Cross-promotional term added');
   };
@@ -206,7 +220,7 @@ export const CoBrandingPartnership: React.FC<CoBrandingPartnershipProps> = ({
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
               {data.marketingCommitments.map((commitment, index) => (
                 <div key={index} className="flex items-center justify-between p-3 border rounded-lg">
-                  <span className="font-medium">{commitment}</span>
+                  <span className="font-medium">{commitment.description}</span>
                   <Button variant="ghost" size="sm" onClick={() => removeMarketingCommitment(index)}>
                     <X className="w-4 h-4" />
                   </Button>
@@ -283,7 +297,7 @@ export const CoBrandingPartnership: React.FC<CoBrandingPartnershipProps> = ({
               <div className="space-y-2 mt-3">
                 {data.crossPromotionalTerms.map((term, index) => (
                   <div key={index} className="flex items-center justify-between p-3 border rounded-lg">
-                    <span className="font-medium">{term}</span>
+                    <span className="font-medium">{term.description}</span>
                     <Button variant="ghost" size="sm" onClick={() => removeCrossPromotionalTerm(index)}>
                       <X className="w-4 h-4" />
                     </Button>
