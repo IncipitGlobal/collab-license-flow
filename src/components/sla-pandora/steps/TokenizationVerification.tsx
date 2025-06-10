@@ -36,7 +36,7 @@ export const TokenizationVerification: React.FC<TokenizationVerificationProps> =
     setIsTokenizing(true);
     setTokenizationProgress(0);
     
-    // Simulate tokenization process
+    // Simulate tokenization process with toasts
     const steps = [
       'Validating agreement data...',
       'Generating composite token...',
@@ -74,7 +74,13 @@ export const TokenizationVerification: React.FC<TokenizationVerificationProps> =
       immutableMetadata: true,
       enableTransfers: false,
       royaltyEnforcement: true,
-      complianceTracking: true
+      complianceTracking: true,
+      moduleStates: {
+        ...data.moduleStates,
+        performanceDashboard: true,
+        auditTrail: true,
+        amendmentEngine: true
+      }
     });
 
     setIsTokenizing(false);
@@ -96,7 +102,9 @@ export const TokenizationVerification: React.FC<TokenizationVerificationProps> =
       territories: data.territories?.length || 0,
       royaltyRate: data.royaltyRate || 0,
       effectiveDate: data.effectiveDate,
-      terminationDate: data.terminationDate
+      terminationDate: data.terminationDate,
+      hash: `0x${Math.random().toString(36).substring(2, 15)}${Math.random().toString(36).substring(2, 15)}`,
+      digitalSignature: `DS-${Date.now()}-${Math.random().toString(36).substring(2, 10)}`
     };
   };
 
@@ -226,125 +234,127 @@ export const TokenizationVerification: React.FC<TokenizationVerificationProps> =
 
               <Separator />
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="space-y-3">
-                  <h4 className="font-medium flex items-center gap-2">
+              {/* Tokenized Agreement Hash & Digital Signature */}
+              <Card className="bg-blue-50 border-blue-200">
+                <CardHeader className="pb-3">
+                  <CardTitle className="text-base flex items-center gap-2">
                     <Hash className="w-4 h-4" />
-                    Tokenization Details
-                  </h4>
-                  <div className="space-y-2 text-sm">
-                    <div>
-                      <span className="font-medium">Composite Token ID:</span>
-                      <p className="font-mono text-blue-600 break-all">{data.compositeTokenId}</p>
-                    </div>
-                    <div>
-                      <span className="font-medium">Network:</span>
-                      <p>{data.blockchainNetwork}</p>
-                    </div>
-                    <div>
-                      <span className="font-medium">Standard:</span>
-                      <p>{data.tokenStandard}</p>
-                    </div>
+                    Tokenized Agreement Hash
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="font-mono text-sm bg-white p-3 rounded border break-all">
+                    {metadata.hash}
                   </div>
-                </div>
+                </CardContent>
+              </Card>
 
-                <div className="space-y-3">
-                  <h4 className="font-medium flex items-center gap-2">
+              <Card className="bg-purple-50 border-purple-200">
+                <CardHeader className="pb-3">
+                  <CardTitle className="text-base flex items-center gap-2">
+                    <Shield className="w-4 h-4" />
+                    Digital Signature
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="font-mono text-sm bg-white p-3 rounded border break-all">
+                    {metadata.digitalSignature}
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Licensing Agreement Metadata Summary */}
+              <Card className="bg-gray-50 border-gray-200">
+                <CardHeader className="pb-3">
+                  <CardTitle className="text-base flex items-center gap-2">
                     <FileText className="w-4 h-4" />
-                    Verification Status
-                  </h4>
-                  <div className="space-y-2 text-sm">
-                    <div className="flex justify-between">
-                      <span>Immutable Metadata:</span>
-                      <Badge variant="default">Enabled</Badge>
+                    Licensing Agreement Metadata Summary
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-2 gap-3 text-sm">
+                    <div>
+                      <span className="font-medium">Title:</span>
+                      <p className="text-gray-600">{metadata.title}</p>
                     </div>
-                    <div className="flex justify-between">
-                      <span>Royalty Enforcement:</span>
-                      <Badge variant="default">Active</Badge>
+                    <div>
+                      <span className="font-medium">Parties:</span>
+                      <p className="text-gray-600">{metadata.parties}</p>
                     </div>
-                    <div className="flex justify-between">
-                      <span>Compliance Tracking:</span>
-                      <Badge variant="default">Monitoring</Badge>
+                    <div>
+                      <span className="font-medium">Assets:</span>
+                      <p className="text-gray-600">{metadata.assets}</p>
+                    </div>
+                    <div>
+                      <span className="font-medium">Territories:</span>
+                      <p className="text-gray-600">{metadata.territories}</p>
+                    </div>
+                    <div>
+                      <span className="font-medium">Royalty Rate:</span>
+                      <p className="text-gray-600">{metadata.royaltyRate}%</p>
+                    </div>
+                    <div>
+                      <span className="font-medium">Effective Date:</span>
+                      <p className="text-gray-600">{metadata.effectiveDate || 'Not set'}</p>
                     </div>
                   </div>
-                </div>
-              </div>
+                </CardContent>
+              </Card>
 
               <Separator />
 
-              <Button 
-                onClick={() => setShowTokenModal(true)}
-                className="w-full"
-                variant="outline"
-              >
-                <FileText className="w-4 h-4 mr-2" />
-                View Full Token Details
-              </Button>
+              <div className="space-y-3">
+                <Button 
+                  onClick={() => setShowTokenModal(true)}
+                  className="w-full"
+                  variant="outline"
+                >
+                  <Target className="w-4 h-4 mr-2" />
+                  View Composite Token Details
+                </Button>
 
-              <Button 
-                onClick={handleDownloadPDF}
-                className="w-full bg-blue-600 hover:bg-blue-700 text-white"
-              >
-                <Download className="w-4 h-4 mr-2" />
-                Download Agreement PDF with Embedded Metadata
-              </Button>
+                <Button 
+                  onClick={handleDownloadPDF}
+                  className="w-full bg-blue-600 hover:bg-blue-700 text-white"
+                >
+                  <Download className="w-4 h-4 mr-2" />
+                  Download Agreement PDF with Embedded Signature & Hash Metadata
+                </Button>
+              </div>
             </div>
           )}
         </CardContent>
       </Card>
 
-      {/* Token Details Modal */}
+      {/* Composite Token Details Modal */}
       <Dialog open={showTokenModal} onOpenChange={setShowTokenModal}>
         <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <Hash className="w-5 h-5" />
-              Tokenized Agreement Details
+              Composite Token Breakdown
             </DialogTitle>
             <DialogDescription>
-              Complete tokenization metadata and composite token breakdown
+              Complete tokenization metadata and asset breakdown
             </DialogDescription>
           </DialogHeader>
           
           <div className="space-y-6">
-            {/* Agreement Summary */}
+            {/* Composite Token ID */}
             <div>
-              <h4 className="font-medium mb-3">Agreement Metadata Summary</h4>
-              <div className="grid grid-cols-2 gap-4 text-sm">
-                <div>
-                  <span className="font-medium">Title:</span>
-                  <p>{metadata.title}</p>
-                </div>
-                <div>
-                  <span className="font-medium">Parties:</span>
-                  <p>{metadata.parties}</p>
-                </div>
-                <div>
-                  <span className="font-medium">Assets:</span>
-                  <p>{metadata.assets}</p>
-                </div>
-                <div>
-                  <span className="font-medium">Territories:</span>
-                  <p>{metadata.territories}</p>
-                </div>
-                <div>
-                  <span className="font-medium">Royalty Rate:</span>
-                  <p>{metadata.royaltyRate}%</p>
-                </div>
-                <div>
-                  <span className="font-medium">Effective Date:</span>
-                  <p>{metadata.effectiveDate || 'Not set'}</p>
-                </div>
+              <h4 className="font-medium mb-3">Composite Token ID</h4>
+              <div className="font-mono text-sm bg-gray-100 p-3 rounded border break-all">
+                {data.compositeTokenId}
               </div>
             </div>
 
             <Separator />
 
-            {/* Composite Token View */}
+            {/* Sub-Token Breakdown */}
             <div>
               <h4 className="font-medium mb-3 flex items-center gap-2">
                 <Target className="w-4 h-4" />
-                Composite Token Breakdown
+                Sub-Token Breakdown
               </h4>
               {data.tokenMetadata && data.tokenMetadata.length > 0 ? (
                 <div className="space-y-3">
@@ -382,11 +392,11 @@ export const TokenizationVerification: React.FC<TokenizationVerificationProps> =
 
             <Separator />
 
-            {/* Contributors & Usage Rules */}
+            {/* Individual Contributors & Usage Rules */}
             <div>
               <h4 className="font-medium mb-3 flex items-center gap-2">
                 <Users className="w-4 h-4" />
-                Contributors & Usage Rules
+                Individual Contributors & Usage Rules
               </h4>
               <div className="space-y-3">
                 {data.parties?.map((party, index) => (
@@ -394,12 +404,44 @@ export const TokenizationVerification: React.FC<TokenizationVerificationProps> =
                     <div className="flex justify-between items-center">
                       <div>
                         <span className="font-medium">{party.legalName}</span>
-                        <p className="text-sm text-gray-600">{party.role}</p>
+                        <p className="text-sm text-gray-600 capitalize">{party.role}</p>
                       </div>
-                      <Badge variant="outline">{party.revenueShare}% revenue</Badge>
+                      <div className="text-right">
+                        <Badge variant="outline">{party.revenueShare}% revenue</Badge>
+                        {party.aiContributionScore && (
+                          <p className="text-xs text-gray-500 mt-1">
+                            AI Score: {party.aiContributionScore}%
+                          </p>
+                        )}
+                      </div>
                     </div>
                   </div>
                 ))}
+              </div>
+            </div>
+
+            <Separator />
+
+            {/* Linked Sales Terms */}
+            <div>
+              <h4 className="font-medium mb-3">Linked Sales Terms</h4>
+              <div className="grid grid-cols-2 gap-4 text-sm">
+                <div>
+                  <span className="font-medium">Royalty Rate:</span>
+                  <p>{data.royaltyRate || 0}%</p>
+                </div>
+                <div>
+                  <span className="font-medium">Currency:</span>
+                  <p>{data.currency || 'USD'}</p>
+                </div>
+                <div>
+                  <span className="font-medium">Payment Frequency:</span>
+                  <p className="capitalize">{data.paymentFrequency || 'Not set'}</p>
+                </div>
+                <div>
+                  <span className="font-medium">Min. Guarantee:</span>
+                  <p>${data.minimumGuarantee?.toLocaleString() || 0}</p>
+                </div>
               </div>
             </div>
           </div>

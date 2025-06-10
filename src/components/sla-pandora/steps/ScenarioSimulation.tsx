@@ -417,7 +417,7 @@ export const ScenarioSimulation: React.FC<ScenarioSimulationProps> = ({
               <DollarSign className="w-8 h-8 text-green-600 mx-auto mb-2" />
               <p className="text-sm text-muted-foreground">Avg. Revenue</p>
               <p className="font-bold text-lg">
-                ${scenarios.reduce((sum, s) => sum + s.projectedRevenue, 0) / scenarios.length}
+                ${Math.round(scenarios.reduce((sum, s) => sum + s.projectedRevenue, 0) / scenarios.length).toLocaleString()}
               </p>
             </div>
             <div>

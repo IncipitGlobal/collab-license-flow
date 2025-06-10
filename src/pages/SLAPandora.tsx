@@ -1,12 +1,8 @@
 
 import React, { useState } from 'react';
 import Layout from '@/components/Layout';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Progress } from '@/components/ui/progress';
-import { Badge } from '@/components/ui/badge';
-import { Globe } from 'lucide-react';
-import { toast } from 'sonner';
 import { PANDORASteps } from '@/components/sla-pandora/PANDORASteps';
 import { PANDORAAIAssistant } from '@/components/sla-pandora/PANDORAAIAssistant';
 import { PANDORAStepRenderer } from '@/components/sla-pandora/PANDORAStepRenderer';
@@ -18,7 +14,7 @@ import { stepDefinitions } from '@/config/pandoraSteps';
 
 const SLAPandora: React.FC = () => {
   const { data, updateData } = usePANDORAData();
-  const { currentStep, setCurrentStep, nextStep, prevStep } = useStepManagement(18);
+  const { currentStep, setCurrentStep, nextStep, prevStep } = useStepManagement(20);
 
   const completionPercentage = (data.completedSteps.length / data.totalSteps) * 100;
   const isTokenizationComplete = data.completedSteps.includes('step16');
@@ -82,7 +78,6 @@ const SLAPandora: React.FC = () => {
               currentStep={currentStep} 
               onSuggestionApply={(suggestion) => {
                 console.log('AI suggestion applied:', suggestion);
-                toast.success('AI suggestion applied');
               }}
             />
           </div>
