@@ -19,13 +19,13 @@ interface LegacyAssetReplacementProps {
 export const LegacyAssetReplacement: React.FC<LegacyAssetReplacementProps> = ({ data, updateData }) => {
   const [newAsset, setNewAsset] = useState({
     originalId: '',
-    title: '',
+    name: '',
     type: '',
     currentLocation: ''
   });
 
   const addLegacyAsset = () => {
-    if (!newAsset.originalId || !newAsset.title || !newAsset.type) {
+    if (!newAsset.originalId || !newAsset.name || !newAsset.type) {
       toast.error('Please fill required fields');
       return;
     }
@@ -33,16 +33,16 @@ export const LegacyAssetReplacement: React.FC<LegacyAssetReplacementProps> = ({ 
     const asset = {
       id: Date.now().toString(),
       originalId: newAsset.originalId,
-      title: newAsset.title,
-      type: newAsset.type as any,
+      name: newAsset.name,
+      type: newAsset.type,
       currentLocation: newAsset.currentLocation,
-      replacementStatus: 'pending' as const,
+      replacementStatus: 'pending',
       migrationNotes: ''
     };
 
     const currentAssets = data.legacyAssets || [];
     updateData({ legacyAssets: [...currentAssets, asset] });
-    setNewAsset({ originalId: '', title: '', type: '', currentLocation: '' });
+    setNewAsset({ originalId: '', name: '', type: '', currentLocation: '' });
     toast.success('Legacy asset added');
   };
 
@@ -90,9 +90,9 @@ export const LegacyAssetReplacement: React.FC<LegacyAssetReplacementProps> = ({ 
                 onChange={(e) => setNewAsset({ ...newAsset, originalId: e.target.value })}
               />
               <Input
-                placeholder="Asset Title"
-                value={newAsset.title}
-                onChange={(e) => setNewAsset({ ...newAsset, title: e.target.value })}
+                placeholder="Asset Name"
+                value={newAsset.name}
+                onChange={(e) => setNewAsset({ ...newAsset, name: e.target.value })}
               />
               <Select 
                 value={newAsset.type} 
@@ -127,7 +127,7 @@ export const LegacyAssetReplacement: React.FC<LegacyAssetReplacementProps> = ({ 
               {data.legacyAssets.map((asset, index) => (
                 <div key={index} className="flex items-center justify-between p-3 border rounded-lg">
                   <div>
-                    <span className="font-medium">{asset.title}</span>
+                    <span className="font-medium">{asset.name}</span>
                     <div className="text-sm text-gray-500 flex items-center gap-2">
                       <span>{asset.type}</span>
                       <Badge variant="outline" className="capitalize">

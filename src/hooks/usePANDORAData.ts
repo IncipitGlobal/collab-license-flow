@@ -64,6 +64,10 @@ export interface PANDORAData {
   
   // Payment Terms
   paymentFrequency?: string;
+  paymentMethods?: string[];
+  advancePayment?: number;
+  recoupmentMethod?: string;
+  latePenalties?: number;
   bankingRails?: string[];
   achPaymentEnabled?: boolean;
   bankAccountDetails?: {
@@ -71,6 +75,8 @@ export interface PANDORAData {
     accountNumber?: string;
     routingNumber?: string;
     bankName?: string;
+    accountHolderName?: string;
+    accountType?: 'checking' | 'savings';
   };
   
   // Reporting & Audit
@@ -170,13 +176,35 @@ export interface PANDORAData {
   }>;
   
   // Legacy Asset Replacement
+  autoMigrationEnabled?: boolean;
+  backupOriginals?: boolean;
   legacyAssets?: Array<{
     id: string;
     name: string;
     replacementStatus: string;
+    title?: string;
+    type?: string;
+    currentLocation?: string;
+    originalId?: string;
+    migrationNotes?: string;
   }>;
   
   // IP Group Licensing
+  ipGroupTemplates?: Array<{
+    id: string;
+    name: string;
+    description: string;
+    bundleType: string;
+    baseRoyaltyRate: number;
+    assetIds?: string[];
+    minimumCommitment?: number;
+    allowIndividualOverrides?: boolean;
+    restrictionLevel?: 'low' | 'medium' | 'high';
+    geographicScope?: string[];
+    usageRights?: string[];
+  }>;
+  autoApplyTemplateUpdates?: boolean;
+  versionTemplates?: boolean;
   ipGroups?: Array<{
     id: string;
     name: string;
@@ -248,6 +276,8 @@ export const usePANDORAData = () => {
     milestones: [],
     legacyAssets: [],
     ipGroups: [],
+    ipGroupTemplates: [],
+    paymentMethods: [],
     scenarioResults: [],
     salesData: [],
     kpiMetrics: {},
