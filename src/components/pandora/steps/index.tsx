@@ -1,7 +1,7 @@
 
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { PANDORAData } from '@/hooks/usePANDORAData';
+import { PANDORAData } from '@/pages/MultiTokenSLA';
 
 // Common interface for all remaining steps
 interface StepProps {

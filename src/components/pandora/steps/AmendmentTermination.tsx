@@ -3,7 +3,7 @@ import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Globe, Edit, AlertTriangle, RefreshCw } from 'lucide-react';
-import { PANDORAData } from '@/hooks/usePANDORAData';
+import { PANDORAData } from '@/pages/MultiTokenSLA';
 
 interface AmendmentTerminationProps {
   data: PANDORAData;

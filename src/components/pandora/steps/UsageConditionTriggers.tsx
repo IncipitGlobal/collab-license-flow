@@ -1,13 +1,19 @@
+
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Checkbox } from '@/components/ui/checkbox';
-import { Zap, Plus, X, CheckCircle, AlertTriangle, Target, TrendingUp, Clock, DollarSign, Users } from 'lucide-react';
+import { Textarea } from '@/components/ui/textarea';
+import { 
+  Zap, Target, TrendingUp, Calendar, DollarSign, Users, 
+  Clock, BarChart3, Plus, X, CheckCircle, AlertTriangle
+} from 'lucide-react';
+import { PANDORAData } from '@/pages/MultiTokenSLA';
 import { toast } from 'sonner';
-import { PANDORAData } from '@/hooks/usePANDORAData';
 
 interface UsageConditionTriggersProps {
   data: PANDORAData;

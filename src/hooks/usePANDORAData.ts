@@ -353,7 +353,7 @@ export interface PANDORAData {
 
 const initialPANDORAData: PANDORAData = {
   completedSteps: [],
-  totalSteps: 20,
+  totalSteps: 18,
   aiRiskScore: 3,
   moduleStates: {
     performanceDashboard: false,

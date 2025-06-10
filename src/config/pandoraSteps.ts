@@ -23,8 +23,6 @@ import { IPGroupLicensing } from '@/components/sla-pandora/steps/IPGroupLicensin
 import { TokenizationVerification } from '@/components/sla-pandora/steps/TokenizationVerification';
 import { ScenarioSimulation } from '@/components/sla-pandora/steps/ScenarioSimulation';
 import { PerformanceDashboard } from '@/components/sla-pandora/steps/PerformanceDashboard';
-import { AuditTrail } from '@/components/pandora/steps/AuditTrail';
-import { AmendmentTermination } from '@/components/pandora/steps/AmendmentTermination';
 
 export const stepDefinitions = [
   { 
@@ -187,24 +185,6 @@ export const stepDefinitions = [
     icon: BarChart3, 
     description: 'Real-time analytics and KPI monitoring module',
     component: PerformanceDashboard,
-    required: false
-  },
-  { 
-    id: 19, 
-    name: 'Audit Trail',
-    title: 'Audit Trail Module', 
-    icon: Settings, 
-    description: 'Immutable audit trail and change logging',
-    component: AuditTrail,
-    required: false
-  },
-  { 
-    id: 20, 
-    name: 'Amendment Engine',
-    title: 'Amendment & Termination Engine', 
-    icon: Globe, 
-    description: 'Controlled agreement changes and termination management',
-    component: AmendmentTermination,
     required: false
   }
 ];

@@ -7,7 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Wand2, FileText, Calendar, AlertCircle } from 'lucide-react';
-import { PANDORAData } from '@/hooks/usePANDORAData';
+import { PANDORAData } from '@/pages/MultiTokenSLA';
 
 interface AgreementInitialisationProps {
   data: PANDORAData;

@@ -3,12 +3,17 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Checkbox } from '@/components/ui/checkbox';
-import { Badge } from '@/components/ui/badge';
-import { Calculator, Plus, X, CheckCircle, TrendingUp, DollarSign, Percent, Target, AlertTriangle } from 'lucide-react';
+import { Slider } from '@/components/ui/slider';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { 
+  Calculator, DollarSign, TrendingUp, Target, Brain, BarChart3,
+  Plus, X, Settings, AlertTriangle, CheckCircle
+} from 'lucide-react';
+import { PANDORAData } from '@/pages/MultiTokenSLA';
 import { toast } from 'sonner';
-import { PANDORAData } from '@/hooks/usePANDORAData';
 
 interface FinancialTermsProps {
   data: PANDORAData;
