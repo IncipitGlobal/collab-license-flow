@@ -1,15 +1,16 @@
-import React from 'react';
+
+import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
-import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Checkbox } from '@/components/ui/checkbox';
-import { Gavel, CheckCircle, Shield, AlertTriangle, FileText, DollarSign, Globe, Clock, Users } from 'lucide-react';
-import { toast } from 'sonner';
+import { Scale, Plus, X, CheckCircle, AlertCircle, Shield } from 'lucide-react';
 import { PANDORAData } from '@/hooks/usePANDORAData';
+import { toast } from 'sonner';
 
 interface LegalSafeguardsProps {
   data: PANDORAData;
@@ -20,202 +21,148 @@ export const LegalSafeguards: React.FC<LegalSafeguardsProps> = ({
   data,
   updateData
 }) => {
-  const [newInsuranceType, setNewInsuranceType] = useState('');
-  const [newLiabilityClause, setNewLiabilityClause] = useState('');
+  const [newTerminationTrigger, setNewTerminationTrigger] = useState('');
+  const [newRiskMitigation, setNewRiskMitigation] = useState('');
 
-  const insuranceTypes = [
-    'Professional Indemnity', 'Product Liability', 'General Liability', 
-    'Cyber Liability', 'Errors & Omissions', 'Directors & Officers',
-    'Intellectual Property Insurance', 'Media Liability'
-  ];
-
-  const liabilityOptions = [
-    'Mutual Indemnification', 'Limited Liability Cap', 'Consequential Damages Exclusion',
-    'Intellectual Property Indemnity', 'Third Party Claims Protection', 'Force Majeure'
-  ];
-
-  const disputeResolutionMethods = [
-    { value: 'arbitration', label: 'Binding Arbitration' },
-    { value: 'mediation', label: 'Mediation' },
-    { value: 'litigation', label: 'Court Litigation' },
-    { value: 'expert-determination', label: 'Expert Determination' },
-    { value: 'tiered', label: 'Tiered Dispute Resolution' }
-  ];
-
-  const addInsuranceRequirement = () => {
-    if (!newInsuranceType) return;
-    const currentInsurance = data.insuranceRequirements || [];
-    updateData({ insuranceRequirements: [...currentInsurance, newInsuranceType] });
-    setNewInsuranceType('');
-    toast.success('Insurance requirement added');
+  const addTerminationTrigger = () => {
+    if (!newTerminationTrigger) return;
+    const currentTriggers = data.terminationTriggers || [];
+    updateData({ terminationTriggers: [...currentTriggers, newTerminationTrigger] });
+    setNewTerminationTrigger('');
+    toast.success('Termination trigger added');
   };
 
-  const removeInsuranceRequirement = (index: number) => {
-    const currentInsurance = data.insuranceRequirements || [];
-    const updatedInsurance = currentInsurance.filter((_, i) => i !== index);
-    updateData({ insuranceRequirements: updatedInsurance });
+  const removeTerminationTrigger = (index: number) => {
+    const currentTriggers = data.terminationTriggers || [];
+    const updatedTriggers = currentTriggers.filter((_, i) => i !== index);
+    updateData({ terminationTriggers: updatedTriggers });
   };
 
-  const addLiabilityClause = () => {
-    if (!newLiabilityClause) return;
-    const currentClauses = data.liabilityClauses || [];
-    updateData({ liabilityClauses: [...currentClauses, newLiabilityClause] });
-    setNewLiabilityClause('');
-    toast.success('Liability clause added');
+  const addRiskMitigation = () => {
+    if (!newRiskMitigation) return;
+    const currentMitigations = data.riskMitigations || [];
+    updateData({ riskMitigations: [...currentMitigations, newRiskMitigation] });
+    setNewRiskMitigation('');
+    toast.success('Risk mitigation added');
   };
 
-  const removeLiabilityClause = (index: number) => {
-    const currentClauses = data.liabilityClauses || [];
-    const updatedClauses = currentClauses.filter((_, i) => i !== index);
-    updateData({ liabilityClauses: updatedClauses });
+  const removeRiskMitigation = (index: number) => {
+    const currentMitigations = data.riskMitigations || [];
+    const updatedMitigations = currentMitigations.filter((_, i) => i !== index);
+    updateData({ riskMitigations: updatedMitigations });
   };
 
   return (
     <div className="space-y-6">
-      {/* Liability Management */}
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Shield className="w-5 h-5 text-blue-600" />
-            Liability Management & Risk Allocation
+            <Shield className="w-5 h-5 text-red-600" />
+            Legal Safeguards & Risk Management
           </CardTitle>
           <p className="text-sm text-muted-foreground">
-            Define liability caps, indemnification terms, and risk allocation
+            Configure termination provisions, liability terms, and risk mitigation
           </p>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="liability-cap">Liability Cap Amount</Label>
-              <Input
-                id="liability-cap"
-                type="number"
-                placeholder="Enter amount"
-                value={data.liabilityCap || ''}
-                onChange={(e) => updateData({ liabilityCap: Number(e.target.value) })}
-              />
-            </div>
-            
-            <div className="space-y-2">
-              <Label htmlFor="liability-currency">Currency</Label>
+              <Label htmlFor="governing-law">Governing Law</Label>
               <Select 
-                value={data.liabilityCurrency || ''} 
-                onValueChange={(value) => updateData({ liabilityCurrency: value })}
+                value={data.governingLaw || ''} 
+                onValueChange={(value) => updateData({ governingLaw: value })}
               >
                 <SelectTrigger>
-                  <SelectValue placeholder="Select currency" />
+                  <SelectValue placeholder="Select jurisdiction" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="USD">USD</SelectItem>
-                  <SelectItem value="EUR">EUR</SelectItem>
-                  <SelectItem value="GBP">GBP</SelectItem>
-                  <SelectItem value="JPY">JPY</SelectItem>
+                  <SelectItem value="england-wales">England & Wales</SelectItem>
+                  <SelectItem value="new-york">New York State</SelectItem>
+                  <SelectItem value="california">California</SelectItem>
+                  <SelectItem value="delaware">Delaware</SelectItem>
+                  <SelectItem value="singapore">Singapore</SelectItem>
+                  <SelectItem value="switzerland">Switzerland</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="dispute-resolution">Dispute Resolution</Label>
+              <Select 
+                value={data.disputeResolution || ''} 
+                onValueChange={(value) => updateData({ disputeResolution: value })}
+              >
+                <SelectTrigger>
+                  <SelectValue placeholder="Select method" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="arbitration">Binding Arbitration</SelectItem>
+                  <SelectItem value="mediation">Mediation First</SelectItem>
+                  <SelectItem value="litigation">Court Litigation</SelectItem>
+                  <SelectItem value="hybrid">Mediation then Arbitration</SelectItem>
                 </SelectContent>
               </Select>
             </div>
           </div>
 
           <div className="space-y-2">
-            <Label>Liability & Indemnification Clauses</Label>
-            <div className="flex gap-2">
-              <Select value={newLiabilityClause} onValueChange={setNewLiabilityClause}>
-                <SelectTrigger className="flex-1">
-                  <SelectValue placeholder="Select liability clause" />
-                </SelectTrigger>
-                <SelectContent>
-                  {liabilityOptions.map(option => (
-                    <SelectItem key={option} value={option}>
-                      {option}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-              <Button onClick={addLiabilityClause} disabled={!newLiabilityClause}>
-                <Plus className="w-4 h-4 mr-2" />
-                Add
-              </Button>
-            </div>
+            <Label htmlFor="liability-cap">Liability Cap (Optional)</Label>
+            <Input
+              id="liability-cap"
+              type="number"
+              placeholder="Maximum liability amount"
+              value={data.liabilityCap || ''}
+              onChange={(e) => updateData({ liabilityCap: Number(e.target.value) })}
+            />
+          </div>
 
-            {data.liabilityClauses && data.liabilityClauses.length > 0 && (
-              <div className="space-y-2 mt-3">
-                {data.liabilityClauses.map((clause, index) => (
-                  <div key={index} className="flex items-center justify-between p-3 border rounded-lg">
-                    <span className="font-medium">{clause}</span>
-                    <Button variant="ghost" size="sm" onClick={() => removeLiabilityClause(index)}>
-                      <X className="w-4 h-4" />
-                    </Button>
-                  </div>
-                ))}
-              </div>
-            )}
+          <div className="flex items-center space-x-2">
+            <Checkbox
+              id="force-majeure"
+              checked={Boolean(data.forceMajeureClause)}
+              onCheckedChange={(checked) => updateData({ forceMajeureClause: Boolean(checked) })}
+            />
+            <Label htmlFor="force-majeure">Include Force Majeure clause</Label>
+          </div>
+
+          <div className="flex items-center space-x-2">
+            <Checkbox
+              id="indemnification"
+              checked={Boolean(data.indemnificationClause)}
+              onCheckedChange={(checked) => updateData({ indemnificationClause: Boolean(checked) })}
+            />
+            <Label htmlFor="indemnification">Include mutual indemnification</Label>
           </div>
         </CardContent>
       </Card>
 
-      {/* Insurance Requirements */}
+      {/* Termination Triggers */}
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <AlertTriangle className="w-5 h-5 text-orange-600" />
-            Insurance Requirements
+            <AlertCircle className="w-5 h-5 text-orange-600" />
+            Termination Triggers
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <Label htmlFor="min-coverage">Minimum Coverage Amount</Label>
-              <Input
-                id="min-coverage"
-                type="number"
-                placeholder="Enter minimum coverage"
-                value={data.minimumInsuranceCoverage || ''}
-                onChange={(e) => updateData({ minimumInsuranceCoverage: Number(e.target.value) })}
-              />
-            </div>
-            
-            <div className="space-y-2">
-              <Label htmlFor="coverage-currency">Coverage Currency</Label>
-              <Select 
-                value={data.coverageCurrency || ''} 
-                onValueChange={(value) => updateData({ coverageCurrency: value })}
-              >
-                <SelectTrigger>
-                  <SelectValue placeholder="Select currency" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="USD">USD</SelectItem>
-                  <SelectItem value="EUR">EUR</SelectItem>
-                  <SelectItem value="GBP">GBP</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
-
           <div className="flex gap-2">
-            <Select value={newInsuranceType} onValueChange={setNewInsuranceType}>
-              <SelectTrigger className="flex-1">
-                <SelectValue placeholder="Select insurance type" />
-              </SelectTrigger>
-              <SelectContent>
-                {insuranceTypes.map(type => (
-                  <SelectItem key={type} value={type}>
-                    {type}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-            <Button onClick={addInsuranceRequirement} disabled={!newInsuranceType}>
-              <Plus className="w-4 h-4 mr-2" />
-              Add
+            <Input
+              placeholder="Add termination trigger..."
+              value={newTerminationTrigger}
+              onChange={(e) => setNewTerminationTrigger(e.target.value)}
+              onKeyPress={(e) => e.key === 'Enter' && addTerminationTrigger()}
+            />
+            <Button onClick={addTerminationTrigger} disabled={!newTerminationTrigger}>
+              <Plus className="w-4 h-4" />
             </Button>
           </div>
 
-          {data.insuranceRequirements && data.insuranceRequirements.length > 0 && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-              {data.insuranceRequirements.map((insurance, index) => (
+          {data.terminationTriggers && data.terminationTriggers.length > 0 && (
+            <div className="space-y-2">
+              {data.terminationTriggers.map((trigger, index) => (
                 <div key={index} className="flex items-center justify-between p-3 border rounded-lg">
-                  <span className="font-medium">{insurance}</span>
-                  <Button variant="ghost" size="sm" onClick={() => removeInsuranceRequirement(index)}>
+                  <span className="font-medium">{trigger}</span>
+                  <Button variant="ghost" size="sm" onClick={() => removeTerminationTrigger(index)}>
                     <X className="w-4 h-4" />
                   </Button>
                 </div>
@@ -225,129 +172,80 @@ export const LegalSafeguards: React.FC<LegalSafeguardsProps> = ({
         </CardContent>
       </Card>
 
-      {/* Dispute Resolution */}
+      {/* Risk Mitigation */}
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Scale className="w-5 h-5 text-purple-600" />
-            Dispute Resolution
+            Risk Mitigation Strategies
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <Label htmlFor="dispute-method">Primary Resolution Method</Label>
-              <Select 
-                value={data.disputeResolutionMethod || ''} 
-                onValueChange={(value) => updateData({ disputeResolutionMethod: value })}
-              >
-                <SelectTrigger>
-                  <SelectValue placeholder="Select method" />
-                </SelectTrigger>
-                <SelectContent>
-                  {disputeResolutionMethods.map(method => (
-                    <SelectItem key={method.value} value={method.value}>
-                      {method.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="governing-law">Governing Law</Label>
-              <Input
-                id="governing-law"
-                placeholder="e.g., New York, USA"
-                value={data.governingLaw || ''}
-                onChange={(e) => updateData({ governingLaw: e.target.value })}
-              />
-            </div>
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="jurisdiction">Jurisdiction for Legal Proceedings</Label>
+          <div className="flex gap-2">
             <Input
-              id="jurisdiction"
-              placeholder="e.g., Courts of New York"
-              value={data.jurisdiction || ''}
-              onChange={(e) => updateData({ jurisdiction: e.target.value })}
+              placeholder="Add risk mitigation strategy..."
+              value={newRiskMitigation}
+              onChange={(e) => setNewRiskMitigation(e.target.value)}
+              onKeyPress={(e) => e.key === 'Enter' && addRiskMitigation()}
             />
+            <Button onClick={addRiskMitigation} disabled={!newRiskMitigation}>
+              <Plus className="w-4 h-4" />
+            </Button>
           </div>
 
-          <div className="flex items-center space-x-2">
-            <Checkbox
-              id="confidential-proceedings"
-              checked={Boolean(data.confidentialProceedings)}
-              onCheckedChange={(checked) => updateData({ confidentialProceedings: Boolean(checked) })}
-            />
-            <Label htmlFor="confidential-proceedings" className="text-sm">
-              Require confidential dispute proceedings
-            </Label>
-          </div>
+          {data.riskMitigations && data.riskMitigations.length > 0 && (
+            <div className="space-y-2">
+              {data.riskMitigations.map((mitigation, index) => (
+                <div key={index} className="flex items-center justify-between p-3 border rounded-lg">
+                  <span className="font-medium">{mitigation}</span>
+                  <Button variant="ghost" size="sm" onClick={() => removeRiskMitigation(index)}>
+                    <X className="w-4 h-4" />
+                  </Button>
+                </div>
+              ))}
+            </div>
+          )}
         </CardContent>
       </Card>
 
-      {/* Force Majeure */}
+      {/* Insurance & Warranties */}
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Globe className="w-5 h-5 text-green-600" />
-            Force Majeure & Extraordinary Events
-          </CardTitle>
+          <CardTitle>Insurance & Warranties</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="force-majeure-events">Force Majeure Events (comma separated)</Label>
+            <Label htmlFor="insurance-requirements">Insurance Requirements</Label>
             <Textarea
-              id="force-majeure-events"
-              placeholder="e.g., natural disasters, war, government actions, pandemics, cyber attacks..."
-              value={data.forceMajeureEvents || ''}
-              onChange={(e) => updateData({ forceMajeureEvents: e.target.value })}
+              id="insurance-requirements"
+              placeholder="Define required insurance coverage, minimum amounts, and beneficiaries..."
+              value={data.insuranceRequirements || ''}
+              onChange={(e) => updateData({ insuranceRequirements: e.target.value })}
               rows={3}
             />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <Label htmlFor="notice-period">Notice Period (days)</Label>
-              <Input
-                id="notice-period"
-                type="number"
-                placeholder="e.g., 30"
-                value={data.forceMajeureNoticePeriod || ''}
-                onChange={(e) => updateData({ forceMajeureNoticePeriod: Number(e.target.value) })}
-              />
-            </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="suspension-period">Maximum Suspension Period (days)</Label>
-              <Input
-                id="suspension-period"
-                type="number"
-                placeholder="e.g., 180"
-                value={data.maxSuspensionPeriod || ''}
-                onChange={(e) => updateData({ maxSuspensionPeriod: Number(e.target.value) })}
-              />
-            </div>
+          <div className="space-y-2">
+            <Label htmlFor="warranties">Representations & Warranties</Label>
+            <Textarea
+              id="warranties"
+              placeholder="Define mutual warranties, intellectual property representations, and compliance certifications..."
+              value={data.warranties || ''}
+              onChange={(e) => updateData({ warranties: e.target.value })}
+              rows={3}
+            />
           </div>
         </CardContent>
       </Card>
 
-      {/* Summary */}
-      {(data.liabilityCap || data.disputeResolutionMethod) && (
-        <Card className="bg-blue-50 border-blue-200">
+      {(data.governingLaw && data.disputeResolution) && (
+        <Card className="bg-green-50 border-green-200">
           <CardContent className="pt-6">
-            <div className="flex items-center gap-2 mb-2">
-              <CheckCircle className="w-5 h-5 text-blue-600" />
-              <span className="font-medium text-blue-900">Legal Safeguards Summary</span>
-            </div>
-            <div className="text-sm text-blue-700 space-y-1">
-              <p>• Liability cap: {data.liabilityCap ? `${data.liabilityCap} ${data.liabilityCurrency}` : 'Not set'}</p>
-              <p>• Insurance requirements: {data.insuranceRequirements?.length || 0} types specified</p>
-              <p>• Dispute resolution: {data.disputeResolutionMethod || 'Not selected'}</p>
-              <p>• Governing law: {data.governingLaw || 'Not specified'}</p>
-              <p>• Liability clauses: {data.liabilityClauses?.length || 0} configured</p>
+            <div className="flex items-center gap-2">
+              <CheckCircle className="w-5 h-5 text-green-600" />
+              <span className="font-medium text-green-900">
+                Legal safeguards configured: {data.governingLaw} law, {data.disputeResolution}
+              </span>
             </div>
           </CardContent>
         </Card>
