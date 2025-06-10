@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -82,7 +81,7 @@ export const PANDORAAIAssistant: React.FC<PANDORAAIAssistantProps> = ({
       riskFactors.push("No territories specified");
     }
 
-    if (pandoraData.ipAssets && pandoraData.ipAssets.length > 5) {
+    if (pandoraData.assets && pandoraData.assets.length > 5) {
       riskFactors.push("Complex multi-asset agreement - ensure proper attribution");
     }
 
@@ -96,7 +95,7 @@ export const PANDORAAIAssistant: React.FC<PANDORAAIAssistantProps> = ({
   const getPerformancePrediction = () => {
     const baseRevenue = 150000; // Higher base for multi-token agreements
     const territoryMultiplier = (pandoraData.territories?.length || 1) * 0.9;
-    const assetMultiplier = (pandoraData.ipAssets?.length || 1) * 1.2;
+    const assetMultiplier = (pandoraData.assets?.length || 1) * 1.2;
     const partyMultiplier = (pandoraData.parties?.length || 2) * 0.8;
     const royaltyRate = pandoraData.royaltyRate || 12;
     
@@ -112,7 +111,7 @@ export const PANDORAAIAssistant: React.FC<PANDORAAIAssistantProps> = ({
   };
 
   const getTokenRuleComplexity = () => {
-    const assetCount = pandoraData.ipAssets?.length || 0;
+    const assetCount = pandoraData.assets?.length || 0;
     const partyCount = pandoraData.parties?.length || 0;
     const territoryCount = pandoraData.territories?.length || 0;
     

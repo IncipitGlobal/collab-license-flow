@@ -4,11 +4,15 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Textarea } from '@/components/ui/textarea';
-import { Users, Star, Plus, X, CheckCircle, TrendingUp, Heart, Globe } from 'lucide-react';
-import { PANDORAData } from '@/hooks/usePANDORAData';
+import { 
+  Users, Star, Eye, Globe, Plus, X, CheckCircle, 
+  TrendingUp, Heart, Zap, Target
+} from 'lucide-react';
+import { PANDORAData } from '@/pages/MultiTokenSLA';
 import { toast } from 'sonner';
 
 interface CoBrandingPartnershipProps {
