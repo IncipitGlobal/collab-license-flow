@@ -9,6 +9,69 @@ interface StepProps {
   updateData: (data: Partial<PANDORAData>) => void;
 }
 
+export const CoBrandingPartnership: React.FC<StepProps> = ({ data, updateData }) => (
+  <Card>
+    <CardHeader><CardTitle>Co-branding & Partnership Terms</CardTitle></CardHeader>
+    <CardContent>
+      <p>Brand usage guidelines, marketing commitments, and cross-promotional terms coming soon...</p>
+    </CardContent>
+  </Card>
+);
+
+export const LegalSafeguards: React.FC<StepProps> = ({ data, updateData }) => (
+  <Card>
+    <CardHeader><CardTitle>Legal Safeguards & Risk Management</CardTitle></CardHeader>
+    <CardContent>
+      <p>Liability caps, force majeure, dispute resolution, and indemnification terms coming soon...</p>
+    </CardContent>
+  </Card>
+);
+
+export const RoyaltyDistribution: React.FC<StepProps> = ({ data, updateData }) => (
+  <Card>
+    <CardHeader><CardTitle>Multi-Party Royalty Distribution</CardTitle></CardHeader>
+    <CardContent>
+      <p>Waterfall priority, platform fee prioritization, influencer reward logic coming soon...</p>
+    </CardContent>
+  </Card>
+);
+
+export const UsageConditionTriggers: React.FC<StepProps> = ({ data, updateData }) => (
+  <Card>
+    <CardHeader><CardTitle>Usage Condition Triggers</CardTitle></CardHeader>
+    <CardContent>
+      <p>Milestone-based clauses, token state auto-update rules, performance triggers coming soon...</p>
+    </CardContent>
+  </Card>
+);
+
+export const LegacyAssetReplacement: React.FC<StepProps> = ({ data, updateData }) => (
+  <Card>
+    <CardHeader><CardTitle>Legacy Asset Replacement Logic</CardTitle></CardHeader>
+    <CardContent>
+      <p>Asset migration rules, AI mapping assistance, fallback logic coming soon...</p>
+    </CardContent>
+  </Card>
+);
+
+export const IPGroupLicensing: React.FC<StepProps> = ({ data, updateData }) => (
+  <Card>
+    <CardHeader><CardTitle>IP Group Licensing Templates</CardTitle></CardHeader>
+    <CardContent>
+      <p>Reusable bundle templates, group licensing terms, per-item overrides coming soon...</p>
+    </CardContent>
+  </Card>
+);
+
+export const TokenizationVerification: React.FC<StepProps> = ({ data, updateData }) => (
+  <Card>
+    <CardHeader><CardTitle>Final Tokenization & Verification</CardTitle></CardHeader>
+    <CardContent>
+      <p>Composite token generation, sub-ID breakdown, PDF generation with embedded metadata coming soon...</p>
+    </CardContent>
+  </Card>
+);
+
 export const ScenarioSimulation: React.FC<StepProps> = ({ data, updateData }) => (
   <Card>
     <CardHeader><CardTitle>What-If Scenario Simulation</CardTitle></CardHeader>
@@ -17,9 +80,3 @@ export const ScenarioSimulation: React.FC<StepProps> = ({ data, updateData }) =>
     </CardContent>
   </Card>
 );
-
-// Export the new components
-export { UsageConditionTriggers } from './UsageConditionTriggers';
-export { LegacyAssetReplacement } from './LegacyAssetReplacement';
-export { IPGroupLicensing } from './IPGroupLicensing';
-export { TokenizationVerification } from './TokenizationVerification';

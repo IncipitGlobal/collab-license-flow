@@ -74,8 +74,8 @@ const Projects = () => {
   };
 
   const handleOpenProject = (projectId: number) => {
-    // Navigate to the project details page - fix the route
-    navigate(`/projects/${projectId}`);
+    // Navigate to the project details page
+    navigate(`/project-details/${projectId}`);
   };
   
   return (

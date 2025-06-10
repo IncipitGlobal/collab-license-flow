@@ -7,7 +7,7 @@ import { Separator } from '@/components/ui/separator';
 import { Brain, TrendingUp, AlertTriangle, DollarSign, Target, Lightbulb, Zap, Users } from 'lucide-react';
 import { PANDORAData } from '@/pages/MultiTokenSLA';
 
-export interface PANDORAAIAssistantProps {
+interface PANDORAAIAssistantProps {
   currentStep: number;
   pandoraData: PANDORAData;
   onSuggestionApply: (suggestion: string) => void;

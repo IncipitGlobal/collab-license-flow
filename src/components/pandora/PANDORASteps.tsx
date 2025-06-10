@@ -8,18 +8,16 @@ import { cn } from '@/lib/utils';
 interface Step {
   id: number;
   name: string;
-  title: string;
   icon: React.ComponentType<any>;
   required: boolean;
-  description: string;
-  component: React.ComponentType<any>;
 }
 
 interface PANDORAStepsProps {
   steps: Step[];
-  currentStep: number;
+  activeStep: number;
   completedSteps: string[];
   onStepClick: (stepId: number) => void;
+  validationErrors: Record<string, string[]>;
   moduleStates?: {
     performanceDashboard?: boolean;
     auditTrail?: boolean;
@@ -29,17 +27,20 @@ interface PANDORAStepsProps {
 
 export const PANDORASteps: React.FC<PANDORAStepsProps> = ({
   steps,
-  currentStep,
+  activeStep,
   completedSteps,
   onStepClick,
+  validationErrors,
   moduleStates
 }) => {
   const getStepStatus = (stepId: number) => {
     const stepKey = `step${stepId}`;
+    const hasErrors = validationErrors[stepKey]?.length > 0;
     const isCompleted = completedSteps.includes(stepKey);
     
+    if (hasErrors) return 'error';
     if (isCompleted) return 'completed';
-    if (stepId === currentStep) return 'active';
+    if (stepId === activeStep) return 'active';
     return 'pending';
   };
 
@@ -60,6 +61,8 @@ export const PANDORASteps: React.FC<PANDORAStepsProps> = ({
     switch (status) {
       case 'completed':
         return <CheckCircle className="w-4 h-4 text-green-600" />;
+      case 'error':
+        return <AlertCircle className="w-4 h-4 text-red-600" />;
       case 'active':
         return <Circle className="w-4 h-4 text-blue-600 fill-current" />;
       default:
@@ -76,6 +79,7 @@ export const PANDORASteps: React.FC<PANDORAStepsProps> = ({
         <div className="space-y-2">
           {steps.map((step) => {
             const status = getStepStatus(step.id);
+            const hasErrors = validationErrors[`step${step.id}`]?.length > 0;
             const isModule = isModuleStep(step.id);
             
             return (
@@ -85,6 +89,7 @@ export const PANDORASteps: React.FC<PANDORAStepsProps> = ({
                   "flex items-center gap-3 p-3 rounded-lg cursor-pointer transition-colors",
                   status === 'active' && "bg-blue-50 border border-blue-200",
                   status === 'completed' && "bg-green-50 border border-green-200",
+                  status === 'error' && "bg-red-50 border border-red-200",
                   status === 'pending' && "hover:bg-gray-50",
                   isModule && "bg-purple-50 border border-purple-200"
                 )}
@@ -100,6 +105,7 @@ export const PANDORASteps: React.FC<PANDORAStepsProps> = ({
                       "text-sm font-medium",
                       status === 'active' && "text-blue-900",
                       status === 'completed' && "text-green-900",
+                      status === 'error' && "text-red-900",
                       isModule && "text-purple-900"
                     )}>
                       {step.id}. {step.name}
@@ -117,6 +123,16 @@ export const PANDORASteps: React.FC<PANDORAStepsProps> = ({
                       )}
                     </div>
                   </div>
+                  
+                  {hasErrors && (
+                    <div className="mt-1">
+                      {validationErrors[`step${step.id}`].map((error, index) => (
+                        <p key={index} className="text-xs text-red-600">
+                          {error}
+                        </p>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </div>
             );
