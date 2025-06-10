@@ -29,6 +29,13 @@ export interface PANDORAData {
     country: string;
     fullAddress: string;
     revenueShare: number;
+    channels?: Array<{
+      platformName: string;
+      channelUrl: string;
+      aiEngagementScore?: number;
+      conversionRate?: number;
+    }>;
+    aiContributionScore?: number;
   }>;
   
   // IP Assets
@@ -123,11 +130,21 @@ export interface PANDORAData {
   
   // Royalty Distribution
   distributionStructure?: string;
+  distributionFrequency?: string;
+  platformFeePercentage?: number;
+  automaticDistribution?: boolean;
   distributionTiers?: Array<{
     id: string;
     name: string;
     percentage: number;
     conditions: string;
+  }>;
+  waterfallLevels?: Array<{
+    id: string;
+    priority: number;
+    description: string;
+    percentage: number;
+    recipient: string;
   }>;
   
   // Usage Restrictions
@@ -217,6 +234,22 @@ export interface PANDORAData {
   tokenHash?: string;
   digitalSignature?: string;
   metadata?: Record<string, any>;
+  tokenizationComplete?: boolean;
+  compositeTokenId?: string;
+  blockchainNetwork?: string;
+  tokenStandard?: string;
+  immutableMetadata?: boolean;
+  enableTransfers?: boolean;
+  royaltyEnforcement?: boolean;
+  complianceTracking?: boolean;
+  tokenMetadata?: Array<{
+    assetId: string;
+    tokenId: string;
+    hash: string;
+    generatedAt: string;
+    status: 'verified' | 'pending' | 'failed';
+    verificationScore: number;
+  }>;
   
   // Scenario Simulation
   scenarioResults?: Array<{
@@ -267,6 +300,7 @@ export const usePANDORAData = () => {
     marketingCommitments: [],
     crossPromotionalTerms: [],
     distributionTiers: [],
+    waterfallLevels: [],
     usageRights: [],
     restrictions: [],
     usageRestrictions: [],
