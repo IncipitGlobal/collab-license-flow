@@ -1,13 +1,7 @@
 
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { PANDORAData } from '@/pages/MultiTokenSLA';
-
-// Common interface for all remaining steps
-interface StepProps {
-  data: PANDORAData;
-  updateData: (data: Partial<PANDORAData>) => void;
-}
+import { StepProps } from '@/types/pandora';
 
 export const CoBrandingPartnership: React.FC<StepProps> = ({ data, updateData }) => (
   <Card>
@@ -40,7 +34,7 @@ export const UsageConditionTriggers: React.FC<StepProps> = ({ data, updateData }
   <Card>
     <CardHeader><CardTitle>Usage Condition Triggers</CardTitle></CardHeader>
     <CardContent>
-      <p>Milestone-based clauses, token state auto-update rules, performance triggers coming soon...</p>
+      <p>Milestone-based clauses, asset state auto-update rules, performance triggers coming soon...</p>
     </CardContent>
   </Card>
 );
@@ -65,9 +59,9 @@ export const IPGroupLicensing: React.FC<StepProps> = ({ data, updateData }) => (
 
 export const TokenizationVerification: React.FC<StepProps> = ({ data, updateData }) => (
   <Card>
-    <CardHeader><CardTitle>Final Tokenization & Verification</CardTitle></CardHeader>
+    <CardHeader><CardTitle>Final Digital Verification</CardTitle></CardHeader>
     <CardContent>
-      <p>Composite token generation, sub-ID breakdown, PDF generation with embedded metadata coming soon...</p>
+      <p>Digital asset verification, metadata breakdown, PDF generation with embedded metadata coming soon...</p>
     </CardContent>
   </Card>
 );

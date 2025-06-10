@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { Brain, TrendingUp, AlertTriangle, DollarSign, Target, Lightbulb, Zap, Users } from 'lucide-react';
-import { PANDORAData } from '@/pages/MultiTokenSLA';
+import { PANDORAData } from '@/types/pandora';
 
 interface PANDORAAIAssistantProps {
   currentStep: number;
@@ -44,7 +44,7 @@ export const PANDORAAIAssistant: React.FC<PANDORAAIAssistantProps> = ({
         return [
           "Set resale royalty at 5-10% for secondary market capture",
           "Restrict resales in high-piracy territories",
-          "Enable NFT-style authenticity verification"
+          "Enable digital authenticity verification"
         ];
       case 12:
         return [
@@ -106,7 +106,7 @@ export const PANDORAAIAssistant: React.FC<PANDORAAIAssistantProps> = ({
   };
 
   const getPerformancePrediction = () => {
-    const baseRevenue = 150000; // Higher base for multi-token agreements
+    const baseRevenue = 150000;
     const territoryMultiplier = (pandoraData.territories?.length || 1) * 0.9;
     const assetMultiplier = (pandoraData.assets?.length || 1) * 1.2;
     const partyMultiplier = (pandoraData.parties?.length || 2) * 0.8;
@@ -123,21 +123,20 @@ export const PANDORAAIAssistant: React.FC<PANDORAAIAssistantProps> = ({
     };
   };
 
-  const getTokenRuleComplexity = () => {
+  const getAssetComplexity = () => {
     const assetCount = pandoraData.assets?.length || 0;
     const partyCount = pandoraData.parties?.length || 0;
     const territoryCount = pandoraData.territories?.length || 0;
     
     const complexity = assetCount * partyCount * territoryCount;
     
-    if (complexity > 100) return { level: 'High', color: 'text-red-600', desc: 'Complex token rule matrix' };
+    if (complexity > 100) return { level: 'High', color: 'text-red-600', desc: 'Complex asset structure' };
     if (complexity > 25) return { level: 'Medium', color: 'text-yellow-600', desc: 'Moderate complexity' };
     return { level: 'Low', color: 'text-green-600', desc: 'Simple structure' };
   };
 
   const handleRunAnalysis = async () => {
     setIsAnalyzing(true);
-    // Simulate AI analysis
     await new Promise(resolve => setTimeout(resolve, 2000));
     setIsAnalyzing(false);
   };
@@ -145,7 +144,7 @@ export const PANDORAAIAssistant: React.FC<PANDORAAIAssistantProps> = ({
   const suggestions = getStepSpecificSuggestions();
   const riskFactors = getRiskAssessment();
   const prediction = getPerformancePrediction();
-  const tokenComplexity = getTokenRuleComplexity();
+  const assetComplexity = getAssetComplexity();
 
   return (
     <Card className="h-fit">
@@ -183,20 +182,20 @@ export const PANDORAAIAssistant: React.FC<PANDORAAIAssistantProps> = ({
 
         <Separator />
 
-        {/* Token Rule Complexity */}
+        {/* Asset Complexity */}
         <div>
           <div className="flex items-center gap-2 mb-3">
             <Zap className="w-4 h-4 text-purple-600" />
-            <span className="font-medium">Token Complexity</span>
+            <span className="font-medium">Asset Complexity</span>
           </div>
           <div className="space-y-2 text-sm">
             <div className="flex justify-between">
               <span>Complexity Level:</span>
-              <Badge variant="outline" className={tokenComplexity.color}>
-                {tokenComplexity.level}
+              <Badge variant="outline" className={assetComplexity.color}>
+                {assetComplexity.level}
               </Badge>
             </div>
-            <p className="text-xs text-muted-foreground">{tokenComplexity.desc}</p>
+            <p className="text-xs text-muted-foreground">{assetComplexity.desc}</p>
             <div className="grid grid-cols-3 gap-2 text-xs">
               <div className="text-center p-1 bg-gray-50 rounded">
                 <div className="font-medium">{pandoraData.assets?.length || 0}</div>
@@ -312,7 +311,7 @@ export const PANDORAAIAssistant: React.FC<PANDORAAIAssistantProps> = ({
           variant="outline"
         >
           <Brain className="w-4 h-4 mr-2" />
-          {isAnalyzing ? 'Analyzing Multi-Token Structure...' : 'Run PANDORA AI Analysis'}
+          {isAnalyzing ? 'Analyzing Multi-Asset Structure...' : 'Run PANDORA AI Analysis'}
         </Button>
       </CardContent>
     </Card>
