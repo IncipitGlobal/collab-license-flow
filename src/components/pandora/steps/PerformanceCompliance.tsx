@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -34,7 +33,7 @@ export const PerformanceCompliance: React.FC<PerformanceComplianceProps> = ({
     'Accessibility Standards', 'Environmental Standards', 'Labor Standards'
   ];
 
-  const performanceMetrics = [
+  const performanceMetricsList = [
     'Revenue Growth', 'Market Share', 'Customer Satisfaction', 'Brand Awareness',
     'Engagement Rate', 'Conversion Rate', 'Quality Score', 'Compliance Score'
   ];
@@ -131,8 +130,8 @@ export const PerformanceCompliance: React.FC<PerformanceComplianceProps> = ({
             <Textarea
               id="performance-metrics"
               placeholder="Describe specific metrics to track (e.g., units sold, market penetration, customer satisfaction scores...)"
-              value={data.performanceMetrics || ''}
-              onChange={(e) => updateData({ performanceMetrics: e.target.value })}
+              value={Array.isArray(data.performanceMetrics) ? data.performanceMetrics.join(', ') : (data.performanceMetrics || '')}
+              onChange={(e) => updateData({ performanceMetrics: e.target.value.split(', ').filter(m => m.trim()) })}
               rows={3}
             />
           </div>

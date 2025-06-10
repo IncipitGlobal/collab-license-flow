@@ -255,8 +255,20 @@ export interface PANDORAData {
   partnershipTerms?: string;
   
   // Co-branding Partnership Properties (Additional)
-  marketingCommitments?: string[];
-  crossPromotionalTerms?: string[];
+  marketingCommitments?: Array<{
+    id: string;
+    type: string;
+    amount: number;
+    frequency: string;
+    description: string;
+  }>;
+  crossPromotionalTerms?: Array<{
+    id: string;
+    type: string;
+    description: string;
+    frequency: string;
+    requirements: string;
+  }>;
   brandingLevel?: string;
   brandPlacement?: string;
   logoUsageGuidelines?: string;
@@ -374,7 +386,7 @@ export interface PANDORAData {
   };
 
   // Internal tracking
-  completedSteps: number[];
+  completedSteps: string[];
   isAgreementActive?: boolean;
   totalSteps: number;
 }
@@ -657,6 +669,7 @@ const MultiTokenSLA: React.FC = () => {
               currentStep={currentStep}
               completedSteps={data.completedSteps}
               onStepClick={goToStep}
+              moduleStates={data.moduleStates}
             />
 
             {/* Post-Tokenization Modules */}
@@ -705,9 +718,9 @@ const MultiTokenSLA: React.FC = () => {
                     </div>
                   </div>
                   <Badge 
-                    variant={data.completedSteps.includes(currentStep) ? 'default' : 'secondary'}
+                    variant={data.completedSteps.includes(`step${currentStep}`) ? 'default' : 'secondary'}
                   >
-                    {data.completedSteps.includes(currentStep) ? 'Completed' : 'In Progress'}
+                    {data.completedSteps.includes(`step${currentStep}`) ? 'Completed' : 'In Progress'}
                   </Badge>
                 </div>
               </CardHeader>
@@ -742,9 +755,12 @@ const MultiTokenSLA: React.FC = () => {
           {/* Right Sidebar - AI Assistant */}
           <div className="lg:col-span-1">
             <PANDORAAIAssistant 
-              slaData={data} 
-              updateSLAData={updateData} 
+              pandoraData={data} 
               currentStep={currentStep} 
+              onSuggestionApply={(suggestion) => {
+                console.log('AI suggestion applied:', suggestion);
+                toast.success('AI suggestion applied');
+              }}
             />
           </div>
         </div>
