@@ -199,6 +199,26 @@ export interface PANDORAData {
     timeframe: string;
   }>;
   performanceMetrics?: string[];
+  
+  // Downstream Distribution Properties (Additional)
+  downstreamDistributors?: Array<{
+    id: string;
+    name: string;
+    type: string;
+    territory: string;
+    marketShare: number;
+    exclusivity: string;
+  }>;
+  digitalDistributionTerms?: string;
+  physicalDistributionTerms?: string;
+  onlineMarketplaces?: string[];
+  retailRequirements?: string[];
+  brandingRequirements?: string;
+  marketingObligations?: string;
+  territorialRestrictions?: string[];
+  channelConflicts?: string;
+  performanceRequirements?: string;
+  reportingRequirements?: string[];
 
   // Co-branding Partnership
   brandPartnerships?: Array<{
@@ -217,6 +237,34 @@ export interface PANDORAData {
   crossPromotionRights?: boolean;
   brandingFeeStructure?: string;
   partnershipTerms?: string;
+  
+  // Co-branding Partnership Properties (Additional)
+  marketingCommitments?: Array<{
+    id: string;
+    type: string;
+    amount: number;
+    frequency: string;
+    description: string;
+  }>;
+  crossPromotionalTerms?: Array<{
+    id: string;
+    type: string;
+    description: string;
+    frequency: string;
+    requirements: string;
+  }>;
+  brandingLevel?: string;
+  brandPlacement?: string;
+  logoUsageGuidelines?: string;
+  minimumMarketingSpend?: number;
+  marketingCurrency?: string;
+  promotionFrequency?: string;
+  contentSharingRights?: string;
+  socialMediaMentions?: boolean;
+  hashtagCampaigns?: boolean;
+  contentCollaboration?: boolean;
+  influencerAccess?: boolean;
+  digitalMarketingGuidelines?: string;
 
   // Usage Condition Triggers
   usageConditionTriggers?: Array<{
@@ -295,6 +343,14 @@ export interface PANDORAData {
   usageAnalytics?: boolean;
   marketplaceListing?: boolean;
 
+  // AI Assistant Properties
+  aiRiskScore?: number;
+  moduleStates?: {
+    performanceDashboard?: boolean;
+    auditTrail?: boolean;
+    amendmentEngine?: boolean;
+  };
+
   // Internal tracking
   completedSteps: number[];
   isAgreementActive?: boolean;
@@ -304,7 +360,13 @@ export interface PANDORAData {
 const MultiTokenSLA: React.FC = () => {
   const [data, setData] = useState<PANDORAData>({
     completedSteps: [],
-    totalSteps: 16
+    totalSteps: 16,
+    aiRiskScore: 3,
+    moduleStates: {
+      performanceDashboard: false,
+      auditTrail: false,
+      amendmentEngine: false
+    }
   });
   const [currentStep, setCurrentStep] = useState(1);
 
@@ -317,6 +379,18 @@ const MultiTokenSLA: React.FC = () => {
     if (!data.completedSteps.includes(stepNumber)) {
       const updatedSteps = [...data.completedSteps, stepNumber].sort((a, b) => a - b);
       updateData({ completedSteps: updatedSteps });
+      
+      // Activate modules after step 16 completion
+      if (stepNumber === 16) {
+        updateData({
+          moduleStates: {
+            performanceDashboard: true,
+            auditTrail: true,
+            amendmentEngine: true
+          }
+        });
+      }
+      
       toast.success(`Step ${stepNumber} completed!`);
     }
   };
