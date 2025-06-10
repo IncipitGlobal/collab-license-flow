@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 
 export interface PANDORAData {
@@ -354,7 +353,7 @@ export interface PANDORAData {
 
 const initialPANDORAData: PANDORAData = {
   completedSteps: [],
-  totalSteps: 20,
+  totalSteps: 18,
   aiRiskScore: 3,
   moduleStates: {
     performanceDashboard: false,

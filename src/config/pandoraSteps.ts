@@ -1,7 +1,9 @@
 
-import { FileText, Users, Building, DollarSign, Globe, Shield, BarChart3, Settings, Zap, Brain, TrendingUp, Target, Edit, Gavel, AlertTriangle, Clock, RefreshCw, Layers, CheckCircle, Search, Network, Handshake, User } from 'lucide-react';
-
-// Import all step components
+import { 
+  FileText, Users, Shield, MapPin, Calculator, CreditCard,
+  BarChart3, Gavel, Coins, CheckCircle, Brain, AlertTriangle,
+  TrendingUp, Zap, Settings, RefreshCw, Target, Link, Globe
+} from 'lucide-react';
 import { AgreementInitialisation } from '@/components/sla-pandora/steps/AgreementInitialisation';
 import { EntityManagement } from '@/components/sla-pandora/steps/EntityManagement';
 import { IPAssetManagement } from '@/components/sla-pandora/steps/IPAssetManagement';
@@ -9,199 +11,180 @@ import { TerritoryMarket } from '@/components/sla-pandora/steps/TerritoryMarket'
 import { FinancialTerms } from '@/components/sla-pandora/steps/FinancialTerms';
 import { PaymentTerms } from '@/components/sla-pandora/steps/PaymentTerms';
 import { ReportingAudit } from '@/components/sla-pandora/steps/ReportingAudit';
-import { LegalSafeguards } from '@/components/sla-pandora/steps/LegalSafeguards';
-import { RoyaltyDistribution } from '@/components/sla-pandora/steps/RoyaltyDistribution';
-import { UsageRestrictions } from '@/components/sla-pandora/steps/UsageRestrictions';
 import { PerformanceCompliance } from '@/components/sla-pandora/steps/PerformanceCompliance';
 import { DownstreamDistribution } from '@/components/sla-pandora/steps/DownstreamDistribution';
+import { UsageRestrictions } from '@/components/sla-pandora/steps/UsageRestrictions';
 import { CoBrandingPartnership } from '@/components/sla-pandora/steps/CoBrandingPartnership';
+import { LegalSafeguards } from '@/components/sla-pandora/steps/LegalSafeguards';
+import { RoyaltyDistribution } from '@/components/sla-pandora/steps/RoyaltyDistribution';
 import { UsageConditionTriggers } from '@/components/sla-pandora/steps/UsageConditionTriggers';
 import { LegacyAssetReplacement } from '@/components/sla-pandora/steps/LegacyAssetReplacement';
+import { IPGroupLicensing } from '@/components/sla-pandora/steps/IPGroupLicensing';
 import { TokenizationVerification } from '@/components/sla-pandora/steps/TokenizationVerification';
 import { ScenarioSimulation } from '@/components/sla-pandora/steps/ScenarioSimulation';
 import { PerformanceDashboard } from '@/components/sla-pandora/steps/PerformanceDashboard';
-import { AuditTrail } from '@/components/sla-pandora/steps/AuditTrail';
-import { AmendmentTermination } from '@/components/sla-pandora/steps/AmendmentTermination';
 
 export const stepDefinitions = [
-  {
-    id: 1,
-    name: 'Agreement Basics',
-    title: 'Agreement Initialisation',
-    icon: FileText,
-    required: true,
-    description: 'Set up basic agreement details and structure',
-    component: AgreementInitialisation
+  { 
+    id: 1, 
+    name: 'Agreement Initialisation',
+    title: 'Agreement Initialisation', 
+    icon: FileText, 
+    description: 'Setup agreement type and basic parameters',
+    component: AgreementInitialisation,
+    required: true
   },
-  {
-    id: 2,
+  { 
+    id: 2, 
     name: 'Entity Management',
-    title: 'Parties & Entity Management',
-    icon: Users,
-    required: true,
-    description: 'Define parties, roles, and revenue sharing',
-    component: EntityManagement
+    title: 'Entity Management', 
+    icon: Users, 
+    description: 'Define parties, roles, and business relationships',
+    component: EntityManagement,
+    required: true
   },
-  {
-    id: 3,
+  { 
+    id: 3, 
     name: 'IP Asset Management',
-    title: 'IP Asset Management',
-    icon: Building,
-    required: true,
-    description: 'Upload and manage intellectual property assets',
-    component: IPAssetManagement
+    title: 'IP Asset Management', 
+    icon: Shield, 
+    description: 'Upload and configure IP assets with tokenization',
+    component: IPAssetManagement,
+    required: true
   },
-  {
-    id: 4,
-    name: 'Territory & Markets',
-    title: 'Territory & Market Coverage',
-    icon: Globe,
-    required: true,
-    description: 'Define geographic scope and market coverage',
-    component: TerritoryMarket
+  { 
+    id: 4, 
+    name: 'Territory & Market',
+    title: 'Territory & Market', 
+    icon: MapPin, 
+    description: 'Define geographic scope and market access',
+    component: TerritoryMarket,
+    required: true
   },
-  {
-    id: 5,
+  { 
+    id: 5, 
     name: 'Financial Terms',
-    title: 'Financial Terms & Royalties',
-    icon: DollarSign,
-    required: true,
-    description: 'Configure royalty rates, minimums, and financial terms',
-    component: FinancialTerms
+    title: 'Financial Terms', 
+    icon: Calculator, 
+    description: 'Set royalty rates, guarantees, and caps',
+    component: FinancialTerms,
+    required: true
   },
-  {
-    id: 6,
-    name: 'Payment Methods',
-    title: 'Payment Methods & Banking Rails',
-    icon: BarChart3,
-    required: true,
-    description: 'Set up payment processing and banking details',
-    component: PaymentTerms
+  { 
+    id: 6, 
+    name: 'Payment Terms',
+    title: 'Payment Terms', 
+    icon: CreditCard, 
+    description: 'Configure payment frequency and banking rails',
+    component: PaymentTerms,
+    required: true
   },
-  {
-    id: 7,
+  { 
+    id: 7, 
     name: 'Reporting & Audit',
-    title: 'Reporting & Audit Requirements',
-    icon: Settings,
-    required: true,
-    description: 'Configure reporting schedules and audit requirements',
-    component: ReportingAudit
+    title: 'Reporting & Audit', 
+    icon: BarChart3, 
+    description: 'Setup KPIs, audit schedules, and compliance',
+    component: ReportingAudit,
+    required: true
   },
-  {
-    id: 8,
+  { 
+    id: 8, 
+    name: 'Co-branding Partnership',
+    title: 'Co-branding Partnership', 
+    icon: Link, 
+    description: 'Define brand partnership and collaboration terms',
+    component: CoBrandingPartnership,
+    required: false
+  },
+  { 
+    id: 9, 
     name: 'Legal Safeguards',
-    title: 'Legal Safeguards & Risk Management',
-    icon: Shield,
-    required: true,
-    description: 'Set liability limits, insurance, and legal protections',
-    component: LegalSafeguards
+    title: 'Legal Safeguards', 
+    icon: Gavel, 
+    description: 'Risk management, liability, and legal protection',
+    component: LegalSafeguards,
+    required: true
   },
-  {
-    id: 9,
+  { 
+    id: 10, 
     name: 'Royalty Distribution',
-    title: 'Royalty Distribution Engine',
-    icon: TrendingUp,
-    required: false,
-    description: 'Advanced royalty distribution and waterfall management',
-    component: RoyaltyDistribution
+    title: 'Royalty Distribution', 
+    icon: Coins, 
+    description: 'Multi-tier revenue sharing and distribution',
+    component: RoyaltyDistribution,
+    required: true
   },
-  {
-    id: 10,
+  { 
+    id: 11, 
     name: 'Usage Restrictions',
-    title: 'Usage Rights & Restrictions',
-    icon: AlertTriangle,
-    required: false,
-    description: 'Define usage permissions, restrictions, and attributions',
-    component: UsageRestrictions
+    title: 'Usage Restrictions', 
+    icon: AlertTriangle, 
+    description: 'Define usage rights, restrictions, and resale terms',
+    component: UsageRestrictions,
+    required: true
   },
-  {
-    id: 11,
-    name: 'Performance Monitoring',
-    title: 'Performance & Compliance Monitoring',
-    icon: Target,
-    required: false,
-    description: 'Set performance targets and compliance monitoring',
-    component: PerformanceCompliance
+  { 
+    id: 12, 
+    name: 'Downstream Distribution',
+    title: 'Downstream Distribution', 
+    icon: TrendingUp, 
+    description: 'Distribution models and channel partnerships',
+    component: DownstreamDistribution,
+    required: true
   },
-  {
-    id: 12,
-    name: 'Distribution Network',
-    title: 'Downstream Distribution Network',
-    icon: Network,
-    required: false,
-    description: 'Manage distribution channels and downstream partners',
-    component: DownstreamDistribution
+  { 
+    id: 13, 
+    name: 'Usage Condition Triggers',
+    title: 'Usage Condition Triggers', 
+    icon: Zap, 
+    description: 'Automated milestone-based contract updates',
+    component: UsageConditionTriggers,
+    required: false
   },
-  {
-    id: 13,
-    name: 'Co-Branding',
-    title: 'Co-Branding & Partnership Terms',
-    icon: Handshake,
-    required: false,
-    description: 'Configure co-branding and partnership arrangements',
-    component: CoBrandingPartnership
+  { 
+    id: 14, 
+    name: 'Legacy Asset Replacement',
+    title: 'Legacy Asset Replacement', 
+    icon: RefreshCw, 
+    description: 'AI-assisted migration of existing IP assets',
+    component: LegacyAssetReplacement,
+    required: false
   },
-  {
-    id: 14,
-    name: 'Usage Triggers',
-    title: 'Usage Condition Triggers',
-    icon: Zap,
-    required: false,
-    description: 'Set up automated triggers and condition monitoring',
-    component: UsageConditionTriggers
+  { 
+    id: 15, 
+    name: 'IP Group Licensing',
+    title: 'IP Group Licensing', 
+    icon: Target, 
+    description: 'Bundle templates and group licensing logic',
+    component: IPGroupLicensing,
+    required: false
   },
-  {
-    id: 15,
-    name: 'Legacy Assets',
-    title: 'Legacy Asset Replacement',
-    icon: RefreshCw,
-    required: false,
-    description: 'Migrate and replace legacy assets with AI mapping',
-    component: LegacyAssetReplacement
+  { 
+    id: 16, 
+    name: 'Tokenization & Verification',
+    title: 'Tokenization & Verification', 
+    icon: CheckCircle, 
+    description: 'Final tokenization and verification with Lovable/Supabase',
+    component: TokenizationVerification,
+    required: true
   },
-  {
-    id: 16,
-    name: 'Tokenization',
-    title: 'Tokenization & Verification',
-    icon: CheckCircle,
-    required: true,
-    description: 'Tokenize agreement and generate verification',
-    component: TokenizationVerification
-  },
-  {
-    id: 17,
+  { 
+    id: 17, 
     name: 'Scenario Simulation',
-    title: 'Scenario Simulation (What-If Modeling)',
-    icon: Brain,
-    required: false,
-    description: 'Simulate deal scenarios and optimize terms',
-    component: ScenarioSimulation
+    title: 'Scenario Simulation (What-If Modeling)', 
+    icon: Brain, 
+    description: 'AI-powered deal comparison and revenue modeling',
+    component: ScenarioSimulation,
+    required: false
   },
-  {
-    id: 18,
+  { 
+    id: 18, 
     name: 'Performance Dashboard',
-    title: 'Performance Dashboard Module',
-    icon: BarChart3,
-    required: false,
-    description: 'Real-time performance tracking and analytics',
-    component: PerformanceDashboard
-  },
-  {
-    id: 19,
-    name: 'Audit Trail',
-    title: 'Audit Trail Module',
-    icon: Search,
-    required: false,
-    description: 'Immutable audit trail and change tracking',
-    component: AuditTrail
-  },
-  {
-    id: 20,
-    name: 'Amendment Engine',
-    title: 'Amendment & Termination Engine Module',
-    icon: Edit,
-    required: false,
-    description: 'Manage agreement amendments and terminations',
-    component: AmendmentTermination
+    title: 'Performance Dashboard', 
+    icon: BarChart3, 
+    description: 'Real-time analytics and KPI monitoring module',
+    component: PerformanceDashboard,
+    required: false
   }
 ];
