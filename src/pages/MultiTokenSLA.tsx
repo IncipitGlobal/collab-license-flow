@@ -185,390 +185,435 @@ export interface PANDORAData {
   marketApproach?: string;
   exclusiveDistribution?: boolean;
   onlineDistributionAllowed?: boolean;
-  downstreamDistributors?: Array<{
-    id: string;
-    region: string;
-    distributorName: string;
-    royaltyTier: number;
+  digitalPlatforms?: string[];
+  physicalDistribution?: boolean;
+  retailChannels?: string[];
+  marketingSupport?: boolean;
+  coMarketingBudget?: number;
+  brandGuidelines?: string;
+  qualityStandards?: string;
+  distributorObligations?: string[];
+  salesTargets?: Array<{
+    territory: string;
+    target: number;
+    timeframe: string;
   }>;
-  distributionChannels?: Array<{
-    id: string;
-    type: string;
-    name: string;
-    region: string;
-    minimumCommitment: number;
-  }>;
-  minimumSalesTarget?: number;
-  targetCurrency?: string;
-  marketPenetrationTarget?: number;
-  performanceReportingFrequency?: string;
-  performanceReviewPeriod?: string;
-  performanceBonusesEnabled?: boolean;
-  territoryConflictResolution?: string;
-  territoryProtection?: boolean;
-  crossTerritorySalesAllowed?: boolean;
+  performanceMetrics?: string[];
 
-  // Performance & Compliance
-  revenueTarget?: number;
-  expectedGrowthRate?: number;
-  performanceEvaluationPeriod?: string;
-  performanceMetrics?: string;
-  revenueMonitoring?: boolean;
-  complianceMonitoring?: boolean;
-  territoryMonitoring?: boolean;
-  performanceAlerts?: boolean;
-  alertThresholds?: string;
-  selectedComplianceTokens?: string[];
-  expansionThreshold?: number;
-  expansionReviewPeriod?: string;
-  autoExpansion?: boolean;
-  expansionCriteria?: string;
-  bonusThreshold?: number;
-  penaltyThreshold?: number;
-  incentiveStructure?: string;
-  
-  // Tracking & Analytics
-  trackingIds?: string[];
-  skuMappings?: Record<string, string>;
+  // Co-branding Partnership
+  brandPartnerships?: Array<{
+    id: string;
+    partnerName: string;
+    partnershipType: string;
+    brandGuidelines: string;
+    approvalProcess: string;
+    qualityStandards: string;
+    marketingCommitment: number;
+    exclusivityLevel: string;
+    revenue: number;
+    duration: number;
+  }>;
+  brandApprovalRequired?: boolean;
+  crossPromotionRights?: boolean;
+  brandingFeeStructure?: string;
+  partnershipTerms?: string;
+
+  // Usage Condition Triggers
+  usageConditionTriggers?: Array<{
+    id: string;
+    type: 'revenue' | 'usage_count' | 'time_based' | 'geographic' | 'performance';
+    description: string;
+    threshold: number;
+    action: string;
+    enabled: boolean;
+  }>;
+  realTimeMonitoring?: boolean;
+  emailAlerts?: boolean;
+  autoExecution?: boolean;
+  approvalRequired?: boolean;
+  notificationFrequency?: string;
+
+  // Legacy Asset Replacement
+  legacyAssets?: Array<{
+    id: string;
+    originalId: string;
+    title: string;
+    type: 'photo' | 'video' | 'music' | 'document' | 'other';
+    currentLocation: string;
+    replacementStatus: 'pending' | 'mapped' | 'migrated' | 'failed';
+    newAssetId?: string;
+    migrationNotes?: string;
+  }>;
+  aiMappingThreshold?: string;
+  autoMigrationEnabled?: boolean;
+  backupOriginals?: boolean;
+  preserveMetadata?: boolean;
+  aiEnhancementEnabled?: boolean;
+  fallbackAction?: string;
+  fallbackInstructions?: string;
+  notifyFailures?: boolean;
+
+  // IP Group Licensing
+  ipGroupTemplates?: Array<{
+    id: string;
+    name: string;
+    description: string;
+    assetIds: string[];
+    bundleType: 'standard' | 'premium' | 'exclusive' | 'custom';
+    baseRoyaltyRate: number;
+    minimumCommitment: number;
+    allowIndividualOverrides: boolean;
+    restrictionLevel: 'low' | 'medium' | 'high';
+    geographicScope: string[];
+    usageRights: string[];
+  }>;
+  autoApplyTemplateUpdates?: boolean;
+  versionTemplates?: boolean;
+  enableTemplateAnalytics?: boolean;
+  allowTemplateSharing?: boolean;
+
+  // Tokenization & Verification
   tokenMetadata?: Array<{
     assetId: string;
     tokenId: string;
     hash: string;
     generatedAt: string;
-    status: string;
+    status: 'pending' | 'generated' | 'verified' | 'failed';
+    verificationScore?: number;
+    blockchainTxId?: string;
   }>;
+  tokenizationComplete?: boolean;
+  blockchainNetwork?: string;
+  compositeTokenId?: string;
+  tokenStandard?: string;
+  immutableMetadata?: boolean;
+  enableTransfers?: boolean;
+  royaltyEnforcement?: boolean;
+  complianceTracking?: boolean;
+  monitoringEnabled?: boolean;
+  autoComplianceChecks?: boolean;
+  usageAnalytics?: boolean;
+  marketplaceListing?: boolean;
 
-  // Co-branding Partnership
-  brandingLevel?: string;
-  brandPlacement?: string;
-  logoUsageGuidelines?: string;
-  brandApprovalRequired?: boolean;
-  minimumMarketingSpend?: number;
-  marketingCurrency?: string;
-  marketingCommitments?: string[];
-  promotionFrequency?: string;
-  contentSharingRights?: string;
-  crossPromotionalTerms?: string[];
-  socialMediaMentions?: boolean;
-  hashtagCampaigns?: boolean;
-  contentCollaboration?: boolean;
-  influencerAccess?: boolean;
-  digitalMarketingGuidelines?: string;
-  
-  // State management
-  completedSteps: string[];
-  validationErrors: Record<string, string[]>;
-  aiRiskScore?: number;
-  aiSuggestions?: string[];
-  moduleStates?: {
-    performanceDashboard?: boolean;
-    auditTrail?: boolean;
-    amendmentEngine?: boolean;
-  };
+  // Internal tracking
+  completedSteps: number[];
+  isAgreementActive?: boolean;
+  totalSteps: number;
 }
 
-const initialPANDORAData: PANDORAData = {
-  completedSteps: [],
-  validationErrors: {},
-  aiRiskScore: 5,
-  aiSuggestions: [],
-  moduleStates: {
-    performanceDashboard: false,
-    auditTrail: false,
-    amendmentEngine: false
-  }
-};
+const MultiTokenSLA: React.FC = () => {
+  const [data, setData] = useState<PANDORAData>({
+    completedSteps: [],
+    totalSteps: 16
+  });
+  const [currentStep, setCurrentStep] = useState(1);
 
-const MultiTokenSLA = () => {
-  const [activeStep, setActiveStep] = useState(1);
-  const [pandoraData, setPANDORAData] = useState<PANDORAData>(initialPANDORAData);
-  const [showAIAssistant, setShowAIAssistant] = useState(true);
+  const updateData = (newData: Partial<PANDORAData>) => {
+    console.log('Updating PANDORA data:', newData);
+    setData(prevData => ({ ...prevData, ...newData }));
+  };
+
+  const markStepComplete = (stepNumber: number) => {
+    if (!data.completedSteps.includes(stepNumber)) {
+      const updatedSteps = [...data.completedSteps, stepNumber].sort((a, b) => a - b);
+      updateData({ completedSteps: updatedSteps });
+      toast.success(`Step ${stepNumber} completed!`);
+    }
+  };
+
+  const goToStep = (stepNumber: number) => {
+    setCurrentStep(stepNumber);
+  };
+
+  const nextStep = () => {
+    if (currentStep < data.totalSteps) {
+      markStepComplete(currentStep);
+      setCurrentStep(currentStep + 1);
+    }
+  };
+
+  const prevStep = () => {
+    if (currentStep > 1) {
+      setCurrentStep(currentStep - 1);
+    }
+  };
 
   const steps = [
-    { id: 1, name: 'Agreement Initialisation', icon: FileText, required: true },
-    { id: 2, name: 'Entity Management', icon: Users, required: true },
-    { id: 3, name: 'IP Asset Management', icon: Shield, required: true },
-    { id: 4, name: 'Territory & Market', icon: MapPin, required: true },
-    { id: 5, name: 'Financial Terms', icon: Calculator, required: true },
-    { id: 6, name: 'Payment Terms', icon: CreditCard, required: true },
-    { id: 7, name: 'Reporting & Audit', icon: BarChart3, required: true },
-    { id: 8, name: 'Co-branding Partnership', icon: Users, required: false },
-    { id: 9, name: 'Legal Safeguards', icon: Gavel, required: true },
-    { id: 10, name: 'Royalty Distribution', icon: Coins, required: true },
-    { id: 11, name: 'Usage Restrictions & Resale', icon: AlertTriangle, required: true },
-    { id: 12, name: 'Downstream Distribution', icon: TrendingUp, required: true },
-    { id: 13, name: 'Usage Condition Triggers', icon: Zap, required: false },
-    { id: 14, name: 'Legacy Asset Replacement', icon: RefreshCw, required: false },
-    { id: 15, name: 'IP Group Licensing', icon: Link, required: false },
-    { id: 16, name: 'Tokenization & Verification', icon: CheckCircle, required: true },
-    { id: 17, name: 'Scenario Simulation', icon: Brain, required: false },
-    { id: 18, name: 'Performance Dashboard', icon: BarChart3, required: false },
-    { id: 19, name: 'Audit Trail', icon: Settings, required: false },
-    { id: 20, name: 'Amendment & Termination', icon: Globe, required: false }
+    { 
+      id: 1, 
+      title: 'Agreement Initialisation', 
+      icon: FileText, 
+      description: 'Setup agreement type and basic parameters',
+      component: AgreementInitialisation
+    },
+    { 
+      id: 2, 
+      title: 'Entity Management', 
+      icon: Users, 
+      description: 'Define parties, roles, and business relationships',
+      component: EntityManagement
+    },
+    { 
+      id: 3, 
+      title: 'IP Asset Management', 
+      icon: Shield, 
+      description: 'Upload and configure IP assets with tokenization',
+      component: IPAssetManagement
+    },
+    { 
+      id: 4, 
+      title: 'Territory & Market', 
+      icon: MapPin, 
+      description: 'Define geographic scope and market access',
+      component: TerritoryMarket
+    },
+    { 
+      id: 5, 
+      title: 'Financial Terms', 
+      icon: Calculator, 
+      description: 'Set royalty rates, guarantees, and caps',
+      component: FinancialTerms
+    },
+    { 
+      id: 6, 
+      title: 'Payment Terms', 
+      icon: CreditCard, 
+      description: 'Configure payment frequency and methods',
+      component: PaymentTerms
+    },
+    { 
+      id: 7, 
+      title: 'Reporting & Audit', 
+      icon: BarChart3, 
+      description: 'Setup KPIs, audit schedules, and compliance',
+      component: ReportingAudit
+    },
+    { 
+      id: 8, 
+      title: 'Co-branding Partnership', 
+      icon: Link, 
+      description: 'Define brand partnership and collaboration terms',
+      component: CoBrandingPartnership
+    },
+    { 
+      id: 9, 
+      title: 'Legal Safeguards', 
+      icon: Gavel, 
+      description: 'Risk management, liability, and legal protection',
+      component: LegalSafeguards
+    },
+    { 
+      id: 10, 
+      title: 'Royalty Distribution', 
+      icon: Coins, 
+      description: 'Multi-tier revenue sharing and distribution',
+      component: RoyaltyDistribution
+    },
+    { 
+      id: 11, 
+      title: 'Usage Restrictions', 
+      icon: AlertTriangle, 
+      description: 'Define usage rights, restrictions, and resale terms',
+      component: UsageRestrictions
+    },
+    { 
+      id: 12, 
+      title: 'Downstream Distribution', 
+      icon: TrendingUp, 
+      description: 'Distribution models and channel partnerships',
+      component: DownstreamDistribution
+    },
+    { 
+      id: 13, 
+      title: 'Usage Condition Triggers', 
+      icon: Zap, 
+      description: 'Automated milestone-based contract updates',
+      component: UsageConditionTriggers
+    },
+    { 
+      id: 14, 
+      title: 'Legacy Asset Replacement', 
+      icon: RefreshCw, 
+      description: 'AI-assisted migration of existing IP assets',
+      component: LegacyAssetReplacement
+    },
+    { 
+      id: 15, 
+      title: 'IP Group Licensing', 
+      icon: Target, 
+      description: 'Bundle templates and group licensing logic',
+      component: IPGroupLicensing
+    },
+    { 
+      id: 16, 
+      title: 'Tokenization & Verification', 
+      icon: CheckCircle, 
+      description: 'Final tokenization and blockchain deployment',
+      component: TokenizationVerification
+    }
   ];
 
-  const updatePANDORAData = (data: Partial<PANDORAData>) => {
-    setPANDORAData(prev => ({ ...prev, ...data }));
-  };
-
-  const markStepCompleted = (stepId: string) => {
-    setPANDORAData(prev => ({
-      ...prev,
-      completedSteps: [...new Set([...prev.completedSteps, stepId])]
-    }));
-  };
-
-  const validateStep = (stepNumber: number): boolean => {
-    const errors: string[] = [];
-    
-    switch (stepNumber) {
-      case 1:
-        if (!pandoraData.agreementType) errors.push('Agreement type is required');
-        if (!pandoraData.agreementTitle) errors.push('Agreement title is required');
-        if (!pandoraData.effectiveDate) errors.push('Effective date is required');
-        if (!pandoraData.terminationDate) errors.push('Termination date is required');
-        if (!pandoraData.licensingDescription) errors.push('Licensing description is required');
-        break;
-      case 2:
-        if (!pandoraData.parties || pandoraData.parties.length < 2) {
-          errors.push('At least 2 parties are required');
-        }
-        if (pandoraData.parties) {
-          const totalRevenue = pandoraData.parties.reduce((sum, party) => sum + party.revenueShare, 0);
-          if (Math.abs(totalRevenue - 100) > 0.01) {
-            errors.push('Revenue shares must total 100%');
-          }
-          // Validate required fields for each party
-          pandoraData.parties.forEach((party, index) => {
-            if (!party.country) errors.push(`Party ${index + 1}: Country is required`);
-            if (!party.fullAddress) errors.push(`Party ${index + 1}: Full address is required`);
-          });
-        }
-        break;
-      case 3:
-        if (!pandoraData.assets || pandoraData.assets.length === 0) {
-          errors.push('At least one IP asset is required');
-        }
-        break;
-      case 4:
-        if (!pandoraData.territories || pandoraData.territories.length === 0) {
-          errors.push('At least one territory must be selected');
-        }
-        break;
-      case 5:
-        if (!pandoraData.royaltyRate) errors.push('Base royalty rate is required');
-        if (!pandoraData.currency) errors.push('Currency selection is required');
-        break;
-      case 6:
-        if (!pandoraData.paymentFrequency) errors.push('Payment frequency is required');
-        break;
-      // Add validation for other steps...
+  // Post-tokenization modules (activate after step 16 completion)
+  const postTokenizationModules = [
+    { 
+      id: 'performance', 
+      title: 'Performance Dashboard', 
+      icon: BarChart3, 
+      description: 'Real-time analytics and KPI monitoring',
+      component: PerformanceDashboard
+    },
+    { 
+      id: 'audit', 
+      title: 'Audit Trail', 
+      icon: Shield, 
+      description: 'Immutable transaction and compliance history',
+      component: AuditTrail
+    },
+    { 
+      id: 'amendment', 
+      title: 'Amendment Engine', 
+      icon: Settings, 
+      description: 'Smart contract updates and versioning',
+      component: AmendmentTermination
+    },
+    { 
+      id: 'compliance', 
+      title: 'Performance Compliance', 
+      icon: CheckCircle, 
+      description: 'Automated compliance monitoring and reporting',
+      component: PerformanceCompliance
+    },
+    { 
+      id: 'simulation', 
+      title: 'What-If Scenarios', 
+      icon: Brain, 
+      description: 'AI-powered deal comparison and revenue modeling',
+      component: ScenarioSimulation
     }
+  ];
 
-    setPANDORAData(prev => ({
-      ...prev,
-      validationErrors: {
-        ...prev.validationErrors,
-        [`step${stepNumber}`]: errors
-      }
-    }));
+  const renderCurrentStep = () => {
+    const step = steps.find(s => s.id === currentStep);
+    if (!step) return null;
 
-    return errors.length === 0;
+    const StepComponent = step.component;
+    return <StepComponent data={data} updateData={updateData} />;
   };
 
-  const handleNextStep = () => {
-    if (validateStep(activeStep)) {
-      markStepCompleted(`step${activeStep}`);
-      
-      // Auto-activate modules when reaching certain steps
-      if (activeStep === 16) {
-        // Activate all modules after tokenization
-        updatePANDORAData({
-          moduleStates: {
-            performanceDashboard: true,
-            auditTrail: true,
-            amendmentEngine: true
-          }
-        });
-        toast.success("Agreement tokenized! Performance Dashboard, Audit Trail, and Amendment Engine are now active.");
-      }
-      
-      setActiveStep(prev => Math.min(20, prev + 1));
-    } else {
-      toast.error("Please fix the validation errors before proceeding");
-    }
-  };
-
-  const handlePreviousStep = () => {
-    setActiveStep(prev => Math.max(1, prev - 1));
-  };
-
-  const currentStepData = steps.find(step => step.id === activeStep);
-  const progress = (pandoraData.completedSteps.length / steps.filter(s => s.required).length) * 100;
-
-  const renderStepContent = () => {
-    switch (activeStep) {
-      case 1:
-        return <AgreementInitialisation data={pandoraData} updateData={updatePANDORAData} />;
-      case 2:
-        return <EntityManagement data={pandoraData} updateData={updatePANDORAData} />;
-      case 3:
-        return <IPAssetManagement data={pandoraData} updateData={updatePANDORAData} />;
-      case 4:
-        return <TerritoryMarket data={pandoraData} updateData={updatePANDORAData} />;
-      case 5:
-        return <FinancialTerms data={pandoraData} updateData={updatePANDORAData} />;
-      case 6:
-        return <PaymentTerms data={pandoraData} updateData={updatePANDORAData} />;
-      case 7:
-        return <ReportingAudit data={pandoraData} updateData={updatePANDORAData} />;
-      case 8:
-        return <CoBrandingPartnership data={pandoraData} updateData={updatePANDORAData} />;
-      case 9:
-        return <LegalSafeguards data={pandoraData} updateData={updatePANDORAData} />;
-      case 10:
-        return <RoyaltyDistribution data={pandoraData} updateData={updatePANDORAData} />;
-      case 11:
-        return <UsageRestrictions data={pandoraData} updateData={updatePANDORAData} />;
-      case 12:
-        return <DownstreamDistribution data={pandoraData} updateData={updatePANDORAData} />;
-      case 13:
-        return <UsageConditionTriggers data={pandoraData} updateData={updatePANDORAData} />;
-      case 14:
-        return <LegacyAssetReplacement data={pandoraData} updateData={updatePANDORAData} />;
-      case 15:
-        return <IPGroupLicensing data={pandoraData} updateData={updatePANDORAData} />;
-      case 16:
-        return <TokenizationVerification data={pandoraData} updateData={updatePANDORAData} />;
-      case 17:
-        return <ScenarioSimulation data={pandoraData} updateData={updatePANDORAData} />;
-      case 18:
-        return <PerformanceDashboard data={pandoraData} updateData={updatePANDORAData} />;
-      case 19:
-        return <AuditTrail data={pandoraData} updateData={updatePANDORAData} />;
-      case 20:
-        return <AmendmentTermination data={pandoraData} updateData={updatePANDORAData} />;
-      default:
-        return <div>Step not implemented</div>;
-    }
-  };
+  const completionPercentage = (data.completedSteps.length / data.totalSteps) * 100;
+  const isTokenizationComplete = data.completedSteps.includes(16);
 
   return (
     <Layout>
-      <div className="container mx-auto py-6">
-        <div className="flex justify-between items-center mb-6">
-          <div>
-            <h1 className="text-3xl font-bold">Multi Token Smart Licensing Agreement (PANDORA)</h1>
-            <p className="text-muted-foreground">
-              Create, negotiate, and monitor complex multi-asset IP licenses with AI guidance
-            </p>
-          </div>
-          <div className="flex items-center gap-4">
-            <Badge variant={pandoraData.aiRiskScore! <= 3 ? "default" : pandoraData.aiRiskScore! <= 7 ? "secondary" : "destructive"}>
-              Risk Score: {pandoraData.aiRiskScore}/10
+      <div className="max-w-7xl mx-auto p-6 space-y-6">
+        {/* Header */}
+        <div className="text-center space-y-4">
+          <h1 className="text-4xl font-bold text-gray-900">PANDORA SLA</h1>
+          <p className="text-xl text-gray-600">
+            Multi-Token Smart Licensing Agreement Platform
+          </p>
+          <div className="flex items-center justify-center gap-4">
+            <Progress value={completionPercentage} className="w-64 h-3" />
+            <Badge variant="outline" className="px-3 py-1">
+              {data.completedSteps.length}/{data.totalSteps} Steps Complete
             </Badge>
-            {pandoraData.moduleStates?.performanceDashboard && (
-              <Badge variant="outline" className="text-green-600">
-                📊 Dashboard Active
-              </Badge>
-            )}
-            {pandoraData.moduleStates?.auditTrail && (
-              <Badge variant="outline" className="text-blue-600">
-                📝 Audit Active
-              </Badge>
-            )}
-            {pandoraData.moduleStates?.amendmentEngine && (
-              <Badge variant="outline" className="text-purple-600">
-                ⚙️ Amendment Active
-              </Badge>
-            )}
-            <Button
-              variant="outline"
-              onClick={() => setShowAIAssistant(!showAIAssistant)}
-            >
-              <Brain className="w-4 h-4 mr-2" />
-              AI Assistant
-            </Button>
           </div>
         </div>
 
-        {/* Progress Bar */}
-        <Card className="mb-6">
-          <CardContent className="pt-6">
-            <div className="flex justify-between items-center mb-2">
-              <span className="text-sm font-medium">Progress</span>
-              <span className="text-sm text-muted-foreground">{Math.round(progress)}% complete</span>
-            </div>
-            <Progress value={progress} className="h-2" />
-            <div className="mt-2 text-xs text-muted-foreground">
-              Step {activeStep} of 20: {currentStepData?.name}
-            </div>
-          </CardContent>
-        </Card>
-
-        <div className="grid grid-cols-12 gap-6">
-          {/* Steps Navigation */}
-          <div className="col-span-12 lg:col-span-3">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+          {/* Left Sidebar - Steps Navigation */}
+          <div className="lg:col-span-1">
             <PANDORASteps 
-              steps={steps} 
-              activeStep={activeStep} 
-              completedSteps={pandoraData.completedSteps}
-              onStepClick={setActiveStep}
-              validationErrors={pandoraData.validationErrors}
-              moduleStates={pandoraData.moduleStates}
+              steps={steps}
+              currentStep={currentStep}
+              completedSteps={data.completedSteps}
+              onStepClick={goToStep}
             />
+
+            {/* Post-Tokenization Modules */}
+            {isTokenizationComplete && (
+              <div className="mt-6">
+                <h3 className="text-lg font-semibold mb-3 text-green-700">
+                  <Globe className="w-5 h-5 inline mr-2" />
+                  Active Modules
+                </h3>
+                <div className="space-y-2">
+                  {postTokenizationModules.map(module => (
+                    <Card key={module.id} className="cursor-pointer hover:shadow-md transition-shadow bg-green-50 border-green-200">
+                      <CardContent className="p-3">
+                        <div className="flex items-center gap-2">
+                          <module.icon className="w-4 h-4 text-green-600" />
+                          <div>
+                            <div className="font-medium text-green-800 text-sm">{module.title}</div>
+                            <div className="text-xs text-green-600">{module.description}</div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
 
-          {/* Main Content */}
-          <div className={`col-span-12 ${showAIAssistant ? 'lg:col-span-6' : 'lg:col-span-9'}`}>
+          {/* Main Content Area */}
+          <div className="lg:col-span-2 space-y-6">
+            {/* Current Step Header */}
             <Card>
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  {currentStepData && <currentStepData.icon className="w-5 h-5" />}
-                  Step {activeStep}: {currentStepData?.name}
-                  {currentStepData?.required && <Badge variant="destructive" className="ml-2">Required</Badge>}
-                  {activeStep >= 18 && (
-                    <Badge variant="outline" className="ml-2 text-purple-600">
-                      Module
-                    </Badge>
-                  )}
-                </CardTitle>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    {React.createElement(steps.find(s => s.id === currentStep)?.icon || FileText, {
+                      className: "w-6 h-6 text-blue-600"
+                    })}
+                    <div>
+                      <CardTitle className="text-xl">
+                        Step {currentStep}: {steps.find(s => s.id === currentStep)?.title}
+                      </CardTitle>
+                      <p className="text-sm text-gray-600">
+                        {steps.find(s => s.id === currentStep)?.description}
+                      </p>
+                    </div>
+                  </div>
+                  <Badge 
+                    variant={data.completedSteps.includes(currentStep) ? 'default' : 'secondary'}
+                  >
+                    {data.completedSteps.includes(currentStep) ? 'Completed' : 'In Progress'}
+                  </Badge>
+                </div>
               </CardHeader>
-              <CardContent>
-                {renderStepContent()}
-                
-                {/* Navigation Buttons */}
-                <div className="flex justify-between mt-8 pt-6 border-t">
-                  <Button
-                    variant="outline"
-                    onClick={handlePreviousStep}
-                    disabled={activeStep === 1}
+            </Card>
+
+            {/* Step Content */}
+            {renderCurrentStep()}
+
+            {/* Navigation Buttons */}
+            <Card>
+              <CardContent className="pt-6">
+                <div className="flex justify-between">
+                  <Button 
+                    variant="outline" 
+                    onClick={prevStep}
+                    disabled={currentStep === 1}
                   >
-                    Previous
+                    Previous Step
                   </Button>
-                  <Button
-                    onClick={handleNextStep}
-                    disabled={activeStep === 20}
+                  <Button 
+                    onClick={nextStep}
+                    disabled={currentStep === data.totalSteps}
+                    className="bg-blue-600 hover:bg-blue-700"
                   >
-                    {activeStep === 16 ? 'Tokenize & Activate Modules' : activeStep === 20 ? 'Complete' : 'Next Step'}
+                    {currentStep === data.totalSteps ? 'Complete Agreement' : 'Next Step'}
                   </Button>
                 </div>
               </CardContent>
             </Card>
           </div>
 
-          {/* AI Assistant Panel */}
-          {showAIAssistant && (
-            <div className="col-span-12 lg:col-span-3">
-              <PANDORAAIAssistant 
-                currentStep={activeStep}
-                pandoraData={pandoraData}
-                onSuggestionApply={(suggestion) => {
-                  toast.success("AI suggestion applied");
-                }}
-              />
-            </div>
-          )}
+          {/* Right Sidebar - AI Assistant */}
+          <div className="lg:col-span-1">
+            <PANDORAAIAssistant data={data} updateData={updateData} currentStep={currentStep} />
+          </div>
         </div>
       </div>
     </Layout>

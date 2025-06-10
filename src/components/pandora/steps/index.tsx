@@ -17,3 +17,9 @@ export const ScenarioSimulation: React.FC<StepProps> = ({ data, updateData }) =>
     </CardContent>
   </Card>
 );
+
+// Export the new components
+export { UsageConditionTriggers } from './UsageConditionTriggers';
+export { LegacyAssetReplacement } from './LegacyAssetReplacement';
+export { IPGroupLicensing } from './IPGroupLicensing';
+export { TokenizationVerification } from './TokenizationVerification';
