@@ -6,7 +6,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { FileText, CheckCircle } from 'lucide-react';
-import { PANDORAData } from '@/types/pandora';
+import { PANDORAData } from '@/hooks/usePANDORAData';
 
 interface AgreementInitialisationProps {
   data: PANDORAData;
