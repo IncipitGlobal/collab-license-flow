@@ -48,4 +48,4 @@ export const usePANDORAData = () => {
   return { data, updateData };
 };
 
-export { PANDORAData } from '@/types/pandora';
+export type { PANDORAData } from '@/types/pandora';
