@@ -11,7 +11,7 @@ import {
   Edit, AlertTriangle, CheckCircle, Clock, 
   FileText, Gavel, X, Plus
 } from 'lucide-react';
-import { PANDORAData } from '@/types/pandora';
+import { PANDORAData } from '@/types/pandora/index';
 import { toast } from 'sonner';
 
 interface AmendmentTerminationProps {

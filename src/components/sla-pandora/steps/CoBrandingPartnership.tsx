@@ -6,7 +6,7 @@ import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Handshake, Plus, X, CheckCircle } from 'lucide-react';
-import { PANDORAData } from '@/types/pandora';
+import { PANDORAData } from '@/types/pandora/index';
 import { toast } from 'sonner';
 
 interface CoBrandingPartnershipProps {

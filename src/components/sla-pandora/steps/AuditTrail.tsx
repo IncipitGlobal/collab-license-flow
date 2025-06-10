@@ -7,7 +7,7 @@ import {
   Search, Clock, User, FileText, Download, 
   CheckCircle, AlertCircle, Edit, Trash2
 } from 'lucide-react';
-import { PANDORAData } from '@/types/pandora';
+import { PANDORAData } from '@/types/pandora/index';
 
 interface AuditTrailProps {
   data: PANDORAData;
