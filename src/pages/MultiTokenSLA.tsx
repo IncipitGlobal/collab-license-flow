@@ -209,6 +209,13 @@ export interface PANDORAData {
     marketShare: number;
     exclusivity: string;
   }>;
+  distributionChannels?: Array<{
+    id: string;
+    type: string;
+    name: string;
+    region: string;
+    minimumCommitment: number;
+  }>;
   digitalDistributionTerms?: string;
   physicalDistributionTerms?: string;
   onlineMarketplaces?: string[];
@@ -219,6 +226,15 @@ export interface PANDORAData {
   channelConflicts?: string;
   performanceRequirements?: string;
   reportingRequirements?: string[];
+  minimumSalesTarget?: number;
+  targetCurrency?: string;
+  marketPenetrationTarget?: number;
+  performanceReportingFrequency?: string;
+  performanceReviewPeriod?: string;
+  performanceBonusesEnabled?: boolean;
+  territoryConflictResolution?: string;
+  territoryProtection?: boolean;
+  crossTerritorySalesAllowed?: boolean;
 
   // Co-branding Partnership
   brandPartnerships?: Array<{
@@ -239,20 +255,8 @@ export interface PANDORAData {
   partnershipTerms?: string;
   
   // Co-branding Partnership Properties (Additional)
-  marketingCommitments?: Array<{
-    id: string;
-    type: string;
-    amount: number;
-    frequency: string;
-    description: string;
-  }>;
-  crossPromotionalTerms?: Array<{
-    id: string;
-    type: string;
-    description: string;
-    frequency: string;
-    requirements: string;
-  }>;
+  marketingCommitments?: string[];
+  crossPromotionalTerms?: string[];
   brandingLevel?: string;
   brandPlacement?: string;
   logoUsageGuidelines?: string;
@@ -342,6 +346,24 @@ export interface PANDORAData {
   autoComplianceChecks?: boolean;
   usageAnalytics?: boolean;
   marketplaceListing?: boolean;
+
+  // Performance Compliance
+  selectedComplianceTokens?: string[];
+  revenueTarget?: number;
+  expectedGrowthRate?: number;
+  performanceEvaluationPeriod?: string;
+  revenueMonitoring?: boolean;
+  complianceMonitoring?: boolean;
+  territoryMonitoring?: boolean;
+  performanceAlerts?: boolean;
+  alertThresholds?: string;
+  expansionThreshold?: number;
+  expansionReviewPeriod?: string;
+  autoExpansion?: boolean;
+  expansionCriteria?: string;
+  bonusThreshold?: number;
+  penaltyThreshold?: number;
+  incentiveStructure?: string;
 
   // AI Assistant Properties
   aiRiskScore?: number;

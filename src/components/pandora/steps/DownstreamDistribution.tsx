@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -25,9 +26,11 @@ export const DownstreamDistribution: React.FC<DownstreamDistributionProps> = ({
   updateData
 }) => {
   const [newDistributor, setNewDistributor] = useState({
-    region: '',
-    distributorName: '',
-    royaltyTier: 0
+    name: '',
+    type: '',
+    territory: '',
+    marketShare: 0,
+    exclusivity: ''
   });
 
   const [newChannel, setNewChannel] = useState({
@@ -48,7 +51,7 @@ export const DownstreamDistribution: React.FC<DownstreamDistributionProps> = ({
   ];
 
   const addDownstreamDistributor = () => {
-    if (!newDistributor.region || !newDistributor.distributorName) {
+    if (!newDistributor.name || !newDistributor.type || !newDistributor.territory) {
       toast.error('Please fill all distributor fields');
       return;
     }
@@ -61,19 +64,19 @@ export const DownstreamDistribution: React.FC<DownstreamDistributionProps> = ({
       }] 
     });
     
-    setNewDistributor({ region: '', distributorName: '', royaltyTier: 0 });
+    setNewDistributor({ name: '', type: '', territory: '', marketShare: 0, exclusivity: '' });
     toast.success('Downstream distributor added');
   };
 
   const removeDownstreamDistributor = (id: string) => {
     const currentDistributors = data.downstreamDistributors || [];
-    const updatedDistributors = currentDistributors.filter(dist => dist.id !== id);
+    const updatedDistributors = currentDistributors.filter(d => d.id !== id);
     updateData({ downstreamDistributors: updatedDistributors });
   };
 
   const addDistributionChannel = () => {
     if (!newChannel.type || !newChannel.name) {
-      toast.error('Please fill channel type and name');
+      toast.error('Please fill all channel fields');
       return;
     }
     
@@ -91,7 +94,7 @@ export const DownstreamDistribution: React.FC<DownstreamDistributionProps> = ({
 
   const removeDistributionChannel = (id: string) => {
     const currentChannels = data.distributionChannels || [];
-    const updatedChannels = currentChannels.filter(channel => channel.id !== id);
+    const updatedChannels = currentChannels.filter(c => c.id !== id);
     updateData({ distributionChannels: updatedChannels });
   };
 
@@ -102,10 +105,10 @@ export const DownstreamDistribution: React.FC<DownstreamDistributionProps> = ({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Network className="w-5 h-5 text-blue-600" />
-            Distribution Strategy & Model
+            Distribution Strategy
           </CardTitle>
           <p className="text-sm text-muted-foreground">
-            Configure how licensed IP will be distributed to end markets
+            Define your multi-tier distribution approach and channel strategy
           </p>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -120,11 +123,10 @@ export const DownstreamDistribution: React.FC<DownstreamDistributionProps> = ({
                   <SelectValue placeholder="Select model" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="direct">Direct Distribution</SelectItem>
-                  <SelectItem value="partner">Partner Network</SelectItem>
+                  <SelectItem value="exclusive">Exclusive Distribution</SelectItem>
+                  <SelectItem value="selective">Selective Distribution</SelectItem>
+                  <SelectItem value="intensive">Intensive Distribution</SelectItem>
                   <SelectItem value="hybrid">Hybrid Model</SelectItem>
-                  <SelectItem value="franchise">Franchise System</SelectItem>
-                  <SelectItem value="marketplace">Marketplace Platform</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -139,37 +141,24 @@ export const DownstreamDistribution: React.FC<DownstreamDistributionProps> = ({
                   <SelectValue placeholder="Select approach" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="mass-market">Mass Market</SelectItem>
-                  <SelectItem value="premium">Premium/Luxury</SelectItem>
-                  <SelectItem value="niche">Niche Segments</SelectItem>
-                  <SelectItem value="multi-tier">Multi-Tier</SelectItem>
+                  <SelectItem value="direct">Direct to Consumer</SelectItem>
+                  <SelectItem value="b2b">Business to Business</SelectItem>
+                  <SelectItem value="multi-tier">Multi-tier Distribution</SelectItem>
+                  <SelectItem value="platform">Platform-based</SelectItem>
                 </SelectContent>
               </Select>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="flex items-center space-x-2">
-              <Checkbox
-                id="exclusive-distribution"
-                checked={Boolean(data.exclusiveDistribution)}
-                onCheckedChange={(checked) => updateData({ exclusiveDistribution: Boolean(checked) })}
-              />
-              <Label htmlFor="exclusive-distribution" className="text-sm">
-                Exclusive distribution rights
-              </Label>
-            </div>
-
-            <div className="flex items-center space-x-2">
-              <Checkbox
-                id="online-distribution"
-                checked={Boolean(data.onlineDistributionAllowed)}
-                onCheckedChange={(checked) => updateData({ onlineDistributionAllowed: Boolean(checked) })}
-              />
-              <Label htmlFor="online-distribution" className="text-sm">
-                Allow online distribution
-              </Label>
-            </div>
+          <div className="flex items-center space-x-2">
+            <Checkbox
+              id="exclusive-distribution"
+              checked={Boolean(data.exclusiveDistribution)}
+              onCheckedChange={(checked) => updateData({ exclusiveDistribution: Boolean(checked) })}
+            />
+            <Label htmlFor="exclusive-distribution" className="text-sm">
+              Grant exclusive distribution rights
+            </Label>
           </div>
         </CardContent>
       </Card>
@@ -179,17 +168,167 @@ export const DownstreamDistribution: React.FC<DownstreamDistributionProps> = ({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Users className="w-5 h-5 text-green-600" />
-            Downstream Distributors & Partners
+            Downstream Distributors
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          {/* Add New Distributor */}
-          <div className="grid grid-cols-12 gap-2 p-4 border-2 border-dashed rounded-lg">
-            <div className="col-span-4">
-              <Label className="text-xs">Region</Label>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="space-y-2">
+              <Label htmlFor="distributor-name">Distributor Name</Label>
+              <Input
+                id="distributor-name"
+                placeholder="Enter distributor name"
+                value={newDistributor.name}
+                onChange={(e) => setNewDistributor(prev => ({ ...prev, name: e.target.value }))}
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="distributor-type">Type</Label>
               <Select 
-                value={newDistributor.region} 
-                onValueChange={(value) => setNewDistributor(prev => ({ ...prev, region: value }))}
+                value={newDistributor.type} 
+                onValueChange={(value) => setNewDistributor(prev => ({ ...prev, type: value }))}
+              >
+                <SelectTrigger>
+                  <SelectValue placeholder="Select type" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="regional">Regional Distributor</SelectItem>
+                  <SelectItem value="national">National Distributor</SelectItem>
+                  <SelectItem value="specialty">Specialty Distributor</SelectItem>
+                  <SelectItem value="online">Online Platform</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="distributor-territory">Territory</Label>
+              <Select 
+                value={newDistributor.territory} 
+                onValueChange={(value) => setNewDistributor(prev => ({ ...prev, territory: value }))}
+              >
+                <SelectTrigger>
+                  <SelectValue placeholder="Select territory" />
+                </SelectTrigger>
+                <SelectContent>
+                  {regions.map(region => (
+                    <SelectItem key={region} value={region}>
+                      {region}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label htmlFor="market-share">Market Share (%)</Label>
+              <Input
+                id="market-share"
+                type="number"
+                max="100"
+                placeholder="Enter market share"
+                value={newDistributor.marketShare}
+                onChange={(e) => setNewDistributor(prev => ({ ...prev, marketShare: Number(e.target.value) }))}
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="exclusivity">Exclusivity Level</Label>
+              <Select 
+                value={newDistributor.exclusivity} 
+                onValueChange={(value) => setNewDistributor(prev => ({ ...prev, exclusivity: value }))}
+              >
+                <SelectTrigger>
+                  <SelectValue placeholder="Select exclusivity" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="exclusive">Exclusive</SelectItem>
+                  <SelectItem value="semi-exclusive">Semi-Exclusive</SelectItem>
+                  <SelectItem value="non-exclusive">Non-Exclusive</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+
+          <Button onClick={addDownstreamDistributor} className="w-full">
+            <Plus className="w-4 h-4 mr-2" />
+            Add Downstream Distributor
+          </Button>
+
+          {data.downstreamDistributors && data.downstreamDistributors.length > 0 && (
+            <div className="space-y-2">
+              <Label>Current Distributors ({data.downstreamDistributors.length})</Label>
+              {data.downstreamDistributors.map((distributor) => (
+                <div key={distributor.id} className="border rounded-lg p-4">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h4 className="font-medium">{distributor.name}</h4>
+                      <p className="text-sm text-muted-foreground">
+                        {distributor.type} • {distributor.territory} • {distributor.marketShare}% market share
+                      </p>
+                      <Badge variant="outline" className="text-xs mt-1">
+                        {distributor.exclusivity}
+                      </Badge>
+                    </div>
+                    <Button variant="ghost" size="sm" onClick={() => removeDownstreamDistributor(distributor.id)}>
+                      <X className="w-4 h-4" />
+                    </Button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
+      {/* Distribution Channels */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Globe className="w-5 h-5 text-purple-600" />
+            Distribution Channels
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label htmlFor="channel-type">Channel Type</Label>
+              <Select 
+                value={newChannel.type} 
+                onValueChange={(value) => setNewChannel(prev => ({ ...prev, type: value }))}
+              >
+                <SelectTrigger>
+                  <SelectValue placeholder="Select channel" />
+                </SelectTrigger>
+                <SelectContent>
+                  {distributionChannels.map(channel => (
+                    <SelectItem key={channel} value={channel}>
+                      {channel}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="channel-name">Channel Name</Label>
+              <Input
+                id="channel-name"
+                placeholder="Enter channel name"
+                value={newChannel.name}
+                onChange={(e) => setNewChannel(prev => ({ ...prev, name: e.target.value }))}
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label htmlFor="channel-region">Region</Label>
+              <Select 
+                value={newChannel.region} 
+                onValueChange={(value) => setNewChannel(prev => ({ ...prev, region: value }))}
               >
                 <SelectTrigger>
                   <SelectValue placeholder="Select region" />
@@ -203,190 +342,68 @@ export const DownstreamDistribution: React.FC<DownstreamDistributionProps> = ({
                 </SelectContent>
               </Select>
             </div>
-            
-            <div className="col-span-4">
-              <Label className="text-xs">Distributor Name</Label>
-              <Input
-                placeholder="Company name"
-                value={newDistributor.distributorName}
-                onChange={(e) => setNewDistributor(prev => ({ 
-                  ...prev, 
-                  distributorName: e.target.value 
-                }))}
-              />
-            </div>
-            
-            <div className="col-span-3">
-              <Label className="text-xs">Royalty Tier (%)</Label>
-              <Input
-                type="number"
-                max="50"
-                placeholder="0"
-                value={newDistributor.royaltyTier}
-                onChange={(e) => setNewDistributor(prev => ({ 
-                  ...prev, 
-                  royaltyTier: Number(e.target.value) 
-                }))}
-              />
-            </div>
-            
-            <div className="col-span-1 flex items-end">
-              <Button onClick={addDownstreamDistributor} size="sm">
-                <Plus className="w-4 h-4" />
-              </Button>
-            </div>
-          </div>
 
-          {/* Existing Distributors */}
-          {data.downstreamDistributors && data.downstreamDistributors.length > 0 && (
             <div className="space-y-2">
-              <Label>Configured Distributors ({data.downstreamDistributors.length})</Label>
-              {data.downstreamDistributors.map((distributor) => (
-                <div key={distributor.id} className="flex items-center gap-3 p-3 border rounded-lg">
-                  <MapPin className="w-4 h-4 text-muted-foreground" />
-                  <div className="flex-1">
-                    <div className="font-medium">{distributor.distributorName}</div>
-                    <div className="text-sm text-muted-foreground">
-                      {distributor.region} • {distributor.royaltyTier}% royalty
-                    </div>
-                  </div>
-                  <Button variant="ghost" size="sm" onClick={() => removeDownstreamDistributor(distributor.id)}>
-                    <X className="w-4 h-4" />
-                  </Button>
-                </div>
-              ))}
-            </div>
-          )}
-        </CardContent>
-      </Card>
-
-      {/* Distribution Channels */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Globe className="w-5 h-5 text-purple-600" />
-            Distribution Channels & Platforms
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          {/* Add New Channel */}
-          <div className="grid grid-cols-12 gap-2 p-4 border-2 border-dashed rounded-lg">
-            <div className="col-span-3">
-              <Label className="text-xs">Channel Type</Label>
-              <Select 
-                value={newChannel.type} 
-                onValueChange={(value) => setNewChannel(prev => ({ ...prev, type: value }))}
-              >
-                <SelectTrigger>
-                  <SelectValue placeholder="Type" />
-                </SelectTrigger>
-                <SelectContent>
-                  {distributionChannels.map(channel => (
-                    <SelectItem key={channel} value={channel}>
-                      {channel}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-            
-            <div className="col-span-3">
-              <Label className="text-xs">Channel Name</Label>
+              <Label htmlFor="minimum-commitment">Minimum Commitment</Label>
               <Input
-                placeholder="Channel/Platform name"
-                value={newChannel.name}
-                onChange={(e) => setNewChannel(prev => ({ 
-                  ...prev, 
-                  name: e.target.value 
-                }))}
-              />
-            </div>
-            
-            <div className="col-span-3">
-              <Label className="text-xs">Region</Label>
-              <Select 
-                value={newChannel.region} 
-                onValueChange={(value) => setNewChannel(prev => ({ ...prev, region: value }))}
-              >
-                <SelectTrigger>
-                  <SelectValue placeholder="Region" />
-                </SelectTrigger>
-                <SelectContent>
-                  {regions.map(region => (
-                    <SelectItem key={region} value={region}>
-                      {region}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-            
-            <div className="col-span-2">
-              <Label className="text-xs">Min. Commitment</Label>
-              <Input
+                id="minimum-commitment"
                 type="number"
-                placeholder="0"
+                placeholder="Enter amount"
                 value={newChannel.minimumCommitment}
-                onChange={(e) => setNewChannel(prev => ({ 
-                  ...prev, 
-                  minimumCommitment: Number(e.target.value) 
-                }))}
+                onChange={(e) => setNewChannel(prev => ({ ...prev, minimumCommitment: Number(e.target.value) }))}
               />
-            </div>
-            
-            <div className="col-span-1 flex items-end">
-              <Button onClick={addDistributionChannel} size="sm">
-                <Plus className="w-4 h-4" />
-              </Button>
             </div>
           </div>
 
-          {/* Existing Channels */}
+          <Button onClick={addDistributionChannel} className="w-full">
+            <Plus className="w-4 h-4 mr-2" />
+            Add Distribution Channel
+          </Button>
+
           {data.distributionChannels && data.distributionChannels.length > 0 && (
             <div className="space-y-2">
               <Label>Active Channels ({data.distributionChannels.length})</Label>
-              {data.distributionChannels.map((channel) => (
-                <div key={channel.id} className="flex items-center gap-3 p-3 border rounded-lg">
-                  <Target className="w-4 h-4 text-muted-foreground" />
-                  <div className="flex-1">
-                    <div className="font-medium">{channel.name}</div>
-                    <div className="text-sm text-muted-foreground">
-                      {channel.type} • {channel.region} • Min: ${channel.minimumCommitment}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                {data.distributionChannels.map((channel) => (
+                  <div key={channel.id} className="flex items-center justify-between p-3 border rounded-lg">
+                    <div>
+                      <span className="font-medium">{channel.name}</span>
+                      <p className="text-xs text-muted-foreground">{channel.type} • {channel.region}</p>
                     </div>
+                    <Button variant="ghost" size="sm" onClick={() => removeDistributionChannel(channel.id)}>
+                      <X className="w-4 h-4" />
+                    </Button>
                   </div>
-                  <Button variant="ghost" size="sm" onClick={() => removeDistributionChannel(channel.id)}>
-                    <X className="w-4 h-4" />
-                  </Button>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           )}
         </CardContent>
       </Card>
 
-      {/* Performance Requirements */}
+      {/* Performance Targets */}
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <BarChart3 className="w-5 h-5 text-orange-600" />
-            Performance Requirements & KPIs
+            <Target className="w-5 h-5 text-orange-600" />
+            Performance Targets & Monitoring
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="min-sales-target">Minimum Sales Target</Label>
+              <Label htmlFor="sales-target">Minimum Sales Target</Label>
               <Input
-                id="min-sales-target"
+                id="sales-target"
                 type="number"
-                placeholder="Enter amount"
+                placeholder="Enter target amount"
                 value={data.minimumSalesTarget || ''}
                 onChange={(e) => updateData({ minimumSalesTarget: Number(e.target.value) })}
               />
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="target-currency">Target Currency</Label>
+              <Label htmlFor="target-currency">Currency</Label>
               <Select 
                 value={data.targetCurrency || ''} 
                 onValueChange={(value) => updateData({ targetCurrency: value })}
@@ -403,25 +420,25 @@ export const DownstreamDistribution: React.FC<DownstreamDistributionProps> = ({
             </div>
           </div>
 
-          <div className="space-y-2">
-            <Label htmlFor="market-penetration">Market Penetration Target (%)</Label>
-            <div className="space-y-2">
-              <Slider
-                value={[data.marketPenetrationTarget || 0]}
-                onValueChange={(value) => updateData({ marketPenetrationTarget: value[0] })}
-                max={100}
-                step={1}
-                className="w-full"
-              />
-              <div className="text-sm text-muted-foreground">
-                Target: {data.marketPenetrationTarget || 0}% market penetration
-              </div>
+          <div className="space-y-3">
+            <div className="flex items-center justify-between">
+              <Label htmlFor="market-penetration">Market Penetration Target (%)</Label>
+              <span className="text-sm font-medium">{data.marketPenetrationTarget || 0}%</span>
             </div>
+            <Slider
+              id="market-penetration"
+              min={0}
+              max={100}
+              step={1}
+              value={[data.marketPenetrationTarget || 0]}
+              onValueChange={([value]) => updateData({ marketPenetrationTarget: value })}
+              className="w-full"
+            />
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="reporting-frequency">Performance Reporting</Label>
+              <Label htmlFor="reporting-frequency">Performance Reporting Frequency</Label>
               <Select 
                 value={data.performanceReportingFrequency || ''} 
                 onValueChange={(value) => updateData({ performanceReportingFrequency: value })}
@@ -433,7 +450,6 @@ export const DownstreamDistribution: React.FC<DownstreamDistributionProps> = ({
                   <SelectItem value="weekly">Weekly</SelectItem>
                   <SelectItem value="monthly">Monthly</SelectItem>
                   <SelectItem value="quarterly">Quarterly</SelectItem>
-                  <SelectItem value="annual">Annual</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -448,9 +464,9 @@ export const DownstreamDistribution: React.FC<DownstreamDistributionProps> = ({
                   <SelectValue placeholder="Select period" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="6-months">6 Months</SelectItem>
+                  <SelectItem value="monthly">Monthly</SelectItem>
+                  <SelectItem value="quarterly">Quarterly</SelectItem>
                   <SelectItem value="annual">Annual</SelectItem>
-                  <SelectItem value="bi-annual">Bi-Annual</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -463,7 +479,7 @@ export const DownstreamDistribution: React.FC<DownstreamDistributionProps> = ({
               onCheckedChange={(checked) => updateData({ performanceBonusesEnabled: Boolean(checked) })}
             />
             <Label htmlFor="performance-bonuses" className="text-sm">
-              Enable performance-based bonuses for distributors
+              Enable performance-based bonuses
             </Label>
           </div>
         </CardContent>
@@ -473,27 +489,20 @@ export const DownstreamDistribution: React.FC<DownstreamDistributionProps> = ({
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Settings className="w-5 h-5 text-indigo-600" />
-            Territory Management & Conflicts
+            <MapPin className="w-5 h-5 text-red-600" />
+            Territory Management
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="territory-conflicts">Territory Conflict Resolution</Label>
-            <Select 
-              value={data.territoryConflictResolution || ''} 
-              onValueChange={(value) => updateData({ territoryConflictResolution: value })}
-            >
-              <SelectTrigger>
-                <SelectValue placeholder="Select resolution method" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="first-come">First Come, First Served</SelectItem>
-                <SelectItem value="performance">Performance-Based Priority</SelectItem>
-                <SelectItem value="negotiation">Negotiated Resolution</SelectItem>
-                <SelectItem value="revenue-share">Revenue Sharing</SelectItem>
-              </SelectContent>
-            </Select>
+            <Label htmlFor="conflict-resolution">Territory Conflict Resolution</Label>
+            <Textarea
+              id="conflict-resolution"
+              placeholder="Define how territorial conflicts between distributors will be resolved..."
+              value={data.territoryConflictResolution || ''}
+              onChange={(e) => updateData({ territoryConflictResolution: e.target.value })}
+              rows={2}
+            />
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -504,7 +513,7 @@ export const DownstreamDistribution: React.FC<DownstreamDistributionProps> = ({
                 onCheckedChange={(checked) => updateData({ territoryProtection: Boolean(checked) })}
               />
               <Label htmlFor="territory-protection" className="text-sm">
-                Provide territory protection for distributors
+                Enable territorial protection
               </Label>
             </div>
 
@@ -515,7 +524,7 @@ export const DownstreamDistribution: React.FC<DownstreamDistributionProps> = ({
                 onCheckedChange={(checked) => updateData({ crossTerritorySalesAllowed: Boolean(checked) })}
               />
               <Label htmlFor="cross-territory-sales" className="text-sm">
-                Allow cross-territory sales with royalty sharing
+                Allow cross-territory sales
               </Label>
             </div>
           </div>
@@ -523,19 +532,17 @@ export const DownstreamDistribution: React.FC<DownstreamDistributionProps> = ({
       </Card>
 
       {/* Summary */}
-      {(data.distributionModel || data.downstreamDistributors?.length) && (
-        <Card className="bg-purple-50 border-purple-200">
+      {(data.distributionModel || data.distributionChannels?.length) && (
+        <Card className="bg-blue-50 border-blue-200">
           <CardContent className="pt-6">
             <div className="flex items-center gap-2 mb-2">
-              <CheckCircle className="w-5 h-5 text-purple-600" />
-              <span className="font-medium text-purple-900">Downstream Distribution Summary</span>
+              <CheckCircle className="w-5 h-5 text-blue-600" />
+              <span className="font-medium text-blue-900">Distribution Summary</span>
             </div>
-            <div className="text-sm text-purple-700 space-y-1">
-              <p>• Distribution model: {data.distributionModel || 'Not selected'}</p>
-              <p>• Downstream distributors: {data.downstreamDistributors?.length || 0}</p>
-              <p>• Distribution channels: {data.distributionChannels?.length || 0}</p>
-              <p>• Market approach: {data.marketApproach || 'Not specified'}</p>
-              <p>• Minimum sales target: {data.minimumSalesTarget ? `${data.minimumSalesTarget} ${data.targetCurrency}` : 'Not set'}</p>
+            <div className="text-sm text-blue-700 space-y-1">
+              <p>• Distribution model: {data.distributionModel || 'Not set'}</p>
+              <p>• Active channels: {data.distributionChannels?.length || 0}</p>
+              <p>• Sales target: {data.minimumSalesTarget ? `${data.minimumSalesTarget} ${data.targetCurrency || 'USD'}` : 'Not set'}</p>
               <p>• Performance bonuses: {data.performanceBonusesEnabled ? 'Enabled' : 'Disabled'}</p>
             </div>
           </CardContent>
