@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -7,7 +6,7 @@ import {
   Search, Clock, User, FileText, Download, 
   CheckCircle, AlertCircle, Edit, Trash2
 } from 'lucide-react';
-import { PANDORAData } from '@/types/pandora/index';
+import { PANDORAData } from '@/hooks/usePANDORAData';
 
 interface AuditTrailProps {
   data: PANDORAData;
