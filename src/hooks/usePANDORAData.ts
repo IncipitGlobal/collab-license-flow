@@ -7,6 +7,8 @@ export interface PANDORAData {
   agreementTitle?: string;
   effectiveDate?: string;
   expirationDate?: string;
+  terminationDate?: string;
+  licensingDescription?: string;
   
   // Entity management
   licensor?: string;
@@ -18,12 +20,35 @@ export interface PANDORAData {
     responsibilities: string[];
   }>;
   
+  // Parties (for compatibility)
+  parties?: Array<{
+    id: string;
+    role: 'licensor' | 'licensee' | 'distributor' | 'influencer' | 'platform';
+    legalName: string;
+    registrationNumber: string;
+    country: string;
+    fullAddress: string;
+    revenueShare: number;
+  }>;
+  
   // IP Assets
   ipAssets?: Array<{
     id: string;
     name: string;
     type: string;
     description: string;
+  }>;
+  
+  // Assets (for compatibility)
+  assets?: Array<{
+    id: string;
+    type: 'photo' | 'video' | 'music' | 'character' | 'bundle';
+    hash: string;
+    certificateId: string;
+    metadata: Record<string, any>;
+    usageRights: string[];
+    contributors: string[];
+    technicalFormats: string[];
   }>;
   
   // Territory & Market
@@ -33,7 +58,9 @@ export interface PANDORAData {
   royaltyRate?: number;
   minimumGuarantee?: number;
   royaltyCap?: number;
+  maximumCap?: number;
   currency?: string;
+  cpiEscalator?: boolean;
   
   // Payment Terms
   paymentFrequency?: string;
@@ -100,9 +127,16 @@ export interface PANDORAData {
   // Usage Restrictions
   usageRights?: string[];
   restrictions?: string[];
+  usageRestrictions?: string[];
+  exclusiveUsage?: boolean;
+  sublicensingAllowed?: boolean;
   resaleTerms?: string;
   
   // Downstream Distribution
+  distributionModel?: string;
+  marketApproach?: string;
+  onlineDistributionAllowed?: boolean;
+  physicalDistribution?: boolean;
   distributionChannels?: Array<{
     id: string;
     platform: string;
@@ -118,6 +152,16 @@ export interface PANDORAData {
   }>;
   
   // Usage Condition Triggers
+  realTimeMonitoring?: boolean;
+  autoExecution?: boolean;
+  usageConditionTriggers?: Array<{
+    id: string;
+    type: 'revenue' | 'usage_count' | 'time_based' | 'geographic' | 'performance';
+    description: string;
+    threshold: number;
+    action: string;
+    enabled: boolean;
+  }>;
   milestones?: Array<{
     id: string;
     name: string;
@@ -162,6 +206,9 @@ export interface PANDORAData {
     territory: string;
   }>;
   
+  // AI Features
+  aiRiskScore?: number;
+  
   // System tracking
   completedSteps: string[];
   totalSteps: number;
@@ -184,7 +231,9 @@ export const usePANDORAData = () => {
     bankingRails: [],
     achPaymentEnabled: false,
     entityRoles: [],
+    parties: [],
     ipAssets: [],
+    assets: [],
     territories: [],
     kpiList: [],
     marketingCommitments: [],
@@ -192,14 +241,17 @@ export const usePANDORAData = () => {
     distributionTiers: [],
     usageRights: [],
     restrictions: [],
+    usageRestrictions: [],
     distributionChannels: [],
     downstreamDistributors: [],
+    usageConditionTriggers: [],
     milestones: [],
     legacyAssets: [],
     ipGroups: [],
     scenarioResults: [],
     salesData: [],
     kpiMetrics: {},
+    aiRiskScore: 3,
   });
 
   const updateData = (newData: Partial<PANDORAData>) => {
