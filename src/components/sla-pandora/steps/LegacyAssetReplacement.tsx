@@ -8,7 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Badge } from '@/components/ui/badge';
 import { Checkbox } from '@/components/ui/checkbox';
 import { RefreshCw, Plus, X, CheckCircle } from 'lucide-react';
-import { PANDORAData } from '@/hooks/usePANDORAData';
+import { PANDORAData } from '@/types/pandora';
 import { toast } from 'sonner';
 
 interface LegacyAssetReplacementProps {

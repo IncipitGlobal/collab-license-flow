@@ -3,7 +3,7 @@ import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { stepDefinitions } from '@/config/pandoraSteps';
-import { PANDORAData } from '@/hooks/usePANDORAData';
+import { PANDORAData } from '@/types/pandora';
 
 interface PANDORAStepRendererProps {
   currentStep: number;

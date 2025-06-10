@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { Brain, TrendingUp, AlertTriangle, DollarSign, Target, Lightbulb, Zap, Users } from 'lucide-react';
-import { PANDORAData } from '@/hooks/usePANDORAData';
+import { PANDORAData } from '@/types/pandora';
 
 export interface PANDORAAIAssistantProps {
   currentStep: number;
