@@ -398,8 +398,9 @@ const MultiTokenSLA: React.FC = () => {
   };
 
   const markStepComplete = (stepNumber: number) => {
-    if (!data.completedSteps.includes(stepNumber)) {
-      const updatedSteps = [...data.completedSteps, stepNumber].sort((a, b) => a - b);
+    const stepKey = `step${stepNumber}`;
+    if (!data.completedSteps.includes(stepKey)) {
+      const updatedSteps = [...data.completedSteps, stepKey].sort();
       updateData({ completedSteps: updatedSteps });
       
       // Activate modules after step 16 completion
@@ -437,115 +438,147 @@ const MultiTokenSLA: React.FC = () => {
   const steps = [
     { 
       id: 1, 
+      name: 'Agreement Initialisation',
       title: 'Agreement Initialisation', 
       icon: FileText, 
       description: 'Setup agreement type and basic parameters',
-      component: AgreementInitialisation
+      component: AgreementInitialisation,
+      required: true
     },
     { 
       id: 2, 
+      name: 'Entity Management',
       title: 'Entity Management', 
       icon: Users, 
       description: 'Define parties, roles, and business relationships',
-      component: EntityManagement
+      component: EntityManagement,
+      required: true
     },
     { 
       id: 3, 
+      name: 'IP Asset Management',
       title: 'IP Asset Management', 
       icon: Shield, 
       description: 'Upload and configure IP assets with tokenization',
-      component: IPAssetManagement
+      component: IPAssetManagement,
+      required: true
     },
     { 
       id: 4, 
+      name: 'Territory & Market',
       title: 'Territory & Market', 
       icon: MapPin, 
       description: 'Define geographic scope and market access',
-      component: TerritoryMarket
+      component: TerritoryMarket,
+      required: true
     },
     { 
       id: 5, 
+      name: 'Financial Terms',
       title: 'Financial Terms', 
       icon: Calculator, 
       description: 'Set royalty rates, guarantees, and caps',
-      component: FinancialTerms
+      component: FinancialTerms,
+      required: true
     },
     { 
       id: 6, 
+      name: 'Payment Terms',
       title: 'Payment Terms', 
       icon: CreditCard, 
       description: 'Configure payment frequency and methods',
-      component: PaymentTerms
+      component: PaymentTerms,
+      required: true
     },
     { 
       id: 7, 
+      name: 'Reporting & Audit',
       title: 'Reporting & Audit', 
       icon: BarChart3, 
       description: 'Setup KPIs, audit schedules, and compliance',
-      component: ReportingAudit
+      component: ReportingAudit,
+      required: true
     },
     { 
       id: 8, 
+      name: 'Co-branding Partnership',
       title: 'Co-branding Partnership', 
       icon: Link, 
       description: 'Define brand partnership and collaboration terms',
-      component: CoBrandingPartnership
+      component: CoBrandingPartnership,
+      required: false
     },
     { 
       id: 9, 
+      name: 'Legal Safeguards',
       title: 'Legal Safeguards', 
       icon: Gavel, 
       description: 'Risk management, liability, and legal protection',
-      component: LegalSafeguards
+      component: LegalSafeguards,
+      required: true
     },
     { 
       id: 10, 
+      name: 'Royalty Distribution',
       title: 'Royalty Distribution', 
       icon: Coins, 
       description: 'Multi-tier revenue sharing and distribution',
-      component: RoyaltyDistribution
+      component: RoyaltyDistribution,
+      required: true
     },
     { 
       id: 11, 
+      name: 'Usage Restrictions',
       title: 'Usage Restrictions', 
       icon: AlertTriangle, 
       description: 'Define usage rights, restrictions, and resale terms',
-      component: UsageRestrictions
+      component: UsageRestrictions,
+      required: true
     },
     { 
       id: 12, 
+      name: 'Downstream Distribution',
       title: 'Downstream Distribution', 
       icon: TrendingUp, 
       description: 'Distribution models and channel partnerships',
-      component: DownstreamDistribution
+      component: DownstreamDistribution,
+      required: true
     },
     { 
       id: 13, 
+      name: 'Usage Condition Triggers',
       title: 'Usage Condition Triggers', 
       icon: Zap, 
       description: 'Automated milestone-based contract updates',
-      component: UsageConditionTriggers
+      component: UsageConditionTriggers,
+      required: false
     },
     { 
       id: 14, 
+      name: 'Legacy Asset Replacement',
       title: 'Legacy Asset Replacement', 
       icon: RefreshCw, 
       description: 'AI-assisted migration of existing IP assets',
-      component: LegacyAssetReplacement
+      component: LegacyAssetReplacement,
+      required: false
     },
     { 
       id: 15, 
+      name: 'IP Group Licensing',
       title: 'IP Group Licensing', 
       icon: Target, 
       description: 'Bundle templates and group licensing logic',
-      component: IPGroupLicensing
+      component: IPGroupLicensing,
+      required: false
     },
     { 
       id: 16, 
+      name: 'Tokenization & Verification',
       title: 'Tokenization & Verification', 
       icon: CheckCircle, 
       description: 'Final tokenization and blockchain deployment',
-      component: TokenizationVerification
+      component: TokenizationVerification,
+      required: true
     }
   ];
 
@@ -597,7 +630,7 @@ const MultiTokenSLA: React.FC = () => {
   };
 
   const completionPercentage = (data.completedSteps.length / data.totalSteps) * 100;
-  const isTokenizationComplete = data.completedSteps.includes(16);
+  const isTokenizationComplete = data.completedSteps.includes('step16');
 
   return (
     <Layout>
@@ -708,7 +741,11 @@ const MultiTokenSLA: React.FC = () => {
 
           {/* Right Sidebar - AI Assistant */}
           <div className="lg:col-span-1">
-            <PANDORAAIAssistant data={data} updateData={updateData} currentStep={currentStep} />
+            <PANDORAAIAssistant 
+              slaData={data} 
+              updateSLAData={updateData} 
+              currentStep={currentStep} 
+            />
           </div>
         </div>
       </div>
