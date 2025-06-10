@@ -1,11 +1,10 @@
-
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { Brain, TrendingUp, AlertTriangle, DollarSign, Target, Lightbulb, Zap, Users } from 'lucide-react';
-import { PANDORAData } from '@/pages/MultiTokenSLA';
+import { PANDORAData } from '@/hooks/usePANDORAData';
 
 export interface PANDORAAIAssistantProps {
   currentStep: number;

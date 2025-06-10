@@ -1,19 +1,15 @@
-
-import React, { useState } from 'react';
+import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Checkbox } from '@/components/ui/checkbox';
-import { Textarea } from '@/components/ui/textarea';
-import { 
-  Shield, Scale, AlertTriangle, FileText, Plus, X, 
-  CheckCircle, Gavel, Users, Globe
-} from 'lucide-react';
-import { PANDORAData } from '@/pages/MultiTokenSLA';
+import { Gavel, CheckCircle, Shield, AlertTriangle, FileText, DollarSign, Globe, Clock, Users } from 'lucide-react';
 import { toast } from 'sonner';
+import { PANDORAData } from '@/hooks/usePANDORAData';
 
 interface LegalSafeguardsProps {
   data: PANDORAData;

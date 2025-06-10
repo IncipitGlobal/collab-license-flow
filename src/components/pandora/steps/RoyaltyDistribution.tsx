@@ -3,16 +3,11 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Checkbox } from '@/components/ui/checkbox';
-import { Slider } from '@/components/ui/slider';
-import { 
-  Coins, TrendingUp, Users, PieChart, Calculator, 
-  Plus, X, CheckCircle, ArrowDown, DollarSign
-} from 'lucide-react';
-import { PANDORAData } from '@/pages/MultiTokenSLA';
+import { Coins, Plus, X, CheckCircle, DollarSign, TrendingUp, Users, Target, Zap, BarChart3 } from 'lucide-react';
 import { toast } from 'sonner';
+import { PANDORAData } from '@/hooks/usePANDORAData';
 
 interface RoyaltyDistributionProps {
   data: PANDORAData;
