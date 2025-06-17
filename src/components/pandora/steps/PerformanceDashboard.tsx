@@ -1,17 +1,9 @@
-
-import React, { useState } from 'react';
+import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Progress } from '@/components/ui/progress';
-import { 
-  BarChart3, TrendingUp, Users, Globe, Eye, MessageSquare, 
-  ShoppingCart, Target, AlertTriangle, ExternalLink, Zap,
-  DollarSign, Activity, MapPin, Bell, RefreshCw
-} from 'lucide-react';
-import { PANDORAData } from '@/pages/MultiTokenSLA';
-import { toast } from 'sonner';
+import { BarChart3, TrendingUp, DollarSign, Users, Target, Activity } from 'lucide-react';
+import { PANDORAData } from '@/types/pandora';
 
 interface PerformanceDashboardProps {
   data: PANDORAData;

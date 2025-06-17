@@ -7,13 +7,13 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Checkbox } from '@/components/ui/checkbox';
-import { Textarea } from '@/components/ui/textarea';
+import { Slider } from '@/components/ui/slider';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { 
-  CreditCard, Calendar, DollarSign, AlertTriangle, CheckCircle,
-  Plus, X, Settings, Clock, Shield, Banknote
+  CreditCard, Calendar, DollarSign, AlertTriangle, 
+  CheckCircle, Plus, X, Settings, Banknote
 } from 'lucide-react';
-import { PANDORAData } from '@/pages/MultiTokenSLA';
+import { PANDORAData } from '@/types/pandora';
 import { toast } from 'sonner';
 
 interface PaymentTermsProps {

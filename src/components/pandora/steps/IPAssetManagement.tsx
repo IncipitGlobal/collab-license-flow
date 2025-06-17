@@ -1,5 +1,4 @@
-
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -10,11 +9,10 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Textarea } from '@/components/ui/textarea';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { 
-  Shield, Upload, Hash, CheckCircle, FileImage, AlertTriangle,
-  Music, Video, Camera, Package, Users, Settings, Database,
-  Plus, X, Edit3, Download, Eye
+  Upload, FileImage, FileVideo, Music, Crown, Package, 
+  X, CheckCircle, Hash, Shield, Eye, Plus, Settings 
 } from 'lucide-react';
-import { PANDORAData } from '@/pages/MultiTokenSLA';
+import { PANDORAData } from '@/types/pandora';
 import { toast } from 'sonner';
 
 interface IPAssetManagementProps {

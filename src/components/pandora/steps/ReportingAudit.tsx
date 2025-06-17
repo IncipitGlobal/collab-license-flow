@@ -12,7 +12,7 @@ import {
   BarChart3, FileText, Calendar, Upload, Plus, X, 
   CheckCircle, AlertTriangle, Settings
 } from 'lucide-react';
-import { PANDORAData } from '@/pages/MultiTokenSLA';
+import { PANDORAData } from '@/types/pandora';
 import { toast } from 'sonner';
 
 interface ReportingAuditProps {

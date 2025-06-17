@@ -13,7 +13,7 @@ import {
   MapPin, Globe, CheckCircle, AlertTriangle, Brain, TrendingUp,
   X, Plus, Eye, Settings, Target, BarChart3
 } from 'lucide-react';
-import { PANDORAData } from '@/pages/MultiTokenSLA';
+import { PANDORAData } from '@/types/pandora';
 import { toast } from 'sonner';
 
 interface TerritoryMarketProps {

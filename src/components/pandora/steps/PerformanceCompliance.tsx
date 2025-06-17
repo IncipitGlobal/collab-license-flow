@@ -13,7 +13,7 @@ import {
   Target, Brain, TrendingUp, Shield, Globe, Zap,
   CheckCircle, AlertTriangle, Settings, BarChart3
 } from 'lucide-react';
-import { PANDORAData } from '@/pages/MultiTokenSLA';
+import { PANDORAData } from '@/types/pandora';
 import { toast } from 'sonner';
 
 interface PerformanceComplianceProps {
