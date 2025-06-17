@@ -1,3 +1,4 @@
+
 export interface PANDORAData {
   // Agreement Initialisation
   agreementType?: 'standard' | 'exclusive' | 'sub-license' | 'distribution';
@@ -198,18 +199,6 @@ export interface PANDORAData {
   validationErrors: Record<string, string[]>;
   aiRiskScore?: number;
   aiSuggestions?: string[];
-  moduleStates?: {
-    performanceDashboard?: boolean;
-    auditTrail?: boolean;
-    amendmentEngine?: boolean;
-  };
-
-  // Module States & External Integration
-  moduleStates?: {
-    performanceDashboard?: boolean;
-    auditTrail?: boolean;
-    amendmentEngine?: boolean;
-  };
   
   // Step 16: Tokenization & Verification
   tokenizationData?: {
@@ -293,6 +282,13 @@ export interface PANDORAData {
       sms?: boolean;
       webhooks?: string[];
     };
+  };
+
+  // Module States & External Integration
+  moduleStates?: {
+    performanceDashboard?: boolean;
+    auditTrail?: boolean;
+    amendmentEngine?: boolean;
   };
 }
 
