@@ -1,4 +1,3 @@
-
 export interface PANDORAData {
   // Agreement Initialisation
   agreementType?: 'standard' | 'exclusive' | 'sub-license' | 'distribution';
@@ -152,6 +151,10 @@ export interface PANDORAData {
     region: string;
     distributorName: string;
     royaltyTier: number;
+    minimumVolume?: number;
+    contactInfo?: string;
+    performanceTargets?: string;
+    exclusiveRights?: boolean;
   }>;
   
   // Usage Condition Triggers
