@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -11,7 +12,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Progress } from '@/components/ui/progress';
 import { 
   Shield, Upload, Plus, X, CheckCircle, AlertTriangle, 
-  FileText, Image, Camera, Video, Users, Edit3, Eye
+  FileText, Camera, Video, Users, Edit3, Hash
 } from 'lucide-react';
 import { PANDORAData } from '@/types/pandora';
 import { toast } from 'sonner';
@@ -28,9 +29,11 @@ export const IPAssetManagement: React.FC<IPAssetManagementProps> = ({
   const [newAsset, setNewAsset] = useState({
     id: '',
     name: '',
-    type: 'image',
+    type: 'photo' as 'photo' | 'video' | 'music' | 'character' | 'bundle',
     description: '',
     file: null as File | null,
+    hash: '',
+    certificateId: '',
     usageRights: [] as string[],
     territories: [] as string[],
     exclusivity: 'non-exclusive',
@@ -39,17 +42,20 @@ export const IPAssetManagement: React.FC<IPAssetManagementProps> = ({
     metadataExtracted: false
   });
 
+  const [bulkFiles, setBulkFiles] = useState<File[]>([]);
+  const [bulkUploadProgress, setBulkUploadProgress] = useState(0);
+
   const assetTypes = [
-    { value: 'image', label: 'Image/Photo', icon: Camera, description: 'Photos, illustrations, graphics' },
+    { value: 'photo', label: 'Image/Photo', icon: Camera, description: 'Photos, illustrations, graphics' },
     { value: 'video', label: 'Video Content', icon: Video, description: 'Videos, animations, footage' },
-    { value: 'audio', label: 'Audio Content', icon: FileText, description: 'Music, sound effects, podcasts' },
-    { value: 'text', label: 'Text/Written', icon: FileText, description: 'Articles, scripts, copy' },
-    { value: 'brand', label: 'Brand Assets', icon: Users, description: 'Logos, trademarks, brand elements' }
+    { value: 'music', label: 'Audio Content', icon: FileText, description: 'Music, sound effects, podcasts' },
+    { value: 'character', label: 'Character Assets', icon: Users, description: 'Characters, mascots, personalities' },
+    { value: 'bundle', label: 'Asset Bundle', icon: FileText, description: 'Multiple related assets' }
   ];
 
   const addAsset = () => {
-    if (!newAsset.name || !newAsset.type) {
-      toast.error('Asset name and type are required');
+    if (!newAsset.name || !newAsset.type || !newAsset.certificateId) {
+      toast.error('Asset name, type, and IGL Nexus certificate ID are required');
       return;
     }
 
@@ -63,9 +69,11 @@ export const IPAssetManagement: React.FC<IPAssetManagementProps> = ({
     setNewAsset({
       id: '',
       name: '',
-      type: 'image',
+      type: 'photo',
       description: '',
       file: null,
+      hash: '',
+      certificateId: '',
       usageRights: [],
       territories: [],
       exclusivity: 'non-exclusive',
@@ -81,6 +89,64 @@ export const IPAssetManagement: React.FC<IPAssetManagementProps> = ({
     const updatedAssets = (data.assets || []).filter(asset => asset.id !== id);
     updateData({ assets: updatedAssets });
     toast.info('Asset removed');
+  };
+
+  const generateHashFromCertificate = () => {
+    if (!newAsset.certificateId) {
+      toast.error('Please enter the IGL Nexus certificate ID first');
+      return;
+    }
+
+    // Simulate hash generation from certificate
+    const mockHash = `sha256_${newAsset.certificateId}_${Math.random().toString(36).substring(2, 15)}`;
+    setNewAsset({ ...newAsset, hash: mockHash });
+    toast.success('Hash generated from IGL Nexus certificate');
+  };
+
+  const handleBulkUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(event.target.files || []);
+    setBulkFiles(files);
+    
+    if (files.length > 0) {
+      // Simulate processing
+      setBulkUploadProgress(0);
+      const interval = setInterval(() => {
+        setBulkUploadProgress(prev => {
+          if (prev >= 100) {
+            clearInterval(interval);
+            processBulkFiles(files);
+            return 100;
+          }
+          return prev + 10;
+        });
+      }, 200);
+    }
+  };
+
+  const processBulkFiles = (files: File[]) => {
+    const newAssets = files.map((file, index) => ({
+      id: `bulk-${Date.now()}-${index}`,
+      name: file.name.split('.')[0],
+      type: file.type.startsWith('image/') ? 'photo' as const : 
+            file.type.startsWith('video/') ? 'video' as const : 'bundle' as const,
+      description: `Bulk uploaded ${file.type}`,
+      file,
+      hash: `auto_${Math.random().toString(36).substring(2, 15)}`,
+      certificateId: `IGL_BULK_${Date.now()}_${index}`,
+      usageRights: ['Commercial Use'],
+      territories: ['Global'],
+      exclusivity: 'non-exclusive',
+      aiGenerated: false,
+      chainOfTitle: [],
+      metadataExtracted: true
+    }));
+
+    const currentAssets = data.assets || [];
+    updateData({ assets: [...currentAssets, ...newAssets] });
+    
+    toast.success(`${files.length} assets uploaded successfully`);
+    setBulkFiles([]);
+    setBulkUploadProgress(0);
   };
 
   const usageRightsOptions = [
@@ -154,7 +220,8 @@ export const IPAssetManagement: React.FC<IPAssetManagementProps> = ({
                     </Label>
                     <Select 
                       value={newAsset.type} 
-                      onValueChange={(value) => setNewAsset({ ...newAsset, type: value })}
+                      onValueChange={(value: 'photo' | 'video' | 'music' | 'character' | 'bundle') => 
+                        setNewAsset({ ...newAsset, type: value })}
                     >
                       <SelectTrigger>
                         <SelectValue />
@@ -175,6 +242,42 @@ export const IPAssetManagement: React.FC<IPAssetManagementProps> = ({
                     </Select>
                   </div>
                 </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="certificate-id">
+                    IGL Nexus Certificate ID <Badge variant="destructive" className="ml-1 text-xs">*</Badge>
+                  </Label>
+                  <div className="flex gap-2">
+                    <Input
+                      id="certificate-id"
+                      value={newAsset.certificateId}
+                      onChange={(e) => setNewAsset({ ...newAsset, certificateId: e.target.value })}
+                      placeholder="IGL_NEXUS_2024_ABC123 (for testing)"
+                    />
+                    <Button
+                      variant="outline"
+                      onClick={generateHashFromCertificate}
+                      disabled={!newAsset.certificateId}
+                    >
+                      <Hash className="w-4 h-4 mr-2" />
+                      Generate Hash
+                    </Button>
+                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    Paste the hash code from your IP certificate minted through IGL Nexus
+                  </p>
+                </div>
+
+                {newAsset.hash && (
+                  <div className="space-y-2">
+                    <Label>Generated Asset Hash</Label>
+                    <Input
+                      value={newAsset.hash}
+                      readOnly
+                      className="font-mono text-sm bg-gray-50"
+                    />
+                  </div>
+                )}
 
                 <div className="space-y-2">
                   <Label htmlFor="asset-description">Asset Description</Label>
@@ -205,11 +308,6 @@ export const IPAssetManagement: React.FC<IPAssetManagementProps> = ({
                       </Button>
                     ))}
                   </div>
-                  {newAsset.usageRights.length > 0 && (
-                    <p className="text-xs text-muted-foreground">
-                      Selected: {newAsset.usageRights.join(', ')}
-                    </p>
-                  )}
                 </div>
 
                 <div className="space-y-2">
@@ -245,12 +343,7 @@ export const IPAssetManagement: React.FC<IPAssetManagementProps> = ({
                   </Label>
                 </div>
 
-                <div className="flex justify-between items-center pt-4">
-                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                    <AlertTriangle className="w-4 h-4" />
-                    <span>Upload files and complete chain of title verification</span>
-                  </div>
-                  
+                <div className="flex justify-end pt-4">
                   <Button onClick={addAsset}>
                     <Plus className="w-4 h-4 mr-2" />
                     Add Asset
@@ -280,6 +373,11 @@ export const IPAssetManagement: React.FC<IPAssetManagementProps> = ({
                               <div className="text-sm text-muted-foreground capitalize">
                                 {asset.type} • {asset.exclusivity}
                               </div>
+                              {asset.certificateId && (
+                                <div className="text-xs text-blue-600">
+                                  Certificate: {asset.certificateId}
+                                </div>
+                              )}
                             </div>
                           </div>
                           <div className="flex items-center gap-2">
@@ -332,17 +430,69 @@ export const IPAssetManagement: React.FC<IPAssetManagementProps> = ({
             </TabsContent>
 
             <TabsContent value="bulk-upload" className="space-y-4">
-              <div className="p-8 border-2 border-dashed border-gray-300 rounded-lg text-center">
-                <Upload className="w-12 h-12 mx-auto text-gray-400 mb-4" />
-                <h3 className="text-lg font-medium mb-2">Bulk Asset Upload</h3>
-                <p className="text-muted-foreground mb-4">
-                  Upload multiple assets at once with batch metadata extraction
-                </p>
-                <Button variant="outline">
-                  <Upload className="w-4 h-4 mr-2" />
-                  Select Files
-                </Button>
-              </div>
+              <Card>
+                <CardHeader>
+                  <CardTitle>Bulk Asset Upload</CardTitle>
+                  <p className="text-sm text-muted-foreground">
+                    Upload multiple IP assets at once with automated metadata extraction
+                  </p>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                  <div className="p-8 border-2 border-dashed border-gray-300 rounded-lg text-center">
+                    <Upload className="w-12 h-12 mx-auto text-gray-400 mb-4" />
+                    <h3 className="text-lg font-medium mb-2">Select Multiple Files</h3>
+                    <p className="text-muted-foreground mb-4">
+                      Choose images, videos, audio files, or documents to upload
+                    </p>
+                    <input
+                      type="file"
+                      multiple
+                      onChange={handleBulkUpload}
+                      className="hidden"
+                      id="bulk-upload-input"
+                      accept="image/*,video/*,audio/*,.pdf,.doc,.docx"
+                    />
+                    <Button 
+                      variant="outline"
+                      onClick={() => document.getElementById('bulk-upload-input')?.click()}
+                    >
+                      <Upload className="w-4 h-4 mr-2" />
+                      Select Files
+                    </Button>
+                  </div>
+
+                  {bulkFiles.length > 0 && (
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between">
+                        <span className="font-medium">Processing {bulkFiles.length} files...</span>
+                        <span className="text-sm text-muted-foreground">{bulkUploadProgress}%</span>
+                      </div>
+                      <Progress value={bulkUploadProgress} className="w-full" />
+                    </div>
+                  )}
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                    <div className="space-y-2">
+                      <h4 className="font-medium">Supported Formats</h4>
+                      <ul className="text-muted-foreground space-y-1">
+                        <li>• Images: JPG, PNG, SVG, GIF</li>
+                        <li>• Videos: MP4, MOV, AVI, WebM</li>
+                        <li>• Audio: MP3, WAV, FLAC</li>
+                        <li>• Documents: PDF, DOC, DOCX</li>
+                      </ul>
+                    </div>
+                    <div className="space-y-2">
+                      <h4 className="font-medium">Automated Processing</h4>
+                      <ul className="text-muted-foreground space-y-1">
+                        <li>• Metadata extraction</li>
+                        <li>• Asset type detection</li>
+                        <li>• Hash generation</li>
+                        <li>• Certificate ID assignment</li>
+                      </ul>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
             </TabsContent>
           </Tabs>
         </CardContent>
@@ -358,13 +508,6 @@ export const IPAssetManagement: React.FC<IPAssetManagementProps> = ({
             <p className="text-sm text-green-600 mt-1">
               {data.assets.length} IP asset{data.assets.length !== 1 ? 's' : ''} ready for licensing
             </p>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {data.assets.map(asset => (
-                <Badge key={asset.id} variant="outline" className="text-green-700">
-                  {asset.name}
-                </Badge>
-              ))}
-            </div>
           </CardContent>
         </Card>
       )}

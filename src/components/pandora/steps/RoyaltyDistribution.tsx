@@ -6,10 +6,10 @@ import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Textarea } from '@/components/ui/textarea';
 import { 
-  Coins, TrendingUp, Users, Star, 
-  Plus, X, CheckCircle, ArrowDown
+  Coins, Plus, X, ArrowDown, Users, TrendingUp, 
+  DollarSign, Percent, CheckCircle, AlertTriangle
 } from 'lucide-react';
 import { PANDORAData } from '@/types/pandora';
 import { toast } from 'sonner';
@@ -27,21 +27,41 @@ export const RoyaltyDistribution: React.FC<RoyaltyDistributionProps> = ({ data, 
     description: ''
   });
 
+  const [platformFee, setPlatformFee] = useState({
+    baseRate: data.platformFeeStructure?.baseRate || 0,
+    volumeTiers: data.platformFeeStructure?.volumeTiers || []
+  });
+
+  const [newVolumeTier, setNewVolumeTier] = useState({
+    threshold: 0,
+    rate: 0
+  });
+
   const addWaterfallEntry = () => {
     if (!newWaterfallEntry.party || newWaterfallEntry.percentage <= 0) {
-      toast.error('Please fill in all waterfall entry fields');
+      toast.error('Party name and percentage are required');
       return;
     }
 
     const currentWaterfall = data.distributionWaterfall || [];
-    const newEntry = { ...newWaterfallEntry };
+    const totalPercentage = currentWaterfall.reduce((sum, entry) => sum + entry.percentage, 0);
     
+    if (totalPercentage + newWaterfallEntry.percentage > 100) {
+      toast.error('Total percentage cannot exceed 100%');
+      return;
+    }
+
+    const newEntry = {
+      ...newWaterfallEntry,
+      priority: currentWaterfall.length + 1
+    };
+
     updateData({
-      distributionWaterfall: [...currentWaterfall, newEntry].sort((a, b) => a.priority - b.priority)
+      distributionWaterfall: [...currentWaterfall, newEntry]
     });
 
     setNewWaterfallEntry({
-      priority: Math.max(...currentWaterfall.map(w => w.priority), 0) + 1,
+      priority: 1,
       party: '',
       percentage: 0,
       description: ''
@@ -52,29 +72,69 @@ export const RoyaltyDistribution: React.FC<RoyaltyDistributionProps> = ({ data, 
 
   const removeWaterfallEntry = (index: number) => {
     const updatedWaterfall = (data.distributionWaterfall || []).filter((_, i) => i !== index);
-    updateData({ distributionWaterfall: updatedWaterfall });
+    // Reorder priorities
+    const reorderedWaterfall = updatedWaterfall.map((entry, i) => ({
+      ...entry,
+      priority: i + 1
+    }));
+    
+    updateData({ distributionWaterfall: reorderedWaterfall });
     toast.info('Waterfall entry removed');
   };
 
-  const updatePlatformFee = (field: string, value: any) => {
+  const addVolumeTier = () => {
+    if (newVolumeTier.threshold <= 0 || newVolumeTier.rate <= 0) {
+      toast.error('Valid threshold and rate are required');
+      return;
+    }
+
+    const updatedTiers = [...(platformFee.volumeTiers || []), newVolumeTier].sort((a, b) => a.threshold - b.threshold);
+    
+    setPlatformFee({
+      ...platformFee,
+      volumeTiers: updatedTiers
+    });
+
     updateData({
       platformFeeStructure: {
-        ...data.platformFeeStructure,
-        [field]: value
+        ...platformFee,
+        volumeTiers: updatedTiers
       }
     });
+
+    setNewVolumeTier({ threshold: 0, rate: 0 });
+    toast.success('Volume tier added');
   };
 
-  const updateInfluencerRewards = (field: string, value: number) => {
+  const removeVolumeTier = (index: number) => {
+    const updatedTiers = platformFee.volumeTiers?.filter((_, i) => i !== index) || [];
+    
+    setPlatformFee({
+      ...platformFee,
+      volumeTiers: updatedTiers
+    });
+
     updateData({
-      influencerRewards: {
-        ...data.influencerRewards,
-        [field]: value
+      platformFeeStructure: {
+        ...platformFee,
+        volumeTiers: updatedTiers
       }
     });
+
+    toast.info('Volume tier removed');
   };
 
-  const partyOptions = data.parties?.map(party => party.legalName) || [];
+  const updatePlatformBaseRate = (rate: number) => {
+    const updatedStructure = {
+      baseRate: rate,
+      volumeTiers: platformFee.volumeTiers || []
+    };
+
+    setPlatformFee(updatedStructure);
+    updateData({ platformFeeStructure: updatedStructure });
+  };
+
+  const availableParties = data.parties?.map(party => party.legalName) || [];
   const totalWaterfallPercentage = data.distributionWaterfall?.reduce((sum, entry) => sum + entry.percentage, 0) || 0;
 
   return (
@@ -82,340 +142,313 @@ export const RoyaltyDistribution: React.FC<RoyaltyDistributionProps> = ({ data, 
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Coins className="w-5 h-5 text-green-600" />
+            <Coins className="w-5 h-5 text-yellow-600" />
             Multi-Party Royalty Distribution
           </CardTitle>
           <p className="text-sm text-muted-foreground">
-            Configure revenue waterfall, platform fees, and influencer reward structures
+            Configure revenue splitting waterfall and platform fee structures
           </p>
         </CardHeader>
-        <CardContent>
-          <Tabs defaultValue="waterfall" className="space-y-4">
-            <TabsList className="grid w-full grid-cols-3">
-              <TabsTrigger value="waterfall">Revenue Waterfall</TabsTrigger>
-              <TabsTrigger value="platform">Platform Fees</TabsTrigger>
-              <TabsTrigger value="influencer">Influencer Rewards</TabsTrigger>
-            </TabsList>
+        <CardContent className="space-y-6">
+          {/* Distribution Waterfall */}
+          <div className="space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="font-medium">Revenue Distribution Waterfall</h3>
+              <Badge variant={totalWaterfallPercentage === 100 ? "default" : "secondary"}>
+                {totalWaterfallPercentage}% Allocated
+              </Badge>
+            </div>
 
-            <TabsContent value="waterfall" className="space-y-4">
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-lg">Priority-Based Revenue Distribution</CardTitle>
-                  <p className="text-sm text-muted-foreground">
-                    Define the order and percentage for revenue distribution among parties
-                  </p>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  <div className="p-4 border rounded-lg space-y-4">
-                    <h3 className="font-medium">Add Waterfall Entry</h3>
-                    
-                    <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                      <div className="space-y-2">
-                        <Label>Priority Level</Label>
-                        <Input
-                          type="number"
-                          min="1"
-                          value={newWaterfallEntry.priority}
-                          onChange={(e) => setNewWaterfallEntry({ 
-                            ...newWaterfallEntry, 
-                            priority: parseInt(e.target.value) || 1 
-                          })}
-                        />
-                      </div>
-                      
-                      <div className="space-y-2">
-                        <Label>Party</Label>
-                        <Select
-                          value={newWaterfallEntry.party}
-                          onValueChange={(value) => setNewWaterfallEntry({ ...newWaterfallEntry, party: value })}
-                        >
-                          <SelectTrigger>
-                            <SelectValue placeholder="Select party" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            {partyOptions.map(party => (
-                              <SelectItem key={party} value={party}>
-                                {party}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                      </div>
-                      
-                      <div className="space-y-2">
-                        <Label>Percentage (%)</Label>
-                        <Input
-                          type="number"
-                          min="0"
-                          max="100"
-                          step="0.1"
-                          value={newWaterfallEntry.percentage}
-                          onChange={(e) => setNewWaterfallEntry({ 
-                            ...newWaterfallEntry, 
-                            percentage: parseFloat(e.target.value) || 0 
-                          })}
-                        />
-                      </div>
-                      
-                      <div className="space-y-2">
-                        <Label>Description</Label>
-                        <Input
-                          value={newWaterfallEntry.description}
-                          onChange={(e) => setNewWaterfallEntry({ 
-                            ...newWaterfallEntry, 
-                            description: e.target.value 
-                          })}
-                          placeholder="e.g., Platform fees, Creator share"
-                        />
-                      </div>
-                    </div>
-                    
-                    <Button onClick={addWaterfallEntry}>
-                      <Plus className="w-4 h-4 mr-2" />
-                      Add to Waterfall
-                    </Button>
-                  </div>
-
-                  {data.distributionWaterfall && data.distributionWaterfall.length > 0 && (
-                    <div className="space-y-4">
-                      <div className="flex items-center justify-between">
-                        <h3 className="font-medium">Revenue Waterfall Priority</h3>
-                        <Badge 
-                          variant={Math.abs(totalWaterfallPercentage - 100) < 0.01 ? "default" : "destructive"}
-                        >
-                          Total: {totalWaterfallPercentage.toFixed(1)}%
-                        </Badge>
-                      </div>
-                      
-                      <div className="space-y-3">
-                        {data.distributionWaterfall.map((entry, index) => (
-                          <div key={index} className="p-4 border rounded-lg">
-                            <div className="flex items-center justify-between">
-                              <div className="flex items-center gap-4">
-                                <div className="flex items-center gap-2">
-                                  <Badge variant="outline">#{entry.priority}</Badge>
-                                  <ArrowDown className="w-4 h-4 text-gray-400" />
-                                </div>
-                                <div>
-                                  <div className="font-medium">{entry.party}</div>
-                                  <div className="text-sm text-gray-600">{entry.description}</div>
-                                </div>
-                              </div>
-                              <div className="flex items-center gap-2">
-                                <Badge className="bg-green-100 text-green-800">
-                                  {entry.percentage}%
-                                </Badge>
-                                <Button
-                                  variant="ghost"
-                                  size="sm"
-                                  onClick={() => removeWaterfallEntry(index)}
-                                >
-                                  <X className="w-4 h-4" />
-                                </Button>
-                              </div>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </CardContent>
-              </Card>
-            </TabsContent>
-
-            <TabsContent value="platform" className="space-y-4">
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-lg">Platform Fee Structure</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  <div className="space-y-2">
-                    <Label>Base Platform Fee Rate (%)</Label>
-                    <Input
-                      type="number"
-                      min="0"
-                      max="50"
-                      step="0.1"
-                      value={data.platformFeeStructure?.baseRate || ''}
-                      onChange={(e) => updatePlatformFee('baseRate', parseFloat(e.target.value) || 0)}
-                      placeholder="Enter base platform fee percentage"
-                    />
-                  </div>
-
-                  <div className="p-4 bg-blue-50 rounded-lg">
-                    <div className="flex items-center gap-2 mb-2">
-                      <TrendingUp className="w-4 h-4 text-blue-600" />
-                      <span className="font-medium text-blue-900">Volume-Based Fee Tiers</span>
-                    </div>
-                    <p className="text-sm text-blue-700 mb-4">
-                      Platform fees decrease as transaction volume increases
-                    </p>
-                    
-                    <div className="space-y-3">
-                      <div className="grid grid-cols-3 gap-4 text-sm font-medium">
-                        <span>Monthly Volume</span>
-                        <span>Fee Rate</span>
-                        <span>Savings</span>
-                      </div>
-                      
-                      {[
-                        { threshold: 10000, rate: 2.5, savings: 'Base rate' },
-                        { threshold: 50000, rate: 2.0, savings: '0.5% reduction' },
-                        { threshold: 100000, rate: 1.5, savings: '1.0% reduction' },
-                        { threshold: 500000, rate: 1.0, savings: '1.5% reduction' }
-                      ].map((tier, index) => (
-                        <div key={index} className="grid grid-cols-3 gap-4 text-sm">
-                          <span>${tier.threshold.toLocaleString()}+</span>
-                          <span>{tier.rate}%</span>
-                          <span className="text-green-600">{tier.savings}</span>
-                        </div>
+            <div className="p-4 border rounded-lg space-y-4">
+              <h4 className="font-medium">Add Distribution Entry</h4>
+              
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="waterfall-party">
+                    Party <Badge variant="destructive" className="ml-1 text-xs">*</Badge>
+                  </Label>
+                  <Select
+                    value={newWaterfallEntry.party}
+                    onValueChange={(value) => setNewWaterfallEntry({ ...newWaterfallEntry, party: value })}
+                  >
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select party" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {availableParties.map(party => (
+                        <SelectItem key={party} value={party}>
+                          {party}
+                        </SelectItem>
                       ))}
-                    </div>
-                  </div>
+                      <SelectItem value="Platform">Platform</SelectItem>
+                      <SelectItem value="Escrow">Escrow Account</SelectItem>
+                      <SelectItem value="Reserve">Reserve Fund</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
 
-                  {data.platformFeeStructure?.baseRate && (
-                    <div className="p-4 bg-green-50 rounded-lg">
-                      <div className="flex items-center gap-2 mb-2">
-                        <CheckCircle className="w-4 h-4 text-green-600" />
-                        <span className="font-medium text-green-900">Platform Fee Configuration</span>
+                <div className="space-y-2">
+                  <Label htmlFor="waterfall-percentage">
+                    Percentage <Badge variant="destructive" className="ml-1 text-xs">*</Badge>
+                  </Label>
+                  <Input
+                    id="waterfall-percentage"
+                    type="number"
+                    min="0"
+                    max={100 - totalWaterfallPercentage}
+                    value={newWaterfallEntry.percentage || ''}
+                    onChange={(e) => setNewWaterfallEntry({ ...newWaterfallEntry, percentage: Number(e.target.value) })}
+                    placeholder="0"
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="waterfall-description">Description</Label>
+                  <Input
+                    id="waterfall-description"
+                    value={newWaterfallEntry.description}
+                    onChange={(e) => setNewWaterfallEntry({ ...newWaterfallEntry, description: e.target.value })}
+                    placeholder="e.g., Primary royalty share"
+                  />
+                </div>
+              </div>
+
+              <Button onClick={addWaterfallEntry} disabled={totalWaterfallPercentage >= 100}>
+                <Plus className="w-4 h-4 mr-2" />
+                Add Entry
+              </Button>
+            </div>
+
+            {data.distributionWaterfall && data.distributionWaterfall.length > 0 && (
+              <div className="space-y-3">
+                <h4 className="font-medium">Distribution Waterfall</h4>
+                {data.distributionWaterfall
+                  .sort((a, b) => a.priority - b.priority)
+                  .map((entry, index) => (
+                    <div key={index} className="p-4 border rounded-lg">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-3">
+                          <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center text-sm font-medium">
+                            {entry.priority}
+                          </div>
+                          <div>
+                            <div className="font-medium">{entry.party}</div>
+                            <div className="text-sm text-gray-600">{entry.description}</div>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-3">
+                          <Badge variant="outline" className="font-mono">
+                            {entry.percentage}%
+                          </Badge>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => removeWaterfallEntry(index)}
+                          >
+                            <X className="w-4 h-4" />
+                          </Button>
+                        </div>
                       </div>
-                      <p className="text-sm text-green-700">
-                        Base platform fee set to {data.platformFeeStructure.baseRate}% with volume-based reductions
-                      </p>
+                      {index < data.distributionWaterfall!.length - 1 && (
+                        <div className="flex justify-center mt-2">
+                          <ArrowDown className="w-4 h-4 text-gray-400" />
+                        </div>
+                      )}
                     </div>
-                  )}
-                </CardContent>
-              </Card>
-            </TabsContent>
+                  ))}
+              </div>
+            )}
+          </div>
 
-            <TabsContent value="influencer" className="space-y-4">
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-lg">Influencer Reward Logic</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {/* Platform Fee Structure */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-lg">Platform Fee Structure</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="platform-base-rate">Base Platform Fee (%)</Label>
+                  <Input
+                    id="platform-base-rate"
+                    type="number"
+                    min="0"
+                    max="50"
+                    step="0.1"
+                    value={platformFee.baseRate || ''}
+                    onChange={(e) => updatePlatformBaseRate(Number(e.target.value))}
+                    placeholder="2.5"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-4">
+                <h4 className="font-medium">Volume-Based Tier Discounts</h4>
+                
+                <div className="p-4 border rounded-lg space-y-4">
+                  <h5 className="font-medium">Add Volume Tier</h5>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <Label>Engagement Bonus (%)</Label>
+                      <Label htmlFor="tier-threshold">Revenue Threshold</Label>
                       <Input
+                        id="tier-threshold"
                         type="number"
                         min="0"
-                        max="10"
-                        step="0.1"
-                        value={data.influencerRewards?.engagementBonus || ''}
-                        onChange={(e) => updateInfluencerRewards('engagementBonus', parseFloat(e.target.value) || 0)}
-                        placeholder="Bonus for high engagement"
+                        value={newVolumeTier.threshold || ''}
+                        onChange={(e) => setNewVolumeTier({ ...newVolumeTier, threshold: Number(e.target.value) })}
+                        placeholder="100000"
                       />
                     </div>
-                    
                     <div className="space-y-2">
-                      <Label>Conversion Bonus (%)</Label>
+                      <Label htmlFor="tier-rate">Discounted Rate (%)</Label>
                       <Input
+                        id="tier-rate"
                         type="number"
                         min="0"
-                        max="10"
+                        max="50"
                         step="0.1"
-                        value={data.influencerRewards?.conversionBonus || ''}
-                        onChange={(e) => updateInfluencerRewards('conversionBonus', parseFloat(e.target.value) || 0)}
-                        placeholder="Bonus for sales conversion"
-                      />
-                    </div>
-                    
-                    <div className="space-y-2">
-                      <Label>Loyalty Multiplier (x)</Label>
-                      <Input
-                        type="number"
-                        min="1"
-                        max="5"
-                        step="0.1"
-                        value={data.influencerRewards?.loyaltyMultiplier || ''}
-                        onChange={(e) => updateInfluencerRewards('loyaltyMultiplier', parseFloat(e.target.value) || 1)}
-                        placeholder="Long-term partnership multiplier"
+                        value={newVolumeTier.rate || ''}
+                        onChange={(e) => setNewVolumeTier({ ...newVolumeTier, rate: Number(e.target.value) })}
+                        placeholder="1.5"
                       />
                     </div>
                   </div>
+                  <Button onClick={addVolumeTier}>
+                    <Plus className="w-4 h-4 mr-2" />
+                    Add Tier
+                  </Button>
+                </div>
 
-                  <div className="p-4 bg-purple-50 rounded-lg">
-                    <div className="flex items-center gap-2 mb-3">
-                      <Star className="w-4 h-4 text-purple-600" />
-                      <span className="font-medium text-purple-900">AI-Powered Reward Calculation</span>
-                    </div>
-                    
-                    <div className="space-y-3 text-sm">
-                      <div className="grid grid-cols-2 gap-4">
-                        <div>
-                          <span className="font-medium">Engagement Score:</span>
-                          <p className="text-purple-700">Likes, shares, comments, view time</p>
+                {platformFee.volumeTiers && platformFee.volumeTiers.length > 0 && (
+                  <div className="space-y-2">
+                    <h5 className="font-medium">Volume Tiers</h5>
+                    {platformFee.volumeTiers.map((tier, index) => (
+                      <div key={index} className="p-3 border rounded-lg flex items-center justify-between">
+                        <div className="flex items-center gap-3">
+                          <TrendingUp className="w-4 h-4 text-green-600" />
+                          <span>Revenue ≥ ${tier.threshold.toLocaleString()}</span>
+                          <ArrowDown className="w-3 h-3 text-gray-400" />
+                          <span className="font-medium">{tier.rate}% fee</span>
                         </div>
-                        <div>
-                          <span className="font-medium">Conversion Tracking:</span>
-                          <p className="text-purple-700">Click-through, purchase attribution</p>
-                        </div>
-                        <div>
-                          <span className="font-medium">Audience Quality:</span>
-                          <p className="text-purple-700">Demographics, interest alignment</p>
-                        </div>
-                        <div>
-                          <span className="font-medium">Brand Safety:</span>
-                          <p className="text-purple-700">Content moderation, compliance</p>
-                        </div>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => removeVolumeTier(index)}
+                        >
+                          <X className="w-4 h-4" />
+                        </Button>
                       </div>
-                    </div>
+                    ))}
                   </div>
+                )}
+              </div>
+            </CardContent>
+          </Card>
 
-                  {(data.influencerRewards?.engagementBonus || data.influencerRewards?.conversionBonus) && (
-                    <div className="p-4 bg-green-50 rounded-lg">
-                      <div className="flex items-center gap-2 mb-2">
-                        <Users className="w-4 h-4 text-green-600" />
-                        <span className="font-medium text-green-900">Influencer Rewards Active</span>
-                      </div>
-                      <div className="text-sm text-green-700 space-y-1">
-                        {data.influencerRewards?.engagementBonus && (
-                          <p>• {data.influencerRewards.engagementBonus}% engagement bonus</p>
-                        )}
-                        {data.influencerRewards?.conversionBonus && (
-                          <p>• {data.influencerRewards.conversionBonus}% conversion bonus</p>
-                        )}
-                        {data.influencerRewards?.loyaltyMultiplier && (
-                          <p>• {data.influencerRewards.loyaltyMultiplier}x loyalty multiplier</p>
-                        )}
-                      </div>
-                    </div>
-                  )}
-                </CardContent>
-              </Card>
-            </TabsContent>
-          </Tabs>
+          {/* Influencer Rewards */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-lg">Influencer & Affiliate Rewards</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="engagement-bonus">Engagement Bonus (%)</Label>
+                  <Input
+                    id="engagement-bonus"
+                    type="number"
+                    min="0"
+                    max="10"
+                    step="0.1"
+                    value={data.influencerRewards?.engagementBonus || ''}
+                    onChange={(e) => updateData({
+                      influencerRewards: {
+                        ...data.influencerRewards,
+                        engagementBonus: Number(e.target.value),
+                        conversionBonus: data.influencerRewards?.conversionBonus || 0,
+                        loyaltyMultiplier: data.influencerRewards?.loyaltyMultiplier || 1
+                      }
+                    })}
+                    placeholder="1.0"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="conversion-bonus">Conversion Bonus (%)</Label>
+                  <Input
+                    id="conversion-bonus"
+                    type="number"
+                    min="0"
+                    max="10"
+                    step="0.1"
+                    value={data.influencerRewards?.conversionBonus || ''}
+                    onChange={(e) => updateData({
+                      influencerRewards: {
+                        ...data.influencerRewards,
+                        engagementBonus: data.influencerRewards?.engagementBonus || 0,
+                        conversionBonus: Number(e.target.value),
+                        loyaltyMultiplier: data.influencerRewards?.loyaltyMultiplier || 1
+                      }
+                    })}
+                    placeholder="2.0"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="loyalty-multiplier">Loyalty Multiplier</Label>
+                  <Input
+                    id="loyalty-multiplier"
+                    type="number"
+                    min="1"
+                    max="5"
+                    step="0.1"
+                    value={data.influencerRewards?.loyaltyMultiplier || ''}
+                    onChange={(e) => updateData({
+                      influencerRewards: {
+                        ...data.influencerRewards,
+                        engagementBonus: data.influencerRewards?.engagementBonus || 0,
+                        conversionBonus: data.influencerRewards?.conversionBonus || 0,
+                        loyaltyMultiplier: Number(e.target.value)
+                      }
+                    })}
+                    placeholder="1.5"
+                  />
+                </div>
+              </div>
+            </CardContent>
+          </Card>
         </CardContent>
       </Card>
 
-      {/* Summary Card */}
-      <Card className="bg-green-50 border-green-200">
-        <CardContent className="pt-6">
-          <div className="flex items-center gap-2 mb-2">
-            <Coins className="w-5 h-5 text-green-600" />
-            <span className="font-medium text-green-900">Distribution Summary</span>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-            <div>
-              <span className="font-medium">Waterfall Entries:</span>
-              <p className="text-green-700">{data.distributionWaterfall?.length || 0} configured</p>
+      {/* Summary */}
+      {data.distributionWaterfall && data.distributionWaterfall.length > 0 && (
+        <Card className="bg-yellow-50 border-yellow-200">
+          <CardContent className="pt-6">
+            <div className="flex items-center gap-2 mb-2">
+              <Coins className="w-5 h-5 text-yellow-600" />
+              <span className="font-medium text-yellow-900">Distribution Summary</span>
             </div>
-            <div>
-              <span className="font-medium">Platform Fee:</span>
-              <p className="text-green-700">
-                {data.platformFeeStructure?.baseRate ? `${data.platformFeeStructure.baseRate}%` : 'Not set'}
-              </p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+              <div>
+                <span className="font-medium">Waterfall Entries:</span>
+                <p className="text-yellow-700">{data.distributionWaterfall.length}</p>
+              </div>
+              <div>
+                <span className="font-medium">Total Allocated:</span>
+                <p className="text-yellow-700">{totalWaterfallPercentage}%</p>
+              </div>
+              <div>
+                <span className="font-medium">Platform Fee:</span>
+                <p className="text-yellow-700">{platformFee.baseRate}%</p>
+              </div>
             </div>
-            <div>
-              <span className="font-medium">Total Allocation:</span>
-              <p className={totalWaterfallPercentage === 100 ? 'text-green-700' : 'text-red-600'}>
-                {totalWaterfallPercentage.toFixed(1)}%
-              </p>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
+            {totalWaterfallPercentage !== 100 && (
+              <div className="mt-2 p-2 bg-yellow-100 rounded text-yellow-800 text-sm">
+                <AlertTriangle className="w-4 h-4 inline mr-1" />
+                Warning: Total allocation is {totalWaterfallPercentage}%. Consider allocating the remaining {100 - totalWaterfallPercentage}%.
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      )}
     </div>
   );
 };
