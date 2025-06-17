@@ -1,61 +1,13 @@
-
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { StepProps } from '@/types/pandora';
 
-export const CoBrandingPartnership: React.FC<StepProps> = ({ data, updateData }) => (
-  <Card>
-    <CardHeader><CardTitle>Co-branding & Partnership Terms</CardTitle></CardHeader>
-    <CardContent>
-      <p>Brand usage guidelines, marketing commitments, and cross-promotional terms coming soon...</p>
-    </CardContent>
-  </Card>
-);
-
-export const LegalSafeguards: React.FC<StepProps> = ({ data, updateData }) => (
-  <Card>
-    <CardHeader><CardTitle>Legal Safeguards & Risk Management</CardTitle></CardHeader>
-    <CardContent>
-      <p>Liability caps, force majeure, dispute resolution, and indemnification terms coming soon...</p>
-    </CardContent>
-  </Card>
-);
-
-export const RoyaltyDistribution: React.FC<StepProps> = ({ data, updateData }) => (
-  <Card>
-    <CardHeader><CardTitle>Multi-Party Royalty Distribution</CardTitle></CardHeader>
-    <CardContent>
-      <p>Waterfall priority, platform fee prioritization, influencer reward logic coming soon...</p>
-    </CardContent>
-  </Card>
-);
-
-export const UsageConditionTriggers: React.FC<StepProps> = ({ data, updateData }) => (
-  <Card>
-    <CardHeader><CardTitle>Usage Condition Triggers</CardTitle></CardHeader>
-    <CardContent>
-      <p>Milestone-based clauses, asset state auto-update rules, performance triggers coming soon...</p>
-    </CardContent>
-  </Card>
-);
-
-export const LegacyAssetReplacement: React.FC<StepProps> = ({ data, updateData }) => (
-  <Card>
-    <CardHeader><CardTitle>Legacy Asset Replacement Logic</CardTitle></CardHeader>
-    <CardContent>
-      <p>Asset migration rules, AI mapping assistance, fallback logic coming soon...</p>
-    </CardContent>
-  </Card>
-);
-
-export const IPGroupLicensing: React.FC<StepProps> = ({ data, updateData }) => (
-  <Card>
-    <CardHeader><CardTitle>IP Group Licensing Templates</CardTitle></CardHeader>
-    <CardContent>
-      <p>Reusable bundle templates, group licensing terms, per-item overrides coming soon...</p>
-    </CardContent>
-  </Card>
-);
+export { CoBrandingPartnership } from './CoBrandingPartnership';
+export { LegalSafeguards } from './LegalSafeguards';
+export { RoyaltyDistribution } from './RoyaltyDistribution';
+export { UsageConditionTriggers } from './UsageConditionTriggers';
+export { LegacyAssetReplacement } from './LegacyAssetReplacement';
+export { IPGroupLicensing } from './IPGroupLicensing';
 
 export const TokenizationVerification: React.FC<StepProps> = ({ data, updateData }) => (
   <Card>

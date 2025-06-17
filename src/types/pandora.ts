@@ -48,12 +48,19 @@ export interface PANDORAData {
   // IP Asset Management (Multi-Asset Support)
   assets?: Array<{
     id: string;
+    name: string;
     type: 'photo' | 'video' | 'music' | 'character' | 'bundle';
-    file?: File;
+    description: string;
+    file?: File | null;
     hash?: string;
     certificateId?: string;
     metadata?: Record<string, any>;
     usageRights?: string[];
+    territories?: string[];
+    exclusivity?: string;
+    aiGenerated?: boolean;
+    chainOfTitle?: File[];
+    metadataExtracted?: boolean;
     royaltyStructure?: any;
     contributors?: string[];
     technicalFormats?: string[];
@@ -97,6 +104,42 @@ export interface PANDORAData {
   nextAuditDate?: string;
   automatedReminders?: boolean;
   
+  // Co-branding & Partnership
+  brandGuidelinesFile?: File;
+  allowCobranding?: boolean;
+  brandingRestrictions?: string[];
+  marketingCommitments?: Array<{
+    id: string;
+    commitment: string;
+    deadline: string;
+    party: string;
+  }>;
+  crossPromotionalTerms?: string[];
+  
+  // Legal Safeguards
+  liabilityCap?: number;
+  indemnificationTerms?: string[];
+  disputeResolution?: 'arbitration' | 'mediation' | 'litigation';
+  forceMajeureClause?: boolean;
+  terminationEvents?: string[];
+  
+  // Royalty Distribution
+  distributionWaterfall?: Array<{
+    priority: number;
+    party: string;
+    percentage: number;
+    description: string;
+  }>;
+  platformFeeStructure?: {
+    baseRate: number;
+    volumeTiers?: Array<{ threshold: number; rate: number }>;
+  };
+  influencerRewards?: {
+    engagementBonus: number;
+    conversionBonus: number;
+    loyaltyMultiplier: number;
+  };
+  
   // Usage Restrictions & Resale Rights
   primarySalePermissions?: boolean;
   secondarySalePermissions?: boolean;
@@ -109,6 +152,38 @@ export interface PANDORAData {
     region: string;
     distributorName: string;
     royaltyTier: number;
+  }>;
+  
+  // Usage Condition Triggers
+  milestoneBasedTriggers?: Array<{
+    id: string;
+    milestone: string;
+    trigger: string;
+    action: string;
+  }>;
+  performanceTriggers?: Array<{
+    id: string;
+    metric: string;
+    threshold: number;
+    action: string;
+  }>;
+  
+  // Legacy Asset Replacement
+  legacyAssets?: Array<{
+    id: string;
+    currentAsset: string;
+    replacementAsset: string;
+    migrationDate: string;
+    fallbackLogic: string;
+  }>;
+  
+  // IP Group Licensing
+  groupTemplates?: Array<{
+    id: string;
+    templateName: string;
+    assetBundle: string[];
+    baseTerms: Record<string, any>;
+    overrides: Record<string, any>;
   }>;
   
   // Tracking & Analytics
