@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { StepProps } from '@/types/pandora';
@@ -8,15 +9,9 @@ export { RoyaltyDistribution } from './RoyaltyDistribution';
 export { UsageConditionTriggers } from './UsageConditionTriggers';
 export { LegacyAssetReplacement } from './LegacyAssetReplacement';
 export { IPGroupLicensing } from './IPGroupLicensing';
-
-export const TokenizationVerification: React.FC<StepProps> = ({ data, updateData }) => (
-  <Card>
-    <CardHeader><CardTitle>Final Digital Verification</CardTitle></CardHeader>
-    <CardContent>
-      <p>Digital asset verification, metadata breakdown, PDF generation with embedded metadata coming soon...</p>
-    </CardContent>
-  </Card>
-);
+export { TokenizationVerification } from './TokenizationVerification';
+export { PerformanceMonitoring } from './PerformanceMonitoring';
+export { AmendmentEngine } from './AmendmentEngine';
 
 export const ScenarioSimulation: React.FC<StepProps> = ({ data, updateData }) => (
   <Card>

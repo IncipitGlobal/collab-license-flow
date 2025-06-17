@@ -203,6 +203,97 @@ export interface PANDORAData {
     auditTrail?: boolean;
     amendmentEngine?: boolean;
   };
+
+  // Module States & External Integration
+  moduleStates?: {
+    performanceDashboard?: boolean;
+    auditTrail?: boolean;
+    amendmentEngine?: boolean;
+  };
+  
+  // Step 16: Tokenization & Verification
+  tokenizationData?: {
+    assetTokenization?: boolean;
+    blockchainNetwork?: 'ethereum' | 'polygon' | 'binance' | 'avalanche';
+    tokenStandard?: 'ERC-721' | 'ERC-1155' | 'ERC-20';
+    metadataStandard?: 'ERC-721' | 'opensea' | 'custom';
+    smartContractAddress?: string;
+    tokenId?: string;
+    ipfsHash?: string;
+    verificationLevel?: 'basic' | 'enhanced' | 'premium';
+    digitalSignature?: boolean;
+    timestampVerification?: boolean;
+    chainOfCustody?: Array<{
+      id: string;
+      timestamp: string;
+      action: string;
+      party: string;
+      signature: string;
+    }>;
+  };
+  
+  // Step 17: Performance Monitoring
+  performanceMonitoring?: {
+    dashboardEnabled?: boolean;
+    kpiTracking?: string[];
+    alertThresholds?: Record<string, number>;
+    reportingFrequency?: 'real-time' | 'daily' | 'weekly' | 'monthly';
+    stakeholderAccess?: Array<{
+      party: string;
+      accessLevel: 'view' | 'edit' | 'admin';
+      dashboardSections: string[];
+    }>;
+    integrationApis?: Array<{
+      name: string;
+      endpoint: string;
+      authType: 'api-key' | 'oauth' | 'basic';
+      dataMapping: Record<string, string>;
+    }>;
+    automatedReports?: boolean;
+    customMetrics?: Array<{
+      id: string;
+      name: string;
+      formula: string;
+      target: number;
+    }>;
+  };
+  
+  // Step 18: Amendment Engine
+  amendmentEngine?: {
+    enableAutoAmendments?: boolean;
+    triggerConditions?: Array<{
+      id: string;
+      condition: string;
+      threshold: number;
+      action: string;
+      requiresApproval: boolean;
+      approvers: string[];
+    }>;
+    amendmentTemplates?: Array<{
+      id: string;
+      name: string;
+      category: string;
+      template: string;
+      variables: string[];
+    }>;
+    approvalWorkflow?: {
+      requireUnanimous?: boolean;
+      minimumApprovals?: number;
+      timeoutDays?: number;
+      escalationRules?: Array<{
+        condition: string;
+        escalateTo: string;
+        timeoutHours: number;
+      }>;
+    };
+    versionControl?: boolean;
+    auditTrail?: boolean;
+    notificationSettings?: {
+      email?: boolean;
+      sms?: boolean;
+      webhooks?: string[];
+    };
+  };
 }
 
 export interface StepProps {
