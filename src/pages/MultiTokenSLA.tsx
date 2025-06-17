@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import Layout from '@/components/Layout';
 import { 
@@ -34,7 +33,8 @@ import { AmendmentTermination } from '@/components/pandora/steps/AmendmentTermin
 import { 
   CoBrandingPartnership, LegalSafeguards, RoyaltyDistribution, 
   UsageConditionTriggers, LegacyAssetReplacement, IPGroupLicensing, 
-  TokenizationVerification, ScenarioSimulation 
+  TokenizationVerification, PerformanceMonitoring, AmendmentEngine, 
+  ScenarioSimulation, ComprehensiveAnalytics 
 } from '@/components/pandora/steps/index';
 
 const initialPANDORAData: PANDORAData = {
@@ -72,10 +72,10 @@ const MultiTokenSLA = () => {
     { id: 14, name: 'Legacy Asset Replacement', icon: RefreshCw, required: false },
     { id: 15, name: 'IP Group Licensing', icon: Link, required: false },
     { id: 16, name: 'Digital Verification', icon: CheckCircle, required: true },
-    { id: 17, name: 'Scenario Simulation', icon: Brain, required: false },
-    { id: 18, name: 'Performance Dashboard', icon: BarChart3, required: false },
-    { id: 19, name: 'Audit Trail', icon: Settings, required: false },
-    { id: 20, name: 'Amendment & Termination', icon: Globe, required: false }
+    { id: 17, name: 'Performance Monitoring', icon: BarChart3, required: false },
+    { id: 18, name: 'Amendment Engine', icon: Settings, required: false },
+    { id: 19, name: 'Comprehensive Analytics', icon: Target, required: false },
+    { id: 20, name: 'Scenario Simulation', icon: Brain, required: false }
   ];
 
   const updatePANDORAData = (data: Partial<PANDORAData>) => {
@@ -161,13 +161,13 @@ const MultiTokenSLA = () => {
       case 16:
         return <TokenizationVerification data={pandoraData} updateData={updatePANDORAData} />;
       case 17:
-        return <ScenarioSimulation data={pandoraData} updateData={updatePANDORAData} />;
+        return <PerformanceMonitoring data={pandoraData} updateData={updatePANDORAData} />;
       case 18:
-        return <PerformanceDashboard data={pandoraData} updateData={updatePANDORAData} />;
+        return <AmendmentEngine data={pandoraData} updateData={updatePANDORAData} />;
       case 19:
-        return <AuditTrail data={pandoraData} updateData={updatePANDORAData} />;
+        return <ComprehensiveAnalytics data={pandoraData} updateData={updatePANDORAData} />;
       case 20:
-        return <AmendmentTermination data={pandoraData} updateData={updatePANDORAData} />;
+        return <ScenarioSimulation data={pandoraData} updateData={updatePANDORAData} />;
       default:
         return <div>Step not implemented</div>;
     }
