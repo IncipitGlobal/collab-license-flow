@@ -15,11 +15,22 @@ interface EntityManagementProps {
   updateData: (data: Partial<PANDORAData>) => void;
 }
 
+type PartyRole = 'licensor' | 'licensee' | 'sub-licensor' | 'distributor' | 'agent' | 'platform' | 'influencer';
+
 export const EntityManagement: React.FC<EntityManagementProps> = ({
   data,
   updateData
 }) => {
-  const [newParty, setNewParty] = useState({
+  const [newParty, setNewParty] = useState<{
+    id: string;
+    role: PartyRole;
+    legalName: string;
+    registrationNumber: string;
+    country: string;
+    fullAddress: string;
+    revenueShare: number;
+    businessValidated: boolean;
+  }>({
     id: '',
     role: 'licensor',
     legalName: '',
@@ -34,13 +45,13 @@ export const EntityManagement: React.FC<EntityManagementProps> = ({
   const [showAdvancedFields, setShowAdvancedFields] = useState(false);
 
   const roles = [
-    { value: 'licensor', label: 'Licensor', description: 'IP owner granting rights' },
-    { value: 'licensee', label: 'Licensee', description: 'Entity receiving rights' },
-    { value: 'sub-licensor', label: 'Sub-licensor', description: 'Entity with right to sub-license' },
-    { value: 'distributor', label: 'Distributor', description: 'Distribution partner' },
-    { value: 'agent', label: 'Agent', description: 'Representing a party' },
-    { value: 'platform', label: 'Platform', description: 'Hosting/distribution platform' },
-    { value: 'influencer', label: 'Influencer', description: 'Marketing partner' }
+    { value: 'licensor' as PartyRole, label: 'Licensor', description: 'IP owner granting rights' },
+    { value: 'licensee' as PartyRole, label: 'Licensee', description: 'Entity receiving rights' },
+    { value: 'sub-licensor' as PartyRole, label: 'Sub-licensor', description: 'Entity with right to sub-license' },
+    { value: 'distributor' as PartyRole, label: 'Distributor', description: 'Distribution partner' },
+    { value: 'agent' as PartyRole, label: 'Agent', description: 'Representing a party' },
+    { value: 'platform' as PartyRole, label: 'Platform', description: 'Hosting/distribution platform' },
+    { value: 'influencer' as PartyRole, label: 'Influencer', description: 'Marketing partner' }
   ];
 
   const countries = [
@@ -95,7 +106,6 @@ export const EntityManagement: React.FC<EntityManagementProps> = ({
   };
 
   const validateBusiness = (id: string) => {
-    // Simulate API call to business registry
     toast.info('Validating business information...');
     
     setTimeout(() => {
@@ -121,7 +131,6 @@ export const EntityManagement: React.FC<EntityManagementProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* Party Management */}
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
@@ -133,7 +142,6 @@ export const EntityManagement: React.FC<EntityManagementProps> = ({
           </p>
         </CardHeader>
         <CardContent className="space-y-6">
-          {/* Add New Party Form */}
           <div className="space-y-4 p-4 border rounded-lg">
             <h3 className="font-medium">Add New Party</h3>
             
@@ -142,7 +150,7 @@ export const EntityManagement: React.FC<EntityManagementProps> = ({
                 <Label htmlFor="role">Role</Label>
                 <Select 
                   value={newParty.role} 
-                  onValueChange={(value: any) => setNewParty({ ...newParty, role: value })}
+                  onValueChange={(value: PartyRole) => setNewParty({ ...newParty, role: value })}
                 >
                   <SelectTrigger>
                     <SelectValue />
@@ -254,7 +262,6 @@ export const EntityManagement: React.FC<EntityManagementProps> = ({
             )}
           </div>
 
-          {/* Party List */}
           {data.parties && data.parties.length > 0 ? (
             <div className="space-y-4">
               <div className="flex items-center justify-between">
@@ -335,7 +342,6 @@ export const EntityManagement: React.FC<EntityManagementProps> = ({
         </CardContent>
       </Card>
 
-      {/* Validation Summary */}
       {data.parties && data.parties.length >= 2 ? (
         <Card className={isRevenueValid ? "bg-green-50 border-green-200" : "bg-yellow-50 border-yellow-200"}>
           <CardContent className="pt-6">

@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -8,9 +8,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Checkbox } from '@/components/ui/checkbox';
 import { Textarea } from '@/components/ui/textarea';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Progress } from '@/components/ui/progress';
 import { 
-  Upload, FileImage, FileVideo, Music, Crown, Package, 
-  X, CheckCircle, Hash, Shield, Eye, Plus, Settings 
+  Shield, Upload, Plus, X, CheckCircle, AlertTriangle, 
+  FileText, Image, Camera, Video, Users, Edit3, Eye
 } from 'lucide-react';
 import { PANDORAData } from '@/types/pandora';
 import { toast } from 'sonner';
@@ -24,297 +25,136 @@ export const IPAssetManagement: React.FC<IPAssetManagementProps> = ({
   data,
   updateData
 }) => {
-  const [isGeneratingHash, setIsGeneratingHash] = useState(false);
-  const [activeAssetId, setActiveAssetId] = useState<string | null>(null);
-  const [newContributor, setNewContributor] = useState('');
+  const [newAsset, setNewAsset] = useState({
+    id: '',
+    name: '',
+    type: 'image',
+    description: '',
+    file: null as File | null,
+    usageRights: [] as string[],
+    territories: [] as string[],
+    exclusivity: 'non-exclusive',
+    aiGenerated: false,
+    chainOfTitle: [] as File[],
+    metadataExtracted: false
+  });
 
   const assetTypes = [
-    { value: 'photo', label: 'Photo/Image', icon: Camera },
-    { value: 'video', label: 'Video Content', icon: Video },
-    { value: 'music', label: 'Music/Audio', icon: Music },
-    { value: 'character', label: 'Character/Brand', icon: Users },
-    { value: 'bundle', label: 'Asset Bundle', icon: Package }
+    { value: 'image', label: 'Image/Photo', icon: Camera, description: 'Photos, illustrations, graphics' },
+    { value: 'video', label: 'Video Content', icon: Video, description: 'Videos, animations, footage' },
+    { value: 'audio', label: 'Audio Content', icon: FileText, description: 'Music, sound effects, podcasts' },
+    { value: 'text', label: 'Text/Written', icon: FileText, description: 'Articles, scripts, copy' },
+    { value: 'brand', label: 'Brand Assets', icon: Users, description: 'Logos, trademarks, brand elements' }
   ];
 
-  const usageRights = [
-    'Reproduction Rights', 'Distribution Rights', 'Public Display Rights',
-    'Public Performance Rights', 'Digital Rights', 'Modification Rights',
-    'Commercial Use Rights', 'Educational Use Rights', 'Merchandising Rights',
-    'Sublicensing Rights', 'Derivative Works', 'Synchronization Rights'
-  ];
-
-  const technicalFormats = [
-    'JPEG', 'PNG', 'GIF', 'SVG', 'WebP', 'MP4', 'AVI', 'MOV',
-    'MP3', 'WAV', 'FLAC', 'PDF', 'AI', 'PSD', 'RAW'
-  ];
-
-  const generateAssetHash = async (assetId: string) => {
-    const asset = data.assets?.find(a => a.id === assetId);
-    if (!asset?.file) {
-      toast.error("No file found for this asset");
+  const addAsset = () => {
+    if (!newAsset.name || !newAsset.type) {
+      toast.error('Asset name and type are required');
       return;
     }
 
-    setIsGeneratingHash(true);
-    
-    // Simulate hash generation
-    setTimeout(() => {
-      const mockHash = `sha256_${Math.random().toString(36).substring(2, 15)}${Math.random().toString(36).substring(2, 15)}`;
-      
-      const updatedAssets = data.assets?.map(a => 
-        a.id === assetId ? { ...a, hash: mockHash } : a
-      ) || [];
-      
-      updateData({ assets: updatedAssets });
-      setIsGeneratingHash(false);
-      toast.success("Asset hash generated successfully");
-    }, 2000);
-  };
-
-  const addNewAsset = () => {
-    const newAsset = {
-      id: `asset_${Date.now()}`,
-      type: 'photo' as const,
-      usageRights: [],
-      contributors: [],
-      technicalFormats: [],
-      metadata: {}
-    };
-    
     const currentAssets = data.assets || [];
-    updateData({ assets: [...currentAssets, newAsset] });
-    setActiveAssetId(newAsset.id);
-    toast.success("New asset added");
-  };
-
-  const removeAsset = (assetId: string) => {
-    const updatedAssets = data.assets?.filter(a => a.id !== assetId) || [];
-    updateData({ assets: updatedAssets });
-    if (activeAssetId === assetId) {
-      setActiveAssetId(null);
-    }
-    toast.success("Asset removed");
-  };
-
-  const updateAsset = (assetId: string, updates: any) => {
-    const updatedAssets = data.assets?.map(a => 
-      a.id === assetId ? { ...a, ...updates } : a
-    ) || [];
-    updateData({ assets: updatedAssets });
-  };
-
-  const handleFileUpload = (assetId: string, event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (!file) return;
-
-    // Validate file size (10MB limit)
-    if (file.size > 10 * 1024 * 1024) {
-      toast.error("File size must be less than 10MB");
-      return;
-    }
-
-    updateAsset(assetId, { file });
-    toast.success(`File uploaded for asset`);
-  };
-
-  const toggleUsageRight = (assetId: string, right: string) => {
-    const asset = data.assets?.find(a => a.id === assetId);
-    if (!asset) return;
-
-    const currentRights = asset.usageRights || [];
-    const updatedRights = currentRights.includes(right)
-      ? currentRights.filter(r => r !== right)
-      : [...currentRights, right];
+    const uniqueId = `asset-${Date.now()}`;
     
-    updateAsset(assetId, { usageRights: updatedRights });
+    updateData({
+      assets: [...currentAssets, { ...newAsset, id: uniqueId }]
+    });
+    
+    setNewAsset({
+      id: '',
+      name: '',
+      type: 'image',
+      description: '',
+      file: null,
+      usageRights: [],
+      territories: [],
+      exclusivity: 'non-exclusive',
+      aiGenerated: false,
+      chainOfTitle: [],
+      metadataExtracted: false
+    });
+    
+    toast.success('Asset added successfully');
   };
 
-  const addContributor = (assetId: string) => {
-    if (!newContributor.trim()) return;
-    
-    const asset = data.assets?.find(a => a.id === assetId);
-    if (!asset) return;
+  const removeAsset = (id: string) => {
+    const updatedAssets = (data.assets || []).filter(asset => asset.id !== id);
+    updateData({ assets: updatedAssets });
+    toast.info('Asset removed');
+  };
 
-    const currentContributors = asset.contributors || [];
-    if (!currentContributors.includes(newContributor)) {
-      updateAsset(assetId, { contributors: [...currentContributors, newContributor] });
-      setNewContributor('');
-      toast.success("Contributor added");
+  const usageRightsOptions = [
+    'Commercial Use', 'Non-Commercial Use', 'Editorial Use', 'Resale Rights',
+    'Modification Rights', 'Distribution Rights', 'Public Display', 'Digital Rights',
+    'Print Rights', 'Broadcasting Rights', 'Streaming Rights', 'Social Media'
+  ];
+
+  const exclusivityOptions = [
+    { value: 'exclusive', label: 'Exclusive', description: 'Only this licensee can use' },
+    { value: 'non-exclusive', label: 'Non-Exclusive', description: 'Multiple licensees allowed' },
+    { value: 'semi-exclusive', label: 'Semi-Exclusive', description: 'Limited number of licensees' }
+  ];
+
+  const addUsageRight = (right: string) => {
+    if (!newAsset.usageRights.includes(right)) {
+      setNewAsset({
+        ...newAsset,
+        usageRights: [...newAsset.usageRights, right]
+      });
     }
   };
 
-  const removeContributor = (assetId: string, contributor: string) => {
-    const asset = data.assets?.find(a => a.id === assetId);
-    if (!asset) return;
-
-    const updatedContributors = (asset.contributors || []).filter(c => c !== contributor);
-    updateAsset(assetId, { contributors: updatedContributors });
+  const removeUsageRight = (right: string) => {
+    setNewAsset({
+      ...newAsset,
+      usageRights: newAsset.usageRights.filter(r => r !== right)
+    });
   };
-
-  const generateCertificateId = (assetId: string) => {
-    const certificateId = `IGL-${Math.random().toString(36).substr(2, 8).toUpperCase()}`;
-    updateAsset(assetId, { certificateId });
-    toast.success("Certificate ID generated");
-  };
-
-  const activeAsset = data.assets?.find(a => a.id === activeAssetId);
-  const totalAssets = data.assets?.length || 0;
-  const completedAssets = data.assets?.filter(a => a.file && a.hash && a.certificateId).length || 0;
 
   return (
     <div className="space-y-6">
-      {/* Overview */}
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <Shield className="w-5 h-5 text-blue-600" />
-              Multi-Asset IP Management
-            </div>
-            <div className="flex items-center gap-2">
-              <Badge variant="outline">
-                {completedAssets}/{totalAssets} Complete
-              </Badge>
-              <Button onClick={addNewAsset} size="sm">
-                <Plus className="w-4 h-4 mr-2" />
-                Add Asset
-              </Button>
-            </div>
+          <CardTitle className="flex items-center gap-2">
+            <Shield className="w-5 h-5 text-green-600" />
+            IP Asset Management
           </CardTitle>
           <p className="text-sm text-muted-foreground">
-            Manage multiple IP assets with comprehensive metadata, contributor tracking, and licensing configurations
+            Add and configure intellectual property assets for this licensing agreement
           </p>
         </CardHeader>
-      </Card>
-
-      {/* Asset List */}
-      <Card>
-        <CardHeader>
-          <CardTitle>Asset Portfolio</CardTitle>
-        </CardHeader>
         <CardContent>
-          {totalAssets === 0 ? (
-            <div className="text-center py-8">
-              <Package className="w-12 h-12 mx-auto text-gray-400 mb-4" />
-              <h3 className="font-medium mb-2">No Assets Added</h3>
-              <p className="text-sm text-muted-foreground mb-4">
-                Start by adding your first IP asset to the portfolio
-              </p>
-              <Button onClick={addNewAsset}>
-                <Plus className="w-4 h-4 mr-2" />
-                Add First Asset
-              </Button>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {data.assets?.map((asset) => {
-                const AssetIcon = assetTypes.find(t => t.value === asset.type)?.icon || FileImage;
-                const isComplete = asset.file && asset.hash && asset.certificateId;
+          <Tabs defaultValue="add-asset" className="space-y-4">
+            <TabsList className="grid w-full grid-cols-3">
+              <TabsTrigger value="add-asset">Add Asset</TabsTrigger>
+              <TabsTrigger value="asset-list">Asset List</TabsTrigger>
+              <TabsTrigger value="bulk-upload">Bulk Upload</TabsTrigger>
+            </TabsList>
+
+            <TabsContent value="add-asset" className="space-y-4">
+              <div className="space-y-4 p-4 border rounded-lg">
+                <h3 className="font-medium">Add New IP Asset</h3>
                 
-                return (
-                  <Card 
-                    key={asset.id} 
-                    className={`cursor-pointer transition-colors ${
-                      activeAssetId === asset.id ? 'border-blue-500 bg-blue-50' : ''
-                    }`}
-                    onClick={() => setActiveAssetId(asset.id)}
-                  >
-                    <CardContent className="p-4">
-                      <div className="flex items-start justify-between mb-3">
-                        <div className="flex items-center gap-2">
-                          <AssetIcon className="w-5 h-5 text-blue-600" />
-                          <Badge variant="outline" className="text-xs">
-                            {assetTypes.find(t => t.value === asset.type)?.label}
-                          </Badge>
-                        </div>
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            removeAsset(asset.id);
-                          }}
-                        >
-                          <X className="w-4 h-4" />
-                        </Button>
-                      </div>
-                      
-                      <div className="space-y-2">
-                        <div className="flex items-center gap-2">
-                          {asset.file ? (
-                            <CheckCircle className="w-4 h-4 text-green-600" />
-                          ) : (
-                            <AlertTriangle className="w-4 h-4 text-orange-600" />
-                          )}
-                          <span className="text-sm">
-                            {asset.file ? asset.file.name : 'No file uploaded'}
-                          </span>
-                        </div>
-                        
-                        <div className="flex items-center gap-2">
-                          {asset.hash ? (
-                            <CheckCircle className="w-4 h-4 text-green-600" />
-                          ) : (
-                            <Hash className="w-4 h-4 text-gray-400" />
-                          )}
-                          <span className="text-sm">
-                            {asset.hash ? 'Hash generated' : 'Hash pending'}
-                          </span>
-                        </div>
-                        
-                        <div className="flex items-center gap-2">
-                          {asset.certificateId ? (
-                            <CheckCircle className="w-4 h-4 text-green-600" />
-                          ) : (
-                            <Shield className="w-4 h-4 text-gray-400" />
-                          )}
-                          <span className="text-sm">
-                            {asset.certificateId ? asset.certificateId : 'Certificate pending'}
-                          </span>
-                        </div>
-                      </div>
-                      
-                      {isComplete && (
-                        <Badge className="w-full mt-3 justify-center" variant="default">
-                          Ready for Licensing
-                        </Badge>
-                      )}
-                    </CardContent>
-                  </Card>
-                );
-              })}
-            </div>
-          )}
-        </CardContent>
-      </Card>
-
-      {/* Asset Details */}
-      {activeAsset && (
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Edit3 className="w-5 h-5" />
-              Asset Configuration: {activeAsset.id}
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <Tabs defaultValue="basic" className="space-y-4">
-              <TabsList className="grid w-full grid-cols-5">
-                <TabsTrigger value="basic">Basic Info</TabsTrigger>
-                <TabsTrigger value="upload">File Upload</TabsTrigger>
-                <TabsTrigger value="rights">Usage Rights</TabsTrigger>
-                <TabsTrigger value="contributors">Contributors</TabsTrigger>
-                <TabsTrigger value="metadata">Metadata</TabsTrigger>
-              </TabsList>
-
-              {/* Basic Info Tab */}
-              <TabsContent value="basic" className="space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label>Asset Type</Label>
-                    <Select
-                      value={activeAsset.type}
-                      onValueChange={(value: any) => updateAsset(activeAsset.id, { type: value })}
+                    <Label htmlFor="asset-name">
+                      Asset Name <Badge variant="destructive" className="ml-1 text-xs">*</Badge>
+                    </Label>
+                    <Input
+                      id="asset-name"
+                      value={newAsset.name}
+                      onChange={(e) => setNewAsset({ ...newAsset, name: e.target.value })}
+                      placeholder="Enter asset name"
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="asset-type">
+                      Asset Type <Badge variant="destructive" className="ml-1 text-xs">*</Badge>
+                    </Label>
+                    <Select 
+                      value={newAsset.type} 
+                      onValueChange={(value) => setNewAsset({ ...newAsset, type: value })}
                     >
                       <SelectTrigger>
                         <SelectValue />
@@ -324,257 +164,207 @@ export const IPAssetManagement: React.FC<IPAssetManagementProps> = ({
                           <SelectItem key={type.value} value={type.value}>
                             <div className="flex items-center gap-2">
                               <type.icon className="w-4 h-4" />
-                              {type.label}
+                              <div>
+                                <div className="font-medium">{type.label}</div>
+                                <div className="text-sm text-muted-foreground">{type.description}</div>
+                              </div>
                             </div>
                           </SelectItem>
                         ))}
                       </SelectContent>
                     </Select>
                   </div>
-
-                  <div className="space-y-2">
-                    <Label>Certificate ID</Label>
-                    <div className="flex gap-2">
-                      <Input
-                        value={activeAsset.certificateId || ''}
-                        onChange={(e) => updateAsset(activeAsset.id, { certificateId: e.target.value })}
-                        placeholder="IGL-XXXXXXXX"
-                      />
-                      <Button
-                        variant="outline"
-                        onClick={() => generateCertificateId(activeAsset.id)}
-                      >
-                        Generate
-                      </Button>
-                    </div>
-                  </div>
                 </div>
 
                 <div className="space-y-2">
-                  <Label>Technical Formats</Label>
-                  <div className="grid grid-cols-4 md:grid-cols-6 gap-2">
-                    {technicalFormats.map(format => (
-                      <div key={format} className="flex items-center space-x-2">
-                        <Checkbox
-                          id={`${activeAsset.id}-${format}`}
-                          checked={activeAsset.technicalFormats?.includes(format) || false}
-                          onCheckedChange={(checked) => {
-                            const current = activeAsset.technicalFormats || [];
-                            const updated = checked
-                              ? [...current, format]
-                              : current.filter(f => f !== format);
-                            updateAsset(activeAsset.id, { technicalFormats: updated });
-                          }}
-                        />
-                        <Label htmlFor={`${activeAsset.id}-${format}`} className="text-sm">
-                          {format}
-                        </Label>
-                      </div>
-                    ))}
-                  </div>
+                  <Label htmlFor="asset-description">Asset Description</Label>
+                  <Textarea
+                    id="asset-description"
+                    value={newAsset.description}
+                    onChange={(e) => setNewAsset({ ...newAsset, description: e.target.value })}
+                    placeholder="Describe the asset, its features, and intended use..."
+                    rows={3}
+                  />
                 </div>
-              </TabsContent>
 
-              {/* File Upload Tab */}
-              <TabsContent value="upload" className="space-y-4">
-                <div className="space-y-4">
-                  <div>
-                    <Label>Upload Asset File</Label>
-                    <div className="mt-2">
-                      <input
-                        id={`file-${activeAsset.id}`}
-                        type="file"
-                        onChange={(e) => handleFileUpload(activeAsset.id, e)}
-                        className="hidden"
-                      />
+                <div className="space-y-2">
+                  <Label>Usage Rights</Label>
+                  <div className="flex flex-wrap gap-2">
+                    {usageRightsOptions.map(right => (
                       <Button
-                        variant="outline"
-                        onClick={() => document.getElementById(`file-${activeAsset.id}`)?.click()}
-                        className="w-full border-dashed h-20"
+                        key={right}
+                        variant={newAsset.usageRights.includes(right) ? "default" : "outline"}
+                        size="sm"
+                        onClick={() => 
+                          newAsset.usageRights.includes(right) 
+                            ? removeUsageRight(right)
+                            : addUsageRight(right)
+                        }
                       >
-                        <Upload className="w-6 h-6 mr-2" />
-                        {activeAsset.file ? `Change File: ${activeAsset.file.name}` : 'Upload Asset File (≤ 10MB)'}
+                        {right}
                       </Button>
-                    </div>
+                    ))}
                   </div>
-
-                  {activeAsset.file && (
-                    <div className="space-y-4">
-                      <div className="p-4 bg-green-50 rounded-lg">
-                        <div className="flex items-center gap-2 mb-2">
-                          <CheckCircle className="w-4 h-4 text-green-600" />
-                          <span className="font-medium text-green-900">File Uploaded</span>
-                        </div>
-                        <p className="text-sm text-green-700">
-                          {activeAsset.file.name} ({(activeAsset.file.size / 1024 / 1024).toFixed(2)} MB)
-                        </p>
-                      </div>
-
-                      <div>
-                        <Label>Generate Asset Hash</Label>
-                        <div className="flex gap-2 mt-2">
-                          <Input
-                            value={activeAsset.hash || ''}
-                            readOnly
-                            placeholder="Auto-generated SHA-256 hash"
-                            className="font-mono text-sm"
-                          />
-                          <Button
-                            variant="outline"
-                            onClick={() => generateAssetHash(activeAsset.id)}
-                            disabled={isGeneratingHash}
-                          >
-                            <Hash className="w-4 h-4 mr-2" />
-                            {isGeneratingHash ? 'Generating...' : 'Generate'}
-                          </Button>
-                        </div>
-                      </div>
-                    </div>
+                  {newAsset.usageRights.length > 0 && (
+                    <p className="text-xs text-muted-foreground">
+                      Selected: {newAsset.usageRights.join(', ')}
+                    </p>
                   )}
                 </div>
-              </TabsContent>
 
-              {/* Usage Rights Tab */}
-              <TabsContent value="rights" className="space-y-4">
-                <div>
-                  <Label className="text-base font-medium">Select Usage Rights</Label>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3">
-                    {usageRights.map((right) => (
-                      <div key={right} className="flex items-center space-x-2">
-                        <Checkbox
-                          id={`${activeAsset.id}-right-${right}`}
-                          checked={activeAsset.usageRights?.includes(right) || false}
-                          onCheckedChange={() => toggleUsageRight(activeAsset.id, right)}
-                        />
-                        <Label htmlFor={`${activeAsset.id}-right-${right}`} className="text-sm">
-                          {right}
-                        </Label>
+                <div className="space-y-2">
+                  <Label htmlFor="exclusivity">Exclusivity Level</Label>
+                  <Select 
+                    value={newAsset.exclusivity} 
+                    onValueChange={(value) => setNewAsset({ ...newAsset, exclusivity: value })}
+                  >
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {exclusivityOptions.map(option => (
+                        <SelectItem key={option.value} value={option.value}>
+                          <div>
+                            <div className="font-medium">{option.label}</div>
+                            <div className="text-sm text-muted-foreground">{option.description}</div>
+                          </div>
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                <div className="flex items-center space-x-2">
+                  <Checkbox
+                    id="ai-generated"
+                    checked={newAsset.aiGenerated}
+                    onCheckedChange={(checked) => setNewAsset({ ...newAsset, aiGenerated: Boolean(checked) })}
+                  />
+                  <Label htmlFor="ai-generated" className="text-sm">
+                    This asset was generated using AI tools
+                  </Label>
+                </div>
+
+                <div className="flex justify-between items-center pt-4">
+                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <AlertTriangle className="w-4 h-4" />
+                    <span>Upload files and complete chain of title verification</span>
+                  </div>
+                  
+                  <Button onClick={addAsset}>
+                    <Plus className="w-4 h-4 mr-2" />
+                    Add Asset
+                  </Button>
+                </div>
+              </div>
+            </TabsContent>
+
+            <TabsContent value="asset-list" className="space-y-4">
+              {data.assets && data.assets.length > 0 ? (
+                <div className="space-y-4">
+                  <h3 className="font-medium">IP Assets ({data.assets.length})</h3>
+                  <div className="space-y-4">
+                    {data.assets.map((asset) => (
+                      <div key={asset.id} className="p-4 border rounded-lg">
+                        <div className="flex items-start justify-between mb-4">
+                          <div className="flex items-center gap-3">
+                            <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center">
+                              {assetTypes.find(t => t.value === asset.type)?.icon && (
+                                React.createElement(assetTypes.find(t => t.value === asset.type)!.icon, {
+                                  className: "w-6 h-6 text-gray-600"
+                                })
+                              )}
+                            </div>
+                            <div>
+                              <div className="font-medium">{asset.name}</div>
+                              <div className="text-sm text-muted-foreground capitalize">
+                                {asset.type} • {asset.exclusivity}
+                              </div>
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Button variant="outline" size="sm">
+                              <Edit3 className="w-4 h-4" />
+                            </Button>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => removeAsset(asset.id)}
+                            >
+                              <X className="w-4 h-4" />
+                            </Button>
+                          </div>
+                        </div>
+
+                        {asset.description && (
+                          <p className="text-sm text-gray-600 mb-3">{asset.description}</p>
+                        )}
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <div>
+                            <div className="text-sm font-medium">Usage Rights</div>
+                            <div className="text-sm text-gray-600">
+                              {asset.usageRights?.join(', ') || 'Not specified'}
+                            </div>
+                          </div>
+                          <div>
+                            <div className="text-sm font-medium">AI Generated</div>
+                            <div className="text-sm">
+                              {asset.aiGenerated ? (
+                                <Badge variant="secondary">AI Generated</Badge>
+                              ) : (
+                                <Badge variant="outline">Human Created</Badge>
+                              )}
+                            </div>
+                          </div>
+                        </div>
                       </div>
                     ))}
                   </div>
-                  
-                  {activeAsset.usageRights && activeAsset.usageRights.length > 0 && (
-                    <div className="mt-4 p-3 bg-blue-50 rounded-lg">
-                      <div className="flex items-center gap-2 mb-2">
-                        <CheckCircle className="w-4 h-4 text-blue-600" />
-                        <span className="font-medium text-blue-700">Selected Rights ({activeAsset.usageRights.length})</span>
-                      </div>
-                      <div className="flex flex-wrap gap-1">
-                        {activeAsset.usageRights.map((right) => (
-                          <Badge key={right} variant="outline" className="text-xs">
-                            {right}
-                          </Badge>
-                        ))}
-                      </div>
-                    </div>
-                  )}
                 </div>
-              </TabsContent>
-
-              {/* Contributors Tab */}
-              <TabsContent value="contributors" className="space-y-4">
-                <div>
-                  <Label>Add Contributors</Label>
-                  <div className="flex gap-2 mt-2">
-                    <Input
-                      value={newContributor}
-                      onChange={(e) => setNewContributor(e.target.value)}
-                      placeholder="Enter contributor name or role"
-                      onKeyPress={(e) => e.key === 'Enter' && addContributor(activeAsset.id)}
-                    />
-                    <Button
-                      onClick={() => addContributor(activeAsset.id)}
-                      disabled={!newContributor.trim()}
-                    >
-                      <Plus className="w-4 h-4" />
-                    </Button>
-                  </div>
+              ) : (
+                <div className="text-center py-8 text-gray-500">
+                  <Shield className="w-12 h-12 mx-auto mb-3 opacity-50" />
+                  <p>No IP assets added yet</p>
+                  <p className="text-sm">Add your first asset to get started</p>
                 </div>
+              )}
+            </TabsContent>
 
-                {activeAsset.contributors && activeAsset.contributors.length > 0 && (
-                  <div className="space-y-2">
-                    <Label>Current Contributors</Label>
-                    <div className="space-y-2">
-                      {activeAsset.contributors.map((contributor, index) => (
-                        <div key={index} className="flex items-center justify-between p-3 border rounded-lg">
-                          <div className="flex items-center gap-2">
-                            <Users className="w-4 h-4 text-blue-600" />
-                            <span>{contributor}</span>
-                          </div>
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => removeContributor(activeAsset.id, contributor)}
-                          >
-                            <X className="w-4 h-4" />
-                          </Button>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </TabsContent>
+            <TabsContent value="bulk-upload" className="space-y-4">
+              <div className="p-8 border-2 border-dashed border-gray-300 rounded-lg text-center">
+                <Upload className="w-12 h-12 mx-auto text-gray-400 mb-4" />
+                <h3 className="text-lg font-medium mb-2">Bulk Asset Upload</h3>
+                <p className="text-muted-foreground mb-4">
+                  Upload multiple assets at once with batch metadata extraction
+                </p>
+                <Button variant="outline">
+                  <Upload className="w-4 h-4 mr-2" />
+                  Select Files
+                </Button>
+              </div>
+            </TabsContent>
+          </Tabs>
+        </CardContent>
+      </Card>
 
-              {/* Metadata Tab */}
-              <TabsContent value="metadata" className="space-y-4">
-                <div className="space-y-4">
-                  <div>
-                    <Label>Custom Metadata (JSON format)</Label>
-                    <Textarea
-                      value={JSON.stringify(activeAsset.metadata || {}, null, 2)}
-                      onChange={(e) => {
-                        try {
-                          const metadata = JSON.parse(e.target.value);
-                          updateAsset(activeAsset.id, { metadata });
-                        } catch (error) {
-                          // Invalid JSON, don't update
-                        }
-                      }}
-                      placeholder='{"description": "Asset description", "tags": ["tag1", "tag2"]}'
-                      className="font-mono text-sm h-32"
-                    />
-                  </div>
-                  
-                  <div className="p-4 bg-gray-50 rounded-lg">
-                    <h4 className="font-medium mb-2">Metadata Examples:</h4>
-                    <div className="space-y-1 text-sm text-gray-600">
-                      <p>• description: "Detailed asset description"</p>
-                      <p>• tags: ["photography", "landscape", "commercial"]</p>
-                      <p>• createdDate: "2024-01-01"</p>
-                      <p>• location: "New York, USA"</p>
-                      <p>• dimensions: "1920x1080"</p>
-                    </div>
-                  </div>
-                </div>
-              </TabsContent>
-            </Tabs>
-          </CardContent>
-        </Card>
-      )}
-
-      {/* Validation Summary */}
-      {totalAssets > 0 && (
-        <Card className={completedAssets === totalAssets ? "bg-green-50 border-green-200" : "bg-orange-50 border-orange-200"}>
+      {data.assets && data.assets.length > 0 && (
+        <Card className="bg-green-50 border-green-200">
           <CardContent className="pt-6">
             <div className="flex items-center gap-2">
-              {completedAssets === totalAssets ? (
-                <CheckCircle className="w-5 h-5 text-green-600" />
-              ) : (
-                <AlertTriangle className="w-5 h-5 text-orange-600" />
-              )}
-              <span className="font-medium">
-                {completedAssets === totalAssets ? 
-                  "All Assets Ready for Licensing" : 
-                  `${totalAssets - completedAssets} Asset(s) Need Completion`
-                }
-              </span>
+              <CheckCircle className="w-5 h-5 text-green-600" />
+              <span className="font-medium text-green-900">IP Assets Configured</span>
             </div>
-            <p className="text-sm mt-1">
-              {completedAssets === totalAssets ? 
-                "All IP assets have been uploaded, hashed, and certified. Ready to proceed to territory configuration." :
-                "Please ensure all assets have files uploaded, hashes generated, and certificate IDs assigned."
-              }
+            <p className="text-sm text-green-600 mt-1">
+              {data.assets.length} IP asset{data.assets.length !== 1 ? 's' : ''} ready for licensing
             </p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {data.assets.map(asset => (
+                <Badge key={asset.id} variant="outline" className="text-green-700">
+                  {asset.name}
+                </Badge>
+              ))}
+            </div>
           </CardContent>
         </Card>
       )}

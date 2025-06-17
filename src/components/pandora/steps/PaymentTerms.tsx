@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -11,7 +10,7 @@ import { Slider } from '@/components/ui/slider';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { 
   CreditCard, Calendar, DollarSign, AlertTriangle, 
-  CheckCircle, Plus, X, Settings, Banknote
+  CheckCircle, Plus, X, Settings, Shield, Banknote
 } from 'lucide-react';
 import { PANDORAData } from '@/types/pandora';
 import { toast } from 'sonner';

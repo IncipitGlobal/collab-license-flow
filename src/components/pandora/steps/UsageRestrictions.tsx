@@ -9,9 +9,8 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { 
-  Shield, ShoppingCart, Globe, AlertTriangle, 
-  DollarSign, Users, Lock, Settings, Database, 
-  CheckCircle, RefreshCw
+  Shield, RefreshCw, Globe, AlertTriangle, 
+  DollarSign, Settings, Database, CheckCircle
 } from 'lucide-react';
 import { PANDORAData } from '@/types/pandora';
 import { toast } from 'sonner';
@@ -56,20 +55,13 @@ export const UsageRestrictions: React.FC<UsageRestrictionsProps> = ({ data, upda
     setGenerateTokens(true);
     toast.info("Generating unique tokens via Lovable + Supabase...");
     
-    // Simulate token generation
     setTimeout(() => {
-      const tokens = data.assets?.map(asset => ({
-        assetId: asset.id,
-        tokenId: `LVB-${Math.random().toString(36).substr(2, 8).toUpperCase()}`,
-        hash: `sha256:${Math.random().toString(36).substr(2, 16)}`,
-        generatedAt: new Date().toISOString(),
-        status: 'active'
-      })) || [];
+      const tokens = data.assets?.map(asset => 
+        `LVB-${Math.random().toString(36).substr(2, 8).toUpperCase()}`
+      ) || [];
       
       updateData({ 
-        trackingIds: tokens.map(t => t.tokenId),
-        // Store token metadata for later use
-        tokenMetadata: tokens
+        trackingIds: tokens
       });
       
       setGenerateTokens(false);
@@ -103,7 +95,6 @@ export const UsageRestrictions: React.FC<UsageRestrictionsProps> = ({ data, upda
               <TabsTrigger value="tokens">Token Generation</TabsTrigger>
             </TabsList>
 
-            {/* Sale Permissions Tab */}
             <TabsContent value="permissions" className="space-y-4">
               <Card>
                 <CardHeader>
@@ -113,7 +104,7 @@ export const UsageRestrictions: React.FC<UsageRestrictionsProps> = ({ data, upda
                   <div className="flex items-center justify-between p-4 border rounded-lg">
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
-                        <ShoppingCart className="w-4 h-4 text-blue-600" />
+                        <DollarSign className="w-4 h-4 text-blue-600" />
                         <span className="font-medium">Primary Sales Permissions</span>
                       </div>
                       <p className="text-sm text-gray-600">
@@ -169,7 +160,6 @@ export const UsageRestrictions: React.FC<UsageRestrictionsProps> = ({ data, upda
               </Card>
             </TabsContent>
 
-            {/* Resale Royalties Tab */}
             <TabsContent value="royalties" className="space-y-4">
               <Card>
                 <CardHeader>
@@ -191,9 +181,6 @@ export const UsageRestrictions: React.FC<UsageRestrictionsProps> = ({ data, upda
                       />
                       <span className="text-sm text-gray-600">% of resale value</span>
                     </div>
-                    <p className="text-xs text-gray-500">
-                      Percentage of each resale that goes back to rights holders
-                    </p>
                   </div>
 
                   {data.resaleRoyaltyShare && data.resaleRoyaltyShare > 0 && (
@@ -213,7 +200,6 @@ export const UsageRestrictions: React.FC<UsageRestrictionsProps> = ({ data, upda
               </Card>
             </TabsContent>
 
-            {/* Geographic Limits Tab */}
             <TabsContent value="geographic" className="space-y-4">
               <Card>
                 <CardHeader>
@@ -257,9 +243,6 @@ export const UsageRestrictions: React.FC<UsageRestrictionsProps> = ({ data, upda
                           </Badge>
                         ))}
                       </div>
-                      <p className="text-xs text-gray-500">
-                        Click on a territory to remove the restriction
-                      </p>
                     </div>
                   )}
 
@@ -267,20 +250,18 @@ export const UsageRestrictions: React.FC<UsageRestrictionsProps> = ({ data, upda
                     <div className="p-4 bg-gray-50 rounded-lg text-center">
                       <Globe className="w-8 h-8 mx-auto text-gray-400 mb-2" />
                       <p className="text-sm text-gray-600">No geographic restrictions applied</p>
-                      <p className="text-xs text-gray-500">Resales allowed worldwide</p>
                     </div>
                   )}
                 </CardContent>
               </Card>
             </TabsContent>
 
-            {/* Token Generation Tab */}
             <TabsContent value="tokens" className="space-y-4">
               <Card>
                 <CardHeader>
                   <CardTitle className="text-lg">Lovable + Supabase Token Generation</CardTitle>
                   <p className="text-sm text-muted-foreground">
-                    Generate unique tracking tokens for each IP asset using Lovable's integrated system
+                    Generate unique tracking tokens for each IP asset
                   </p>
                 </CardHeader>
                 <CardContent className="space-y-4">
