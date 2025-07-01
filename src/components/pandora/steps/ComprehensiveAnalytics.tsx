@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -26,14 +25,20 @@ import {
   CheckCircle,
   Eye,
   Settings,
-  Filter
+  Filter,
+  FileText,
+  Building,
+  Globe,
+  Zap
 } from 'lucide-react';
 import { StepProps } from '@/types/pandora';
+import { ReportsPreviewModal } from './ReportsPreviewModal';
 
 export const ComprehensiveAnalytics: React.FC<StepProps> = ({ data, updateData }) => {
-  const [selectedReports, setSelectedReports] = useState<string[]>([]);
+  const [selectedReports, setSelectedReports] = useState<string[]>(['revenue', 'compliance']);
   const [analyticsEnabled, setAnalyticsEnabled] = useState(true);
   const [reportFrequency, setReportFrequency] = useState('monthly');
+  const [showReportsPreview, setShowReportsPreview] = useState(false);
 
   const updateAnalyticsData = (updates: any) => {
     updateData({
@@ -61,12 +66,78 @@ export const ComprehensiveAnalytics: React.FC<StepProps> = ({ data, updateData }
   ];
 
   const reportTypes = [
-    { id: 'revenue', name: 'Revenue Analytics', description: 'Comprehensive revenue tracking and forecasting' },
-    { id: 'compliance', name: 'Compliance Reports', description: 'Regulatory compliance monitoring and alerts' },
-    { id: 'performance', name: 'Performance Insights', description: 'Asset utilization and engagement metrics' },
-    { id: 'predictive', name: 'Predictive Analytics', description: 'AI-powered trend analysis and predictions' },
-    { id: 'territory', name: 'Territory Analysis', description: 'Geographic performance breakdown' },
-    { id: 'stakeholder', name: 'Stakeholder Reports', description: 'Multi-party performance summaries' }
+    { 
+      id: 'revenue', 
+      name: 'Revenue Analytics', 
+      description: 'Comprehensive revenue tracking and forecasting',
+      icon: DollarSign,
+      color: 'text-green-600',
+      bgColor: 'bg-green-50',
+      borderColor: 'border-green-200'
+    },
+    { 
+      id: 'compliance', 
+      name: 'Compliance Reports', 
+      description: 'Regulatory compliance monitoring and alerts',
+      icon: CheckCircle,
+      color: 'text-blue-600',
+      bgColor: 'bg-blue-50',
+      borderColor: 'border-blue-200'
+    },
+    { 
+      id: 'performance', 
+      name: 'Performance Insights', 
+      description: 'Asset utilization and engagement metrics',
+      icon: TrendingUp,
+      color: 'text-purple-600',
+      bgColor: 'bg-purple-50',
+      borderColor: 'border-purple-200'
+    },
+    { 
+      id: 'predictive', 
+      name: 'Predictive Analytics', 
+      description: 'AI-powered trend analysis and predictions',
+      icon: Zap,
+      color: 'text-orange-600',
+      bgColor: 'bg-orange-50',
+      borderColor: 'border-orange-200'
+    },
+    { 
+      id: 'territory', 
+      name: 'Territory Analysis', 
+      description: 'Geographic performance breakdown',
+      icon: Globe,
+      color: 'text-cyan-600',
+      bgColor: 'bg-cyan-50',
+      borderColor: 'border-cyan-200'
+    },
+    { 
+      id: 'stakeholder', 
+      name: 'Stakeholder Reports', 
+      description: 'Multi-party performance summaries',
+      icon: Users,
+      color: 'text-indigo-600',
+      bgColor: 'bg-indigo-50',
+      borderColor: 'border-indigo-200'
+    },
+    { 
+      id: 'financial', 
+      name: 'Financial Dashboard', 
+      description: 'Cash flow and payment tracking',
+      icon: Building,
+      color: 'text-emerald-600',
+      bgColor: 'bg-emerald-50',
+      borderColor: 'border-emerald-200'
+    },
+    { 
+      id: 'executive', 
+      name: 'Executive Summary', 
+      description: 'High-level strategic insights',
+      icon: Target,
+      color: 'text-red-600',
+      bgColor: 'bg-red-50',
+      borderColor: 'border-red-200'
+    }
   ];
 
   const handleReportToggle = (reportId: string) => {
@@ -230,12 +301,24 @@ export const ComprehensiveAnalytics: React.FC<StepProps> = ({ data, updateData }
             <TabsContent value="reports" className="space-y-6">
               <Card>
                 <CardHeader>
-                  <CardTitle>Report Configuration</CardTitle>
-                  <p className="text-sm text-muted-foreground">
-                    Select and configure the reports you want to generate automatically
-                  </p>
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <CardTitle>Report Configuration</CardTitle>
+                      <p className="text-sm text-muted-foreground">
+                        Select and configure the reports you want to generate automatically
+                      </p>
+                    </div>
+                    <Button 
+                      variant="outline" 
+                      onClick={() => setShowReportsPreview(true)}
+                      disabled={selectedReports.length === 0}
+                    >
+                      <Eye className="w-4 h-4 mr-2" />
+                      Preview Reports
+                    </Button>
+                  </div>
                 </CardHeader>
-                <CardContent className="space-y-4">
+                <CardContent className="space-y-6">
                   <div className="space-y-4">
                     <div>
                       <Label>Report Generation Frequency</Label>
@@ -248,6 +331,7 @@ export const ComprehensiveAnalytics: React.FC<StepProps> = ({ data, updateData }
                           <SelectItem value="weekly">Weekly</SelectItem>
                           <SelectItem value="monthly">Monthly</SelectItem>
                           <SelectItem value="quarterly">Quarterly</SelectItem>
+                          <SelectItem value="annually">Annually</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
@@ -255,35 +339,84 @@ export const ComprehensiveAnalytics: React.FC<StepProps> = ({ data, updateData }
                     <div className="space-y-3">
                       <Label>Available Report Types</Label>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                        {reportTypes.map((report) => (
-                          <div key={report.id} className="flex items-center space-x-3 p-3 border rounded-lg">
-                            <input
-                              type="checkbox"
-                              id={report.id}
-                              checked={selectedReports.includes(report.id)}
-                              onChange={() => handleReportToggle(report.id)}
-                              className="rounded"
-                            />
-                            <div className="flex-1">
-                              <label htmlFor={report.id} className="font-medium cursor-pointer">
-                                {report.name}
-                              </label>
-                              <p className="text-sm text-muted-foreground">{report.description}</p>
-                            </div>
-                          </div>
-                        ))}
+                        {reportTypes.map((report) => {
+                          const IconComponent = report.icon;
+                          const isSelected = selectedReports.includes(report.id);
+                          
+                          return (
+                            <Card 
+                              key={report.id} 
+                              className={`cursor-pointer transition-all duration-200 ${
+                                isSelected 
+                                  ? `${report.bgColor} ${report.borderColor} shadow-md` 
+                                  : 'hover:shadow-md'
+                              }`}
+                              onClick={() => handleReportToggle(report.id)}
+                            >
+                              <CardContent className="p-4">
+                                <div className="flex items-start space-x-3">
+                                  <div className="flex items-center space-x-2">
+                                    <input
+                                      type="checkbox"
+                                      checked={isSelected}
+                                      onChange={() => handleReportToggle(report.id)}
+                                      className="rounded"
+                                    />
+                                    <IconComponent className={`w-5 h-5 ${report.color}`} />
+                                  </div>
+                                  <div className="flex-1">
+                                    <h4 className="font-medium">{report.name}</h4>
+                                    <p className="text-sm text-muted-foreground">{report.description}</p>
+                                  </div>
+                                </div>
+                              </CardContent>
+                            </Card>
+                          );
+                        })}
                       </div>
                     </div>
 
                     <div className="pt-4 border-t">
                       <div className="flex items-center justify-between">
-                        <span className="font-medium">Selected Reports: {selectedReports.length}</span>
-                        <Button variant="outline" size="sm">
-                          <Eye className="w-4 h-4 mr-2" />
-                          Preview Reports
-                        </Button>
+                        <div className="flex items-center gap-4">
+                          <span className="font-medium">Selected Reports: {selectedReports.length}</span>
+                          <Badge variant="outline">{reportFrequency} generation</Badge>
+                        </div>
+                        <div className="flex gap-2">
+                          <Button 
+                            variant="outline" 
+                            size="sm"
+                            onClick={() => setShowReportsPreview(true)}
+                            disabled={selectedReports.length === 0}
+                          >
+                            <Eye className="w-4 h-4 mr-2" />
+                            Preview Reports
+                          </Button>
+                          <Button size="sm">
+                            <Download className="w-4 h-4 mr-2" />
+                            Generate Now
+                          </Button>
+                        </div>
                       </div>
                     </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-gradient-to-r from-blue-50 to-purple-50 border-blue-200">
+                <CardContent className="pt-6">
+                  <div className="flex items-center gap-3">
+                    <FileText className="w-8 h-8 text-blue-600" />
+                    <div className="flex-1">
+                      <h4 className="font-medium">Advanced Report Customization</h4>
+                      <p className="text-sm text-muted-foreground">
+                        Create custom reports with specific metrics, filters, and visualizations tailored to your needs
+                      </p>
+                    </div>
+                    <Button variant="outline">
+                      <Settings className="w-4 h-4 mr-2" />
+                      Customize
+                    </Button>
                   </div>
                 </CardContent>
               </Card>
@@ -398,6 +531,14 @@ export const ComprehensiveAnalytics: React.FC<StepProps> = ({ data, updateData }
           </Tabs>
         </CardContent>
       </Card>
+
+      <ReportsPreviewModal
+        isOpen={showReportsPreview}
+        onClose={() => setShowReportsPreview(false)}
+        selectedReports={selectedReports}
+        reportTypes={reportTypes}
+        frequency={reportFrequency}
+      />
     </div>
   );
 };

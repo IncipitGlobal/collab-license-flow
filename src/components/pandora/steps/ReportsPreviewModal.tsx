@@ -7,224 +7,342 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Progress } from '@/components/ui/progress';
 import { 
-  FileText, 
+  Eye, 
   Download, 
-  Eye,
+  Mail, 
+  Share,
   BarChart3,
   TrendingUp,
-  Users,
   DollarSign,
-  Shield,
+  Users,
   Globe,
+  CheckCircle,
+  AlertTriangle,
   Calendar,
-  Target,
-  PieChart,
-  LineChart
+  Filter,
+  Maximize2
 } from 'lucide-react';
 
 interface ReportsPreviewModalProps {
   isOpen: boolean;
   onClose: () => void;
   selectedReports: string[];
+  reportTypes: any[];
+  frequency: string;
 }
 
-export const ReportsPreviewModal: React.FC<ReportsPreviewModalProps> = ({ 
-  isOpen, 
-  onClose, 
-  selectedReports 
+export const ReportsPreviewModal: React.FC<ReportsPreviewModalProps> = ({
+  isOpen,
+  onClose,
+  selectedReports,
+  reportTypes,
+  frequency
 }) => {
-  const [activeReport, setActiveReport] = useState(selectedReports[0] || 'revenue');
+  const [activeReport, setActiveReport] = useState(selectedReports[0] || '');
 
-  const reportData = {
+  const mockReportData = {
     revenue: {
       title: 'Revenue Analytics Report',
-      icon: DollarSign,
-      color: 'green',
+      lastGenerated: '2024-06-20 14:30:00',
       summary: {
-        totalRevenue: '$284,750',
-        growth: '+12.5%',
-        forecast: '$325,000',
-        topTerritory: 'North America'
+        totalRevenue: 347000,
+        growth: 12.5,
+        projectedNext: 389000,
+        territories: 12
       },
       charts: [
-        { type: 'line', title: '6-Month Revenue Trend', data: 'Monthly progression' },
-        { type: 'bar', title: 'Territory Comparison', data: 'Geographic breakdown' },
-        { type: 'pie', title: 'Revenue Sources', data: 'Asset distribution' }
+        {
+          title: 'Monthly Revenue Trend',
+          type: 'line',
+          data: [45000, 52000, 48000, 61000, 55000, 67000]
+        },
+        {
+          title: 'Revenue by Territory',
+          type: 'pie',
+          data: [
+            { name: 'North America', value: 45, color: '#3b82f6' },
+            { name: 'Europe', value: 30, color: '#10b981' },
+            { name: 'Asia Pacific', value: 20, color: '#f59e0b' },
+            { name: 'Others', value: 5, color: '#ef4444' }
+          ]
+        }
       ]
     },
     compliance: {
-      title: 'Compliance & Legal Report',
-      icon: Shield,
-      color: 'blue',
+      title: 'Compliance Monitoring Report',
+      lastGenerated: '2024-06-20 09:15:00',
       summary: {
-        overallScore: '94%',
-        riskLevel: 'Low',
-        pendingIssues: '2',
-        lastAudit: '15 days ago'
+        overallScore: 94,
+        issues: 2,
+        resolved: 18,
+        upcoming: 3
       },
-      charts: [
-        { type: 'gauge', title: 'Compliance Score', data: 'Overall performance' },
-        { type: 'bar', title: 'Territory Compliance', data: 'Regional breakdown' },
-        { type: 'timeline', title: 'Audit History', data: 'Historical compliance' }
+      alerts: [
+        { type: 'warning', message: 'EU GDPR compliance review due in 15 days', priority: 'medium' },
+        { type: 'info', message: 'US patent renewal completed successfully', priority: 'low' }
       ]
     },
     performance: {
       title: 'Performance Insights Report',
-      icon: Target,
-      color: 'purple',
+      lastGenerated: '2024-06-20 11:45:00',
       summary: {
-        activeAssets: '23',
-        utilization: '87%',
-        engagement: '4.7/5',
-        efficiency: '+18%'
+        activeAssets: 23,
+        utilization: 87,
+        engagement: 92,
+        efficiency: 78
       },
-      charts: [
-        { type: 'donut', title: 'Asset Utilization', data: 'Performance metrics' },
-        { type: 'line', title: 'Engagement Trends', data: 'User interaction data' },
-        { type: 'bar', title: 'Efficiency Metrics', data: 'Operational performance' }
-      ]
-    },
-    predictive: {
-      title: 'Predictive Analytics Report',
-      icon: TrendingUp,
-      color: 'orange',
-      summary: {
-        forecast: '6 months',
-        confidence: '89%',
-        opportunities: '5',
-        risks: '2'
-      },
-      charts: [
-        { type: 'forecast', title: 'Revenue Projection', data: 'Future predictions' },
-        { type: 'scatter', title: 'Risk Assessment', data: 'Risk analysis' },
-        { type: 'heatmap', title: 'Opportunity Map', data: 'Growth potential' }
-      ]
-    },
-    territory: {
-      title: 'Territory Analysis Report',
-      icon: Globe,
-      color: 'cyan',
-      summary: {
-        activeRegions: '5',
-        topPerformer: 'North America',
-        expansion: '3 pending',
-        coverage: '78%'
-      },
-      charts: [
-        { type: 'map', title: 'Geographic Performance', data: 'Regional data' },
-        { type: 'bar', title: 'Territory Revenue', data: 'Financial breakdown' },
-        { type: 'line', title: 'Expansion Timeline', data: 'Growth history' }
-      ]
-    },
-    stakeholder: {
-      title: 'Stakeholder Performance Report',
-      icon: Users,
-      color: 'pink',
-      summary: {
-        totalStakeholders: '47',
-        satisfaction: '4.6/5',
-        activePartnerships: '34',
-        newJoiners: '8'
-      },
-      charts: [
-        { type: 'pie', title: 'Stakeholder Distribution', data: 'Role breakdown' },
-        { type: 'line', title: 'Satisfaction Trends', data: 'Feedback analysis' },
-        { type: 'bar', title: 'Partnership Performance', data: 'Individual metrics' }
+      metrics: [
+        { name: 'Asset Utilization', value: 87, target: 85, status: 'above' },
+        { name: 'Engagement Rate', value: 92, target: 90, status: 'above' },
+        { name: 'Operational Efficiency', value: 78, target: 80, status: 'below' }
       ]
     }
   };
 
-  const getReportPreview = (reportId: string) => {
-    const report = reportData[reportId as keyof typeof reportData];
-    if (!report) return null;
+  const selectedReportData = mockReportData[activeReport as keyof typeof mockReportData];
+  const selectedReportType = reportTypes.find(r => r.id === activeReport);
 
-    return (
-      <div className="space-y-6">
-        <Card className={`border-${report.color}-200 bg-${report.color}-50`}>
+  const renderRevenueReport = () => (
+    <div className="space-y-6">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <Card className="p-4">
+          <div className="flex items-center gap-3">
+            <DollarSign className="w-8 h-8 text-green-600 bg-green-100 rounded-lg p-2" />
+            <div>
+              <p className="text-2xl font-bold">${(selectedReportData.summary.totalRevenue / 1000).toFixed(0)}K</p>
+              <p className="text-sm text-muted-foreground">Total Revenue</p>
+              <Badge variant="secondary" className="text-green-600">+{selectedReportData.summary.growth}%</Badge>
+            </div>
+          </div>
+        </Card>
+        
+        <Card className="p-4">
+          <div className="flex items-center gap-3">
+            <TrendingUp className="w-8 h-8 text-blue-600 bg-blue-100 rounded-lg p-2" />
+            <div>
+              <p className="text-2xl font-bold">${(selectedReportData.summary.projectedNext / 1000).toFixed(0)}K</p>
+              <p className="text-sm text-muted-foreground">Projected Next</p>
+              <Badge variant="secondary" className="text-blue-600">Forecast</Badge>
+            </div>
+          </div>
+        </Card>
+
+        <Card className="p-4">
+          <div className="flex items-center gap-3">
+            <Globe className="w-8 h-8 text-purple-600 bg-purple-100 rounded-lg p-2" />
+            <div>
+              <p className="text-2xl font-bold">{selectedReportData.summary.territories}</p>
+              <p className="text-sm text-muted-foreground">Active Territories</p>
+              <Badge variant="secondary" className="text-purple-600">Global</Badge>
+            </div>
+          </div>
+        </Card>
+
+        <Card className="p-4">
+          <div className="flex items-center gap-3">
+            <BarChart3 className="w-8 h-8 text-orange-600 bg-orange-100 rounded-lg p-2" />
+            <div>
+              <p className="text-2xl font-bold">6</p>
+              <p className="text-sm text-muted-foreground">Months Data</p>
+              <Badge variant="secondary" className="text-orange-600">Period</Badge>
+            </div>
+          </div>
+        </Card>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <report.icon className={`w-6 h-6 text-${report.color}-600`} />
-              {report.title}
+              <TrendingUp className="w-5 h-5" />
+              Revenue Trend
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              {Object.entries(report.summary).map(([key, value]) => (
-                <div key={key} className="text-center">
-                  <div className="text-2xl font-bold">{value}</div>
-                  <div className="text-sm text-muted-foreground capitalize">
-                    {key.replace(/([A-Z])/g, ' $1').trim()}
-                  </div>
+            <div className="h-48 flex items-end justify-between gap-2">
+              {selectedReportData.charts[0].data.map((value, index) => (
+                <div key={index} className="flex flex-col items-center gap-2">
+                  <div 
+                    className="w-8 bg-blue-500 rounded-t"
+                    style={{ height: `${(value / 70000) * 160}px` }}
+                  />
+                  <span className="text-xs text-muted-foreground">
+                    {['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'][index]}
+                  </span>
                 </div>
               ))}
             </div>
           </CardContent>
         </Card>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {report.charts.map((chart, index) => (
-            <Card key={index}>
-              <CardHeader>
-                <CardTitle className="text-base flex items-center gap-2">
-                  {chart.type === 'line' && <LineChart className="w-4 h-4" />}
-                  {chart.type === 'bar' && <BarChart3 className="w-4 h-4" />}
-                  {chart.type === 'pie' && <PieChart className="w-4 h-4" />}
-                  {chart.type === 'donut' && <PieChart className="w-4 h-4" />}
-                  {chart.type === 'forecast' && <TrendingUp className="w-4 h-4" />}
-                  {chart.type === 'gauge' && <Target className="w-4 h-4" />}
-                  {chart.type === 'timeline' && <Calendar className="w-4 h-4" />}
-                  {chart.type === 'scatter' && <BarChart3 className="w-4 h-4" />}
-                  {chart.type === 'heatmap' && <BarChart3 className="w-4 h-4" />}
-                  {chart.type === 'map' && <Globe className="w-4 h-4" />}
-                  {chart.title}
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="h-32 bg-gray-100 rounded-lg flex items-center justify-center">
-                  <div className="text-center">
-                    <BarChart3 className="w-8 h-8 text-gray-400 mx-auto mb-2" />
-                    <p className="text-xs text-muted-foreground">{chart.data}</p>
-                  </div>
-                </div>
-                <div className="mt-2 text-xs text-muted-foreground">
-                  Interactive {chart.type} chart with real-time data
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-
         <Card>
           <CardHeader>
-            <CardTitle>Report Insights & Recommendations</CardTitle>
+            <CardTitle className="flex items-center gap-2">
+              <Globe className="w-5 h-5" />
+              Territory Distribution
+            </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="space-y-3">
-              <div className="p-3 bg-green-50 border border-green-200 rounded-lg">
-                <h4 className="font-medium text-green-900">Key Insights</h4>
-                <p className="text-sm text-green-700 mt-1">
-                  Performance indicators show positive trends across all major metrics. 
-                  Revenue growth is exceeding projections by 15%.
-                </p>
-              </div>
-              <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg">
-                <h4 className="font-medium text-blue-900">Recommendations</h4>
-                <p className="text-sm text-blue-700 mt-1">
-                  Consider expanding operations in high-performing territories. 
-                  Optimize resource allocation for maximum efficiency.
-                </p>
-              </div>
-              <div className="p-3 bg-orange-50 border border-orange-200 rounded-lg">
-                <h4 className="font-medium text-orange-900">Action Items</h4>
-                <p className="text-sm text-orange-700 mt-1">
-                  Schedule quarterly review meeting. Update performance targets based on current trajectory.
-                </p>
-              </div>
+            <div className="space-y-4">
+              {selectedReportData.charts[1].data.map((item, index) => (
+                <div key={index} className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <div 
+                      className="w-3 h-3 rounded-full"
+                      style={{ backgroundColor: item.color }}
+                    />
+                    <span className="text-sm">{item.name}</span>
+                  </div>
+                  <div className="text-right">
+                    <div className="text-sm font-medium">{item.value}%</div>
+                    <Progress value={item.value} className="w-16 h-2" />
+                  </div>
+                </div>
+              ))}
             </div>
           </CardContent>
         </Card>
       </div>
-    );
+    </div>
+  );
+
+  const renderComplianceReport = () => (
+    <div className="space-y-6">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <Card className="p-4">
+          <div className="flex items-center gap-3">
+            <CheckCircle className="w-8 h-8 text-green-600 bg-green-100 rounded-lg p-2" />
+            <div>
+              <p className="text-2xl font-bold">{selectedReportData.summary.overallScore}%</p>
+              <p className="text-sm text-muted-foreground">Overall Score</p>
+              <Badge variant="secondary" className="text-green-600">Excellent</Badge>
+            </div>
+          </div>
+        </Card>
+
+        <Card className="p-4">
+          <div className="flex items-center gap-3">
+            <AlertTriangle className="w-8 h-8 text-yellow-600 bg-yellow-100 rounded-lg p-2" />
+            <div>
+              <p className="text-2xl font-bold">{selectedReportData.summary.issues}</p>
+              <p className="text-sm text-muted-foreground">Open Issues</p>
+              <Badge variant="secondary" className="text-yellow-600">Action Required</Badge>
+            </div>
+          </div>
+        </Card>
+
+        <Card className="p-4">
+          <div className="flex items-center gap-3">
+            <CheckCircle className="w-8 h-8 text-blue-600 bg-blue-100 rounded-lg p-2" />
+            <div>
+              <p className="text-2xl font-bold">{selectedReportData.summary.resolved}</p>
+              <p className="text-sm text-muted-foreground">Resolved</p>
+              <Badge variant="secondary" className="text-blue-600">This Month</Badge>
+            </div>
+          </div>
+        </Card>
+
+        <Card className="p-4">
+          <div className="flex items-center gap-3">
+            <Calendar className="w-8 h-8 text-purple-600 bg-purple-100 rounded-lg p-2" />
+            <div>
+              <p className="text-2xl font-bold">{selectedReportData.summary.upcoming}</p>
+              <p className="text-sm text-muted-foreground">Upcoming</p>
+              <Badge variant="secondary" className="text-purple-600">Next 30 days</Badge>
+            </div>
+          </div>
+        </Card>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Recent Compliance Alerts</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-3">
+            {selectedReportData.alerts.map((alert, index) => (
+              <div key={index} className="flex items-start gap-3 p-3 border rounded-lg">
+                <div className={`w-2 h-2 rounded-full mt-2 ${
+                  alert.type === 'warning' ? 'bg-yellow-500' : 'bg-blue-500'
+                }`} />
+                <div className="flex-1">
+                  <p className="text-sm">{alert.message}</p>
+                  <Badge variant="outline" className="mt-1">
+                    {alert.priority} priority
+                  </Badge>
+                </div>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+
+  const renderPerformanceReport = () => (
+    <div className="space-y-6">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+        {Object.entries(selectedReportData.summary).map(([key, value]) => (
+          <Card key={key} className="p-4">
+            <div className="text-center">
+              <p className="text-2xl font-bold">{value}{key === 'activeAssets' ? '' : '%'}</p>
+              <p className="text-sm text-muted-foreground capitalize">{key.replace(/([A-Z])/g, ' $1')}</p>
+            </div>
+          </Card>
+        ))}
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Performance Metrics</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-4">
+            {selectedReportData.metrics.map((metric, index) => (
+              <div key={index} className="space-y-2">
+                <div className="flex justify-between items-center">
+                  <span className="text-sm font-medium">{metric.name}</span>
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm">{metric.value}%</span>
+                    <Badge variant={metric.status === 'above' ? 'default' : 'secondary'}>
+                      {metric.status === 'above' ? 'Above Target' : 'Below Target'}
+                    </Badge>
+                  </div>
+                </div>
+                <Progress value={metric.value} className="h-2" />
+                <div className="flex justify-between text-xs text-muted-foreground">
+                  <span>Target: {metric.target}%</span>
+                  <span>{metric.status === 'above' ? '+' : '-'}{Math.abs(metric.value - metric.target)}% vs target</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+
+  const renderReportContent = () => {
+    if (!selectedReportData) return <div>No data available</div>;
+
+    switch (activeReport) {
+      case 'revenue':
+        return renderRevenueReport();
+      case 'compliance':
+        return renderComplianceReport();
+      case 'performance':
+        return renderPerformanceReport();
+      default:
+        return (
+          <div className="text-center py-12">
+            <BarChart3 className="w-16 h-16 text-gray-400 mx-auto mb-4" />
+            <h3 className="text-lg font-medium mb-2">Report Preview</h3>
+            <p className="text-muted-foreground">
+              {selectedReportType?.name} report preview will be displayed here
+            </p>
+          </div>
+        );
+    }
   };
 
   return (
@@ -235,56 +353,87 @@ export const ReportsPreviewModal: React.FC<ReportsPreviewModalProps> = ({
             <Eye className="w-5 h-5 text-blue-600" />
             Reports Preview
           </DialogTitle>
-          <div className="flex gap-2 mt-2">
-            <Badge variant="outline">{selectedReports.length} reports selected</Badge>
-            <Badge variant="secondary">Auto-generated monthly</Badge>
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <span>{selectedReports.length} reports selected</span>
+            <Badge variant="outline">{frequency} generation</Badge>
           </div>
         </DialogHeader>
 
-        {selectedReports.length > 0 ? (
-          <Tabs value={activeReport} onValueChange={setActiveReport} className="w-full">
-            <TabsList className="grid w-full grid-cols-3 lg:grid-cols-6">
-              {selectedReports.map((reportId) => {
-                const report = reportData[reportId as keyof typeof reportData];
-                return (
-                  <TabsTrigger key={reportId} value={reportId} className="text-xs">
-                    {report?.icon && <report.icon className="w-3 h-3 mr-1" />}
-                    {report?.title.split(' ')[0]}
-                  </TabsTrigger>
-                );
-              })}
-            </TabsList>
+        <div className="space-y-6">
+          {/* Report Selection Tabs */}
+          <div className="flex flex-wrap gap-2">
+            {selectedReports.map((reportId) => {
+              const reportType = reportTypes.find(r => r.id === reportId);
+              if (!reportType) return null;
+              
+              const IconComponent = reportType.icon;
+              return (
+                <Button
+                  key={reportId}
+                  variant={activeReport === reportId ? "default" : "outline"}
+                  size="sm"
+                  onClick={() => setActiveReport(reportId)}
+                  className="flex items-center gap-2"
+                >
+                  <IconComponent className="w-4 h-4" />
+                  {reportType.name}
+                </Button>
+              );
+            })}
+          </div>
 
-            {selectedReports.map((reportId) => (
-              <TabsContent key={reportId} value={reportId}>
-                {getReportPreview(reportId)}
-              </TabsContent>
-            ))}
-          </Tabs>
-        ) : (
-          <Card className="border-dashed">
-            <CardContent className="flex flex-col items-center justify-center py-8">
-              <FileText className="w-12 h-12 text-gray-400 mb-4" />
-              <h3 className="font-medium mb-2">No Reports Selected</h3>
-              <p className="text-sm text-muted-foreground text-center">
-                Please select at least one report type to preview
-              </p>
-            </CardContent>
-          </Card>
-        )}
+          {/* Report Header */}
+          {selectedReportData && (
+            <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+              <div>
+                <h3 className="text-lg font-semibold">{selectedReportData.title}</h3>
+                <p className="text-sm text-muted-foreground">
+                  Last generated: {selectedReportData.lastGenerated}
+                </p>
+              </div>
+              <div className="flex gap-2">
+                <Button variant="outline" size="sm">
+                  <Filter className="w-4 h-4 mr-2" />
+                  Filter
+                </Button>
+                <Button variant="outline" size="sm">
+                  <Maximize2 className="w-4 h-4 mr-2" />
+                  Full Screen
+                </Button>
+                <Button variant="outline" size="sm">
+                  <Download className="w-4 h-4 mr-2" />
+                  Export
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Report Content */}
+          <div className="min-h-[400px]">
+            {renderReportContent()}
+          </div>
+        </div>
 
         <div className="flex justify-between pt-6 border-t">
           <div className="flex gap-2">
-            <Button variant="outline">
-              <Download className="w-4 h-4 mr-2" />
-              Export All
+            <Button variant="outline" size="sm">
+              <Mail className="w-4 h-4 mr-2" />
+              Schedule Email
             </Button>
-            <Button variant="outline">
-              <Calendar className="w-4 h-4 mr-2" />
-              Schedule Reports
+            <Button variant="outline" size="sm">
+              <Share className="w-4 h-4 mr-2" />
+              Share Report
             </Button>
           </div>
-          <Button onClick={onClose}>Close Preview</Button>
+          <div className="flex gap-2">
+            <Button variant="outline" onClick={onClose}>
+              Close
+            </Button>
+            <Button>
+              <Download className="w-4 h-4 mr-2" />
+              Download All Reports
+            </Button>
+          </div>
         </div>
       </DialogContent>
     </Dialog>

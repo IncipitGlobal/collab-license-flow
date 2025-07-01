@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -9,15 +9,21 @@ import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Plus, FileText, Code, Eye, Wand2 } from 'lucide-react';
+import { Plus, FileText, Code, Eye, Wand2, Sparkles, Save } from 'lucide-react';
 
 interface TemplateCreationModalProps {
   isOpen: boolean;
   onClose: () => void;
   onSave: (template: any) => void;
+  editingTemplate?: any;
 }
 
-export const TemplateCreationModal: React.FC<TemplateCreationModalProps> = ({ isOpen, onClose, onSave }) => {
+export const TemplateCreationModal: React.FC<TemplateCreationModalProps> = ({ 
+  isOpen, 
+  onClose, 
+  onSave, 
+  editingTemplate 
+}) => {
   const [templateData, setTemplateData] = useState({
     name: '',
     category: '',
@@ -29,7 +35,32 @@ export const TemplateCreationModal: React.FC<TemplateCreationModalProps> = ({ is
   });
 
   const [newVariable, setNewVariable] = useState('');
-  const [showAIGeneration, setShowAIGeneration] = useState(false);
+  const [isGenerating, setIsGenerating] = useState(false);
+
+  // Load editing template data
+  useEffect(() => {
+    if (editingTemplate) {
+      setTemplateData({
+        name: editingTemplate.name || '',
+        category: editingTemplate.category || '',
+        description: editingTemplate.description || '',
+        content: editingTemplate.content || '',
+        variables: editingTemplate.variables || [],
+        conditions: editingTemplate.conditions || '',
+        aiGenerated: editingTemplate.aiGenerated || false
+      });
+    } else {
+      setTemplateData({
+        name: '',
+        category: '',
+        description: '',
+        content: '',
+        variables: [],
+        conditions: '',
+        aiGenerated: false
+      });
+    }
+  }, [editingTemplate]);
 
   const templateCategories = [
     { id: 'financial', name: 'Financial Terms' },
@@ -55,8 +86,13 @@ Justification: [justification]
 
 This adjustment applies to all revenue generated from [effectiveDate] onwards in the following territories: [territories].
 
-The parties acknowledge that this amendment is made in accordance with Section [sectionReference] of the original agreement.`,
-      variables: ['effectiveDate', 'assetName', 'currentRate', 'newRate', 'justification', 'territories', 'sectionReference']
+The parties acknowledge that this amendment is made in accordance with Section [sectionReference] of the original agreement.
+
+Signatures:
+_________________    _________________
+[licensorName]       [licenseName]
+Date: [signatureDate]`,
+      variables: ['effectiveDate', 'assetName', 'currentRate', 'newRate', 'justification', 'territories', 'sectionReference', 'licensorName', 'licenseName', 'signatureDate']
     },
     geographic: {
       name: 'Territory Expansion',
@@ -69,11 +105,40 @@ The Licensed Territory is hereby expanded to include the following additional te
 New Territories: [newTerritories]
 Effective Date: [effectiveDate]
 Local Compliance Requirements: [complianceRequirements]
+Market Entry Conditions: [entryConditions]
 
 Exclusions within new territories: [exclusions]
 
-Revenue sharing for new territories: [revenueShare]%`,
-      variables: ['newTerritories', 'effectiveDate', 'complianceRequirements', 'exclusions', 'revenueShare']
+Revenue sharing for new territories: [revenueShare]%
+Minimum performance requirements: [minPerformance]
+
+This expansion is subject to the following conditions:
+- [condition1]
+- [condition2]
+- [condition3]`,
+      variables: ['newTerritories', 'effectiveDate', 'complianceRequirements', 'entryConditions', 'exclusions', 'revenueShare', 'minPerformance', 'condition1', 'condition2', 'condition3']
+    },
+    compliance: {
+      name: 'Compliance Update',
+      content: `AMENDMENT TO LICENSING AGREEMENT
+
+Article [X]: COMPLIANCE REQUIREMENTS UPDATE
+
+Due to regulatory changes in [jurisdiction], the following compliance requirements are hereby updated:
+
+New Requirements:
+1. [requirement1]
+2. [requirement2]
+3. [requirement3]
+
+Implementation Timeline:
+- Phase 1: [phase1Date] - [phase1Description]
+- Phase 2: [phase2Date] - [phase2Description]
+- Full Compliance: [fullComplianceDate]
+
+Penalties for non-compliance: [penalties]
+Audit frequency: [auditFrequency]`,
+      variables: ['jurisdiction', 'requirement1', 'requirement2', 'requirement3', 'phase1Date', 'phase1Description', 'phase2Date', 'phase2Description', 'fullComplianceDate', 'penalties', 'auditFrequency']
     }
   };
 
@@ -94,8 +159,15 @@ Revenue sharing for new territories: [revenueShare]%`,
     }));
   };
 
-  const handleAIGenerate = () => {
-    if (templateData.category && sampleTemplates[templateData.category as keyof typeof sampleTemplates]) {
+  const handleAIGenerate = async () => {
+    if (!templateData.category) return;
+    
+    setIsGenerating(true);
+    
+    // Simulate AI generation delay
+    await new Promise(resolve => setTimeout(resolve, 2000));
+    
+    if (sampleTemplates[templateData.category as keyof typeof sampleTemplates]) {
       const sample = sampleTemplates[templateData.category as keyof typeof sampleTemplates];
       setTemplateData(prev => ({
         ...prev,
@@ -104,13 +176,23 @@ Revenue sharing for new territories: [revenueShare]%`,
         variables: sample.variables,
         aiGenerated: true
       }));
-      setShowAIGeneration(false);
     }
+    
+    setIsGenerating(false);
   };
 
   const handleSave = () => {
-    onSave(templateData);
+    const templateToSave = {
+      ...templateData,
+      id: editingTemplate?.id || Date.now().toString(),
+      createdAt: editingTemplate?.createdAt || new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    };
+    
+    onSave(templateToSave);
     onClose();
+    
+    // Reset form
     setTemplateData({
       name: '',
       category: '',
@@ -128,7 +210,7 @@ Revenue sharing for new territories: [revenueShare]%`,
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <FileText className="w-5 h-5 text-green-600" />
-            Create New Amendment Template
+            {editingTemplate ? 'Edit Amendment Template' : 'Create New Amendment Template'}
           </DialogTitle>
         </DialogHeader>
 
@@ -182,19 +264,35 @@ Revenue sharing for new territories: [revenueShare]%`,
                 <Card className="bg-gradient-to-r from-purple-50 to-blue-50 border-purple-200">
                   <CardContent className="pt-6">
                     <div className="flex items-center gap-3 mb-4">
-                      <Wand2 className="w-8 h-8 text-purple-600" />
+                      <div className="relative">
+                        <Wand2 className="w-8 h-8 text-purple-600" />
+                        {isGenerating && (
+                          <Sparkles className="w-4 h-4 text-yellow-500 absolute -top-1 -right-1 animate-pulse" />
+                        )}
+                      </div>
                       <div>
                         <h4 className="font-medium">AI Template Generation</h4>
-                        <p className="text-sm text-muted-foreground">Let AI create a template for you</p>
+                        <p className="text-sm text-muted-foreground">
+                          {isGenerating ? 'Generating template...' : 'Let AI create a template for you'}
+                        </p>
                       </div>
                     </div>
                     <Button 
                       onClick={handleAIGenerate}
-                      disabled={!templateData.category}
-                      className="w-full bg-purple-600 hover:bg-purple-700"
+                      disabled={!templateData.category || isGenerating}
+                      className="w-full bg-purple-600 hover:bg-purple-700 disabled:opacity-50"
                     >
-                      <Wand2 className="w-4 h-4 mr-2" />
-                      Generate Template with AI
+                      {isGenerating ? (
+                        <>
+                          <Sparkles className="w-4 h-4 mr-2 animate-spin" />
+                          Generating...
+                        </>
+                      ) : (
+                        <>
+                          <Wand2 className="w-4 h-4 mr-2" />
+                          Generate Template with AI
+                        </>
+                      )}
                     </Button>
                   </CardContent>
                 </Card>
@@ -204,6 +302,7 @@ Revenue sharing for new territories: [revenueShare]%`,
                     <CardContent className="pt-4">
                       <div className="flex items-center gap-2">
                         <Badge variant="secondary" className="bg-green-100 text-green-800">
+                          <Sparkles className="w-3 h-3 mr-1" />
                           AI Generated
                         </Badge>
                         <span className="text-sm text-green-700">Template generated successfully!</span>
@@ -264,7 +363,7 @@ Revenue sharing for new territories: [revenueShare]%`,
                 <div className="flex flex-wrap gap-2">
                   {templateData.variables.map((variable) => (
                     <Badge key={variable} variant="secondary" className="flex items-center gap-1">
-                      {variable}
+                      [{variable}]
                       <button
                         onClick={() => handleRemoveVariable(variable)}
                         className="ml-1 text-red-500 hover:text-red-700"
@@ -293,7 +392,10 @@ Revenue sharing for new territories: [revenueShare]%`,
                   <div className="flex gap-2">
                     <Badge variant="outline">{templateData.category}</Badge>
                     {templateData.aiGenerated && (
-                      <Badge variant="secondary" className="bg-purple-100 text-purple-800">AI Generated</Badge>
+                      <Badge variant="secondary" className="bg-purple-100 text-purple-800">
+                        <Sparkles className="w-3 h-3 mr-1" />
+                        AI Generated
+                      </Badge>
                     )}
                   </div>
                 </CardHeader>
@@ -326,8 +428,8 @@ Revenue sharing for new territories: [revenueShare]%`,
             Cancel
           </Button>
           <Button onClick={handleSave} className="bg-green-600 hover:bg-green-700">
-            <Plus className="w-4 h-4 mr-2" />
-            Create Template
+            <Save className="w-4 h-4 mr-2" />
+            {editingTemplate ? 'Update Template' : 'Create Template'}
           </Button>
         </div>
       </DialogContent>

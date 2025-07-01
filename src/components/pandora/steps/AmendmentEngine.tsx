@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -33,13 +32,22 @@ import {
   Download,
   Filter,
   Calendar,
-  User
+  User,
+  Wand2
 } from 'lucide-react';
 import { StepProps } from '@/types/pandora';
+import { TemplateCreationModal } from './TemplateCreationModal';
+import { TriggerCreationModal } from './TriggerCreationModal';
+import { AmendmentHistoryModal } from './AmendmentHistoryModal';
 
 export const AmendmentEngine: React.FC<StepProps> = ({ data, updateData }) => {
   const [selectedTrigger, setSelectedTrigger] = useState<string>('');
   const [selectedTemplate, setSelectedTemplate] = useState<string>('');
+  const [showTemplateModal, setShowTemplateModal] = useState(false);
+  const [showTriggerModal, setShowTriggerModal] = useState(false);
+  const [showHistoryModal, setShowHistoryModal] = useState(false);
+  const [selectedHistoryItem, setSelectedHistoryItem] = useState<any>(null);
+  const [editingTemplate, setEditingTemplate] = useState<any>(null);
   
   const updateAmendmentData = (updates: any) => {
     updateData({
@@ -185,6 +193,34 @@ export const AmendmentEngine: React.FC<StepProps> = ({ data, updateData }) => {
     }
   ];
 
+  const handleTemplateEdit = (template: any) => {
+    setEditingTemplate(template);
+    setShowTemplateModal(true);
+  };
+
+  const handleTemplateCreate = () => {
+    setEditingTemplate(null);
+    setShowTemplateModal(true);
+  };
+
+  const handleTemplateSave = (templateData: any) => {
+    console.log('Template saved:', templateData);
+    // Here you would save the template to your data store
+    setShowTemplateModal(false);
+    setEditingTemplate(null);
+  };
+
+  const handleHistoryView = (historyItem: any) => {
+    setSelectedHistoryItem(historyItem);
+    setShowHistoryModal(true);
+  };
+
+  const handleAITemplateGenerate = () => {
+    // Open template modal with AI generation flag
+    setEditingTemplate({ aiGenerated: true });
+    setShowTemplateModal(true);
+  };
+
   return (
     <div className="space-y-6">
       <Card>
@@ -214,7 +250,7 @@ export const AmendmentEngine: React.FC<StepProps> = ({ data, updateData }) => {
                     Configure conditions that automatically initiate agreement amendments
                   </p>
                 </div>
-                <Button className="bg-blue-600 hover:bg-blue-700">
+                <Button className="bg-blue-600 hover:bg-blue-700" onClick={() => setShowTriggerModal(true)}>
                   <Plus className="w-4 h-4 mr-2" />
                   Add Trigger
                 </Button>
@@ -290,24 +326,37 @@ export const AmendmentEngine: React.FC<StepProps> = ({ data, updateData }) => {
                     Pre-configured templates for common amendment scenarios
                   </p>
                 </div>
-                <Button className="bg-green-600 hover:bg-green-700">
-                  <Plus className="w-4 h-4 mr-2" />
-                  New Template
-                </Button>
+                <div className="flex gap-2">
+                  <Button 
+                    variant="outline" 
+                    className="bg-purple-50 border-purple-200 text-purple-700 hover:bg-purple-100"
+                    onClick={handleAITemplateGenerate}
+                  >
+                    <Wand2 className="w-4 h-4 mr-2" />
+                    Generate with AI
+                  </Button>
+                  <Button className="bg-green-600 hover:bg-green-700" onClick={handleTemplateCreate}>
+                    <Plus className="w-4 h-4 mr-2" />
+                    New Template
+                  </Button>
+                </div>
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {mockTemplates.map((template) => (
-                  <Card key={template.id}>
+                  <Card key={template.id} className="hover:shadow-md transition-shadow">
                     <CardHeader>
                       <div className="flex items-center justify-between">
                         <Badge variant="outline">{template.category}</Badge>
                         <div className="flex gap-1">
-                          <Button variant="ghost" size="sm">
+                          <Button variant="ghost" size="sm" onClick={() => console.log('View template:', template.id)}>
                             <Eye className="w-3 h-3" />
                           </Button>
-                          <Button variant="ghost" size="sm">
+                          <Button variant="ghost" size="sm" onClick={() => handleTemplateEdit(template)}>
                             <Edit className="w-3 h-3" />
+                          </Button>
+                          <Button variant="ghost" size="sm" onClick={() => console.log('Delete template:', template.id)}>
+                            <Trash2 className="w-3 h-3 text-red-500" />
                           </Button>
                         </div>
                       </div>
@@ -320,7 +369,7 @@ export const AmendmentEngine: React.FC<StepProps> = ({ data, updateData }) => {
                         <div className="flex flex-wrap gap-1 mt-1">
                           {template.variables.map((variable) => (
                             <Badge key={variable} variant="secondary" className="text-xs">
-                              {variable}
+                              [{variable}]
                             </Badge>
                           ))}
                         </div>
@@ -334,22 +383,38 @@ export const AmendmentEngine: React.FC<StepProps> = ({ data, updateData }) => {
                           Last used: {template.lastUsed}
                         </div>
                       </div>
+
+                      <Button 
+                        variant="outline" 
+                        size="sm" 
+                        className="w-full"
+                        onClick={() => console.log('Use template:', template.id)}
+                      >
+                        <FileText className="w-3 h-3 mr-2" />
+                        Use Template
+                      </Button>
                     </CardContent>
                   </Card>
                 ))}
               </div>
 
-              <Card className="bg-blue-50 border-blue-200">
+              <Card className="bg-gradient-to-r from-blue-50 to-purple-50 border-blue-200">
                 <CardContent className="pt-6">
                   <div className="flex items-center gap-3">
-                    <FileText className="w-8 h-8 text-blue-600" />
-                    <div>
+                    <Wand2 className="w-8 h-8 text-blue-600" />
+                    <div className="flex-1">
                       <h4 className="font-medium">AI Template Generation</h4>
                       <p className="text-sm text-muted-foreground">
                         Let AI create custom amendment templates based on your specific needs and agreement patterns
                       </p>
                     </div>
-                    <Button className="ml-auto">Generate Template</Button>
+                    <Button 
+                      className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
+                      onClick={handleAITemplateGenerate}
+                    >
+                      <Wand2 className="w-4 h-4 mr-2" />
+                      Generate Template
+                    </Button>
                   </div>
                 </CardContent>
               </Card>
@@ -479,7 +544,7 @@ export const AmendmentEngine: React.FC<StepProps> = ({ data, updateData }) => {
 
               <div className="space-y-4">
                 {mockHistory.map((amendment) => (
-                  <Card key={amendment.id}>
+                  <Card key={amendment.id} className="hover:shadow-md transition-shadow">
                     <CardContent className="pt-6">
                       <div className="flex items-start justify-between">
                         <div className="space-y-2">
@@ -508,7 +573,12 @@ export const AmendmentEngine: React.FC<StepProps> = ({ data, updateData }) => {
                         </div>
                         <div className="text-right">
                           <div className="text-sm font-medium text-green-600">{amendment.impact}</div>
-                          <Button variant="ghost" size="sm" className="mt-2">
+                          <Button 
+                            variant="ghost" 
+                            size="sm" 
+                            className="mt-2"
+                            onClick={() => handleHistoryView(amendment)}
+                          >
                             <Eye className="w-3 h-3 mr-1" />
                             View Details
                           </Button>
@@ -546,6 +616,32 @@ export const AmendmentEngine: React.FC<StepProps> = ({ data, updateData }) => {
           </Tabs>
         </CardContent>
       </Card>
+
+      {/* Modals */}
+      <TemplateCreationModal
+        isOpen={showTemplateModal}
+        onClose={() => {
+          setShowTemplateModal(false);
+          setEditingTemplate(null);
+        }}
+        onSave={handleTemplateSave}
+        editingTemplate={editingTemplate}
+      />
+
+      <TriggerCreationModal
+        isOpen={showTriggerModal}
+        onClose={() => setShowTriggerModal(false)}
+        onSave={(triggerData) => {
+          console.log('Trigger saved:', triggerData);
+          setShowTriggerModal(false);
+        }}
+      />
+
+      <AmendmentHistoryModal
+        isOpen={showHistoryModal}
+        onClose={() => setShowHistoryModal(false)}
+        historyItem={selectedHistoryItem}
+      />
     </div>
   );
 };

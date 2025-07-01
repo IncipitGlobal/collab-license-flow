@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -5,251 +6,157 @@ import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Slider } from '@/components/ui/slider';
+import { Switch } from '@/components/ui/switch';
+import { Textarea } from '@/components/ui/textarea';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Progress } from '@/components/ui/progress';
-import { Switch } from '@/components/ui/switch';
 import { 
   Brain, 
-  TrendingUp, 
+  Zap, 
+  TrendingUp,
   TrendingDown,
   Calculator,
-  Zap,
   Target,
   AlertTriangle,
   CheckCircle,
   Play,
+  Pause,
   RotateCcw,
-  Save,
-  Share,
   Download,
-  DollarSign,
-  Percent,
-  Calendar,
+  Eye,
+  Settings,
   BarChart3,
   PieChart,
-  Globe,
-  Users,
-  Shield,
-  Layers,
+  LineChart,
   Activity,
-  Filter,
-  Settings,
-  Clock
+  Clock,
+  Sparkles
 } from 'lucide-react';
 import { StepProps } from '@/types/pandora';
-
-interface ScenarioResult {
-  scenario: string;
-  revenue: number;
-  revenueChange: number;
-  compliance: number;
-  riskScore: number;
-  recommendations: string[];
-}
-
-interface SimulationMetrics {
-  roi: number;
-  marketShare: number;
-  customerSatisfaction: number;
-  operationalEfficiency: number;
-  competitiveAdvantage: number;
-}
+import { ScenarioSimulationResults } from './ScenarioSimulationResults';
 
 export const ScenarioSimulation: React.FC<StepProps> = ({ data, updateData }) => {
-  const [currentScenario, setCurrentScenario] = useState('comprehensive_analysis');
-  const [simulationRunning, setSimulationRunning] = useState(false);
-  const [simulationProgress, setSimulationProgress] = useState(0);
-  const [results, setResults] = useState<ScenarioResult[]>([]);
-  const [selectedParameters, setSelectedParameters] = useState<string[]>(['marketGrowth', 'royaltyRate']);
-  const [customParameters, setCustomParameters] = useState({
-    marketGrowth: 15,
-    royaltyRate: data.royaltyRate || 10,
-    territoryExpansion: 25,
-    competitorEntry: 5,
-    inflationRate: 3.2,
-    exchangeRate: 1.0,
-    operationalCosts: 12,
-    marketingSpend: 8
+  const [selectedScenario, setSelectedScenario] = useState('revenue-optimization');
+  const [simulationParameters, setSimulationParameters] = useState({
+    timeframe: '12',
+    marketConditions: 'normal',
+    riskTolerance: 'medium',
+    optimizationGoal: 'revenue'
   });
+  const [isRunning, setIsRunning] = useState(false);
+  const [showResults, setShowResults] = useState(false);
+  const [completedScenarios, setCompletedScenarios] = useState<string[]>([]);
+  const [completedParameters, setCompletedParameters] = useState(false);
+  const [completedResults, setCompletedResults] = useState(false);
 
-  const granularScenarios = [
+  const updateScenarioData = (updates: any) => {
+    updateData({
+      scenarioSimulation: {
+        ...data.scenarioSimulation,
+        ...updates
+      }
+    });
+  };
+
+  const predefinedScenarios = [
     {
-      id: 'comprehensive_analysis',
-      name: 'Comprehensive Market Analysis',
-      description: 'Deep-dive analysis including market trends, competitive landscape, and economic factors',
-      icon: BarChart3,
-      color: 'text-blue-600',
-      complexity: 'high',
-      duration: '45-60 minutes',
-      factors: ['Market dynamics', 'Competitive analysis', 'Economic indicators', 'Regulatory environment']
-    },
-    {
-      id: 'financial_stress_test',
-      name: 'Financial Stress Testing',
-      description: 'Test agreement resilience under various financial stress scenarios',
-      icon: DollarSign,
+      id: 'revenue-optimization',
+      name: 'Revenue Optimization',
+      description: 'Optimize licensing terms for maximum revenue generation',
+      icon: TrendingUp,
       color: 'text-green-600',
-      complexity: 'high',
-      duration: '30-45 minutes',
-      factors: ['Revenue volatility', 'Cash flow stress', 'Currency fluctuations', 'Interest rate changes']
+      bgColor: 'bg-green-50',
+      complexity: 'Medium',
+      estimatedTime: '5-8 minutes'
     },
     {
-      id: 'market_expansion',
-      name: 'Market Expansion Modeling',
-      description: 'Simulate expansion into new territories and market segments',
-      icon: Globe,
-      color: 'text-purple-600',
-      complexity: 'medium',
-      duration: '20-30 minutes',
-      factors: ['Territory penetration', 'Local regulations', 'Cultural adaptation', 'Distribution channels']
-    },
-    {
-      id: 'competitive_response',
-      name: 'Competitive Response Analysis',
-      description: 'Model competitor reactions and market positioning strategies',
+      id: 'market-expansion',
+      name: 'Market Expansion',
+      description: 'Analyze impact of entering new geographical markets',
       icon: Target,
-      color: 'text-red-600',
-      complexity: 'medium',
-      duration: '25-35 minutes',
-      factors: ['Competitor pricing', 'Market share shifts', 'Innovation responses', 'Strategic alliances']
+      color: 'text-blue-600',
+      bgColor: 'bg-blue-50',
+      complexity: 'High',
+      estimatedTime: '8-12 minutes'
     },
     {
-      id: 'regulatory_impact',
-      name: 'Regulatory Impact Assessment',
-      description: 'Analyze potential regulatory changes and compliance scenarios',
-      icon: Shield,
+      id: 'risk-mitigation',
+      name: 'Risk Mitigation',
+      description: 'Evaluate different risk scenarios and mitigation strategies',
+      icon: AlertTriangle,
       color: 'text-orange-600',
-      complexity: 'medium',
-      duration: '20-30 minutes',
-      factors: ['Policy changes', 'Compliance costs', 'Market access restrictions', 'Tax implications']
+      bgColor: 'bg-orange-50',
+      complexity: 'High',
+      estimatedTime: '10-15 minutes'
     },
     {
-      id: 'technology_disruption',
-      name: 'Technology Disruption Scenario',
-      description: 'Evaluate impact of technological changes on agreement value',
+      id: 'competitive-analysis',
+      name: 'Competitive Analysis',
+      description: 'Compare performance against industry benchmarks',
+      icon: BarChart3,
+      color: 'text-purple-600',
+      bgColor: 'bg-purple-50',
+      complexity: 'Medium',
+      estimatedTime: '6-10 minutes'
+    },
+    {
+      id: 'partnership-impact',
+      name: 'Partnership Impact',
+      description: 'Analyze the effects of strategic partnerships',
       icon: Zap,
       color: 'text-cyan-600',
-      complexity: 'high',
-      duration: '35-50 minutes',
-      factors: ['Digital transformation', 'Automation impact', 'New platforms', 'Innovation cycles']
+      bgColor: 'bg-cyan-50',
+      complexity: 'Low',
+      estimatedTime: '3-5 minutes'
+    },
+    {
+      id: 'compliance-stress',
+      name: 'Compliance Stress Test',
+      description: 'Test agreement resilience under regulatory changes',
+      icon: CheckCircle,
+      color: 'text-indigo-600',
+      bgColor: 'bg-indigo-50',
+      complexity: 'High',
+      estimatedTime: '12-18 minutes'
     }
   ];
 
-  const parameterCategories = [
-    {
-      name: 'Market Factors',
-      parameters: [
-        { id: 'marketGrowth', name: 'Market Growth Rate', unit: '%', min: -30, max: 50, default: 15 },
-        { id: 'marketVolatility', name: 'Market Volatility', unit: '%', min: 0, max: 100, default: 25 },
-        { id: 'competitorEntry', name: 'New Competitor Impact', unit: '%', min: -50, max: 50, default: -15 },
-        { id: 'customerRetention', name: 'Customer Retention', unit: '%', min: 50, max: 100, default: 85 }
-      ]
-    },
-    {
-      name: 'Financial Parameters',
-      parameters: [
-        { id: 'royaltyRate', name: 'Royalty Rate', unit: '%', min: 1, max: 30, default: 10 },
-        { id: 'inflationRate', name: 'Inflation Rate', unit: '%', min: 0, max: 15, default: 3.2 },
-        { id: 'exchangeRate', name: 'Currency Exchange Impact', unit: '%', min: -30, max: 30, default: 0 },
-        { id: 'operationalCosts', name: 'Operational Cost Change', unit: '%', min: -20, max: 40, default: 5 }
-      ]
-    },
-    {
-      name: 'Operational Metrics',
-      parameters: [
-        { id: 'territoryExpansion', name: 'Territory Expansion', unit: '%', min: 0, max: 100, default: 25 },
-        { id: 'marketingSpend', name: 'Marketing Investment', unit: '%', min: -50, max: 100, default: 15 },
-        { id: 'productionCapacity', name: 'Production Capacity', unit: '%', min: -20, max: 200, default: 100 },
-        { id: 'supplyChainEfficiency', name: 'Supply Chain Efficiency', unit: '%', min: 70, max: 120, default: 95 }
-      ]
-    }
-  ];
-
-  const runGranularSimulation = async () => {
-    setSimulationRunning(true);
-    setSimulationProgress(0);
+  const handleRunSimulation = async () => {
+    setIsRunning(true);
+    setShowResults(false);
     
-    const steps = [15, 30, 45, 60, 75, 90, 100];
-    for (const step of steps) {
-      await new Promise(resolve => setTimeout(resolve, 1200));
-      setSimulationProgress(step);
-    }
+    // Simulate analysis time
+    await new Promise(resolve => setTimeout(resolve, 3000));
     
-    // Generate comprehensive results based on selected scenario
-    const mockResults: ScenarioResult[] = generateScenarioResults(currentScenario);
-    setResults(mockResults);
-    setSimulationRunning(false);
+    setIsRunning(false);
+    setShowResults(true);
   };
 
-  const generateScenarioResults = (scenarioType: string): ScenarioResult[] => {
-    const baseResults = [
-      {
-        scenario: 'Best Case',
-        revenue: 485000,
-        revenueChange: 24.8,
-        compliance: 96,
-        riskScore: 18,
-        recommendations: [
-          'Accelerate market expansion to capitalize on favorable conditions',
-          'Increase investment in high-performing territories by 25%',
-          'Negotiate premium pricing for exclusive content',
-          'Establish strategic partnerships with emerging platforms'
-        ]
-      },
-      {
-        scenario: 'Most Likely',
-        revenue: 385000,
-        revenueChange: 12.3,
-        compliance: 91,
-        riskScore: 32,
-        recommendations: [
-          'Maintain current strategy with selective optimizations',
-          'Monitor competitive landscape for emerging threats',
-          'Implement gradual pricing adjustments based on performance',
-          'Focus on customer retention and satisfaction improvements'
-        ]
-      },
-      {
-        scenario: 'Stress Case',
-        revenue: 265000,
-        revenueChange: -8.7,
-        compliance: 87,
-        riskScore: 58,
-        recommendations: [
-          'Implement immediate cost reduction measures',
-          'Renegotiate terms with underperforming partners',
-          'Diversify revenue streams to reduce dependency',
-          'Strengthen compliance monitoring and risk controls'
-        ]
-      },
-      {
-        scenario: 'Black Swan',
-        revenue: 195000,
-        revenueChange: -28.4,
-        compliance: 79,
-        riskScore: 84,
-        recommendations: [
-          'Activate emergency response protocols immediately',
-          'Liquidate non-essential assets and partnerships',
-          'Seek emergency financing or restructuring options',
-          'Focus on core profitable segments only'
-        ]
-      }
-    ];
-
-    // Adjust results based on scenario type
-    if (scenarioType === 'financial_stress_test') {
-      return baseResults.map(result => ({
-        ...result,
-        revenue: result.revenue * 0.85,
-        riskScore: result.riskScore + 15,
-        compliance: Math.max(75, result.compliance - 5)
-      }));
-    }
-
-    return baseResults;
+  const handleCompleteScenarios = () => {
+    setCompletedScenarios([selectedScenario]);
+    updateScenarioData({
+      completedScenarios: [selectedScenario],
+      selectedScenario
+    });
   };
+
+  const handleCompleteParameters = () => {
+    setCompletedParameters(true);
+    updateScenarioData({
+      simulationParameters,
+      parametersCompleted: true
+    });
+  };
+
+  const handleCompleteResults = () => {
+    setCompletedResults(true);
+    updateScenarioData({
+      resultsCompleted: true,
+      simulationCompleted: true
+    });
+  };
+
+  const selectedScenarioData = predefinedScenarios.find(s => s.id === selectedScenario);
 
   return (
     <div className="space-y-6">
@@ -260,141 +167,103 @@ export const ScenarioSimulation: React.FC<StepProps> = ({ data, updateData }) =>
             Advanced AI Scenario Simulation
           </CardTitle>
           <p className="text-sm text-muted-foreground">
-            Sophisticated what-if modeling with granular scenario analysis, advanced parameters, and comprehensive strategic insights
+            Run sophisticated AI-powered simulations to optimize your PANDORA agreement performance
           </p>
         </CardHeader>
         <CardContent>
           <Tabs defaultValue="scenarios" className="w-full">
             <TabsList className="grid w-full grid-cols-3">
-              <TabsTrigger value="scenarios">Scenarios</TabsTrigger>
-              <TabsTrigger value="parameters">Parameters</TabsTrigger>
-              <TabsTrigger value="results">Results</TabsTrigger>
+              <TabsTrigger value="scenarios" className="flex items-center gap-2">
+                <Target className="w-4 h-4" />
+                Scenarios
+                {completedScenarios.length > 0 && <CheckCircle className="w-3 h-3 text-green-600" />}
+              </TabsTrigger>
+              <TabsTrigger value="parameters" className="flex items-center gap-2">
+                <Settings className="w-4 h-4" />
+                Parameters
+                {completedParameters && <CheckCircle className="w-3 h-3 text-green-600" />}
+              </TabsTrigger>
+              <TabsTrigger value="results" className="flex items-center gap-2">
+                <BarChart3 className="w-4 h-4" />
+                Results
+                {completedResults && <CheckCircle className="w-3 h-3 text-green-600" />}
+              </TabsTrigger>
             </TabsList>
 
             <TabsContent value="scenarios" className="space-y-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <Label className="text-base font-semibold">Granular Simulation Scenarios</Label>
-                  <p className="text-sm text-muted-foreground mt-1">
-                    Choose from advanced modeling scenarios with deep analytical frameworks
+                  <h3 className="text-lg font-semibold">Available Scenarios</h3>
+                  <p className="text-sm text-muted-foreground">
+                    Choose from pre-built scenarios or create custom simulations
                   </p>
                 </div>
-                <Badge variant="outline" className="text-purple-600">
-                  AI-Powered Analysis
-                </Badge>
+                <Button 
+                  onClick={handleCompleteScenarios}
+                  disabled={!selectedScenario}
+                  className="bg-green-600 hover:bg-green-700"
+                >
+                  <CheckCircle className="w-4 h-4 mr-2" />
+                  Complete
+                </Button>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {granularScenarios.map((scenario) => (
-                  <Card 
-                    key={scenario.id}
-                    className={`cursor-pointer transition-all ${
-                      currentScenario === scenario.id 
-                        ? 'ring-2 ring-purple-500 bg-purple-50' 
-                        : 'hover:bg-gray-50'
-                    }`}
-                    onClick={() => setCurrentScenario(scenario.id)}
-                  >
-                    <CardContent className="p-4">
-                      <div className="flex items-start gap-3">
-                        <div className={`p-2 rounded-lg bg-white ${scenario.color}`}>
-                          <scenario.icon className="w-5 h-5" />
-                        </div>
-                        <div className="flex-1">
-                          <div className="flex items-center justify-between">
-                            <h3 className="font-medium">{scenario.name}</h3>
-                            {currentScenario === scenario.id && (
-                              <CheckCircle className="w-4 h-4 text-purple-600" />
-                            )}
-                          </div>
-                          <p className="text-sm text-muted-foreground mt-1">{scenario.description}</p>
-                          
-                          <div className="flex items-center gap-4 mt-3">
-                            <Badge variant="secondary" className="text-xs">
-                              {scenario.complexity} complexity
-                            </Badge>
-                            <span className="text-xs text-muted-foreground flex items-center gap-1">
-                              <Clock className="w-3 h-3" />
-                              {scenario.duration}
-                            </span>
-                          </div>
-                          
-                          <div className="mt-3">
-                            <Label className="text-xs font-medium text-muted-foreground">Key Factors</Label>
-                            <div className="flex flex-wrap gap-1 mt-1">
-                              {scenario.factors.map((factor, index) => (
-                                <Badge key={index} variant="outline" className="text-xs">
-                                  {factor}
-                                </Badge>
-                              ))}
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-
-              <Card className="bg-gradient-to-r from-purple-50 to-blue-50 border-purple-200">
-                <CardContent className="pt-6">
-                  <div className="flex items-center gap-4">
-                    <div className="p-3 bg-white rounded-lg">
-                      <Brain className="w-8 h-8 text-purple-600" />
-                    </div>
-                    <div className="flex-1">
-                      <h4 className="font-medium">AI-Enhanced Modeling</h4>
-                      <p className="text-sm text-muted-foreground">
-                        Our advanced AI engine analyzes 50+ variables, market patterns, and economic indicators to provide ultra-precise scenario modeling
-                      </p>
-                    </div>
-                    <Button 
-                      onClick={runGranularSimulation}
-                      disabled={simulationRunning}
-                      className="bg-purple-600 hover:bg-purple-700"
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {predefinedScenarios.map((scenario) => {
+                  const IconComponent = scenario.icon;
+                  const isSelected = selectedScenario === scenario.id;
+                  
+                  return (
+                    <Card 
+                      key={scenario.id}
+                      className={`cursor-pointer transition-all duration-200 ${
+                        isSelected 
+                          ? `${scenario.bgColor} border-2 border-current ${scenario.color} shadow-md` 
+                          : 'hover:shadow-md'
+                      }`}
+                      onClick={() => setSelectedScenario(scenario.id)}
                     >
-                      {simulationRunning ? (
-                        <>
-                          <Zap className="w-4 h-4 mr-2 animate-spin" />
-                          Processing...
-                        </>
-                      ) : (
-                        <>
-                          <Play className="w-4 h-4 mr-2" />
-                          Run Analysis
-                        </>
-                      )}
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
+                      <CardContent className="p-4">
+                        <div className="space-y-3">
+                          <div className="flex items-start justify-between">
+                            <IconComponent className={`w-6 h-6 ${scenario.color}`} />
+                            <Badge variant="outline" className="text-xs">
+                              {scenario.complexity}
+                            </Badge>
+                          </div>
+                          <div>
+                            <h4 className="font-medium">{scenario.name}</h4>
+                            <p className="text-sm text-muted-foreground mt-1">
+                              {scenario.description}
+                            </p>
+                          </div>
+                          <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                            <Clock className="w-3 h-3" />
+                            <span>{scenario.estimatedTime}</span>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  );
+                })}
+              </div>
 
-              {simulationRunning && (
-                <Card className="bg-purple-50 border-purple-200">
+              {selectedScenarioData && (
+                <Card className="bg-gradient-to-r from-blue-50 to-purple-50 border-blue-200">
                   <CardContent className="pt-6">
-                    <div className="space-y-4">
-                      <div className="flex items-center gap-2">
-                        <Brain className="w-5 h-5 text-purple-600 animate-pulse" />
-                        <span className="font-medium">AI Processing Advanced Scenario</span>
-                        <Badge variant="outline">{granularScenarios.find(s => s.id === currentScenario)?.name}</Badge>
-                      </div>
-                      <Progress value={simulationProgress} className="h-3" />
-                      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
-                        <div className="flex items-center gap-2">
-                          <BarChart3 className="w-4 h-4 text-blue-600" />
-                          <span>Market Analysis</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <Target className="w-4 h-4 text-green-600" />
-                          <span>Risk Assessment</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <TrendingUp className="w-4 h-4 text-orange-600" />
-                          <span>Trend Modeling</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <Calculator className="w-4 h-4 text-purple-600" />
-                          <span>Financial Projections</span>
+                    <div className="flex items-center gap-3">
+                      <selectedScenarioData.icon className={`w-8 h-8 ${selectedScenarioData.color}`} />
+                      <div className="flex-1">
+                        <h4 className="font-medium">{selectedScenarioData.name}</h4>
+                        <p className="text-sm text-muted-foreground">
+                          {selectedScenarioData.description}
+                        </p>
+                        <div className="flex items-center gap-4 mt-2 text-sm">
+                          <Badge variant="outline">{selectedScenarioData.complexity} Complexity</Badge>
+                          <span className="text-muted-foreground">
+                            <Clock className="w-3 h-3 inline mr-1" />
+                            {selectedScenarioData.estimatedTime}
+                          </span>
                         </div>
                       </div>
                     </div>
@@ -406,283 +275,223 @@ export const ScenarioSimulation: React.FC<StepProps> = ({ data, updateData }) =>
             <TabsContent value="parameters" className="space-y-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <Label className="text-base font-semibold">Advanced Parameter Configuration</Label>
-                  <p className="text-sm text-muted-foreground mt-1">
-                    Fine-tune simulation variables for precise modeling
+                  <h3 className="text-lg font-semibold">Simulation Parameters</h3>
+                  <p className="text-sm text-muted-foreground">
+                    Configure the parameters for your simulation analysis
                   </p>
                 </div>
-                <div className="flex gap-2">
-                  <Button variant="outline" size="sm">
-                    <RotateCcw className="w-4 h-4 mr-2" />
-                    Reset Defaults
-                  </Button>
-                  <Button variant="outline" size="sm">
-                    <Save className="w-4 h-4 mr-2" />
-                    Save Template
-                  </Button>
-                </div>
+                <Button 
+                  onClick={handleCompleteParameters}
+                  className="bg-green-600 hover:bg-green-700"
+                >
+                  <CheckCircle className="w-4 h-4 mr-2" />
+                  Complete
+                </Button>
               </div>
 
-              {parameterCategories.map((category) => (
-                <Card key={category.name}>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card>
                   <CardHeader>
-                    <CardTitle className="text-lg">{category.name}</CardTitle>
+                    <CardTitle className="text-base">Simulation Settings</CardTitle>
                   </CardHeader>
-                  <CardContent className="space-y-6">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                      {category.parameters.map((param) => (
-                        <div key={param.id} className="space-y-3">
-                          <div className="flex items-center justify-between">
-                            <Label className="text-sm font-medium">{param.name}</Label>
-                            <div className="flex items-center gap-2">
-                              <Switch 
-                                checked={selectedParameters.includes(param.id)}
-                                onCheckedChange={(checked) => {
-                                  setSelectedParameters(prev => 
-                                    checked 
-                                      ? [...prev, param.id]
-                                      : prev.filter(p => p !== param.id)
-                                  );
-                                }}
-                              />
-                              <span className="text-sm text-muted-foreground">Include</span>
-                            </div>
-                          </div>
-                          <div className="space-y-2">
-                            <Slider
-                              value={[customParameters[param.id as keyof typeof customParameters] || param.default]}
-                              onValueChange={(value) => 
-                                setCustomParameters(prev => ({ 
-                                  ...prev, 
-                                  [param.id]: value[0] 
-                                }))
-                              }
-                              min={param.min}
-                              max={param.max}
-                              step={param.unit === '%' ? 0.1 : 1}
-                              className="w-full"
-                              disabled={!selectedParameters.includes(param.id)}
-                            />
-                            <div className="flex justify-between text-sm text-muted-foreground">
-                              <span>{param.min}{param.unit}</span>
-                              <span className="font-medium">
-                                {(customParameters[param.id as keyof typeof customParameters] || param.default)}{param.unit}
-                              </span>
-                              <span>{param.max}{param.unit}</span>
-                            </div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-
-              <Card className="bg-blue-50 border-blue-200">
-                <CardContent className="pt-6">
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  <CardContent className="space-y-4">
                     <div>
-                      <Label className="text-sm font-medium">Simulation Duration</Label>
-                      <Select defaultValue="24">
-                        <SelectTrigger className="mt-2">
+                      <Label>Analysis Timeframe</Label>
+                      <Select 
+                        value={simulationParameters.timeframe} 
+                        onValueChange={(value) => setSimulationParameters(prev => ({ ...prev, timeframe: value }))}
+                      >
+                        <SelectTrigger>
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
+                          <SelectItem value="6">6 months</SelectItem>
                           <SelectItem value="12">12 months</SelectItem>
                           <SelectItem value="24">24 months</SelectItem>
                           <SelectItem value="36">36 months</SelectItem>
-                          <SelectItem value="60">60 months</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
 
                     <div>
-                      <Label className="text-sm font-medium">Confidence Interval</Label>
-                      <Select defaultValue="95">
-                        <SelectTrigger className="mt-2">
+                      <Label>Market Conditions</Label>
+                      <Select 
+                        value={simulationParameters.marketConditions} 
+                        onValueChange={(value) => setSimulationParameters(prev => ({ ...prev, marketConditions: value }))}
+                      >
+                        <SelectTrigger>
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="90">90%</SelectItem>
-                          <SelectItem value="95">95%</SelectItem>
-                          <SelectItem value="99">99%</SelectItem>
+                          <SelectItem value="optimistic">Optimistic</SelectItem>
+                          <SelectItem value="normal">Normal</SelectItem>
+                          <SelectItem value="pessimistic">Pessimistic</SelectItem>
+                          <SelectItem value="volatile">Volatile</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
 
                     <div>
-                      <Label className="text-sm font-medium">Monte Carlo Iterations</Label>
-                      <Select defaultValue="100000">
-                        <SelectTrigger className="mt-2">
+                      <Label>Risk Tolerance</Label>
+                      <Select 
+                        value={simulationParameters.riskTolerance} 
+                        onValueChange={(value) => setSimulationParameters(prev => ({ ...prev, riskTolerance: value }))}
+                      >
+                        <SelectTrigger>
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="10000">10,000</SelectItem>
-                          <SelectItem value="50000">50,000</SelectItem>
-                          <SelectItem value="100000">100,000</SelectItem>
-                          <SelectItem value="500000">500,000</SelectItem>
+                          <SelectItem value="low">Conservative</SelectItem>
+                          <SelectItem value="medium">Balanced</SelectItem>
+                          <SelectItem value="high">Aggressive</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
+
+                    <div>
+                      <Label>Optimization Goal</Label>
+                      <Select 
+                        value={simulationParameters.optimizationGoal} 
+                        onValueChange={(value) => setSimulationParameters(prev => ({ ...prev, optimizationGoal: value }))}
+                      >
+                        <SelectTrigger>
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="revenue">Maximize Revenue</SelectItem>
+                          <SelectItem value="profit">Maximize Profit</SelectItem>
+                          <SelectItem value="growth">Maximize Growth</SelectItem>
+                          <SelectItem value="stability">Maximize Stability</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-base">Advanced Configuration</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <Label>Monte Carlo Simulations</Label>
+                        <Switch defaultChecked />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <Label>Sensitivity Analysis</Label>
+                        <Switch defaultChecked />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <Label>Stress Testing</Label>
+                        <Switch />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <Label>Comparative Analysis</Label>
+                        <Switch defaultChecked />
+                      </div>
+                    </div>
+
+                    <div className="pt-4 border-t">
+                      <Label>Custom Variables</Label>
+                      <Textarea 
+                        placeholder="Define any custom variables or constraints for the simulation..."
+                        className="mt-2"
+                      />
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <Card className="bg-gradient-to-r from-green-50 to-blue-50 border-green-200">
+                <CardContent className="pt-6">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      <Calculator className="w-8 h-8 text-green-600" />
+                      <div>
+                        <h4 className="font-medium">Ready to Run Analysis</h4>
+                        <p className="text-sm text-muted-foreground">
+                          {isRunning ? 'Running simulation...' : 'Click to start the AI-powered scenario analysis'}
+                        </p>
+                      </div>
+                    </div>
+                    <Button 
+                      onClick={handleRunSimulation}
+                      disabled={isRunning}
+                      className="bg-green-600 hover:bg-green-700"
+                    >
+                      {isRunning ? (
+                        <>
+                          <Sparkles className="w-4 h-4 mr-2 animate-spin" />
+                          Analyzing...
+                        </>
+                      ) : (
+                        <>
+                          <Play className="w-4 h-4 mr-2" />
+                          Run Analysis
+                        </>
+                      )}
+                    </Button>
                   </div>
+                  {isRunning && (
+                    <div className="mt-4">
+                      <Progress value={66} className="w-full" />
+                      <p className="text-xs text-muted-foreground mt-2">
+                        Processing scenario parameters and running simulations...
+                      </p>
+                    </div>
+                  )}
                 </CardContent>
               </Card>
             </TabsContent>
 
             <TabsContent value="results" className="space-y-6">
-              {results.length > 0 ? (
-                <>
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <Label className="text-base font-semibold">Comprehensive Analysis Results</Label>
-                      <p className="text-sm text-muted-foreground mt-1">
-                        Advanced scenario modeling with strategic recommendations
-                      </p>
-                    </div>
-                    <div className="flex gap-2">
-                      <Button variant="outline" size="sm">
-                        <Download className="w-4 h-4 mr-2" />
-                        Export Full Report
-                      </Button>
-                      <Button variant="outline" size="sm">
-                        <Share className="w-4 h-4 mr-2" />
-                        Share Analysis
-                      </Button>
-                    </div>
-                  </div>
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-lg font-semibold">Simulation Results</h3>
+                  <p className="text-sm text-muted-foreground">
+                    Analysis results and recommendations based on your scenario
+                  </p>
+                </div>
+                <Button 
+                  onClick={handleCompleteResults}
+                  disabled={!showResults}
+                  className="bg-green-600 hover:bg-green-700"
+                >
+                  <CheckCircle className="w-4 h-4 mr-2" />
+                  Complete
+                </Button>
+              </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                    {results.map((result, index) => (
-                      <Card key={index} className="relative overflow-hidden">
-                        <div className={`absolute top-0 left-0 right-0 h-1 ${
-                          result.scenario === 'Best Case' ? 'bg-green-500' :
-                          result.scenario === 'Most Likely' ? 'bg-blue-500' :
-                          result.scenario === 'Stress Case' ? 'bg-orange-500' : 'bg-red-500'
-                        }`} />
-                        <CardHeader className="pb-3">
-                          <CardTitle className="flex items-center justify-between text-base">
-                            <span>{result.scenario}</span>
-                            <Badge variant={
-                              result.revenueChange > 15 ? 'default' :
-                              result.revenueChange > 0 ? 'secondary' : 'destructive'
-                            }>
-                              {result.revenueChange > 0 ? '+' : ''}{result.revenueChange.toFixed(1)}%
-                            </Badge>
-                          </CardTitle>
-                        </CardHeader>
-                        <CardContent className="space-y-4">
-                          <div className="space-y-3">
-                            <div className="flex items-center justify-between">
-                              <span className="text-sm text-muted-foreground">Revenue Projection</span>
-                              <span className="font-semibold">
-                                ${result.revenue.toLocaleString()}
-                              </span>
-                            </div>
-                            <div className="flex items-center justify-between">
-                              <span className="text-sm text-muted-foreground">Compliance Score</span>
-                              <div className="flex items-center gap-2">
-                                <Progress value={result.compliance} className="w-16 h-2" />
-                                <span className="text-sm font-medium">{result.compliance}%</span>
-                              </div>
-                            </div>
-                            <div className="flex items-center justify-between">
-                              <span className="text-sm text-muted-foreground">Risk Level</span>
-                              <Badge variant={
-                                result.riskScore < 30 ? 'default' :
-                                result.riskScore < 60 ? 'secondary' : 'destructive'
-                              }>
-                                {result.riskScore < 30 ? 'Low' : result.riskScore < 60 ? 'Medium' : 'High'}
-                              </Badge>
-                            </div>
-                          </div>
-                          
-                          <div className="pt-3 border-t">
-                            <Label className="text-xs font-medium text-muted-foreground">Key Actions</Label>
-                            <ul className="text-xs space-y-1 mt-2">
-                              {result.recommendations.slice(0, 2).map((rec, i) => (
-                                <li key={i} className="flex items-start gap-1">
-                                  <CheckCircle className="w-2 h-2 text-green-600 mt-1 flex-shrink-0" />
-                                  <span className="leading-tight">{rec}</span>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        </CardContent>
-                      </Card>
-                    ))}
-                  </div>
-
-                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <Card>
-                      <CardHeader>
-                        <CardTitle className="flex items-center gap-2">
-                          <BarChart3 className="w-5 h-5 text-blue-600" />
-                          Revenue Distribution Analysis
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <div className="space-y-4">
-                          <div className="grid grid-cols-3 gap-4 text-center">
-                            <div className="p-3 bg-green-50 rounded-lg">
-                              <div className="text-lg font-bold text-green-700">
-                                ${Math.max(...results.map(r => r.revenue)).toLocaleString()}
-                              </div>
-                              <div className="text-xs text-green-600">Peak Revenue</div>
-                            </div>
-                            <div className="p-3 bg-blue-50 rounded-lg">
-                              <div className="text-lg font-bold text-blue-700">
-                                ${Math.round(results.reduce((sum, r) => sum + r.revenue, 0) / results.length).toLocaleString()}
-                              </div>
-                              <div className="text-xs text-blue-600">Average Revenue</div>
-                            </div>
-                            <div className="p-3 bg-red-50 rounded-lg">
-                              <div className="text-lg font-bold text-red-700">
-                                ${Math.min(...results.map(r => r.revenue)).toLocaleString()}
-                              </div>
-                              <div className="text-xs text-red-600">Minimum Revenue</div>
-                            </div>
-                          </div>
-                        </div>
-                      </CardContent>
-                    </Card>
-
-                    <Card>
-                      <CardHeader>
-                        <CardTitle className="flex items-center gap-2">
-                          <Target className="w-5 h-5 text-purple-600" />
-                          Strategic Recommendations Summary
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <div className="space-y-3">
-                          <div className="flex items-center gap-2 p-2 bg-green-50 rounded">
-                            <CheckCircle className="w-4 h-4 text-green-600" />
-                            <span className="text-sm">Revenue upside potential: +24.8%</span>
-                          </div>
-                          <div className="flex items-center gap-2 p-2 bg-blue-50 rounded">
-                            <Shield className="w-4 h-4 text-blue-600" />
-                            <span className="text-sm">Risk mitigation required for stress scenarios</span>
-                          </div>
-                          <div className="flex items-center gap-2 p-2 bg-orange-50 rounded">
-                            <AlertTriangle className="w-4 h-4 text-orange-600" />
-                            <span className="text-sm">Monitor compliance in expansion territories</span>
-                          </div>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  </div>
-                </>
+              {showResults ? (
+                <ScenarioSimulationResults 
+                  scenario={selectedScenarioData}
+                  parameters={simulationParameters}
+                />
               ) : (
                 <Card className="text-center py-12">
                   <CardContent>
                     <Brain className="w-16 h-16 text-gray-400 mx-auto mb-4" />
-                    <h3 className="text-lg font-medium mb-2">Advanced Analysis Ready</h3>
-                    <p className="text-muted-foreground mb-6">
-                      Select your scenario and parameters, then run the simulation to see comprehensive AI-powered insights and strategic recommendations
+                    <h3 className="text-lg font-medium mb-2">No Results Yet</h3>
+                    <p className="text-muted-foreground mb-4">
+                      Run a simulation analysis to see detailed results and recommendations
                     </p>
-                    <Button onClick={runGranularSimulation} className="bg-purple-600 hover:bg-purple-700">
-                      <Play className="w-4 h-4 mr-2" />
-                      Start Advanced Analysis
+                    <Button 
+                      onClick={handleRunSimulation}
+                      disabled={isRunning}
+                      className="bg-blue-600 hover:bg-blue-700"
+                    >
+                      {isRunning ? (
+                        <>
+                          <Sparkles className="w-4 h-4 mr-2 animate-spin" />
+                          Running Analysis...
+                        </>
+                      ) : (
+                        <>
+                          <Play className="w-4 h-4 mr-2" />
+                          Run Simulation
+                        </>
+                      )}
                     </Button>
                   </CardContent>
                 </Card>
