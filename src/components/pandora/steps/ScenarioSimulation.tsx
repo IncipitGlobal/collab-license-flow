@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -35,7 +34,8 @@ import {
   Layers,
   Activity,
   Filter,
-  Settings
+  Settings,
+  Clock
 } from 'lucide-react';
 import { StepProps } from '@/types/pandora';
 
