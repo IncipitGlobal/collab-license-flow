@@ -29,12 +29,12 @@ import { PerformanceDashboard } from '@/components/pandora/steps/PerformanceDash
 import { AuditTrail } from '@/components/pandora/steps/AuditTrail';
 import { AmendmentTermination } from '@/components/pandora/steps/AmendmentTermination';
 
-// Import placeholder components from index
+// Import components from index
 import { 
   CoBrandingPartnership, LegalSafeguards, RoyaltyDistribution, 
   UsageConditionTriggers, LegacyAssetReplacement, IPGroupLicensing, 
   TokenizationVerification, PerformanceMonitoring, AmendmentEngine, 
-  ScenarioSimulation, ComprehensiveAnalytics 
+  ComprehensiveAnalytics, ScenarioSimulation 
 } from '@/components/pandora/steps/index';
 
 const initialPANDORAData: PANDORAData = {

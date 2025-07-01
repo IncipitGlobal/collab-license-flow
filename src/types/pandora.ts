@@ -1,3 +1,4 @@
+
 export interface PANDORAData {
   // Agreement Initialisation
   agreementType?: 'standard' | 'exclusive' | 'sub-license' | 'distribution';
@@ -290,6 +291,65 @@ export interface PANDORAData {
       email?: boolean;
       sms?: boolean;
       webhooks?: string[];
+    };
+  };
+
+  // Step 19: Comprehensive Analytics
+  comprehensiveAnalytics?: {
+    analyticsEnabled?: boolean;
+    reportFrequency?: 'daily' | 'weekly' | 'monthly' | 'quarterly';
+    selectedReports?: string[];
+    dashboardConfig?: {
+      widgets: string[];
+      layout: string;
+      refreshInterval: number;
+    };
+    predictiveAnalytics?: {
+      enabled: boolean;
+      forecastHorizon: number;
+      alertThreshold: number;
+      customMetrics: string;
+    };
+    notificationSettings?: {
+      email: boolean;
+      realTimeAlerts: boolean;
+      autoDownload: boolean;
+    };
+    recipients?: Array<{
+      partyId: string;
+      accessLevel: 'view' | 'edit' | 'admin';
+      reportTypes: string[];
+    }>;
+  };
+
+  // Step 20: Scenario Simulation
+  scenarioSimulation?: {
+    simulationEnabled?: boolean;
+    scenarios?: Array<{
+      id: string;
+      name: string;
+      type: string;
+      parameters: Record<string, number>;
+      results?: Array<{
+        scenario: string;
+        revenue: number;
+        revenueChange: number;
+        compliance: number;
+        riskScore: number;
+        recommendations: string[];
+      }>;
+      savedAt?: string;
+    }>;
+    defaultParameters?: {
+      marketGrowth: number;
+      royaltyRate: number;
+      territoryExpansion: number;
+      competitorImpact: number;
+    };
+    simulationSettings?: {
+      duration: number;
+      confidenceLevel: number;
+      monteCarloRuns: number;
     };
   };
 
