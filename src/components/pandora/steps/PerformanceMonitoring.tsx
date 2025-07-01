@@ -7,43 +7,40 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
+import { Textarea } from '@/components/ui/textarea';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Progress } from '@/components/ui/progress';
 import { 
   BarChart3, 
   TrendingUp, 
-  AlertTriangle, 
-  Users, 
-  Settings,
-  Plus,
-  X,
-  Eye,
-  Edit,
-  Shield,
-  Bell,
-  Database,
-  Monitor,
   Activity,
+  Bell,
+  Users,
+  Settings,
+  Eye,
+  Filter,
+  Download,
+  RefreshCw,
+  AlertTriangle,
+  CheckCircle,
   DollarSign,
+  Target,
+  Globe,
+  Clock,
+  PieChart,
+  LineChart,
   Calendar,
-  Target
+  Zap,
+  Shield
 } from 'lucide-react';
-import { PANDORAData } from '@/types/pandora';
+import { StepProps } from '@/types/pandora';
 
-interface PerformanceMonitoringProps {
-  data: PANDORAData;
-  updateData: (data: Partial<PANDORAData>) => void;
-}
+export const PerformanceMonitoring: React.FC<StepProps> = ({ data, updateData }) => {
+  const [selectedKPIs, setSelectedKPIs] = useState<string[]>(['revenue', 'compliance', 'territories']);
+  const [alertsEnabled, setAlertsEnabled] = useState(true);
+  const [dashboardView, setDashboardView] = useState('overview');
 
-export const PerformanceMonitoring: React.FC<PerformanceMonitoringProps> = ({ data, updateData }) => {
-  const [newKPI, setNewKPI] = useState('');
-  const [newMetricName, setNewMetricName] = useState('');
-  const [newMetricFormula, setNewMetricFormula] = useState('');
-  const [newMetricTarget, setNewMetricTarget] = useState('');
-  const [newIntegrationName, setNewIntegrationName] = useState('');
-  const [newIntegrationEndpoint, setNewIntegrationEndpoint] = useState('');
-
-  const updatePerformanceData = (updates: any) => {
+  const updateMonitoringData = (updates: any) => {
     updateData({
       performanceMonitoring: {
         ...data.performanceMonitoring,
@@ -52,684 +49,601 @@ export const PerformanceMonitoring: React.FC<PerformanceMonitoringProps> = ({ da
     });
   };
 
-  const predefinedKPIs = [
-    'Revenue Growth Rate',
-    'License Utilization',
-    'Royalty Collection Rate',
-    'Agreement Compliance Score',
-    'Asset Performance Index',
-    'Territory Expansion Rate',
-    'Partner Satisfaction Score',
-    'Payment Timeliness',
-    'Usage Rights Violations',
-    'Market Penetration Rate'
+  // Enhanced mock data for comprehensive monitoring
+  const kpiMetrics = [
+    {
+      id: 'revenue',
+      name: 'Revenue Performance',
+      value: '$284,750',
+      change: '+12.5%',
+      trend: 'up',
+      status: 'good',
+      target: '$300,000',
+      progress: 95
+    },
+    {
+      id: 'compliance',
+      name: 'Compliance Score',
+      value: '94%',
+      change: '+2.1%',
+      trend: 'up',
+      status: 'good',
+      target: '95%',
+      progress: 99
+    },
+    {
+      id: 'territories',
+      name: 'Active Territories',
+      value: '23',
+      change: '+3',
+      trend: 'up',
+      status: 'good',
+      target: '25',
+      progress: 92
+    },
+    {
+      id: 'partnerships',
+      name: 'Active Partnerships',
+      value: '47',
+      change: '+5',
+      trend: 'up',
+      status: 'good',
+      target: '50',
+      progress: 94
+    },
+    {
+      id: 'engagement',
+      name: 'Engagement Rate',
+      value: '87%',
+      change: '-1.2%',
+      trend: 'down',
+      status: 'warning',
+      target: '90%',
+      progress: 97
+    },
+    {
+      id: 'satisfaction',
+      name: 'Partner Satisfaction',
+      value: '4.7/5',
+      change: '+0.2',
+      trend: 'up',
+      status: 'good',
+      target: '4.8/5',
+      progress: 98
+    }
   ];
 
-  const addKPI = (kpi?: string) => {
-    const kpiToAdd = kpi || newKPI.trim();
-    if (kpiToAdd) {
-      const currentKPIs = data.performanceMonitoring?.kpiTracking || [];
-      if (!currentKPIs.includes(kpiToAdd)) {
-        updatePerformanceData({
-          kpiTracking: [...currentKPIs, kpiToAdd]
-        });
-      }
-      setNewKPI('');
+  const realTimeAlerts = [
+    {
+      id: '1',
+      type: 'performance',
+      severity: 'high',
+      title: 'Revenue Milestone Achieved',
+      message: 'Q2 revenue target exceeded by 15% - consider scaling operations',
+      timestamp: '2 minutes ago',
+      resolved: false
+    },
+    {
+      id: '2',
+      type: 'compliance',
+      severity: 'medium',
+      title: 'Compliance Review Due',
+      message: 'GDPR compliance review scheduled for European territories',
+      timestamp: '15 minutes ago',
+      resolved: false
+    },
+    {
+      id: '3',
+      type: 'partnership',
+      severity: 'low',
+      title: 'New Partnership Request',
+      message: 'Potential partner from Asia-Pacific region submitted proposal',
+      timestamp: '1 hour ago',
+      resolved: false
     }
-  };
+  ];
 
-  const removeKPI = (index: number) => {
-    const currentKPIs = data.performanceMonitoring?.kpiTracking || [];
-    updatePerformanceData({
-      kpiTracking: currentKPIs.filter((_, i) => i !== index)
-    });
-  };
+  const territoryPerformance = [
+    { region: 'North America', revenue: 125000, growth: 18.5, compliance: 96, partners: 15 },
+    { region: 'Europe', revenue: 89000, growth: 12.3, compliance: 92, partners: 12 },
+    { region: 'Asia Pacific', revenue: 71000, growth: 24.7, compliance: 88, partners: 8 },
+    { region: 'Latin America', revenue: 34000, growth: 8.9, compliance: 90, partners: 6 },
+    { region: 'Middle East & Africa', revenue: 28000, growth: 15.2, compliance: 85, partners: 4 }
+  ];
 
-  const addCustomMetric = () => {
-    if (newMetricName.trim() && newMetricFormula.trim()) {
-      const newMetric = {
-        id: Date.now().toString(),
-        name: newMetricName.trim(),
-        formula: newMetricFormula.trim(),
-        target: Number(newMetricTarget) || 0
-      };
-      
-      const currentMetrics = data.performanceMonitoring?.customMetrics || [];
-      updatePerformanceData({
-        customMetrics: [...currentMetrics, newMetric]
-      });
-      
-      setNewMetricName('');
-      setNewMetricFormula('');
-      setNewMetricTarget('');
-    }
-  };
-
-  const addStakeholderAccess = () => {
-    const newAccess = {
-      party: data.parties?.[0]?.legalName || 'New Stakeholder',
-      accessLevel: 'view' as const,
-      dashboardSections: ['revenue', 'performance']
-    };
-    
-    const currentAccess = data.performanceMonitoring?.stakeholderAccess || [];
-    updatePerformanceData({
-      stakeholderAccess: [...currentAccess, newAccess]
-    });
-  };
-
-  const addIntegrationAPI = () => {
-    if (newIntegrationName.trim() && newIntegrationEndpoint.trim()) {
-      const newIntegration = {
-        name: newIntegrationName.trim(),
-        endpoint: newIntegrationEndpoint.trim(),
-        authType: 'api-key' as const,
-        dataMapping: {
-          revenue: 'total_revenue',
-          users: 'active_users',
-          transactions: 'transaction_count'
-        }
-      };
-      
-      const currentIntegrations = data.performanceMonitoring?.integrationApis || [];
-      updatePerformanceData({
-        integrationApis: [...currentIntegrations, newIntegration]
-      });
-      
-      setNewIntegrationName('');
-      setNewIntegrationEndpoint('');
-    }
-  };
-
-  const mockRealtimeData = {
-    revenue: { current: 125430, target: 150000, growth: '+12.5%' },
-    compliance: { current: 96, target: 95, status: 'healthy' },
-    utilization: { current: 78, target: 80, trend: 'up' },
-    violations: { current: 2, target: 0, severity: 'low' }
-  };
+  const integrationApis = [
+    { name: 'Salesforce CRM', status: 'connected', lastSync: '5 min ago', dataPoints: 1247 },
+    { name: 'Google Analytics', status: 'connected', lastSync: '12 min ago', dataPoints: 892 },
+    { name: 'Stripe Payments', status: 'connected', lastSync: '3 min ago', dataPoints: 456 },
+    { name: 'Slack Notifications', status: 'connected', lastSync: '1 min ago', dataPoints: 23 },
+    { name: 'HubSpot Marketing', status: 'pending', lastSync: 'Never', dataPoints: 0 }
+  ];
 
   return (
     <div className="space-y-6">
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <BarChart3 className="w-5 h-5 text-purple-600" />
-            Performance Monitoring Dashboard
+            <BarChart3 className="w-5 h-5 text-blue-600" />
+            Advanced Performance Monitoring Dashboard
           </CardTitle>
           <p className="text-sm text-muted-foreground">
-            Configure real-time monitoring, KPI tracking, and automated reporting for your PANDORA agreement
+            Real-time performance tracking, analytics, and intelligent alerting for your PANDORA agreement
           </p>
         </CardHeader>
         <CardContent>
-          <Tabs defaultValue="dashboard" className="space-y-6">
+          <Tabs defaultValue="dashboard" className="w-full">
             <TabsList className="grid w-full grid-cols-5">
               <TabsTrigger value="dashboard">Dashboard</TabsTrigger>
-              <TabsTrigger value="kpis">KPIs</TabsTrigger>
+              <TabsTrigger value="analytics">Analytics</TabsTrigger>
               <TabsTrigger value="alerts">Alerts</TabsTrigger>
-              <TabsTrigger value="access">Access</TabsTrigger>
               <TabsTrigger value="integrations">Integrations</TabsTrigger>
+              <TabsTrigger value="settings">Settings</TabsTrigger>
             </TabsList>
 
             <TabsContent value="dashboard" className="space-y-6">
-              {/* Dashboard Configuration */}
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <h3 className="font-medium">Dashboard Settings</h3>
-                  <Switch
-                    checked={data.performanceMonitoring?.dashboardEnabled || false}
-                    onCheckedChange={(checked) => updatePerformanceData({ dashboardEnabled: checked })}
-                  />
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-4">
+                  <Badge variant="outline" className="text-green-600">
+                    <Activity className="w-3 h-3 mr-1" />
+                    Live Dashboard
+                  </Badge>
+                  <span className="text-sm text-muted-foreground">
+                    Last updated: {new Date().toLocaleTimeString()}
+                  </span>
                 </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="space-y-2">
-                    <Label>Reporting Frequency</Label>
-                    <Select
-                      value={data.performanceMonitoring?.reportingFrequency || ''}
-                      onValueChange={(value) => updatePerformanceData({ reportingFrequency: value })}
-                    >
-                      <SelectTrigger>
-                        <SelectValue placeholder="Select frequency" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="real-time">Real-time</SelectItem>
-                        <SelectItem value="daily">Daily</SelectItem>
-                        <SelectItem value="weekly">Weekly</SelectItem>
-                        <SelectItem value="monthly">Monthly</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <Switch
-                      checked={data.performanceMonitoring?.automatedReports || false}
-                      onCheckedChange={(checked) => updatePerformanceData({ automatedReports: checked })}
-                    />
-                    <Label>Enable Automated Reports</Label>
-                  </div>
-                </div>
-              </div>
-
-              {/* Real-time Performance Overview */}
-              {data.performanceMonitoring?.dashboardEnabled && (
-                <div className="space-y-4">
-                  <h3 className="font-medium">Live Performance Metrics</h3>
-                  
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <Card className="p-4">
-                      <div className="flex items-center gap-2 mb-2">
-                        <DollarSign className="w-4 h-4 text-green-600" />
-                        <span className="font-medium">Revenue</span>
-                      </div>
-                      <div className="text-2xl font-bold">${mockRealtimeData.revenue.current.toLocaleString()}</div>
-                      <div className="text-sm text-green-600">{mockRealtimeData.revenue.growth}</div>
-                      <Progress 
-                        value={(mockRealtimeData.revenue.current / mockRealtimeData.revenue.target) * 100} 
-                        className="h-2 mt-2" 
-                      />
-                    </Card>
-
-                    <Card className="p-4">
-                      <div className="flex items-center gap-2 mb-2">
-                        <Shield className="w-4 h-4 text-blue-600" />
-                        <span className="font-medium">Compliance</span>
-                      </div>
-                      <div className="text-2xl font-bold">{mockRealtimeData.compliance.current}%</div>
-                      <Badge variant="secondary" className="bg-green-100 text-green-800 text-xs">
-                        {mockRealtimeData.compliance.status}
-                      </Badge>
-                      <Progress 
-                        value={mockRealtimeData.compliance.current} 
-                        className="h-2 mt-2" 
-                      />
-                    </Card>
-
-                    <Card className="p-4">
-                      <div className="flex items-center gap-2 mb-2">
-                        <Activity className="w-4 h-4 text-purple-600" />
-                        <span className="font-medium">Utilization</span>
-                      </div>
-                      <div className="text-2xl font-bold">{mockRealtimeData.utilization.current}%</div>
-                      <div className="text-sm text-purple-600">↗ Trending {mockRealtimeData.utilization.trend}</div>
-                      <Progress 
-                        value={mockRealtimeData.utilization.current} 
-                        className="h-2 mt-2" 
-                      />
-                    </Card>
-
-                    <Card className="p-4">
-                      <div className="flex items-center gap-2 mb-2">
-                        <AlertTriangle className="w-4 h-4 text-orange-600" />
-                        <span className="font-medium">Violations</span>
-                      </div>
-                      <div className="text-2xl font-bold">{mockRealtimeData.violations.current}</div>
-                      <Badge variant="outline" className="text-xs">
-                        {mockRealtimeData.violations.severity} severity
-                      </Badge>
-                    </Card>
-                  </div>
-                </div>
-              )}
-            </TabsContent>
-
-            <TabsContent value="kpis" className="space-y-6">
-              {/* Predefined KPIs */}
-              <div className="space-y-4">
-                <h3 className="font-medium">Predefined KPIs</h3>
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
-                  {predefinedKPIs.map((kpi) => (
-                    <Button
-                      key={kpi}
-                      variant="outline"
-                      size="sm"
-                      onClick={() => addKPI(kpi)}
-                      className="justify-start"
-                      disabled={data.performanceMonitoring?.kpiTracking?.includes(kpi)}
-                    >
-                      <Plus className="w-3 h-3 mr-2" />
-                      {kpi}
-                    </Button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Custom KPI Input */}
-              <div className="space-y-4">
-                <h3 className="font-medium">Custom KPIs</h3>
                 <div className="flex gap-2">
-                  <Input
-                    placeholder="Add custom KPI..."
-                    value={newKPI}
-                    onChange={(e) => setNewKPI(e.target.value)}
-                    onKeyPress={(e) => e.key === 'Enter' && addKPI()}
-                  />
-                  <Button onClick={() => addKPI()} size="sm">
-                    <Plus className="w-4 h-4" />
+                  <Button variant="outline" size="sm">
+                    <RefreshCw className="w-4 h-4 mr-2" />
+                    Refresh
+                  </Button>
+                  <Button variant="outline" size="sm">
+                    <Download className="w-4 h-4 mr-2" />
+                    Export
                   </Button>
                 </div>
               </div>
 
-              {/* Selected KPIs */}
-              {data.performanceMonitoring?.kpiTracking && data.performanceMonitoring.kpiTracking.length > 0 && (
-                <div className="space-y-4">
-                  <h3 className="font-medium">Active KPIs ({data.performanceMonitoring.kpiTracking.length})</h3>
-                  <div className="flex flex-wrap gap-2">
-                    {data.performanceMonitoring.kpiTracking.map((kpi, index) => (
-                      <Badge key={index} variant="outline" className="flex items-center gap-1">
-                        <Target className="w-3 h-3" />
-                        {kpi}
-                        <X 
-                          className="w-3 h-3 cursor-pointer" 
-                          onClick={() => removeKPI(index)}
-                        />
-                      </Badge>
+              {/* KPI Overview Cards */}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {kpiMetrics.map((kpi) => (
+                  <Card key={kpi.id} className="relative overflow-hidden">
+                    <div className={`absolute top-0 left-0 right-0 h-1 ${
+                      kpi.status === 'good' ? 'bg-green-500' : 
+                      kpi.status === 'warning' ? 'bg-yellow-500' : 'bg-red-500'
+                    }`} />
+                    <CardContent className="pt-6">
+                      <div className="flex items-center justify-between">
+                        <div className="space-y-1">
+                          <p className="text-sm text-muted-foreground">{kpi.name}</p>
+                          <div className="flex items-center gap-2">
+                            <span className="text-2xl font-bold">{kpi.value}</span>
+                            <Badge variant={kpi.trend === 'up' ? 'default' : 'destructive'} className="text-xs">
+                              {kpi.trend === 'up' ? <TrendingUp className="w-3 h-3 mr-1" /> : <TrendingDown className="w-3 h-3 mr-1" />}
+                              {kpi.change}
+                            </Badge>
+                          </div>
+                        </div>
+                        <div className="text-right">
+                          <div className="text-sm text-muted-foreground">Target: {kpi.target}</div>
+                          <Progress value={kpi.progress} className="w-16 h-2 mt-1" />
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+
+              {/* Territory Performance */}
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Globe className="w-5 h-5 text-blue-600" />
+                    Territory Performance Overview
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    {territoryPerformance.map((territory) => (
+                      <div key={territory.region} className="flex items-center justify-between p-4 border rounded-lg">
+                        <div className="flex items-center gap-4">
+                          <div>
+                            <h4 className="font-medium">{territory.region}</h4>
+                            <p className="text-sm text-muted-foreground">{territory.partners} active partners</p>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-6">
+                          <div className="text-center">
+                            <div className="text-lg font-bold">${territory.revenue.toLocaleString()}</div>
+                            <div className="text-xs text-muted-foreground">Revenue</div>
+                          </div>
+                          <div className="text-center">
+                            <div className="text-lg font-bold text-green-600">+{territory.growth}%</div>
+                            <div className="text-xs text-muted-foreground">Growth</div>
+                          </div>
+                          <div className="text-center">
+                            <div className="text-lg font-bold">{territory.compliance}%</div>
+                            <div className="text-xs text-muted-foreground">Compliance</div>
+                          </div>
+                        </div>
+                      </div>
                     ))}
                   </div>
-                </div>
-              )}
+                </CardContent>
+              </Card>
 
-              {/* Custom Metrics */}
-              <div className="space-y-4">
-                <h3 className="font-medium">Custom Metrics</h3>
-                
-                <Card className="p-4">
-                  <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                    <div className="space-y-2">
-                      <Label>Metric Name</Label>
-                      <Input
-                        placeholder="e.g., ROI"
-                        value={newMetricName}
-                        onChange={(e) => setNewMetricName(e.target.value)}
-                      />
+              {/* Real-time Activity */}
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Activity className="w-5 h-5 text-green-600" />
+                    Real-time Activity Feed
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-3 p-3 bg-green-50 border border-green-200 rounded-lg">
+                      <CheckCircle className="w-5 h-5 text-green-600" />
+                      <div className="flex-1">
+                        <p className="text-sm font-medium">New partnership activated in Germany</p>
+                        <p className="text-xs text-muted-foreground">2 minutes ago</p>
+                      </div>
                     </div>
-                    <div className="space-y-2">
-                      <Label>Formula</Label>
-                      <Input
-                        placeholder="e.g., revenue/investment"
-                        value={newMetricFormula}
-                        onChange={(e) => setNewMetricFormula(e.target.value)}
-                      />
+                    <div className="flex items-center gap-3 p-3 bg-blue-50 border border-blue-200 rounded-lg">
+                      <DollarSign className="w-5 h-5 text-blue-600" />
+                      <div className="flex-1">
+                        <p className="text-sm font-medium">Revenue milestone reached: $280K</p>
+                        <p className="text-xs text-muted-foreground">15 minutes ago</p>
+                      </div>
                     </div>
-                    <div className="space-y-2">
-                      <Label>Target</Label>
-                      <Input
-                        type="number"
-                        placeholder="Target value"
-                        value={newMetricTarget}
-                        onChange={(e) => setNewMetricTarget(e.target.value)}
-                      />
-                    </div>
-                    <div className="flex items-end">
-                      <Button onClick={addCustomMetric} className="w-full">
-                        Add Metric
-                      </Button>
+                    <div className="flex items-center gap-3 p-3 bg-orange-50 border border-orange-200 rounded-lg">
+                      <Shield className="w-5 h-5 text-orange-600" />
+                      <div className="flex-1">
+                        <p className="text-sm font-medium">Compliance audit completed for EMEA region</p>
+                        <p className="text-xs text-muted-foreground">1 hour ago</p>
+                      </div>
                     </div>
                   </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            <TabsContent value="analytics" className="space-y-6">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <LineChart className="w-5 h-5 text-blue-600" />
+                      Revenue Trend Analysis
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="h-64 flex items-center justify-center border-2 border-dashed border-gray-200 rounded-lg">
+                      <div className="text-center">
+                        <BarChart3 className="w-12 h-12 text-gray-400 mx-auto mb-2" />
+                        <p className="text-sm text-muted-foreground">Interactive revenue chart would display here</p>
+                      </div>
+                    </div>
+                  </CardContent>
                 </Card>
 
-                {data.performanceMonitoring?.customMetrics && data.performanceMonitoring.customMetrics.length > 0 && (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {data.performanceMonitoring.customMetrics.map((metric) => (
-                      <Card key={metric.id} className="p-4">
-                        <div className="space-y-2">
-                          <div className="flex items-center justify-between">
-                            <span className="font-medium">{metric.name}</span>
-                            <Badge variant="outline">Target: {metric.target}</Badge>
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <PieChart className="w-5 h-5 text-green-600" />
+                      Revenue Distribution
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      {territoryPerformance.slice(0, 4).map((territory, index) => (
+                        <div key={territory.region} className="flex items-center justify-between">
+                          <div className="flex items-center gap-2">
+                            <div className={`w-3 h-3 rounded-full ${
+                              index === 0 ? 'bg-blue-500' :
+                              index === 1 ? 'bg-green-500' :
+                              index === 2 ? 'bg-yellow-500' : 'bg-purple-500'
+                            }`} />
+                            <span className="text-sm">{territory.region}</span>
                           </div>
-                          <p className="text-sm text-muted-foreground font-mono">
-                            {metric.formula}
-                          </p>
+                          <div className="text-right">
+                            <div className="text-sm font-medium">${territory.revenue.toLocaleString()}</div>
+                            <div className="text-xs text-muted-foreground">
+                              {Math.round((territory.revenue / 347000) * 100)}%
+                            </div>
+                          </div>
                         </div>
-                      </Card>
-                    ))}
-                  </div>
-                )}
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
               </div>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle>Custom Analytics Builder</CardTitle>
+                  <p className="text-sm text-muted-foreground">
+                    Create custom metrics and reports tailored to your specific needs
+                  </p>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div className="space-y-2">
+                      <Label>Metric Type</Label>
+                      <Select>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select metric" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="revenue">Revenue</SelectItem>
+                          <SelectItem value="compliance">Compliance</SelectItem>
+                          <SelectItem value="engagement">Engagement</SelectItem>
+                          <SelectItem value="efficiency">Efficiency</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div className="space-y-2">
+                      <Label>Time Period</Label>
+                      <Select>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select period" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="7d">Last 7 days</SelectItem>
+                          <SelectItem value="30d">Last 30 days</SelectItem>
+                          <SelectItem value="90d">Last 90 days</SelectItem>
+                          <SelectItem value="1y">Last year</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div className="space-y-2">
+                      <Label>Visualization</Label>
+                      <Select>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select chart type" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="line">Line Chart</SelectItem>
+                          <SelectItem value="bar">Bar Chart</SelectItem>
+                          <SelectItem value="pie">Pie Chart</SelectItem>
+                          <SelectItem value="area">Area Chart</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+                  <Button className="w-full">
+                    <BarChart3 className="w-4 h-4 mr-2" />
+                    Generate Custom Report
+                  </Button>
+                </CardContent>
+              </Card>
             </TabsContent>
 
             <TabsContent value="alerts" className="space-y-6">
-              {/* Alert Thresholds */}
-              <div className="space-y-4">
-                <h3 className="font-medium">Alert Thresholds</h3>
-                
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <Card className="p-4">
-                    <div className="flex items-center gap-2 mb-2">
-                      <TrendingUp className="w-4 h-4 text-green-600" />
-                      <span className="font-medium">Revenue Alert</span>
-                    </div>
-                    <Input
-                      type="number"
-                      placeholder="Alert threshold ($)"
-                      value={data.performanceMonitoring?.alertThresholds?.revenue || ''}
-                      onChange={(e) => updatePerformanceData({
-                        alertThresholds: {
-                          ...data.performanceMonitoring?.alertThresholds,
-                          revenue: Number(e.target.value)
-                        }
-                      })}
-                    />
-                    <p className="text-xs text-muted-foreground mt-1">
-                      Alert when revenue drops below this amount
-                    </p>
-                  </Card>
-
-                  <Card className="p-4">
-                    <div className="flex items-center gap-2 mb-2">
-                      <Shield className="w-4 h-4 text-blue-600" />
-                      <span className="font-medium">Compliance Alert</span>
-                    </div>
-                    <Input
-                      type="number"
-                      placeholder="Minimum score (%)"
-                      value={data.performanceMonitoring?.alertThresholds?.compliance || ''}
-                      onChange={(e) => updatePerformanceData({
-                        alertThresholds: {
-                          ...data.performanceMonitoring?.alertThresholds,
-                          compliance: Number(e.target.value)
-                        }
-                      })}
-                    />
-                    <p className="text-xs text-muted-foreground mt-1">
-                      Alert when compliance score drops below this percentage
-                    </p>
-                  </Card>
-
-                  <Card className="p-4">
-                    <div className="flex items-center gap-2 mb-2">
-                      <Activity className="w-4 h-4 text-purple-600" />
-                      <span className="font-medium">Performance Alert</span>
-                    </div>
-                    <Input
-                      type="number"
-                      placeholder="Performance threshold"
-                      value={data.performanceMonitoring?.alertThresholds?.performance || ''}
-                      onChange={(e) => updatePerformanceData({
-                        alertThresholds: {
-                          ...data.performanceMonitoring?.alertThresholds,
-                          performance: Number(e.target.value)
-                        }
-                      })}
-                    />
-                    <p className="text-xs text-muted-foreground mt-1">
-                      Alert when performance drops below this level
-                    </p>
-                  </Card>
-
-                  <Card className="p-4">
-                    <div className="flex items-center gap-2 mb-2">
-                      <AlertTriangle className="w-4 h-4 text-orange-600" />
-                      <span className="font-medium">Violation Alert</span>
-                    </div>
-                    <Input
-                      type="number"
-                      placeholder="Max violations"
-                      value={data.performanceMonitoring?.alertThresholds?.violations || ''}
-                      onChange={(e) => updatePerformanceData({
-                        alertThresholds: {
-                          ...data.performanceMonitoring?.alertThresholds,
-                          violations: Number(e.target.value)
-                        }
-                      })}
-                    />
-                    <p className="text-xs text-muted-foreground mt-1">
-                      Alert when violations exceed this number
-                    </p>
-                  </Card>
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-lg font-semibold">Alert Management</h3>
+                  <p className="text-sm text-muted-foreground">
+                    Configure intelligent alerts and notifications for key performance indicators
+                  </p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Label>Real-time Alerts</Label>
+                  <Switch checked={alertsEnabled} onCheckedChange={setAlertsEnabled} />
                 </div>
               </div>
 
-              {/* Notification Settings */}
               <div className="space-y-4">
-                <h3 className="font-medium">Notification Preferences</h3>
-                
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="flex items-center justify-between p-4 border rounded-lg">
-                    <div className="flex items-center gap-3">
-                      <Bell className="w-5 h-5 text-blue-600" />
-                      <div>
-                        <span className="font-medium">Email Alerts</span>
-                        <p className="text-sm text-muted-foreground">Send alerts via email</p>
-                      </div>
-                    </div>
-                    <Switch defaultChecked />
-                  </div>
-
-                  <div className="flex items-center justify-between p-4 border rounded-lg">
-                    <div className="flex items-center gap-3">
-                      <Monitor className="w-5 h-5 text-green-600" />
-                      <div>
-                        <span className="font-medium">Dashboard Alerts</span>
-                        <p className="text-sm text-muted-foreground">Show in dashboard</p>
-                      </div>
-                    </div>
-                    <Switch defaultChecked />
-                  </div>
-
-                  <div className="flex items-center justify-between p-4 border rounded-lg">
-                    <div className="flex items-center gap-3">
-                      <Database className="w-5 h-5 text-purple-600" />
-                      <div>
-                        <span className="font-medium">Webhook Alerts</span>
-                        <p className="text-sm text-muted-foreground">Send to external systems</p>
-                      </div>
-                    </div>
-                    <Switch />
-                  </div>
-                </div>
-              </div>
-            </TabsContent>
-
-            <TabsContent value="access" className="space-y-6">
-              {/* Stakeholder Access Management */}
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <h3 className="font-medium">Stakeholder Dashboard Access</h3>
-                  <Button onClick={addStakeholderAccess} variant="outline" size="sm">
-                    <Plus className="w-4 h-4 mr-2" />
-                    Add Access
-                  </Button>
-                </div>
-
-                {data.performanceMonitoring?.stakeholderAccess && data.performanceMonitoring.stakeholderAccess.length > 0 && (
-                  <div className="space-y-3">
-                    {data.performanceMonitoring.stakeholderAccess.map((access, index) => (
-                      <Card key={index} className="p-4">
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                          <div className="space-y-2">
-                            <Label>Party</Label>
-                            <Select
-                              value={access.party}
-                              onValueChange={(value) => {
-                                const updatedAccess = [...(data.performanceMonitoring?.stakeholderAccess || [])];
-                                updatedAccess[index] = { ...access, party: value };
-                                updatePerformanceData({ stakeholderAccess: updatedAccess });
-                              }}
-                            >
-                              <SelectTrigger>
-                                <SelectValue />
-                              </SelectTrigger>
-                              <SelectContent>
-                                {data.parties?.map(party => (
-                                  <SelectItem key={party.id} value={party.legalName}>
-                                    {party.legalName}
-                                  </SelectItem>
-                                ))}
-                              </SelectContent>
-                            </Select>
+                {realTimeAlerts.map((alert) => (
+                  <Card key={alert.id} className={`border-l-4 ${
+                    alert.severity === 'high' ? 'border-l-red-500' :
+                    alert.severity === 'medium' ? 'border-l-yellow-500' : 'border-l-blue-500'
+                  }`}>
+                    <CardContent className="pt-4">
+                      <div className="flex items-start justify-between">
+                        <div className="space-y-1">
+                          <div className="flex items-center gap-2">
+                            <Badge variant={
+                              alert.severity === 'high' ? 'destructive' :
+                              alert.severity === 'medium' ? 'secondary' : 'default'
+                            }>
+                              {alert.severity}
+                            </Badge>
+                            <h4 className="font-medium">{alert.title}</h4>
                           </div>
-
-                          <div className="space-y-2">
-                            <Label>Access Level</Label>
-                            <Select
-                              value={access.accessLevel}
-                              onValueChange={(value) => {
-                                const updatedAccess = [...(data.performanceMonitoring?.stakeholderAccess || [])];
-                                updatedAccess[index] = { ...access, accessLevel: value as any };
-                                updatePerformanceData({ stakeholderAccess: updatedAccess });
-                              }}
-                            >
-                              <SelectTrigger>
-                                <SelectValue />
-                              </SelectTrigger>
-                              <SelectContent>
-                                <SelectItem value="view">
-                                  <div className="flex items-center gap-2">
-                                    <Eye className="w-4 h-4" />
-                                    View Only
-                                  </div>
-                                </SelectItem>
-                                <SelectItem value="edit">
-                                  <div className="flex items-center gap-2">
-                                    <Edit className="w-4 h-4" />
-                                    Edit Access
-                                  </div>
-                                </SelectItem>
-                                <SelectItem value="admin">
-                                  <div className="flex items-center gap-2">
-                                    <Shield className="w-4 h-4" />
-                                    Admin Access
-                                  </div>
-                                </SelectItem>
-                              </SelectContent>
-                            </Select>
-                          </div>
-
-                          <div className="space-y-2">
-                            <Label>Dashboard Sections</Label>
-                            <div className="flex flex-wrap gap-1">
-                              {access.dashboardSections.map(section => (
-                                <Badge key={section} variant="outline" className="text-xs">
-                                  {section}
-                                </Badge>
-                              ))}
-                            </div>
+                          <p className="text-sm text-muted-foreground">{alert.message}</p>
+                          <div className="flex items-center gap-4 text-xs text-muted-foreground">
+                            <span className="flex items-center gap-1">
+                              <Clock className="w-3 h-3" />
+                              {alert.timestamp}
+                            </span>
+                            <span className="flex items-center gap-1">
+                              <Target className="w-3 h-3" />
+                              {alert.type}
+                            </span>
                           </div>
                         </div>
-                      </Card>
-                    ))}
-                  </div>
-                )}
+                        <div className="flex gap-2">
+                          <Button variant="outline" size="sm">
+                            <Eye className="w-3 h-3 mr-1" />
+                            View
+                          </Button>
+                          <Button variant="outline" size="sm">
+                            <CheckCircle className="w-3 h-3 mr-1" />
+                            Resolve
+                          </Button>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
               </div>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle>Alert Configuration</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <Label>Revenue Threshold Alert</Label>
+                      <div className="flex gap-2">
+                        <Input placeholder="Amount" type="number" />
+                        <Select>
+                          <SelectTrigger className="w-32">
+                            <SelectValue placeholder="Condition" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="above">Above</SelectItem>
+                            <SelectItem value="below">Below</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      <Label>Compliance Score Alert</Label>
+                      <div className="flex gap-2">
+                        <Input placeholder="Percentage" type="number" />
+                        <Select>
+                          <SelectTrigger className="w-32">
+                            <SelectValue placeholder="Condition" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="above">Above</SelectItem>
+                            <SelectItem value="below">Below</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+                  </div>
+                  <Button>
+                    <Bell className="w-4 h-4 mr-2" />
+                    Save Alert Settings
+                  </Button>
+                </CardContent>
+              </Card>
             </TabsContent>
 
             <TabsContent value="integrations" className="space-y-6">
-              {/* API Integrations */}
-              <div className="space-y-4">
-                <h3 className="font-medium">External System Integrations</h3>
-                
-                <Card className="p-4">
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div className="space-y-2">
-                      <Label>Integration Name</Label>
-                      <Input
-                        placeholder="e.g., Sales CRM"
-                        value={newIntegrationName}
-                        onChange={(e) => setNewIntegrationName(e.target.value)}
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <Label>API Endpoint</Label>
-                      <Input
-                        placeholder="https://api.example.com/data"
-                        value={newIntegrationEndpoint}
-                        onChange={(e) => setNewIntegrationEndpoint(e.target.value)}
-                      />
-                    </div>
-                    <div className="flex items-end">
-                      <Button onClick={addIntegrationAPI} className="w-full">
-                        Add Integration
-                      </Button>
-                    </div>
-                  </div>
-                </Card>
+              <div>
+                <h3 className="text-lg font-semibold">API Integrations</h3>
+                <p className="text-sm text-muted-foreground">
+                  Connect external systems and data sources for comprehensive monitoring
+                </p>
+              </div>
 
-                {data.performanceMonitoring?.integrationApis && data.performanceMonitoring.integrationApis.length > 0 && (
-                  <div className="space-y-3">
-                    {data.performanceMonitoring.integrationApis.map((integration, index) => (
-                      <Card key={index} className="p-4">
-                        <div className="flex items-start justify-between">
-                          <div>
-                            <div className="font-medium">{integration.name}</div>
-                            <div className="text-sm text-muted-foreground font-mono">
-                              {integration.endpoint}
-                            </div>
-                            <Badge variant="outline" className="mt-2">
-                              {integration.authType}
-                            </Badge>
-                          </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {integrationApis.map((integration) => (
+                  <Card key={integration.name}>
+                    <CardContent className="pt-6">
+                      <div className="flex items-center justify-between">
+                        <div className="space-y-1">
+                          <h4 className="font-medium">{integration.name}</h4>
                           <div className="flex items-center gap-2">
-                            <Badge variant="secondary" className="bg-green-100 text-green-800">
-                              Connected
+                            <Badge variant={integration.status === 'connected' ? 'default' : 'secondary'}>
+                              {integration.status}
                             </Badge>
-                            <Button variant="ghost" size="sm">
-                              <Settings className="w-4 h-4" />
-                            </Button>
+                            <span className="text-xs text-muted-foreground">
+                              {integration.dataPoints} data points
+                            </span>
                           </div>
                         </div>
-                      </Card>
-                    ))}
+                        <div className="text-right">
+                          <div className="text-sm text-muted-foreground">
+                            Last sync: {integration.lastSync}
+                          </div>
+                          <Button variant="outline" size="sm" className="mt-2">
+                            {integration.status === 'connected' ? 'Configure' : 'Connect'}
+                          </Button>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+
+              <Card className="border-dashed">
+                <CardContent className="flex flex-col items-center justify-center py-8">
+                  <Zap className="w-12 h-12 text-gray-400 mb-4" />
+                  <h3 className="font-medium mb-2">Add New Integration</h3>
+                  <p className="text-sm text-muted-foreground text-center mb-4">
+                    Connect additional data sources and business systems to enhance your monitoring capabilities
+                  </p>
+                  <Button variant="outline">
+                    <Settings className="w-4 h-4 mr-2" />
+                    Browse Integrations
+                  </Button>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            <TabsContent value="settings" className="space-y-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Dashboard Settings</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                  <div className="space-y-4">
+                    <div>
+                      <Label>Refresh Frequency</Label>
+                      <Select defaultValue="5">
+                        <SelectTrigger className="mt-2">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="1">Every minute</SelectItem>
+                          <SelectItem value="5">Every 5 minutes</SelectItem>
+                          <SelectItem value="15">Every 15 minutes</SelectItem>
+                          <SelectItem value="60">Every hour</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+
+                    <div>
+                      <Label>Default View</Label>
+                      <Select defaultValue="overview">
+                        <SelectTrigger className="mt-2">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="overview">Overview</SelectItem>
+                          <SelectItem value="revenue">Revenue Focus</SelectItem>
+                          <SelectItem value="compliance">Compliance Focus</SelectItem>
+                          <SelectItem value="territories">Territory Focus</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+
+                    <div className="space-y-3">
+                      <Label>Stakeholder Access</Label>
+                      {data.parties?.map((party) => (
+                        <div key={party.id} className="flex items-center justify-between p-3 border rounded-lg">
+                          <div>
+                            <span className="font-medium">{party.legalName}</span>
+                            <p className="text-sm text-muted-foreground">{party.role}</p>
+                          </div>
+                          <Select defaultValue="view">
+                            <SelectTrigger className="w-32">
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="view">View Only</SelectItem>
+                              <SelectItem value="edit">Edit Access</SelectItem>
+                              <SelectItem value="admin">Admin Access</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                      )) || (
+                        <p className="text-sm text-muted-foreground">No parties configured yet</p>
+                      )}
+                    </div>
                   </div>
-                )}
-              </div>
-
-              {/* Data Sync Status */}
-              <div className="space-y-4">
-                <h3 className="font-medium">Data Synchronization</h3>
-                
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <Card className="p-4">
-                    <div className="flex items-center gap-2 mb-2">
-                      <Database className="w-4 h-4 text-blue-600" />
-                      <span className="font-medium">IGL Nexus</span>
-                    </div>
-                    <div className="text-sm text-muted-foreground">Asset data sync</div>
-                    <Badge variant="secondary" className="bg-green-100 text-green-800 mt-2">
-                      Active
-                    </Badge>
-                  </Card>
-
-                  <Card className="p-4">
-                    <div className="flex items-center gap-2 mb-2">
-                      <Calendar className="w-4 h-4 text-purple-600" />
-                      <span className="font-medium">Revenue Tracking</span>
-                    </div>
-                    <div className="text-sm text-muted-foreground">Payment data sync</div>
-                    <Badge variant="secondary" className="bg-green-100 text-green-800 mt-2">
-                      Active
-                    </Badge>
-                  </Card>
-
-                  <Card className="p-4">
-                    <div className="flex items-center gap-2 mb-2">
-                      <Users className="w-4 h-4 text-orange-600" />
-                      <span className="font-medium">Party Management</span>
-                    </div>
-                    <div className="text-sm text-muted-foreground">Stakeholder data sync</div>
-                    <Badge variant="secondary" className="bg-green-100 text-green-800 mt-2">
-                      Active
-                    </Badge>
-                  </Card>
-                </div>
-              </div>
+                </CardContent>
+              </Card>
             </TabsContent>
           </Tabs>
         </CardContent>
       </Card>
-
-      {data.performanceMonitoring?.dashboardEnabled && (
-        <Card className="bg-purple-50 border-purple-200">
-          <CardContent className="pt-6">
-            <div className="flex items-center gap-2">
-              <BarChart3 className="w-5 h-5 text-purple-600" />
-              <span className="font-medium text-purple-900">Performance Monitoring Active</span>
-            </div>
-            <p className="text-sm text-purple-600 mt-1">
-              Real-time dashboard monitoring is enabled with {data.performanceMonitoring.kpiTracking?.length || 0} active KPIs
-            </p>
-          </CardContent>
-        </Card>
-      )}
     </div>
   );
 };

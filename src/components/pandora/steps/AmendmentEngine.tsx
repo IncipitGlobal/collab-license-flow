@@ -6,45 +6,41 @@ import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Textarea } from '@/components/ui/textarea';
 import { Switch } from '@/components/ui/switch';
+import { Textarea } from '@/components/ui/textarea';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Progress } from '@/components/ui/progress';
 import { 
   Settings, 
-  Plus, 
-  X, 
-  Edit3, 
-  Users, 
-  Clock, 
-  AlertTriangle,
-  CheckCircle,
+  Zap, 
   FileText,
-  Zap,
-  RefreshCw,
-  Bell,
+  GitBranch,
   History,
-  ArrowUp,
+  Plus,
+  Edit,
+  Trash2,
   Play,
-  Pause
+  Pause,
+  CheckCircle,
+  AlertTriangle,
+  Clock,
+  Users,
+  Bell,
+  Mail,
+  Smartphone,
+  Webhook,
+  Eye,
+  Download,
+  Filter,
+  Calendar,
+  User
 } from 'lucide-react';
-import { PANDORAData } from '@/types/pandora';
+import { StepProps } from '@/types/pandora';
 
-interface AmendmentEngineProps {
-  data: PANDORAData;
-  updateData: (data: Partial<PANDORAData>) => void;
-}
-
-export const AmendmentEngine: React.FC<AmendmentEngineProps> = ({ data, updateData }) => {
-  const [newTriggerCondition, setNewTriggerCondition] = useState('');
-  const [newTriggerThreshold, setNewTriggerThreshold] = useState('');
-  const [newTriggerAction, setNewTriggerAction] = useState('');
-  const [newTemplateName, setNewTemplateName] = useState('');
-  const [newTemplateCategory, setNewTemplateCategory] = useState('');
-  const [newTemplateContent, setNewTemplateContent] = useState('');
-  const [newEscalationCondition, setNewEscalationCondition] = useState('');
-  const [newEscalationTo, setNewEscalationTo] = useState('');
-  const [newEscalationTimeout, setNewEscalationTimeout] = useState('');
-
+export const AmendmentEngine: React.FC<StepProps> = ({ data, updateData }) => {
+  const [selectedTrigger, setSelectedTrigger] = useState<string>('');
+  const [selectedTemplate, setSelectedTemplate] = useState<string>('');
+  
   const updateAmendmentData = (updates: any) => {
     updateData({
       amendmentEngine: {
@@ -54,119 +50,138 @@ export const AmendmentEngine: React.FC<AmendmentEngineProps> = ({ data, updateDa
     });
   };
 
-  const predefinedTriggers = [
-    { condition: 'Revenue threshold exceeded', action: 'Increase royalty rate by 5%' },
-    { condition: 'Territory expansion triggered', action: 'Add new territory clause' },
-    { condition: 'Compliance score below threshold', action: 'Add compliance monitoring clause' },
-    { condition: 'Agreement term near expiration', action: 'Propose renewal amendment' },
-    { condition: 'New party added to agreement', action: 'Update party responsibilities' },
-    { condition: 'Asset performance exceeds expectations', action: 'Renegotiate usage rights' }
-  ];
-
-  const predefinedTemplates = [
-    { name: 'Royalty Rate Adjustment', category: 'Financial', content: 'Amend Section [X] to adjust royalty rate from [OLD_RATE]% to [NEW_RATE]% effective [DATE].' },
-    { name: 'Territory Expansion', category: 'Geographic', content: 'Add the following territories to Schedule A: [NEW_TERRITORIES]. All existing terms apply to these new territories.' },
-    { name: 'Performance Enhancement', category: 'Performance', content: 'Insert new performance standards clause requiring [PERFORMANCE_METRICS] with compliance monitoring every [FREQUENCY].' },
-    { name: 'Party Addition', category: 'Parties', content: 'Add [NEW_PARTY] as [ROLE] with responsibilities including [RESPONSIBILITIES] and revenue share of [PERCENTAGE]%.' },
-    { name: 'Term Extension', category: 'Duration', content: 'Extend agreement term by [DURATION] from current expiration date of [CURRENT_DATE] to new expiration date of [NEW_DATE].' }
-  ];
-
-  const addTriggerCondition = (predefined?: any) => {
-    const condition = predefined ? predefined.condition : newTriggerCondition.trim();
-    const action = predefined ? predefined.action : newTriggerAction.trim();
-    const threshold = predefined ? 100 : Number(newTriggerThreshold);
-
-    if (condition && action) {
-      const newTrigger = {
-        id: Date.now().toString(),
-        condition,
-        threshold,
-        action,
-        requiresApproval: true,
-        approvers: data.parties?.map(p => p.id) || []
-      };
-
-      const currentTriggers = data.amendmentEngine?.triggerConditions || [];
-      updateAmendmentData({
-        triggerConditions: [...currentTriggers, newTrigger]
-      });
-
-      setNewTriggerCondition('');
-      setNewTriggerThreshold('');
-      setNewTriggerAction('');
-    }
-  };
-
-  const addAmendmentTemplate = (predefined?: any) => {
-    const name = predefined ? predefined.name : newTemplateName.trim();
-    const category = predefined ? predefined.category : newTemplateCategory.trim();
-    const content = predefined ? predefined.content : newTemplateContent.trim();
-
-    if (name && category && content) {
-      const newTemplate = {
-        id: Date.now().toString(),
-        name,
-        category,
-        template: content,
-        variables: extractVariables(content)
-      };
-
-      const currentTemplates = data.amendmentEngine?.amendmentTemplates || [];
-      updateAmendmentData({
-        amendmentTemplates: [...currentTemplates, newTemplate]
-      });
-
-      setNewTemplateName('');
-      setNewTemplateCategory('');
-      setNewTemplateContent('');
-    }
-  };
-
-  const addEscalationRule = () => {
-    if (newEscalationCondition.trim() && newEscalationTo.trim()) {
-      const newRule = {
-        condition: newEscalationCondition.trim(),
-        escalateTo: newEscalationTo.trim(),
-        timeoutHours: Number(newEscalationTimeout) || 24
-      };
-
-      const currentRules = data.amendmentEngine?.approvalWorkflow?.escalationRules || [];
-      updateAmendmentData({
-        approvalWorkflow: {
-          ...data.amendmentEngine?.approvalWorkflow,
-          escalationRules: [...currentRules, newRule]
-        }
-      });
-
-      setNewEscalationCondition('');
-      setNewEscalationTo('');
-      setNewEscalationTimeout('');
-    }
-  };
-
-  const extractVariables = (template: string): string[] => {
-    const matches = template.match(/\[([^\]]+)\]/g);
-    return matches ? matches.map(match => match.slice(1, -1)) : [];
-  };
-
-  const mockActiveAmendments = [
+  // Mock data for demonstrations
+  const mockTriggers = [
     {
       id: '1',
-      title: 'Royalty Rate Increase',
-      status: 'pending_approval',
-      trigger: 'Revenue threshold exceeded',
-      proposedDate: '2024-01-15',
-      approvals: 2,
-      required: 3
+      name: 'Revenue Threshold Breach',
+      condition: 'Monthly revenue > $50,000',
+      threshold: 50000,
+      action: 'Increase royalty rate by 2%',
+      status: 'active',
+      lastTriggered: '2024-06-15',
+      triggerCount: 3
     },
     {
       id: '2',
-      title: 'Territory Expansion - EU',
+      name: 'Territory Expansion Request',
+      condition: 'New territory performance > baseline',
+      threshold: 85,
+      action: 'Auto-approve territory expansion',
+      status: 'pending',
+      lastTriggered: null,
+      triggerCount: 0
+    },
+    {
+      id: '3',
+      name: 'Compliance Score Drop',
+      condition: 'Compliance score < 80%',
+      threshold: 80,
+      action: 'Initiate compliance review process',
+      status: 'active',
+      lastTriggered: '2024-06-20',
+      triggerCount: 1
+    }
+  ];
+
+  const mockTemplates = [
+    {
+      id: '1',
+      name: 'Royalty Rate Adjustment',
+      category: 'Financial',
+      description: 'Standard template for adjusting royalty rates based on performance metrics',
+      variables: ['newRate', 'effectiveDate', 'justification'],
+      usage: 45,
+      lastUsed: '2024-06-18'
+    },
+    {
+      id: '2',
+      name: 'Territory Expansion',
+      category: 'Geographic',
+      description: 'Template for adding new territories to existing agreements',
+      variables: ['territories', 'exclusions', 'localCompliance'],
+      usage: 23,
+      lastUsed: '2024-06-10'
+    },
+    {
+      id: '3',
+      name: 'Performance Milestone Update',
+      category: 'Performance',
+      description: 'Template for updating performance targets and milestones',
+      variables: ['milestones', 'metrics', 'penalties'],
+      usage: 12,
+      lastUsed: '2024-05-28'
+    }
+  ];
+
+  const mockWorkflowSteps = [
+    {
+      id: '1',
+      step: 'Trigger Detection',
+      status: 'completed',
+      timestamp: '2024-06-20 09:15:00',
+      actor: 'System',
+      details: 'Revenue threshold exceeded by 15%'
+    },
+    {
+      id: '2',
+      step: 'Template Selection',
+      status: 'completed',
+      timestamp: '2024-06-20 09:16:00',
+      actor: 'AI Engine',
+      details: 'Selected "Royalty Rate Adjustment" template'
+    },
+    {
+      id: '3',
+      step: 'Stakeholder Notification',
+      status: 'completed',
+      timestamp: '2024-06-20 09:17:00',
+      actor: 'System',
+      details: 'Notified 3 approvers via email and SMS'
+    },
+    {
+      id: '4',
+      step: 'Approval Pending',
+      status: 'in-progress',
+      timestamp: '2024-06-20 09:18:00',
+      actor: 'Pending',
+      details: '2 of 3 approvals received (66%)'
+    }
+  ];
+
+  const mockHistory = [
+    {
+      id: '1',
+      amendmentType: 'Royalty Rate Change',
+      date: '2024-06-15',
+      version: 'v2.3',
+      initiatedBy: 'Auto-trigger',
       status: 'approved',
-      trigger: 'Manual request',
-      proposedDate: '2024-01-10',
-      approvals: 3,
-      required: 3
+      approvers: ['John Smith', 'Sarah Chen'],
+      changes: 'Increased royalty rate from 8% to 10%',
+      impact: 'Revenue increase of $12,000/month'
+    },
+    {
+      id: '2',
+      amendmentType: 'Territory Addition',
+      date: '2024-06-10',
+      version: 'v2.2',
+      initiatedBy: 'Manual Request',
+      status: 'approved',
+      approvers: ['John Smith', 'Sarah Chen', 'Mike Johnson'],
+      changes: 'Added Germany and France to covered territories',
+      impact: 'Market expansion by 35%'
+    },
+    {
+      id: '3',
+      amendmentType: 'Compliance Update',
+      date: '2024-05-28',
+      version: 'v2.1',
+      initiatedBy: 'Regulatory Change',
+      status: 'approved',
+      approvers: ['Sarah Chen'],
+      changes: 'Updated GDPR compliance requirements',
+      impact: 'Enhanced data protection standards'
     }
   ];
 
@@ -175,656 +190,362 @@ export const AmendmentEngine: React.FC<AmendmentEngineProps> = ({ data, updateDa
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Settings className="w-5 h-5 text-orange-600" />
-            Amendment Engine & Automation
+            <Settings className="w-5 h-5 text-blue-600" />
+            Smart Amendment Engine
           </CardTitle>
           <p className="text-sm text-muted-foreground">
-            Configure automated amendment triggers, approval workflows, and template management for dynamic agreement updates
+            AI-powered automatic amendments with intelligent triggers, templates, and approval workflows
           </p>
         </CardHeader>
         <CardContent>
-          <Tabs defaultValue="overview" className="space-y-6">
-            <TabsList className="grid w-full grid-cols-5">
-              <TabsTrigger value="overview">Overview</TabsTrigger>
+          <Tabs defaultValue="triggers" className="w-full">
+            <TabsList className="grid w-full grid-cols-4">
               <TabsTrigger value="triggers">Triggers</TabsTrigger>
               <TabsTrigger value="templates">Templates</TabsTrigger>
               <TabsTrigger value="workflow">Workflow</TabsTrigger>
               <TabsTrigger value="history">History</TabsTrigger>
             </TabsList>
 
-            <TabsContent value="overview" className="space-y-6">
-              {/* Amendment Engine Status */}
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <h3 className="font-medium">Amendment Engine Status</h3>
-                  <Switch
-                    checked={data.amendmentEngine?.enableAutoAmendments || false}
-                    onCheckedChange={(checked) => updateAmendmentData({ enableAutoAmendments: checked })}
-                  />
+            <TabsContent value="triggers" className="space-y-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-lg font-semibold">Amendment Triggers</h3>
+                  <p className="text-sm text-muted-foreground">
+                    Configure conditions that automatically initiate agreement amendments
+                  </p>
                 </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <Card className="p-4">
-                    <div className="flex items-center gap-2 mb-2">
-                      <Zap className="w-4 h-4 text-blue-600" />
-                      <span className="font-medium">Active Triggers</span>
-                    </div>
-                    <div className="text-2xl font-bold">{data.amendmentEngine?.triggerConditions?.length || 0}</div>
-                    <div className="text-sm text-muted-foreground">Automated conditions</div>
-                  </Card>
-
-                  <Card className="p-4">
-                    <div className="flex items-center gap-2 mb-2">
-                      <FileText className="w-4 h-4 text-green-600" />
-                      <span className="font-medium">Templates</span>
-                    </div>
-                    <div className="text-2xl font-bold">{data.amendmentEngine?.amendmentTemplates?.length || 0}</div>
-                    <div className="text-sm text-muted-foreground">Ready to use</div>
-                  </Card>
-
-                  <Card className="p-4">
-                    <div className="flex items-center gap-2 mb-2">
-                      <CheckCircle className="w-4 h-4 text-purple-600" />
-                      <span className="font-medium">Pending</span>
-                    </div>
-                    <div className="text-2xl font-bold">2</div>
-                    <div className="text-sm text-muted-foreground">Awaiting approval</div>
-                  </Card>
-                </div>
+                <Button className="bg-blue-600 hover:bg-blue-700">
+                  <Plus className="w-4 h-4 mr-2" />
+                  Add Trigger
+                </Button>
               </div>
 
-              {/* Active Amendments */}
-              <div className="space-y-4">
-                <h3 className="font-medium">Active Amendments</h3>
-                
-                {mockActiveAmendments.map((amendment) => (
-                  <Card key={amendment.id} className="p-4">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <div className="font-medium">{amendment.title}</div>
-                        <div className="text-sm text-muted-foreground">
-                          Triggered by: {amendment.trigger}
-                        </div>
-                        <div className="text-xs text-muted-foreground">
-                          Proposed: {amendment.proposedDate}
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-3">
-                        <div className="text-center">
-                          <div className="text-sm font-medium">
-                            {amendment.approvals}/{amendment.required}
-                          </div>
-                          <div className="text-xs text-muted-foreground">Approvals</div>
-                        </div>
-                        <Badge 
-                          variant={amendment.status === 'approved' ? 'secondary' : 'outline'}
-                          className={amendment.status === 'approved' ? 'bg-green-100 text-green-800' : ''}
-                        >
-                          {amendment.status.replace('_', ' ')}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {mockTriggers.map((trigger) => (
+                  <Card key={trigger.id} className="relative">
+                    <CardHeader className="pb-3">
+                      <div className="flex items-center justify-between">
+                        <Badge variant={trigger.status === 'active' ? 'default' : 'secondary'}>
+                          {trigger.status}
                         </Badge>
-                        <Button variant="ghost" size="sm">
-                          <Edit3 className="w-4 h-4" />
-                        </Button>
+                        <div className="flex gap-1">
+                          <Button variant="ghost" size="sm">
+                            <Edit className="w-3 h-3" />
+                          </Button>
+                          <Button variant="ghost" size="sm">
+                            <Trash2 className="w-3 h-3" />
+                          </Button>
+                        </div>
                       </div>
-                    </div>
+                      <CardTitle className="text-base">{trigger.name}</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-2">
+                          <Zap className="w-4 h-4 text-orange-600" />
+                          <span className="text-sm font-medium">Condition</span>
+                        </div>
+                        <p className="text-sm text-muted-foreground">{trigger.condition}</p>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-2">
+                          <Settings className="w-4 h-4 text-blue-600" />
+                          <span className="text-sm font-medium">Action</span>
+                        </div>
+                        <p className="text-sm text-muted-foreground">{trigger.action}</p>
+                      </div>
+
+                      <div className="pt-2 border-t space-y-1">
+                        <div className="flex justify-between text-xs text-muted-foreground">
+                          <span>Triggered: {trigger.triggerCount} times</span>
+                          <span>Last: {trigger.lastTriggered || 'Never'}</span>
+                        </div>
+                      </div>
+                    </CardContent>
                   </Card>
                 ))}
               </div>
 
-              {/* Quick Actions */}
-              <div className="space-y-4">
-                <h3 className="font-medium">Quick Actions</h3>
-                
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <Button variant="outline" className="h-auto p-4 justify-start">
-                    <Plus className="w-5 h-5 mr-3" />
-                    <div className="text-left">
-                      <div className="font-medium">Create Manual Amendment</div>
-                      <div className="text-sm text-muted-foreground">Draft a custom amendment</div>
-                    </div>
+              <Card className="border-dashed">
+                <CardContent className="flex flex-col items-center justify-center py-8">
+                  <Plus className="w-12 h-12 text-gray-400 mb-4" />
+                  <h3 className="font-medium mb-2">Create Custom Trigger</h3>
+                  <p className="text-sm text-muted-foreground text-center mb-4">
+                    Set up automated amendment triggers based on performance metrics, compliance scores, or custom conditions
+                  </p>
+                  <Button variant="outline">
+                    <Plus className="w-4 h-4 mr-2" />
+                    Add New Trigger
                   </Button>
-
-                  <Button variant="outline" className="h-auto p-4 justify-start">
-                    <RefreshCw className="w-5 h-5 mr-3" />
-                    <div className="text-left">
-                      <div className="font-medium">Review Pending</div>
-                      <div className="text-sm text-muted-foreground">Approve or reject amendments</div>
-                    </div>
-                  </Button>
-                </div>
-              </div>
-            </TabsContent>
-
-            <TabsContent value="triggers" className="space-y-6">
-              {/* Predefined Triggers */}
-              <div className="space-y-4">
-                <h3 className="font-medium">Predefined Trigger Conditions</h3>
-                <div className="grid grid-cols-1 gap-2">
-                  {predefinedTriggers.map((trigger, index) => (
-                    <Card key={index} className="p-3">
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <div className="font-medium text-sm">{trigger.condition}</div>
-                          <div className="text-xs text-muted-foreground">{trigger.action}</div>
-                        </div>
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          onClick={() => addTriggerCondition(trigger)}
-                        >
-                          <Plus className="w-3 h-3 mr-1" />
-                          Add
-                        </Button>
-                      </div>
-                    </Card>
-                  ))}
-                </div>
-              </div>
-
-              {/* Custom Trigger Input */}
-              <div className="space-y-4">
-                <h3 className="font-medium">Custom Trigger Conditions</h3>
-                
-                <Card className="p-4">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <Label>Trigger Condition</Label>
-                      <Input
-                        placeholder="e.g., Monthly revenue exceeds..."
-                        value={newTriggerCondition}
-                        onChange={(e) => setNewTriggerCondition(e.target.value)}
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <Label>Threshold Value</Label>
-                      <Input
-                        type="number"
-                        placeholder="e.g., 100000"
-                        value={newTriggerThreshold}
-                        onChange={(e) => setNewTriggerThreshold(e.target.value)}
-                      />
-                    </div>
-                    <div className="space-y-2 md:col-span-2">
-                      <Label>Automated Action</Label>
-                      <Input
-                        placeholder="e.g., Increase royalty rate to 12%"
-                        value={newTriggerAction}
-                        onChange={(e) => setNewTriggerAction(e.target.value)}
-                      />
-                    </div>
-                    <div className="md:col-span-2">
-                      <Button onClick={() => addTriggerCondition()} className="w-full">
-                        <Plus className="w-4 h-4 mr-2" />
-                        Add Custom Trigger
-                      </Button>
-                    </div>
-                  </div>
-                </Card>
-              </div>
-
-              {/* Active Triggers */}
-              {data.amendmentEngine?.triggerConditions && data.amendmentEngine.triggerConditions.length > 0 && (
-                <div className="space-y-4">
-                  <h3 className="font-medium">Active Triggers ({data.amendmentEngine.triggerConditions.length})</h3>
-                  
-                  <div className="space-y-3">
-                    {data.amendmentEngine.triggerConditions.map((trigger) => (
-                      <Card key={trigger.id} className="p-4">
-                        <div className="flex items-start justify-between">
-                          <div className="space-y-1">
-                            <div className="font-medium">{trigger.condition}</div>
-                            <div className="text-sm text-muted-foreground">
-                              Threshold: {trigger.threshold}
-                            </div>
-                            <div className="text-sm text-blue-600">
-                              Action: {trigger.action}
-                            </div>
-                            <div className="flex items-center gap-2 mt-2">
-                              <Badge variant="outline" className="text-xs">
-                                {trigger.requiresApproval ? 'Requires Approval' : 'Auto-Execute'}
-                              </Badge>
-                              <Badge variant="secondary" className="text-xs">
-                                {trigger.approvers?.length || 0} approvers
-                              </Badge>
-                            </div>
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <Switch defaultChecked />
-                            <Button variant="ghost" size="sm">
-                              <Edit3 className="w-4 h-4" />
-                            </Button>
-                            <Button variant="ghost" size="sm">
-                              <X className="w-4 h-4" />
-                            </Button>
-                          </div>
-                        </div>
-                      </Card>
-                    ))}
-                  </div>
-                </div>
-              )}
+                </CardContent>
+              </Card>
             </TabsContent>
 
             <TabsContent value="templates" className="space-y-6">
-              {/* Predefined Templates */}
-              <div className="space-y-4">
-                <h3 className="font-medium">Predefined Amendment Templates</h3>
-                <div className="grid grid-cols-1 gap-3">
-                  {predefinedTemplates.map((template, index) => (
-                    <Card key={index} className="p-4">
-                      <div className="flex items-start justify-between">
-                        <div>
-                          <div className="font-medium">{template.name}</div>
-                          <Badge variant="outline" className="text-xs mt-1">
-                            {template.category}
-                          </Badge>
-                          <p className="text-sm text-muted-foreground mt-2">
-                            {template.content.length > 100 
-                              ? template.content.substring(0, 100) + '...' 
-                              : template.content}
-                          </p>
-                        </div>
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          onClick={() => addAmendmentTemplate(template)}
-                        >
-                          <Plus className="w-3 h-3 mr-1" />
-                          Add
-                        </Button>
-                      </div>
-                    </Card>
-                  ))}
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-lg font-semibold">Amendment Templates</h3>
+                  <p className="text-sm text-muted-foreground">
+                    Pre-configured templates for common amendment scenarios
+                  </p>
                 </div>
+                <Button className="bg-green-600 hover:bg-green-700">
+                  <Plus className="w-4 h-4 mr-2" />
+                  New Template
+                </Button>
               </div>
 
-              {/* Custom Template Input */}
-              <div className="space-y-4">
-                <h3 className="font-medium">Custom Amendment Templates</h3>
-                
-                <Card className="p-4">
-                  <div className="space-y-4">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      <div className="space-y-2">
-                        <Label>Template Name</Label>
-                        <Input
-                          placeholder="e.g., Custom Royalty Adjustment"
-                          value={newTemplateName}
-                          onChange={(e) => setNewTemplateName(e.target.value)}
-                        />
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {mockTemplates.map((template) => (
+                  <Card key={template.id}>
+                    <CardHeader>
+                      <div className="flex items-center justify-between">
+                        <Badge variant="outline">{template.category}</Badge>
+                        <div className="flex gap-1">
+                          <Button variant="ghost" size="sm">
+                            <Eye className="w-3 h-3" />
+                          </Button>
+                          <Button variant="ghost" size="sm">
+                            <Edit className="w-3 h-3" />
+                          </Button>
+                        </div>
                       </div>
-                      <div className="space-y-2">
-                        <Label>Category</Label>
-                        <Select value={newTemplateCategory} onValueChange={setNewTemplateCategory}>
-                          <SelectTrigger>
-                            <SelectValue placeholder="Select category" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="Financial">Financial</SelectItem>
-                            <SelectItem value="Geographic">Geographic</SelectItem>
-                            <SelectItem value="Performance">Performance</SelectItem>
-                            <SelectItem value="Parties">Parties</SelectItem>
-                            <SelectItem value="Duration">Duration</SelectItem>
-                            <SelectItem value="Custom">Custom</SelectItem>
-                          </SelectContent>
-                        </Select>
+                      <CardTitle className="text-lg">{template.name}</CardTitle>
+                      <p className="text-sm text-muted-foreground">{template.description}</p>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div>
+                        <Label className="text-sm font-medium">Template Variables</Label>
+                        <div className="flex flex-wrap gap-1 mt-1">
+                          {template.variables.map((variable) => (
+                            <Badge key={variable} variant="secondary" className="text-xs">
+                              {variable}
+                            </Badge>
+                          ))}
+                        </div>
                       </div>
-                    </div>
-                    <div className="space-y-2">
-                      <Label>Template Content</Label>
-                      <Textarea
-                        placeholder="Enter amendment template with variables in [BRACKETS]..."
-                        value={newTemplateContent}
-                        onChange={(e) => setNewTemplateContent(e.target.value)}
-                        rows={4}
-                      />
-                      <p className="text-xs text-muted-foreground">
-                        Use [VARIABLE_NAME] for dynamic values that will be replaced when creating amendments
+                      
+                      <div className="flex justify-between items-center pt-2 border-t">
+                        <div className="text-sm text-muted-foreground">
+                          Used {template.usage} times
+                        </div>
+                        <div className="text-sm text-muted-foreground">
+                          Last used: {template.lastUsed}
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+
+              <Card className="bg-blue-50 border-blue-200">
+                <CardContent className="pt-6">
+                  <div className="flex items-center gap-3">
+                    <FileText className="w-8 h-8 text-blue-600" />
+                    <div>
+                      <h4 className="font-medium">AI Template Generation</h4>
+                      <p className="text-sm text-muted-foreground">
+                        Let AI create custom amendment templates based on your specific needs and agreement patterns
                       </p>
                     </div>
-                    <Button onClick={() => addAmendmentTemplate()} className="w-full">
-                      <Plus className="w-4 h-4 mr-2" />
-                      Create Template
-                    </Button>
+                    <Button className="ml-auto">Generate Template</Button>
                   </div>
-                </Card>
-              </div>
-
-              {/* Active Templates */}
-              {data.amendmentEngine?.amendmentTemplates && data.amendmentEngine.amendmentTemplates.length > 0 && (
-                <div className="space-y-4">
-                  <h3 className="font-medium">Your Templates ({data.amendmentEngine.amendmentTemplates.length})</h3>
-                  
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {data.amendmentEngine.amendmentTemplates.map((template) => (
-                      <Card key={template.id} className="p-4">
-                        <div className="space-y-3">
-                          <div className="flex items-start justify-between">
-                            <div>
-                              <div className="font-medium">{template.name}</div>
-                              <Badge variant="outline" className="text-xs mt-1">
-                                {template.category}
-                              </Badge>
-                            </div>
-                            <div className="flex items-center gap-1">
-                              <Button variant="ghost" size="sm">
-                                <Edit3 className="w-3 h-3" />
-                              </Button>
-                              <Button variant="ghost" size="sm">
-                                <X className="w-3 h-3" />
-                              </Button>
-                            </div>
-                          </div>
-                          <p className="text-sm text-muted-foreground">
-                            {template.template.length > 120 
-                              ? template.template.substring(0, 120) + '...' 
-                              : template.template}
-                          </p>
-                          {template.variables && template.variables.length > 0 && (
-                            <div className="flex flex-wrap gap-1">
-                              {template.variables.map((variable, index) => (
-                                <Badge key={index} variant="secondary" className="text-xs">
-                                  {variable}
-                                </Badge>
-                              ))}
-                            </div>
-                          )}
-                        </div>
-                      </Card>
-                    ))}
-                  </div>
-                </div>
-              )}
+                </CardContent>
+              </Card>
             </TabsContent>
 
             <TabsContent value="workflow" className="space-y-6">
-              {/* Approval Workflow Configuration */}
-              <div className="space-y-4">
-                <h3 className="font-medium">Approval Workflow Settings</h3>
-                
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <Card className="p-4">
-                    <div className="space-y-4">
-                      <div className="flex items-center justify-between">
-                        <span className="font-medium">Require Unanimous Approval</span>
-                        <Switch
-                          checked={data.amendmentEngine?.approvalWorkflow?.requireUnanimous || false}
-                          onCheckedChange={(checked) => updateAmendmentData({
-                            approvalWorkflow: {
-                              ...data.amendmentEngine?.approvalWorkflow,
-                              requireUnanimous: checked
-                            }
-                          })}
-                        />
-                      </div>
-                      
-                      <div className="space-y-2">
-                        <Label>Minimum Approvals Required</Label>
-                        <Input
-                          type="number"
-                          placeholder="e.g., 2"
-                          value={data.amendmentEngine?.approvalWorkflow?.minimumApprovals || ''}
-                          onChange={(e) => updateAmendmentData({
-                            approvalWorkflow: {
-                              ...data.amendmentEngine?.approvalWorkflow,
-                              minimumApprovals: Number(e.target.value)
-                            }
-                          })}
-                        />
-                      </div>
-
-                      <div className="space-y-2">
-                        <Label>Approval Timeout (Days)</Label>
-                        <Input
-                          type="number"
-                          placeholder="e.g., 7"
-                          value={data.amendmentEngine?.approvalWorkflow?.timeoutDays || ''}
-                          onChange={(e) => updateAmendmentData({
-                            approvalWorkflow: {
-                              ...data.amendmentEngine?.approvalWorkflow,
-                              timeoutDays: Number(e.target.value)
-                            }
-                          })}
-                        />
-                      </div>
-                    </div>
-                  </Card>
-
-                  <Card className="p-4">
-                    <div className="space-y-4">
-                      <div className="flex items-center justify-between">
-                        <span className="font-medium">Version Control</span>
-                        <Switch
-                          checked={data.amendmentEngine?.versionControl || false}
-                          onCheckedChange={(checked) => updateAmendmentData({ versionControl: checked })}
-                        />
-                      </div>
-
-                      <div className="flex items-center justify-between">
-                        <span className="font-medium">Audit Trail</span>
-                        <Switch
-                          checked={data.amendmentEngine?.auditTrail || false}
-                          onCheckedChange={(checked) => updateAmendmentData({ auditTrail: checked })}
-                        />
-                      </div>
-
-                      <div className="space-y-2">
-                        <Label>Notification Methods</Label>
-                        <div className="space-y-2">
-                          <div className="flex items-center justify-between">
-                            <span className="text-sm">Email Notifications</span>
-                            <Switch
-                              checked={data.amendmentEngine?.notificationSettings?.email || false}
-                              onCheckedChange={(checked) => updateAmendmentData({
-                                notificationSettings: {
-                                  ...data.amendmentEngine?.notificationSettings,
-                                  email: checked
-                                }
-                              })}
-                            />
-                          </div>
-                          <div className="flex items-center justify-between">
-                            <span className="text-sm">SMS Notifications</span>
-                            <Switch
-                              checked={data.amendmentEngine?.notificationSettings?.sms || false}
-                              onCheckedChange={(checked) => updateAmendmentData({
-                                notificationSettings: {
-                                  ...data.amendmentEngine?.notificationSettings,
-                                  sms: checked
-                                }
-                              })}
-                            />
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </Card>
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-lg font-semibold">Amendment Workflow</h3>
+                  <p className="text-sm text-muted-foreground">
+                    Track current amendment processes and approval status
+                  </p>
+                </div>
+                <div className="flex gap-2">
+                  <Button variant="outline" size="sm">
+                    <Filter className="w-4 h-4 mr-2" />
+                    Filter
+                  </Button>
+                  <Button variant="outline" size="sm">
+                    <Download className="w-4 h-4 mr-2" />
+                    Export
+                  </Button>
                 </div>
               </div>
 
-              {/* Escalation Rules */}
-              <div className="space-y-4">
-                <h3 className="font-medium">Escalation Rules</h3>
-                
-                <Card className="p-4">
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div className="space-y-2">
-                      <Label>Escalation Condition</Label>
-                      <Input
-                        placeholder="e.g., No response after 48 hours"
-                        value={newEscalationCondition}
-                        onChange={(e) => setNewEscalationCondition(e.target.value)}
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <Label>Escalate To</Label>
-                      <Select value={newEscalationTo} onValueChange={setNewEscalationTo}>
-                        <SelectTrigger>
-                          <SelectValue placeholder="Select party" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {data.parties?.map(party => (
-                            <SelectItem key={party.id} value={party.legalName}>
-                              {party.legalName}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </div>
-                    <div className="space-y-2">
-                      <Label>Timeout (Hours)</Label>
-                      <Input
-                        type="number"
-                        placeholder="24"
-                        value={newEscalationTimeout}
-                        onChange={(e) => setNewEscalationTimeout(e.target.value)}
-                      />
-                    </div>
-                  </div>
-                  <Button onClick={addEscalationRule} className="w-full mt-4">
-                    <Plus className="w-4 h-4 mr-2" />
-                    Add Escalation Rule
-                  </Button>
-                </Card>
-
-                {data.amendmentEngine?.approvalWorkflow?.escalationRules && data.amendmentEngine.approvalWorkflow.escalationRules.length > 0 && (
-                  <div className="space-y-3">
-                    {data.amendmentEngine.approvalWorkflow.escalationRules.map((rule, index) => (
-                      <Card key={index} className="p-3">
-                        <div className="flex items-center justify-between">
-                          <div>
-                            <div className="font-medium text-sm">{rule.condition}</div>
-                            <div className="text-xs text-muted-foreground">
-                              Escalate to: {rule.escalateTo} after {rule.timeoutHours} hours
-                            </div>
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <GitBranch className="w-5 h-5 text-green-600" />
+                    Active Amendment Process
+                  </CardTitle>
+                  <p className="text-sm text-muted-foreground">
+                    Revenue-based royalty rate adjustment initiated on June 20, 2024
+                  </p>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    {mockWorkflowSteps.map((step, index) => (
+                      <div key={step.id} className="flex items-start gap-4">
+                        <div className="flex flex-col items-center">
+                          <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
+                            step.status === 'completed' ? 'bg-green-100 text-green-600' :
+                            step.status === 'in-progress' ? 'bg-blue-100 text-blue-600' :
+                            'bg-gray-100 text-gray-400'
+                          }`}>
+                            {step.status === 'completed' ? <CheckCircle className="w-4 h-4" /> :
+                             step.status === 'in-progress' ? <Clock className="w-4 h-4" /> :
+                             <AlertTriangle className="w-4 h-4" />}
                           </div>
-                          <div className="flex items-center gap-2">
-                            <Badge variant="outline" className="text-xs">
-                              <ArrowUp className="w-3 h-3 mr-1" />
-                              Active
+                          {index < mockWorkflowSteps.length - 1 && (
+                            <div className="w-px h-8 bg-gray-200 mt-2" />
+                          )}
+                        </div>
+                        <div className="flex-1 pb-4">
+                          <div className="flex items-center justify-between">
+                            <h4 className="font-medium">{step.step}</h4>
+                            <Badge variant={
+                              step.status === 'completed' ? 'default' :
+                              step.status === 'in-progress' ? 'secondary' : 'outline'
+                            }>
+                              {step.status}
                             </Badge>
-                            <Button variant="ghost" size="sm">
-                              <X className="w-3 h-3" />
-                            </Button>
+                          </div>
+                          <p className="text-sm text-muted-foreground mt-1">{step.details}</p>
+                          <div className="flex items-center gap-4 mt-2 text-xs text-muted-foreground">
+                            <span className="flex items-center gap-1">
+                              <User className="w-3 h-3" />
+                              {step.actor}
+                            </span>
+                            <span className="flex items-center gap-1">
+                              <Clock className="w-3 h-3" />
+                              {step.timestamp}
+                            </span>
                           </div>
                         </div>
-                      </Card>
+                      </div>
                     ))}
                   </div>
-                )}
+
+                  <div className="mt-6 pt-4 border-t">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <h4 className="font-medium">Approval Progress</h4>
+                        <p className="text-sm text-muted-foreground">2 of 3 approvals received</p>
+                      </div>
+                      <Progress value={66} className="w-32" />
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <Card className="text-center p-4">
+                  <div className="text-2xl font-bold text-blue-600">3</div>
+                  <div className="text-sm text-muted-foreground">Active Workflows</div>
+                </Card>
+                <Card className="text-center p-4">
+                  <div className="text-2xl font-bold text-green-600">12</div>
+                  <div className="text-sm text-muted-foreground">Completed This Month</div>
+                </Card>
+                <Card className="text-center p-4">
+                  <div className="text-2xl font-bold text-orange-600">2.3 days</div>
+                  <div className="text-sm text-muted-foreground">Avg. Processing Time</div>
+                </Card>
               </div>
             </TabsContent>
 
             <TabsContent value="history" className="space-y-6">
-              {/* Amendment History */}
-              <div className="space-y-4">
-                <h3 className="font-medium">Amendment History & Audit Trail</h3>
-                
-                <div className="space-y-3">
-                  {[
-                    {
-                      id: '1',
-                      title: 'Royalty Rate Adjustment',
-                      date: '2024-01-15',
-                      status: 'approved',
-                      initiator: 'System Trigger',
-                      description: 'Automated increase from 8% to 10% due to revenue threshold'
-                    },
-                    {
-                      id: '2',
-                      title: 'Territory Expansion - APAC',
-                      date: '2024-01-10',
-                      status: 'approved',
-                      initiator: 'John Smith',
-                      description: 'Manual addition of Asian Pacific territories to agreement scope'
-                    },
-                    {
-                      id: '3',
-                      title: 'Performance Clause Update',
-                      date: '2024-01-05',
-                      status: 'rejected',
-                      initiator: 'Performance Monitor',
-                      description: 'Proposed stricter performance standards - rejected by majority vote'
-                    }
-                  ].map((amendment) => (
-                    <Card key={amendment.id} className="p-4">
-                      <div className="flex items-start justify-between">
-                        <div className="space-y-2">
-                          <div className="flex items-center gap-2">
-                            <span className="font-medium">{amendment.title}</span>
-                            <Badge 
-                              variant={
-                                amendment.status === 'approved' ? 'secondary' :
-                                amendment.status === 'rejected' ? 'destructive' : 'outline'
-                              }
-                              className={
-                                amendment.status === 'approved' ? 'bg-green-100 text-green-800' :
-                                amendment.status === 'rejected' ? 'bg-red-100 text-red-800' : ''
-                              }
-                            >
-                              {amendment.status}
-                            </Badge>
-                          </div>
-                          <div className="text-sm text-muted-foreground">
-                            Initiated by: {amendment.initiator} on {amendment.date}
-                          </div>
-                          <p className="text-sm">{amendment.description}</p>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <Button variant="ghost" size="sm">
-                            <History className="w-4 h-4" />
-                          </Button>
-                          <Button variant="ghost" size="sm">
-                            <FileText className="w-4 h-4" />
-                          </Button>
-                        </div>
-                      </div>
-                    </Card>
-                  ))}
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-lg font-semibold">Amendment History</h3>
+                  <p className="text-sm text-muted-foreground">
+                    Complete audit trail of all agreement amendments and modifications
+                  </p>
+                </div>
+                <div className="flex gap-2">
+                  <Button variant="outline" size="sm">
+                    <Calendar className="w-4 h-4 mr-2" />
+                    Date Range
+                  </Button>
+                  <Button variant="outline" size="sm">
+                    <Download className="w-4 h-4 mr-2" />
+                    Export History
+                  </Button>
                 </div>
               </div>
 
-              {/* Statistics */}
               <div className="space-y-4">
-                <h3 className="font-medium">Amendment Statistics</h3>
-                
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                  <Card className="p-4 text-center">
-                    <div className="text-2xl font-bold text-green-600">15</div>
-                    <div className="text-sm text-muted-foreground">Total Amendments</div>
+                {mockHistory.map((amendment) => (
+                  <Card key={amendment.id}>
+                    <CardContent className="pt-6">
+                      <div className="flex items-start justify-between">
+                        <div className="space-y-2">
+                          <div className="flex items-center gap-3">
+                            <h4 className="font-medium">{amendment.amendmentType}</h4>
+                            <Badge variant={amendment.status === 'approved' ? 'default' : 'secondary'}>
+                              {amendment.status}
+                            </Badge>
+                            <Badge variant="outline">{amendment.version}</Badge>
+                          </div>
+                          <p className="text-sm text-muted-foreground">{amendment.changes}</p>
+                          <div className="flex items-center gap-4 text-xs text-muted-foreground">
+                            <span className="flex items-center gap-1">
+                              <Calendar className="w-3 h-3" />
+                              {amendment.date}
+                            </span>
+                            <span className="flex items-center gap-1">
+                              <User className="w-3 h-3" />
+                              {amendment.initiatedBy}
+                            </span>
+                            <span className="flex items-center gap-1">
+                              <Users className="w-3 h-3" />
+                              {amendment.approvers.join(', ')}
+                            </span>
+                          </div>
+                        </div>
+                        <div className="text-right">
+                          <div className="text-sm font-medium text-green-600">{amendment.impact}</div>
+                          <Button variant="ghost" size="sm" className="mt-2">
+                            <Eye className="w-3 h-3 mr-1" />
+                            View Details
+                          </Button>
+                        </div>
+                      </div>
+                    </CardContent>
                   </Card>
-                  <Card className="p-4 text-center">
-                    <div className="text-2xl font-bold text-blue-600">12</div>
-                    <div className="text-sm text-muted-foreground">Approved</div>
-                  </Card>
-                  <Card className="p-4 text-center">
-                    <div className="text-2xl font-bold text-orange-600">2</div>
-                    <div className="text-sm text-muted-foreground">Pending</div>
-                  </Card>
-                  <Card className="p-4 text-center">
-                    <div className="text-2xl font-bold text-red-600">1</div>
-                    <div className="text-sm text-muted-foreground">Rejected</div>
-                  </Card>
-                </div>
+                ))}
               </div>
+
+              <Card className="bg-gray-50">
+                <CardContent className="text-center py-8">
+                  <History className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+                  <h3 className="font-medium mb-2">Complete Audit Trail</h3>
+                  <p className="text-sm text-muted-foreground mb-4">
+                    All amendment activities are automatically logged and timestamped for complete transparency and compliance
+                  </p>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+                    <div className="text-center">
+                      <div className="text-lg font-bold">47</div>
+                      <div className="text-xs text-muted-foreground">Total Amendments</div>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-lg font-bold">98%</div>
+                      <div className="text-xs text-muted-foreground">Approval Rate</div>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-lg font-bold">1.8 days</div>
+                      <div className="text-xs text-muted-foreground">Avg. Response Time</div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
             </TabsContent>
           </Tabs>
         </CardContent>
       </Card>
-
-      {data.amendmentEngine?.enableAutoAmendments && (
-        <Card className="bg-orange-50 border-orange-200">
-          <CardContent className="pt-6">
-            <div className="flex items-center gap-2">
-              <Settings className="w-5 h-5 text-orange-600" />
-              <span className="font-medium text-orange-900">Amendment Engine Active</span>
-            </div>
-            <p className="text-sm text-orange-600 mt-1">
-              Automated amendment processing is enabled with {data.amendmentEngine.triggerConditions?.length || 0} active triggers
-            </p>
-          </CardContent>
-        </Card>
-      )}
     </div>
   );
 };
