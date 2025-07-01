@@ -72,7 +72,7 @@ const MultiTokenSLA = () => {
     { id: 14, name: 'Legacy Asset Replacement', icon: RefreshCw, required: false },
     { id: 15, name: 'IP Group Licensing', icon: Link, required: false },
     { id: 16, name: 'Digital Verification', icon: CheckCircle, required: true },
-    { id: 17, name: 'Performance Monitoring', icon: BarChart3, required: false },
+    { id: 17, name: 'Performance Monitoring', icon: BarChart3, required: true },
     { id: 18, name: 'Amendment Engine', icon: Settings, required: false },
     { id: 19, name: 'Comprehensive Analytics', icon: Target, required: false },
     { id: 20, name: 'Scenario Simulation', icon: Brain, required: false }
@@ -104,7 +104,7 @@ const MultiTokenSLA = () => {
             amendmentEngine: true
           }
         });
-        toast.success("Agreement digitized! Performance Dashboard, Audit Trail, and Amendment Engine are now active.");
+        toast.success("Agreement digitized! Advanced modules are now active.");
       }
       
       setActiveStep(prev => Math.min(20, prev + 1));
