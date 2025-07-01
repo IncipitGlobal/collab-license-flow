@@ -1,4 +1,3 @@
-
 export interface PANDORAData {
   // Agreement Initialisation
   agreementType?: 'standard' | 'exclusive' | 'sub-license' | 'distribution';
@@ -212,6 +211,16 @@ export interface PANDORAData {
     verificationLevel?: 'basic' | 'enhanced' | 'premium';
     digitalSignature?: boolean;
     timestampVerification?: boolean;
+    iglNexusIntegration?: boolean;
+    verificationId?: string;
+    agreementHash?: string;
+    agreementCertificate?: {
+      certificateId: string;
+      issuedDate: string;
+      validUntil: string;
+      parties: string;
+      assets: number;
+    };
     chainOfCustody?: Array<{
       id: string;
       timestamp: string;
