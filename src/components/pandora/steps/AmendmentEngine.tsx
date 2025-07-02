@@ -37,6 +37,7 @@ export const AmendmentEngine: React.FC<StepProps> = ({ data, updateData }) => {
   const [showHistoryModal, setShowHistoryModal] = useState(false);
   const [selectedHistoryItem, setSelectedHistoryItem] = useState<any>(null);
   const [selectedTrigger, setSelectedTrigger] = useState<any>(null);
+  const [editingTemplate, setEditingTemplate] = useState<any>(null);
 
   const automationTriggers = [
     {
@@ -215,6 +216,20 @@ export const AmendmentEngine: React.FC<StepProps> = ({ data, updateData }) => {
   const handleEditTrigger = (trigger: any) => {
     setSelectedTrigger(trigger);
     setShowTriggerModal(true);
+  };
+
+  const handleSaveTemplate = (template: any) => {
+    console.log('Saving template:', template);
+    // Here you would normally save to your data store
+    setShowTemplateModal(false);
+    setEditingTemplate(null);
+  };
+
+  const handleSaveTrigger = (trigger: any) => {
+    console.log('Saving trigger:', trigger);
+    // Here you would normally save to your data store
+    setShowTriggerModal(false);
+    setSelectedTrigger(null);
   };
 
   const getTriggerTypeColor = (type: string) => {
@@ -556,15 +571,23 @@ export const AmendmentEngine: React.FC<StepProps> = ({ data, updateData }) => {
       {showTemplateModal && (
         <TemplateCreationModal
           isOpen={showTemplateModal}
-          onClose={() => setShowTemplateModal(false)}
+          onClose={() => {
+            setShowTemplateModal(false);
+            setEditingTemplate(null);
+          }}
+          onSave={handleSaveTemplate}
+          editingTemplate={editingTemplate}
         />
       )}
 
       {showTriggerModal && (
         <TriggerCreationModal
           isOpen={showTriggerModal}
-          onClose={() => setShowTriggerModal(false)}
-          trigger={selectedTrigger}
+          onClose={() => {
+            setShowTriggerModal(false);
+            setSelectedTrigger(null);
+          }}
+          onSave={handleSaveTrigger}
         />
       )}
 
