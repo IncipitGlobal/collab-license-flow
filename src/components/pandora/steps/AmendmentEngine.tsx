@@ -640,7 +640,7 @@ export const AmendmentEngine: React.FC<StepProps> = ({ data, updateData }) => {
       <AmendmentHistoryModal
         isOpen={showHistoryModal}
         onClose={() => setShowHistoryModal(false)}
-        historyItem={selectedHistoryItem}
+        amendment={selectedHistoryItem}
       />
     </div>
   );

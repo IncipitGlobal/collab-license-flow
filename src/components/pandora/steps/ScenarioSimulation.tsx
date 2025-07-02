@@ -467,6 +467,8 @@ export const ScenarioSimulation: React.FC<StepProps> = ({ data, updateData }) =>
                 <ScenarioSimulationResults 
                   scenario={selectedScenarioData}
                   parameters={simulationParameters}
+                  onComplete={handleCompleteResults}
+                  isAnalyzing={isRunning}
                 />
               ) : (
                 <Card className="text-center py-12">
