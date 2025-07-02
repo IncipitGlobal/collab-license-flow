@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -48,6 +47,7 @@ export const ScenarioSimulation: React.FC<StepProps> = ({ data, updateData }) =>
   const [completedScenarios, setCompletedScenarios] = useState<string[]>([]);
   const [completedParameters, setCompletedParameters] = useState(false);
   const [completedResults, setCompletedResults] = useState(false);
+  const [showMonteCarloModal, setShowMonteCarloModal] = useState(false);
 
   const updateScenarioData = (updates: any) => {
     updateData({
@@ -121,17 +121,6 @@ export const ScenarioSimulation: React.FC<StepProps> = ({ data, updateData }) =>
     }
   ];
 
-  const handleRunSimulation = async () => {
-    setIsRunning(true);
-    setShowResults(false);
-    
-    // Simulate analysis time
-    await new Promise(resolve => setTimeout(resolve, 3000));
-    
-    setIsRunning(false);
-    setShowResults(true);
-  };
-
   const handleCompleteScenarios = () => {
     setCompletedScenarios([selectedScenario]);
     updateScenarioData({
@@ -154,6 +143,17 @@ export const ScenarioSimulation: React.FC<StepProps> = ({ data, updateData }) =>
       resultsCompleted: true,
       simulationCompleted: true
     });
+  };
+
+  const handleRunSimulation = async () => {
+    setIsRunning(true);
+    setShowResults(false);
+    
+    // Simulate analysis time
+    await new Promise(resolve => setTimeout(resolve, 3000));
+    
+    setIsRunning(false);
+    setShowResults(true);
   };
 
   const selectedScenarioData = predefinedScenarios.find(s => s.id === selectedScenario);
@@ -266,6 +266,14 @@ export const ScenarioSimulation: React.FC<StepProps> = ({ data, updateData }) =>
                           </span>
                         </div>
                       </div>
+                      <Button 
+                        onClick={handleCompleteScenarios}
+                        disabled={!selectedScenario}
+                        className="bg-green-600 hover:bg-green-700"
+                      >
+                        <CheckCircle className="w-4 h-4 mr-2" />
+                        Complete
+                      </Button>
                     </div>
                   </CardContent>
                 </Card>
@@ -409,35 +417,53 @@ export const ScenarioSimulation: React.FC<StepProps> = ({ data, updateData }) =>
                     <div className="flex items-center gap-3">
                       <Calculator className="w-8 h-8 text-green-600" />
                       <div>
-                        <h4 className="font-medium">Ready to Run Analysis</h4>
+                        <h4 className="font-medium flex items-center gap-2">
+                          Ready to Run Analysis
+                          <Button 
+                            variant="outline" 
+                            size="sm"
+                            onClick={() => setShowMonteCarloModal(true)}
+                          >
+                            Learn about Monte Carlo
+                          </Button>
+                        </h4>
                         <p className="text-sm text-muted-foreground">
                           {isRunning ? 'Running simulation...' : 'Click to start the AI-powered scenario analysis'}
                         </p>
                       </div>
                     </div>
-                    <Button 
-                      onClick={handleRunSimulation}
-                      disabled={isRunning}
-                      className="bg-green-600 hover:bg-green-700"
-                    >
-                      {isRunning ? (
-                        <>
-                          <Sparkles className="w-4 h-4 mr-2 animate-spin" />
-                          Analyzing...
-                        </>
-                      ) : (
-                        <>
-                          <Play className="w-4 h-4 mr-2" />
-                          Run Analysis
-                        </>
-                      )}
-                    </Button>
+                    <div className="flex gap-2">
+                      <Button 
+                        onClick={handleRunSimulation}
+                        disabled={isRunning}
+                        className="bg-green-600 hover:bg-green-700"
+                      >
+                        {isRunning ? (
+                          <>
+                            <Sparkles className="w-4 h-4 mr-2 animate-spin" />
+                            Analyzing...
+                          </>
+                        ) : (
+                          <>
+                            <Play className="w-4 h-4 mr-2" />
+                            Run Analysis
+                          </>
+                        )}
+                      </Button>
+                      <Button 
+                        onClick={handleCompleteParameters}
+                        className="bg-blue-600 hover:bg-blue-700"
+                      >
+                        <CheckCircle className="w-4 h-4 mr-2" />
+                        Complete
+                      </Button>
+                    </div>
                   </div>
                   {isRunning && (
                     <div className="mt-4">
                       <Progress value={66} className="w-full" />
                       <p className="text-xs text-muted-foreground mt-2">
-                        Processing scenario parameters and running simulations...
+                        Processing scenario parameters and running Monte Carlo simulations...
                       </p>
                     </div>
                   )}
@@ -453,14 +479,15 @@ export const ScenarioSimulation: React.FC<StepProps> = ({ data, updateData }) =>
                     Analysis results and recommendations based on your scenario
                   </p>
                 </div>
-                <Button 
-                  onClick={handleCompleteResults}
-                  disabled={!showResults}
-                  className="bg-green-600 hover:bg-green-700"
-                >
-                  <CheckCircle className="w-4 h-4 mr-2" />
-                  Complete
-                </Button>
+                {showResults && (
+                  <Button 
+                    onClick={handleCompleteResults}
+                    className="bg-green-600 hover:bg-green-700"
+                  >
+                    <CheckCircle className="w-4 h-4 mr-2" />
+                    Complete
+                  </Button>
+                )}
               </div>
 
               {showResults ? (
@@ -502,6 +529,122 @@ export const ScenarioSimulation: React.FC<StepProps> = ({ data, updateData }) =>
           </Tabs>
         </CardContent>
       </Card>
+
+      {/* Monte Carlo Explanation Modal */}
+      {showMonteCarloModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+          <Card className="w-full max-w-4xl max-h-[80vh] overflow-y-auto">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Brain className="w-5 h-5 text-purple-600" />
+                Monte Carlo Simulation in PANDORA
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-6">
+                <div>
+                  <h3 className="text-lg font-semibold mb-3">What is Monte Carlo Simulation?</h3>
+                  <p className="text-muted-foreground">
+                    Monte Carlo simulation is a computational algorithm that relies on repeated random sampling 
+                    to obtain numerical results. In PANDORA, we use it to model the probability of different 
+                    outcomes in your licensing agreements by running thousands of scenarios with varying parameters.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <Card className="p-4">
+                    <h4 className="font-semibold flex items-center gap-2 mb-3">
+                      <Target className="w-4 h-4 text-blue-600" />
+                      How We Apply It
+                    </h4>
+                    <ul className="space-y-2 text-sm">
+                      <li>• <strong>Revenue Projections:</strong> Simulate thousands of revenue scenarios based on market volatility, partner performance, and economic conditions</li>
+                      <li>• <strong>Risk Assessment:</strong> Model various risk factors including compliance failures, partner defaults, and market downturns</li>
+                      <li>• <strong>Performance Optimization:</strong> Test different royalty rates, territorial expansions, and partnership structures</li>
+                      <li>• <strong>Sensitivity Analysis:</strong> Identify which variables have the most impact on outcomes</li>
+                    </ul>
+                  </Card>
+
+                  <Card className="p-4">
+                    <h4 className="font-semibold flex items-center gap-2 mb-3">
+                      <BarChart3 className="w-4 h-4 text-green-600" />
+                      Key Variables We Model
+                    </h4>
+                    <ul className="space-y-2 text-sm">
+                      <li>• <strong>Market Conditions:</strong> Economic growth, inflation, currency fluctuations</li>
+                      <li>• <strong>Partner Behavior:</strong> Performance variations, compliance rates, payment delays</li>
+                      <li>• <strong>Regulatory Changes:</strong> New compliance requirements, legal modifications</li>
+                      <li>• <strong>Competitive Landscape:</strong> New entrants, pricing pressure, market share shifts</li>
+                    </ul>
+                  </Card>
+                </div>
+
+                <div>
+                  <h4 className="font-semibold mb-3">Simulation Process in PANDORA</h4>
+                  <div className="space-y-3">
+                    <div className="flex items-start gap-3 p-3 bg-blue-50 rounded-lg">
+                      <div className="w-6 h-6 bg-blue-600 text-white rounded-full flex items-center justify-center text-sm font-bold">1</div>
+                      <div>
+                        <strong>Parameter Definition:</strong> We define probability distributions for key variables 
+                        (revenue growth rates, compliance scores, market penetration rates, etc.)
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3 p-3 bg-green-50 rounded-lg">
+                      <div className="w-6 h-6 bg-green-600 text-white rounded-full flex items-center justify-center text-sm font-bold">2</div>
+                      <div>
+                        <strong>Random Sampling:</strong> For each simulation run, we randomly sample values from 
+                        these distributions to create a unique scenario
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3 p-3 bg-purple-50 rounded-lg">
+                      <div className="w-6 h-6 bg-purple-600 text-white rounded-full flex items-center justify-center text-sm font-bold">3</div>
+                      <div>
+                        <strong>Outcome Calculation:</strong> We calculate the resulting performance metrics 
+                        (revenue, compliance scores, ROI) for each scenario
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3 p-3 bg-orange-50 rounded-lg">
+                      <div className="w-6 h-6 bg-orange-600 text-white rounded-full flex items-center justify-center text-sm font-bold">4</div>
+                      <div>
+                        <strong>Statistical Analysis:</strong> After running 10,000+ simulations, we analyze the 
+                        distribution of outcomes to provide confidence intervals and risk assessments
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-4 bg-gray-50 rounded-lg">
+                  <h4 className="font-semibold mb-2">Why Monte Carlo for Licensing Agreements?</h4>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                    <div>
+                      <strong>Handles Uncertainty:</strong> Licensing agreements involve many uncertain variables. 
+                      Monte Carlo helps quantify this uncertainty rather than relying on single-point estimates.
+                    </div>
+                    <div>
+                      <strong>Risk Quantification:</strong> Provides probability distributions for outcomes, 
+                      allowing you to understand not just expected returns but also potential risks.
+                    </div>
+                    <div>
+                      <strong>Scenario Planning:</strong> Helps identify which combinations of factors lead to 
+                      best/worst outcomes, enabling better strategic planning.
+                    </div>
+                    <div>
+                      <strong>Confidence Levels:</strong> Generates confidence intervals (e.g., "90% confident 
+                      revenue will be between $300K-$500K") rather than false precision.
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex justify-end pt-4 border-t">
+                  <Button onClick={() => setShowMonteCarloModal(false)}>
+                    Close
+                  </Button>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      )}
     </div>
   );
 };
