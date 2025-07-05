@@ -1,254 +1,169 @@
+
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Textarea } from '@/components/ui/textarea';
-import { Switch } from '@/components/ui/switch';
 import { 
   Settings, 
+  Play, 
+  Pause, 
+  Edit, 
+  Eye, 
   FileText, 
-  Plus, 
-  Edit3, 
-  Trash2, 
-  Eye,
-  Clock,
-  Zap,
-  AlertTriangle,
+  Zap, 
+  Clock, 
   CheckCircle,
-  Brain,
-  Target,
-  Workflow,
-  Play,
-  Pause
+  AlertTriangle,
+  ArrowRight,
+  RotateCcw,
+  Activity,
+  Users,
+  DollarSign,
+  Shield
 } from 'lucide-react';
 import { StepProps } from '@/types/pandora';
-import { TemplateCreationModal } from './TemplateCreationModal';
-import { TriggerCreationModal } from './TriggerCreationModal';
-import { AmendmentHistoryModal } from './AmendmentHistoryModal';
 
 export const AmendmentEngine: React.FC<StepProps> = ({ data, updateData }) => {
-  const [activeTemplate, setActiveTemplate] = useState<string | null>(null);
-  const [showTemplateModal, setShowTemplateModal] = useState(false);
-  const [showTriggerModal, setShowTriggerModal] = useState(false);
-  const [showHistoryModal, setShowHistoryModal] = useState(false);
-  const [selectedHistoryItem, setSelectedHistoryItem] = useState<any>(null);
-  const [selectedTrigger, setSelectedTrigger] = useState<any>(null);
-  const [editingTemplate, setEditingTemplate] = useState<any>(null);
+  const [selectedTrigger, setSelectedTrigger] = useState<string | null>(null);
+  const [showEditModal, setShowEditModal] = useState(false);
+  const [showWorkflowModal, setShowWorkflowModal] = useState(false);
+  const [showDetailsModal, setShowDetailsModal] = useState(false);
 
-  const automationTriggers = [
+  // Mock triggers data
+  const triggers = [
     {
       id: 'revenue-threshold',
-      name: 'Revenue Threshold Alert',
-      description: 'Trigger amendment when revenue exceeds defined threshold',
-      type: 'performance',
+      name: 'Revenue Threshold Trigger',
+      description: 'Automatically adjust royalty rates when revenue exceeds $500K',
       status: 'active',
-      conditions: {
-        metric: 'revenue',
-        operator: 'greater_than',
-        value: 500000,
-        timeframe: 'quarterly'
-      },
-      actions: ['notify_parties', 'suggest_rate_adjustment'],
-      lastTriggered: '2024-06-15 14:30:00',
-      triggerCount: 3
+      type: 'performance',
+      condition: 'Revenue > $500,000',
+      action: 'Increase royalty rate by 2%',
+      lastTriggered: '2024-06-10',
+      triggerCount: 3,
+      isAutomatic: true
     },
     {
-      id: 'compliance-deadline',
-      name: 'Compliance Deadline Reminder',
-      description: 'Auto-reminder for upcoming compliance requirements',
+      id: 'compliance-alert',
+      name: 'Compliance Violation Response',
+      description: 'Suspend territory operations when compliance drops below 85%',
+      status: 'paused',
       type: 'compliance',
-      status: 'active',
-      conditions: {
-        metric: 'compliance_due_date',
-        operator: 'days_before',
-        value: 30,
-        timeframe: 'daily'
-      },
-      actions: ['send_notification', 'prepare_documents'],
-      lastTriggered: '2024-06-20 09:00:00',
-      triggerCount: 12
+      condition: 'Compliance Score < 85%',
+      action: 'Suspend territory + Send notification',
+      lastTriggered: 'Never',
+      triggerCount: 0,
+      isAutomatic: true
     },
     {
       id: 'partner-performance',
       name: 'Partner Performance Review',
-      description: 'Quarterly partner performance evaluation trigger',
+      description: 'Review partnership terms when engagement drops significantly',
+      status: 'active',
       type: 'partnership',
-      status: 'active',
-      conditions: {
-        metric: 'partner_score',
-        operator: 'less_than',
-        value: 75,
-        timeframe: 'quarterly'
-      },
-      actions: ['schedule_review', 'generate_report'],
-      lastTriggered: '2024-06-01 10:15:00',
-      triggerCount: 2
-    },
-    {
-      id: 'market-expansion',
-      name: 'Market Expansion Opportunity',
-      description: 'Detect new market opportunities based on performance data',
-      type: 'opportunity',
-      status: 'paused',
-      conditions: {
-        metric: 'market_penetration',
-        operator: 'greater_than',
-        value: 80,
-        timeframe: 'monthly'
-      },
-      actions: ['analyze_opportunity', 'suggest_expansion'],
-      lastTriggered: null,
-      triggerCount: 0
-    }
-  ];
-
-  const mockTemplates = [
-    {
-      id: 'royalty-adjustment',
-      name: 'Royalty Rate Adjustment',
-      description: 'Template for adjusting royalty rates based on performance',
-      category: 'financial',
-      status: 'active',
-      usage: 15,
-      lastModified: '2024-06-10',
-      clauses: [
-        'Royalty rate modification clause',
-        'Performance threshold definitions',
-        'Effective date specifications'
-      ]
-    },
-    {
-      id: 'term-extension',
-      name: 'Agreement Term Extension',
-      description: 'Template for extending the agreement term based on mutual consent',
-      category: 'legal',
-      status: 'active',
-      usage: 8,
-      lastModified: '2024-06-05',
-      clauses: [
-        'Extension term clause',
-        'Renewal conditions',
-        'Amendment effective date'
-      ]
+      condition: 'Engagement Rate < 70% for 30 days',
+      action: 'Flag for manual review',
+      lastTriggered: '2024-05-28',
+      triggerCount: 1,
+      isAutomatic: false
     },
     {
       id: 'territory-expansion',
-      name: 'Territory Expansion',
-      description: 'Template for expanding the licensed territory',
-      category: 'market',
-      status: 'inactive',
-      usage: 3,
-      lastModified: '2024-05-28',
-      clauses: [
-        'Territory definition clause',
-        'Market compliance requirements',
-        'Revenue sharing adjustments'
-      ]
-    },
-    {
-      id: 'compliance-update',
-      name: 'Compliance Update',
-      description: 'Template for updating compliance requirements',
-      category: 'compliance',
+      name: 'Territory Expansion Trigger',
+      description: 'Propose new territory when market penetration exceeds 80%',
       status: 'active',
-      usage: 12,
-      lastModified: '2024-06-18',
-      clauses: [
-        'Regulatory compliance clause',
-        'Audit requirements',
-        'Liability limitations'
-      ]
+      type: 'expansion',
+      condition: 'Market Penetration > 80%',
+      action: 'Generate expansion proposal',
+      lastTriggered: '2024-06-05',
+      triggerCount: 2,
+      isAutomatic: false
     }
   ];
 
-  const mockHistory = [
+  // Mock amendment history data
+  const amendmentHistory = [
     {
-      id: 'amend-001',
-      type: 'Royalty Rate Adjustment',
-      date: '2024-06-15',
-      status: 'completed',
-      parties: ['TechCorp Ltd.', 'InnovateLabs Inc.'],
-      changes: ['Increased royalty rate from 8% to 10%', 'Updated payment terms'],
-      approvals: { required: 2, received: 2 }
-    },
-    {
-      id: 'amend-002',
-      type: 'Territory Expansion',
+      id: 'amd-001',
+      title: 'Royalty Rate Adjustment - North America',
+      type: 'Automatic',
       date: '2024-06-10',
-      status: 'pending',
-      parties: ['GlobalTech Inc.', 'LicenseMasters Co.'],
-      changes: ['Expanded territory to include Asia-Pacific region'],
-      approvals: { required: 3, received: 2 }
-    },
-    {
-      id: 'amend-003',
-      type: 'Compliance Update',
-      date: '2024-06-05',
-      status: 'rejected',
-      parties: ['LegalEase Corp.', 'ComplianceFirst Ltd.'],
-      changes: ['Updated GDPR compliance requirements'],
-      approvals: { required: 2, received: 1 }
-    },
-    {
-      id: 'amend-004',
-      type: 'Term Extension',
-      date: '2024-05-28',
       status: 'completed',
-      parties: ['SecureData Systems', 'TrustNet Solutions'],
-      changes: ['Extended agreement term by 2 years'],
-      approvals: { required: 2, received: 2 }
+      triggeredBy: 'Revenue Threshold Trigger',
+      description: 'Royalty rate increased from 15% to 17% due to revenue exceeding $500K threshold',
+      affectedParties: ['Licensor Corp', 'NA Distribution Inc'],
+      approvalRequired: false,
+      executionTime: '2 minutes',
+      impact: 'Revenue increase of ~$12K annually'
+    },
+    {
+      id: 'amd-002',
+      title: 'Partnership Terms Review - APAC Region',
+      type: 'Manual',
+      date: '2024-05-28',
+      status: 'pending-approval',
+      triggeredBy: 'Partner Performance Review',
+      description: 'Performance review flagged APAC partner for terms renegotiation',
+      affectedParties: ['APAC Partners Ltd', 'Regional Manager'],
+      approvalRequired: true,
+      executionTime: 'Pending',
+      impact: 'Potential revenue impact: TBD'
+    },
+    {
+      id: 'amd-003',
+      title: 'Territory Expansion Proposal - Europe',
+      type: 'Automatic',
+      date: '2024-06-05',
+      status: 'completed',
+      triggeredBy: 'Territory Expansion Trigger',
+      description: 'Market penetration in Germany reached 82%, expansion proposal generated',
+      affectedParties: ['EU Operations', 'Legal Team'],
+      approvalRequired: true,
+      executionTime: '5 minutes',
+      impact: 'Potential new market: €200K annually'
     }
   ];
 
-  const handleViewTrigger = (trigger: any) => {
-    setSelectedTrigger(trigger);
+  const handleEditTrigger = (triggerId: string) => {
+    setSelectedTrigger(triggerId);
+    setShowEditModal(true);
   };
 
-  const handleToggleTrigger = (triggerId: string) => {
-    console.log('Toggling trigger:', triggerId);
-    // Mock toggle logic
+  const handleToggleTrigger = (triggerId: string, currentStatus: string) => {
+    const newStatus = currentStatus === 'active' ? 'paused' : 'active';
+    console.log(`${newStatus === 'active' ? 'Activating' : 'Pausing'} trigger:`, triggerId);
+    // Here you would update the trigger status
   };
 
-  const handleEditTrigger = (trigger: any) => {
-    setSelectedTrigger(trigger);
-    setShowTriggerModal(true);
+  const handleViewWorkflow = (amendmentId: string) => {
+    setSelectedTrigger(amendmentId);
+    setShowWorkflowModal(true);
   };
 
-  const handleSaveTemplate = (template: any) => {
-    console.log('Saving template:', template);
-    // Here you would normally save to your data store
-    setShowTemplateModal(false);
-    setEditingTemplate(null);
+  const handleViewDetails = (amendmentId: string) => {
+    setSelectedTrigger(amendmentId);
+    setShowDetailsModal(true);
   };
 
-  const handleSaveTrigger = (trigger: any) => {
-    console.log('Saving trigger:', trigger);
-    // Here you would normally save to your data store
-    setShowTriggerModal(false);
-    setSelectedTrigger(null);
-  };
-
-  const getTriggerTypeColor = (type: string) => {
-    switch (type) {
-      case 'performance': return 'text-green-600 bg-green-50';
-      case 'compliance': return 'text-blue-600 bg-blue-50';
-      case 'partnership': return 'text-purple-600 bg-purple-50';
-      case 'opportunity': return 'text-orange-600 bg-orange-50';
-      default: return 'text-gray-600 bg-gray-50';
+  const getStatusColor = (status: string) => {
+    switch (status) {
+      case 'active': return 'bg-green-100 text-green-800';
+      case 'paused': return 'bg-yellow-100 text-yellow-800';
+      case 'completed': return 'bg-blue-100 text-blue-800';
+      case 'pending-approval': return 'bg-orange-100 text-orange-800';
+      default: return 'bg-gray-100 text-gray-800';
     }
   };
 
-  const updateAmendmentData = (updates: any) => {
-    updateData({
-      amendmentEngine: {
-        ...data.amendmentEngine,
-        ...updates
-      }
-    });
+  const getTypeIcon = (type: string) => {
+    switch (type) {
+      case 'performance': return <DollarSign className="w-4 h-4" />;
+      case 'compliance': return <Shield className="w-4 h-4" />;
+      case 'partnership': return <Users className="w-4 h-4" />;
+      case 'expansion': return <ArrowRight className="w-4 h-4" />;
+      default: return <Settings className="w-4 h-4" />;
+    }
   };
 
   return (
@@ -256,197 +171,105 @@ export const AmendmentEngine: React.FC<StepProps> = ({ data, updateData }) => {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Settings className="w-5 h-5 text-blue-600" />
+            <Settings className="w-5 h-5 text-purple-600" />
             Smart Amendment Engine
           </CardTitle>
           <p className="text-sm text-muted-foreground">
-            Automate agreement amendments with AI-powered templates and intelligent triggers
+            Automated contract amendments based on performance triggers and business conditions
           </p>
         </CardHeader>
         <CardContent>
-          <Tabs defaultValue="templates" className="w-full">
-            <TabsList className="grid w-full grid-cols-4">
-              <TabsTrigger value="templates">Templates</TabsTrigger>
+          <Tabs defaultValue="triggers" className="w-full">
+            <TabsList className="grid w-full grid-cols-3">
               <TabsTrigger value="triggers">Triggers</TabsTrigger>
-              <TabsTrigger value="history">History</TabsTrigger>
+              <TabsTrigger value="history">Amendment History</TabsTrigger>
               <TabsTrigger value="settings">Settings</TabsTrigger>
             </TabsList>
-
-            <TabsContent value="templates" className="space-y-6">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h3 className="text-lg font-semibold">Amendment Templates</h3>
-                  <p className="text-sm text-muted-foreground">
-                    Create and manage templates for common contract amendments
-                  </p>
-                </div>
-                <Button onClick={() => setShowTemplateModal(true)} className="bg-purple-600 hover:bg-purple-700">
-                  <Plus className="w-4 h-4 mr-2" />
-                  New Template
-                </Button>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {mockTemplates.map((template) => (
-                  <Card
-                    key={template.id}
-                    className={`transition-all hover:shadow-md ${activeTemplate === template.id ? 'border-2 border-blue-500' : ''}`}
-                    onClick={() => setActiveTemplate(template.id)}
-                  >
-                    <CardContent className="pt-6">
-                      <div className="flex items-start justify-between">
-                        <div className="flex-1">
-                          <h4 className="font-medium">{template.name}</h4>
-                          <p className="text-sm text-muted-foreground">{template.description}</p>
-                        </div>
-                        <Badge variant={template.status === 'active' ? 'default' : 'secondary'}>
-                          {template.status}
-                        </Badge>
-                      </div>
-                      <div className="grid grid-cols-2 gap-2 mt-4 text-sm">
-                        <div>
-                          <span className="font-medium">Category:</span>
-                          <span className="ml-1 capitalize">{template.category}</span>
-                        </div>
-                        <div>
-                          <span className="font-medium">Last Modified:</span>
-                          <span className="ml-1">{template.lastModified}</span>
-                        </div>
-                        <div>
-                          <span className="font-medium">Usage:</span>
-                          <span className="ml-1">{template.usage} times</span>
-                        </div>
-                        <div>
-                          <span className="font-medium">Clauses:</span>
-                          <span className="ml-1">{template.clauses.length}</span>
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            </TabsContent>
 
             <TabsContent value="triggers" className="space-y-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="text-lg font-semibold">Automation Triggers</h3>
+                  <h3 className="text-lg font-semibold">Amendment Triggers</h3>
                   <p className="text-sm text-muted-foreground">
-                    Set up automated triggers for contract amendments based on performance metrics
+                    Configure automatic and manual triggers for contract amendments
                   </p>
                 </div>
-                <Button onClick={() => setShowTriggerModal(true)} className="bg-purple-600 hover:bg-purple-700">
-                  <Plus className="w-4 h-4 mr-2" />
-                  New Trigger
+                <Button className="bg-purple-600 hover:bg-purple-700">
+                  <Zap className="w-4 h-4 mr-2" />
+                  Create New Trigger
                 </Button>
               </div>
 
-              {/* Trigger Stats */}
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                <Card className="text-center">
-                  <CardContent className="pt-6">
-                    <div className="text-2xl font-bold text-green-600">
-                      {automationTriggers.filter(t => t.status === 'active').length}
-                    </div>
-                    <div className="text-sm text-muted-foreground">Active Triggers</div>
-                  </CardContent>
-                </Card>
-                <Card className="text-center">
-                  <CardContent className="pt-6">
-                    <div className="text-2xl font-bold text-blue-600">
-                      {automationTriggers.reduce((sum, t) => sum + t.triggerCount, 0)}
-                    </div>
-                    <div className="text-sm text-muted-foreground">Total Executions</div>
-                  </CardContent>
-                </Card>
-                <Card className="text-center">
-                  <CardContent className="pt-6">
-                    <div className="text-2xl font-bold text-purple-600">
-                      {automationTriggers.filter(t => t.status === 'paused').length}
-                    </div>
-                    <div className="text-sm text-muted-foreground">Paused</div>
-                  </CardContent>
-                </Card>
-                <Card className="text-center">
-                  <CardContent className="pt-6">
-                    <div className="text-2xl font-bold text-orange-600">4</div>
-                    <div className="text-sm text-muted-foreground">Trigger Types</div>
-                  </CardContent>
-                </Card>
-              </div>
-
-              {/* Triggers List */}
-              <div className="space-y-4">
-                {automationTriggers.map((trigger) => (
-                  <Card key={trigger.id} className="transition-all hover:shadow-md">
+              <div className="grid gap-4">
+                {triggers.map((trigger) => (
+                  <Card key={trigger.id} className="relative">
                     <CardContent className="pt-6">
                       <div className="flex items-start justify-between">
-                        <div className="flex-1">
-                          <div className="flex items-center gap-3 mb-2">
-                            <div className={`p-2 rounded-lg ${getTriggerTypeColor(trigger.type)}`}>
-                              <Zap className="w-4 h-4" />
-                            </div>
-                            <div>
-                              <h4 className="font-medium">{trigger.name}</h4>
-                              <p className="text-sm text-muted-foreground">{trigger.description}</p>
-                            </div>
+                        <div className="flex items-start gap-3 flex-1">
+                          <div className="p-2 rounded-lg bg-gray-100">
+                            {getTypeIcon(trigger.type)}
                           </div>
-                          
-                          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4 text-sm">
-                            <div>
-                              <span className="font-medium">Status:</span>
-                              <Badge variant={trigger.status === 'active' ? 'default' : 'secondary'} className="ml-2">
+                          <div className="flex-1">
+                            <div className="flex items-center gap-2 mb-2">
+                              <h4 className="font-medium">{trigger.name}</h4>
+                              <Badge className={getStatusColor(trigger.status)}>
                                 {trigger.status}
                               </Badge>
+                              {trigger.isAutomatic && (
+                                <Badge variant="outline" className="text-xs">
+                                  <Zap className="w-3 h-3 mr-1" />
+                                  Auto
+                                </Badge>
+                              )}
                             </div>
-                            <div>
-                              <span className="font-medium">Type:</span>
-                              <span className="ml-2 capitalize">{trigger.type}</span>
-                            </div>
-                            <div>
-                              <span className="font-medium">Executions:</span>
-                              <span className="ml-2">{trigger.triggerCount}</span>
-                            </div>
-                            <div>
-                              <span className="font-medium">Last Triggered:</span>
-                              <span className="ml-2">{trigger.lastTriggered || 'Never'}</span>
-                            </div>
-                          </div>
-
-                          <div className="mt-3 p-3 bg-gray-50 rounded-lg">
-                            <div className="text-sm">
-                              <strong>Condition:</strong> When {trigger.conditions.metric} is {trigger.conditions.operator.replace('_', ' ')} {trigger.conditions.value}
-                              {trigger.conditions.timeframe && ` (${trigger.conditions.timeframe})`}
-                            </div>
-                            <div className="text-sm mt-1">
-                              <strong>Actions:</strong> {trigger.actions.join(', ')}
+                            <p className="text-sm text-muted-foreground mb-3">{trigger.description}</p>
+                            
+                            <div className="grid grid-cols-2 gap-4 text-xs">
+                              <div>
+                                <span className="font-medium text-gray-600">Condition:</span>
+                                <div className="text-blue-600 font-mono">{trigger.condition}</div>
+                              </div>
+                              <div>
+                                <span className="font-medium text-gray-600">Action:</span>
+                                <div className="text-green-600">{trigger.action}</div>
+                              </div>
+                              <div>
+                                <span className="font-medium text-gray-600">Last Triggered:</span>
+                                <div>{trigger.lastTriggered}</div>
+                              </div>
+                              <div>
+                                <span className="font-medium text-gray-600">Trigger Count:</span>
+                                <div>{trigger.triggerCount} times</div>
+                              </div>
                             </div>
                           </div>
                         </div>
                         
                         <div className="flex items-center gap-2 ml-4">
-                          <Button 
-                            variant="outline" 
+                          <Button
+                            variant="outline"
                             size="sm"
-                            onClick={() => handleViewTrigger(trigger)}
+                            onClick={() => handleEditTrigger(trigger.id)}
                           >
-                            <Eye className="w-3 h-3 mr-1" />
-                            View
-                          </Button>
-                          <Button 
-                            variant="outline" 
-                            size="sm"
-                            onClick={() => handleEditTrigger(trigger)}
-                          >
-                            <Edit3 className="w-3 h-3 mr-1" />
+                            <Edit className="w-4 h-4 mr-1" />
                             Edit
                           </Button>
-                          <Button 
-                            variant="outline" 
+                          <Button
+                            variant={trigger.status === 'active' ? 'destructive' : 'default'}
                             size="sm"
-                            onClick={() => handleToggleTrigger(trigger.id)}
+                            onClick={() => handleToggleTrigger(trigger.id, trigger.status)}
                           >
-                            {trigger.status === 'active' ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+                            {trigger.status === 'active' ? (
+                              <>
+                                <Pause className="w-4 h-4 mr-1" />
+                                Pause
+                              </>
+                            ) : (
+                              <>
+                                <Play className="w-4 h-4 mr-1" />
+                                Run
+                              </>
+                            )}
                           </Button>
                         </div>
                       </div>
@@ -454,6 +277,24 @@ export const AmendmentEngine: React.FC<StepProps> = ({ data, updateData }) => {
                   </Card>
                 ))}
               </div>
+
+              {/* Trigger Explanation */}
+              <Card className="bg-blue-50 border-blue-200">
+                <CardContent className="pt-6">
+                  <div className="flex items-start gap-3">
+                    <Activity className="w-6 h-6 text-blue-600 mt-1" />
+                    <div>
+                      <h3 className="font-medium text-blue-900 mb-2">How Amendment Triggers Work</h3>
+                      <div className="space-y-2 text-sm text-blue-800">
+                        <p><strong>Automatic Triggers:</strong> Run continuously, execute actions immediately when conditions are met</p>
+                        <p><strong>Manual Triggers:</strong> Flag conditions for human review, require approval before execution</p>
+                        <p><strong>Pause/Run Controls:</strong> Pause triggers during maintenance or sensitive periods, run to reactivate</p>
+                        <p><strong>Best Practices:</strong> Start with manual triggers, graduate to automatic as confidence builds</p>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
             </TabsContent>
 
             <TabsContent value="history" className="space-y-6">
@@ -461,54 +302,91 @@ export const AmendmentEngine: React.FC<StepProps> = ({ data, updateData }) => {
                 <div>
                   <h3 className="text-lg font-semibold">Amendment History</h3>
                   <p className="text-sm text-muted-foreground">
-                    Track and review all past contract amendments
+                    Track all contract amendments and their execution details
                   </p>
                 </div>
-                <Button variant="outline">
-                  <Workflow className="w-4 h-4 mr-2" />
-                  View Workflow
-                </Button>
+                <div className="flex gap-2">
+                  <select className="px-3 py-1 border rounded-md text-sm">
+                    <option value="all">All Types</option>
+                    <option value="automatic">Automatic</option>
+                    <option value="manual">Manual</option>
+                  </select>
+                  <select className="px-3 py-1 border rounded-md text-sm">
+                    <option value="all">All Status</option>
+                    <option value="completed">Completed</option>
+                    <option value="pending">Pending</option>
+                  </select>
+                </div>
               </div>
 
               <div className="space-y-4">
-                {mockHistory.map((historyItem) => (
-                  <Card key={historyItem.id} className="transition-all hover:shadow-md">
+                {amendmentHistory.map((amendment) => (
+                  <Card key={amendment.id}>
                     <CardContent className="pt-6">
                       <div className="flex items-start justify-between">
-                        <div className="flex-1">
-                          <h4 className="font-medium">{historyItem.type}</h4>
-                          <p className="text-sm text-muted-foreground">
-                            {historyItem.changes.join(', ')}
-                          </p>
+                        <div className="flex items-start gap-3 flex-1">
+                          <div className="p-2 rounded-lg bg-purple-100">
+                            <FileText className="w-4 h-4 text-purple-600" />
+                          </div>
+                          <div className="flex-1">
+                            <div className="flex items-center gap-2 mb-2">
+                              <h4 className="font-medium">{amendment.title}</h4>
+                              <Badge className={getStatusColor(amendment.status)}>
+                                {amendment.status.replace('-', ' ')}
+                              </Badge>
+                              <Badge variant="outline" className="text-xs">
+                                {amendment.type}
+                              </Badge>
+                            </div>
+                            
+                            <p className="text-sm text-muted-foreground mb-3">{amendment.description}</p>
+                            
+                            <div className="grid grid-cols-3 gap-4 text-xs">
+                              <div>
+                                <span className="font-medium text-gray-600">Triggered By:</span>
+                                <div className="text-blue-600">{amendment.triggeredBy}</div>
+                              </div>
+                              <div>
+                                <span className="font-medium text-gray-600">Execution Time:</span>
+                                <div>{amendment.executionTime}</div>
+                              </div>
+                              <div>
+                                <span className="font-medium text-gray-600">Impact:</span>
+                                <div className="text-green-600">{amendment.impact}</div>
+                              </div>
+                            </div>
+                            
+                            <div className="mt-2 pt-2 border-t">
+                              <span className="font-medium text-gray-600 text-xs">Affected Parties:</span>
+                              <div className="flex gap-1 mt-1">
+                                {amendment.affectedParties.map((party, idx) => (
+                                  <Badge key={idx} variant="secondary" className="text-xs">
+                                    {party}
+                                  </Badge>
+                                ))}
+                              </div>
+                            </div>
+                          </div>
                         </div>
-                        <Badge variant={historyItem.status === 'completed' ? 'default' : historyItem.status === 'pending' ? 'secondary' : 'destructive'}>
-                          {historyItem.status}
-                        </Badge>
-                      </div>
-                      <div className="grid grid-cols-2 gap-2 mt-4 text-sm">
-                        <div>
-                          <span className="font-medium">Date:</span>
-                          <span className="ml-1">{historyItem.date}</span>
+                        
+                        <div className="flex items-center gap-2 ml-4">
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => handleViewWorkflow(amendment.id)}
+                          >
+                            <Eye className="w-4 h-4 mr-1" />
+                            View Workflow
+                          </Button>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => handleViewDetails(amendment.id)}
+                          >
+                            <FileText className="w-4 h-4 mr-1" />
+                            View Details
+                          </Button>
                         </div>
-                        <div>
-                          <span className="font-medium">Parties:</span>
-                          <span className="ml-1">{historyItem.parties.join(', ')}</span>
-                        </div>
-                        <div>
-                          <span className="font-medium">Approvals:</span>
-                          <span className="ml-1">
-                            {historyItem.approvals.received} / {historyItem.approvals.required}
-                          </span>
-                        </div>
-                      </div>
-                      <div className="flex justify-end mt-4">
-                        <Button variant="outline" size="sm" onClick={() => {
-                          setSelectedHistoryItem(historyItem);
-                          setShowHistoryModal(true);
-                        }}>
-                          <Eye className="w-3 h-3 mr-1" />
-                          View Details
-                        </Button>
                       </div>
                     </CardContent>
                   </Card>
@@ -517,49 +395,29 @@ export const AmendmentEngine: React.FC<StepProps> = ({ data, updateData }) => {
             </TabsContent>
 
             <TabsContent value="settings" className="space-y-6">
-              <div>
-                <h3 className="text-lg font-semibold">Engine Settings</h3>
-                <p className="text-sm text-muted-foreground">
-                  Configure the behavior and automation rules for the amendment engine
-                </p>
-              </div>
-
               <Card>
                 <CardHeader>
-                  <CardTitle>General Settings</CardTitle>
+                  <CardTitle>Engine Configuration</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  <div>
-                    <Label htmlFor="auto-approval">Auto-Approval Threshold</Label>
-                    <Input type="number" id="auto-approval" placeholder="Enter threshold" />
-                    <p className="text-sm text-muted-foreground">
-                      Set the threshold for automatic approval of amendments
-                    </p>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <label className="text-sm font-medium">Execution Mode</label>
+                      <select className="w-full mt-1 px-3 py-2 border rounded-md">
+                        <option value="immediate">Immediate Execution</option>
+                        <option value="scheduled">Scheduled Execution</option>
+                        <option value="approval">Require Approval</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="text-sm font-medium">Notification Recipients</label>
+                      <select className="w-full mt-1 px-3 py-2 border rounded-md">
+                        <option value="all">All Stakeholders</option>
+                        <option value="legal">Legal Team Only</option>
+                        <option value="business">Business Team Only</option>
+                      </select>
+                    </div>
                   </div>
-                  <div>
-                    <Label htmlFor="notification-email">Notification Email</Label>
-                    <Input type="email" id="notification-email" placeholder="Enter email" />
-                    <p className="text-sm text-muted-foreground">
-                      Receive notifications for new amendment requests
-                    </p>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card>
-                <CardHeader>
-                  <CardTitle>AI Configuration</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="flex items-center justify-between">
-                    <Label htmlFor="ai-suggestions">Enable AI Suggestions</Label>
-                    <Switch id="ai-suggestions" defaultChecked />
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <Label htmlFor="ai-auto-fill">Enable AI Auto-Fill</Label>
-                    <Switch id="ai-auto-fill" />
-                  </div>
-                  <Textarea placeholder="Custom AI prompts and instructions..." />
                 </CardContent>
               </Card>
             </TabsContent>
@@ -567,120 +425,134 @@ export const AmendmentEngine: React.FC<StepProps> = ({ data, updateData }) => {
         </CardContent>
       </Card>
 
-      {/* Modals */}
-      {showTemplateModal && (
-        <TemplateCreationModal
-          isOpen={showTemplateModal}
-          onClose={() => {
-            setShowTemplateModal(false);
-            setEditingTemplate(null);
-          }}
-          onSave={handleSaveTemplate}
-          editingTemplate={editingTemplate}
-        />
-      )}
-
-      {showTriggerModal && (
-        <TriggerCreationModal
-          isOpen={showTriggerModal}
-          onClose={() => {
-            setShowTriggerModal(false);
-            setSelectedTrigger(null);
-          }}
-          onSave={handleSaveTrigger}
-        />
-      )}
-
-      {showHistoryModal && selectedHistoryItem && (
-        <AmendmentHistoryModal
-          isOpen={showHistoryModal}
-          onClose={() => {
-            setShowHistoryModal(false);
-            setSelectedHistoryItem(null);
-          }}
-          amendment={selectedHistoryItem}
-        />
-      )}
-
-      {/* Trigger Detail Modal */}
-      {selectedTrigger && !showTriggerModal && (
+      {/* Edit Trigger Modal */}
+      {showEditModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <Card className="w-full max-w-2xl max-h-[80vh] overflow-y-auto">
+          <Card className="w-[600px] max-w-[90vw]">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Zap className="w-5 h-5 text-purple-600" />
-                Trigger Details: {selectedTrigger.name}
-              </CardTitle>
+              <CardTitle>Edit Amendment Trigger</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <label className="text-sm font-medium">Status</label>
-                    <Badge variant={selectedTrigger.status === 'active' ? 'default' : 'secondary'} className="ml-2">
-                      {selectedTrigger.status}
-                    </Badge>
-                  </div>
-                  <div>
-                    <label className="text-sm font-medium">Type</label>
-                    <div className="capitalize">{selectedTrigger.type}</div>
-                  </div>
-                </div>
-
                 <div>
-                  <label className="text-sm font-medium">Description</label>
-                  <p className="text-sm text-muted-foreground">{selectedTrigger.description}</p>
+                  <label className="text-sm font-medium">Trigger Name</label>
+                  <input className="w-full mt-1 px-3 py-2 border rounded-md" defaultValue="Revenue Threshold Trigger" />
                 </div>
-
                 <div>
-                  <label className="text-sm font-medium">Trigger Conditions</label>
-                  <div className="p-3 bg-gray-50 rounded-lg">
-                    <div className="text-sm">
-                      <strong>Metric:</strong> {selectedTrigger.conditions.metric}<br/>
-                      <strong>Operator:</strong> {selectedTrigger.conditions.operator.replace('_', ' ')}<br/>
-                      <strong>Value:</strong> {selectedTrigger.conditions.value}<br/>
-                      <strong>Timeframe:</strong> {selectedTrigger.conditions.timeframe}
-                    </div>
-                  </div>
+                  <label className="text-sm font-medium">Condition</label>
+                  <input className="w-full mt-1 px-3 py-2 border rounded-md" defaultValue="Revenue > $500,000" />
                 </div>
-
                 <div>
-                  <label className="text-sm font-medium">Actions</label>
-                  <div className="flex flex-wrap gap-2 mt-1">
-                    {selectedTrigger.actions.map((action: string, index: number) => (
-                      <Badge key={index} variant="outline">{action}</Badge>
-                    ))}
+                  <label className="text-sm font-medium">Action</label>
+                  <textarea className="w-full mt-1 px-3 py-2 border rounded-md" rows={3} defaultValue="Increase royalty rate by 2%" />
+                </div>
+                <div className="flex gap-2 pt-4">
+                  <Button variant="outline" className="flex-1" onClick={() => setShowEditModal(false)}>
+                    Cancel
+                  </Button>
+                  <Button className="flex-1" onClick={() => setShowEditModal(false)}>
+                    Save Changes
+                  </Button>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      )}
+
+      {/* View Workflow Modal */}
+      {showWorkflowModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+          <Card className="w-[700px] max-w-[90vw]">
+            <CardHeader>
+              <CardTitle>Amendment Workflow</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                <div className="flex items-center gap-4">
+                  <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                    <CheckCircle className="w-4 h-4 text-green-600" />
+                  </div>
+                  <div className="flex-1">
+                    <h4 className="font-medium">Trigger Activated</h4>
+                    <p className="text-sm text-muted-foreground">Revenue threshold exceeded - trigger fired</p>
+                    <span className="text-xs text-gray-500">2024-06-10 14:23:45</span>
                   </div>
                 </div>
-
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <label className="text-sm font-medium">Execution Count</label>
-                    <div className="text-2xl font-bold text-blue-600">{selectedTrigger.triggerCount}</div>
+                <div className="flex items-center gap-4">
+                  <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                    <Activity className="w-4 h-4 text-blue-600" />
                   </div>
-                  <div>
-                    <label className="text-sm font-medium">Last Triggered</label>
-                    <div className="text-sm">{selectedTrigger.lastTriggered || 'Never'}</div>
+                  <div className="flex-1">
+                    <h4 className="font-medium">Amendment Generated</h4>
+                    <p className="text-sm text-muted-foreground">Contract amendment created automatically</p>
+                    <span className="text-xs text-gray-500">2024-06-10 14:24:12</span>
                   </div>
                 </div>
-
-                <div className="flex justify-between pt-4 border-t">
-                  <Button variant="outline" onClick={() => setSelectedTrigger(null)}>
+                <div className="flex items-center gap-4">
+                  <div className="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center">
+                    <FileText className="w-4 h-4 text-purple-600" />
+                  </div>
+                  <div className="flex-1">
+                    <h4 className="font-medium">Amendment Executed</h4>
+                    <p className="text-sm text-muted-foreground">Royalty rate updated in system</p>
+                    <span className="text-xs text-gray-500">2024-06-10 14:25:33</span>
+                  </div>
+                </div>
+                <div className="flex gap-2 pt-4">
+                  <Button variant="outline" className="flex-1" onClick={() => setShowWorkflowModal(false)}>
                     Close
                   </Button>
-                  <div className="flex gap-2">
-                    <Button variant="outline" onClick={() => handleEditTrigger(selectedTrigger)}>
-                      <Edit3 className="w-4 h-4 mr-2" />
-                      Edit Trigger
-                    </Button>
-                    <Button 
-                      onClick={() => handleToggleTrigger(selectedTrigger.id)}
-                      className={selectedTrigger.status === 'active' ? 'bg-orange-600 hover:bg-orange-700' : 'bg-green-600 hover:bg-green-700'}
-                    >
-                      {selectedTrigger.status === 'active' ? <Pause className="w-4 h-4 mr-2" /> : <Play className="w-4 h-4 mr-2" />}
-                      {selectedTrigger.status === 'active' ? 'Pause' : 'Activate'}
-                    </Button>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      )}
+
+      {/* View Details Modal */}
+      {showDetailsModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+          <Card className="w-[600px] max-w-[90vw]">
+            <CardHeader>
+              <CardTitle>Amendment Details</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                <div className="grid grid-cols-2 gap-4 text-sm">
+                  <div>
+                    <span className="font-medium text-gray-600">Amendment ID:</span>
+                    <div>AMD-001</div>
                   </div>
+                  <div>
+                    <span className="font-medium text-gray-600">Type:</span>
+                    <div>Automatic</div>
+                  </div>
+                  <div>
+                    <span className="font-medium text-gray-600">Status:</span>
+                    <Badge className="bg-green-100 text-green-800 ml-2">Completed</Badge>
+                  </div>
+                  <div>
+                    <span className="font-medium text-gray-600">Execution Time:</span>
+                    <div>2 minutes</div>
+                  </div>
+                </div>
+                <div>
+                  <span className="font-medium text-gray-600">Description:</span>
+                  <p className="text-sm mt-1">Royalty rate increased from 15% to 17% due to revenue exceeding $500K threshold in North America territory.</p>
+                </div>
+                <div>
+                  <span className="font-medium text-gray-600">Business Impact:</span>
+                  <p className="text-sm mt-1 text-green-600">Estimated revenue increase of $12,000 annually</p>
+                </div>
+                <div className="flex gap-2 pt-4">
+                  <Button variant="outline" className="flex-1" onClick={() => setShowDetailsModal(false)}>
+                    Close
+                  </Button>
+                  <Button variant="outline" className="flex-1">
+                    <RotateCcw className="w-4 h-4 mr-2" />
+                    Revert Amendment
+                  </Button>
                 </div>
               </div>
             </CardContent>

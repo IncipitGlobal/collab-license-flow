@@ -7,7 +7,12 @@ import { Button } from '@/components/ui/button';
 import { 
   BarChart3,
   Zap,
-  Settings
+  Settings,
+  CheckCircle,
+  ArrowRight,
+  Monitor,
+  TrendingUp,
+  Link
 } from 'lucide-react';
 import { StepProps } from '@/types/pandora';
 import { PerformanceDashboard } from './performance/PerformanceDashboard';
@@ -18,6 +23,12 @@ import { PerformanceSettings } from './performance/PerformanceSettings';
 export const PerformanceMonitoring: React.FC<StepProps> = ({ data, updateData }) => {
   const [alertsEnabled, setAlertsEnabled] = useState(true);
   const [showCompleteModal, setShowCompleteModal] = useState(false);
+  const [setupProgress, setSetupProgress] = useState({
+    dashboardConfigured: false,
+    integrationsConnected: false,
+    alertsConfigured: false,
+    analyticsEnabled: false
+  });
 
   const updateMonitoringData = (updates: any) => {
     updateData({
@@ -130,6 +141,73 @@ export const PerformanceMonitoring: React.FC<StepProps> = ({ data, updateData })
     { region: 'Middle East & Africa', revenue: 28000, growth: 15.2, compliance: 85, partners: 4 }
   ];
 
+  const suggestedIntegrations = [
+    { 
+      name: 'Salesforce CRM', 
+      category: 'Customer Relationship Management',
+      description: 'Sync partner data and manage relationships',
+      status: 'available', 
+      popularity: 95,
+      setupTime: '5 minutes'
+    },
+    { 
+      name: 'HubSpot Marketing', 
+      category: 'Marketing Automation',
+      description: 'Track marketing campaigns and lead generation',
+      status: 'available', 
+      popularity: 87,
+      setupTime: '10 minutes'
+    },
+    { 
+      name: 'Stripe Payments', 
+      category: 'Payment Processing',
+      description: 'Monitor payment flows and transaction data',
+      status: 'connected', 
+      popularity: 92,
+      setupTime: '3 minutes'
+    },
+    { 
+      name: 'Google Analytics', 
+      category: 'Web Analytics',
+      description: 'Track website performance and user behavior',
+      status: 'connected', 
+      popularity: 89,
+      setupTime: '5 minutes'
+    },
+    { 
+      name: 'Slack Notifications', 
+      category: 'Communication',
+      description: 'Receive real-time alerts and updates',
+      status: 'connected', 
+      popularity: 78,
+      setupTime: '2 minutes'
+    },
+    { 
+      name: 'Zapier Automation', 
+      category: 'Workflow Automation',
+      description: 'Connect 5000+ apps and automate workflows',
+      status: 'available', 
+      popularity: 85,
+      setupTime: '15 minutes'
+    },
+    { 
+      name: 'QuickBooks Accounting', 
+      category: 'Financial Management',
+      description: 'Sync financial data and automate bookkeeping',
+      status: 'available', 
+      popularity: 82,
+      setupTime: '20 minutes'
+    },
+    { 
+      name: 'Microsoft Power BI', 
+      category: 'Business Intelligence',
+      description: 'Create advanced analytics and custom reports',
+      status: 'available', 
+      popularity: 76,
+      setupTime: '30 minutes'
+    }
+  ];
+
   const integrationApis = [
     { name: 'Salesforce CRM', status: 'connected', lastSync: '5 min ago', dataPoints: 1247 },
     { name: 'Google Analytics', status: 'connected', lastSync: '12 min ago', dataPoints: 892 },
@@ -139,11 +217,32 @@ export const PerformanceMonitoring: React.FC<StepProps> = ({ data, updateData })
   ];
 
   const handleComplete = () => {
-    setShowCompleteModal(true);
-    setTimeout(() => {
-      setShowCompleteModal(false);
-      updateMonitoringData({ completed: true });
-    }, 2000);
+    // Check if all essential components are configured
+    const allConfigured = setupProgress.dashboardConfigured && 
+                         setupProgress.integrationsConnected && 
+                         setupProgress.alertsConfigured;
+    
+    if (!allConfigured) {
+      setShowCompleteModal(true);
+      return;
+    }
+
+    // Complete the setup
+    updateMonitoringData({ 
+      completed: true,
+      setupDate: new Date().toISOString(),
+      configuration: setupProgress
+    });
+  };
+
+  const handleConfigureIntegration = (integrationName: string) => {
+    console.log('Configuring integration:', integrationName);
+    // This would open integration-specific configuration
+  };
+
+  const handleBrowseIntegrations = () => {
+    console.log('Opening integration marketplace');
+    // This would show the full integration catalog
   };
 
   return (
@@ -157,6 +256,23 @@ export const PerformanceMonitoring: React.FC<StepProps> = ({ data, updateData })
           <p className="text-sm text-muted-foreground">
             Real-time performance tracking, analytics, and intelligent alerting for your PANDORA agreement
           </p>
+          
+          {/* Setup Progress Indicator */}
+          <div className="flex items-center gap-4 mt-4 p-4 bg-blue-50 rounded-lg">
+            <Monitor className="w-8 h-8 text-blue-600" />
+            <div className="flex-1">
+              <h3 className="font-medium">Performance Monitoring Setup</h3>
+              <p className="text-sm text-muted-foreground">
+                Configure your monitoring dashboard, connect integrations, and set up alerts
+              </p>
+            </div>
+            <div className="flex items-center gap-2">
+              <Badge variant="outline">
+                {Object.values(setupProgress).filter(Boolean).length}/4 Complete
+              </Badge>
+              <ArrowRight className="w-4 h-4 text-muted-foreground" />
+            </div>
+          </div>
         </CardHeader>
         <CardContent>
           <Tabs defaultValue="dashboard" className="w-full">
@@ -173,6 +289,36 @@ export const PerformanceMonitoring: React.FC<StepProps> = ({ data, updateData })
                 kpiMetrics={kpiMetrics}
                 territoryPerformance={territoryPerformance}
               />
+              
+              {/* Complete Dashboard Setup Call-to-Action */}
+              <Card className="border-dashed border-blue-200 bg-blue-50">
+                <CardContent className="pt-6">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      <TrendingUp className="w-8 h-8 text-blue-600" />
+                      <div>
+                        <h3 className="font-medium">Dashboard Configuration</h3>
+                        <p className="text-sm text-muted-foreground">
+                          Customize your KPIs, set targets, and configure real-time monitoring
+                        </p>
+                      </div>
+                    </div>
+                    <Button 
+                      onClick={() => setSetupProgress(prev => ({ ...prev, dashboardConfigured: true }))}
+                      disabled={setupProgress.dashboardConfigured}
+                    >
+                      {setupProgress.dashboardConfigured ? (
+                        <>
+                          <CheckCircle className="w-4 h-4 mr-2" />
+                          Configured
+                        </>
+                      ) : (
+                        'Configure Dashboard'
+                      )}
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
             </TabsContent>
 
             <TabsContent value="analytics" className="space-y-6">
@@ -185,16 +331,54 @@ export const PerformanceMonitoring: React.FC<StepProps> = ({ data, updateData })
                 alertsEnabled={alertsEnabled}
                 onToggleAlerts={setAlertsEnabled}
               />
+              
+              {/* Alerts Configuration Call-to-Action */}
+              <Card className="border-dashed border-yellow-200 bg-yellow-50">
+                <CardContent className="pt-6">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      <Zap className="w-8 h-8 text-yellow-600" />
+                      <div>
+                        <h3 className="font-medium">Smart Alerts Setup</h3>
+                        <p className="text-sm text-muted-foreground">
+                          Configure intelligent alerts for performance issues and opportunities
+                        </p>
+                      </div>
+                    </div>
+                    <Button 
+                      onClick={() => setSetupProgress(prev => ({ ...prev, alertsConfigured: true }))}
+                      disabled={setupProgress.alertsConfigured}
+                      className="bg-yellow-600 hover:bg-yellow-700"
+                    >
+                      {setupProgress.alertsConfigured ? (
+                        <>
+                          <CheckCircle className="w-4 h-4 mr-2" />
+                          Configured
+                        </>
+                      ) : (
+                        'Configure Alerts'
+                      )}
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
             </TabsContent>
 
             <TabsContent value="integrations" className="space-y-6">
-              <div>
-                <h3 className="text-lg font-semibold">API Integrations</h3>
-                <p className="text-sm text-muted-foreground">
-                  Connect external systems and data sources for comprehensive monitoring
-                </p>
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-lg font-semibold">API Integrations</h3>
+                  <p className="text-sm text-muted-foreground">
+                    Connect external systems and data sources for comprehensive monitoring
+                  </p>
+                </div>
+                <Button onClick={handleBrowseIntegrations} className="bg-purple-600 hover:bg-purple-700">
+                  <Link className="w-4 h-4 mr-2" />
+                  Browse Integrations
+                </Button>
               </div>
 
+              {/* Current Integrations */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {integrationApis.map((integration) => (
                   <Card key={integration.name}>
@@ -215,7 +399,12 @@ export const PerformanceMonitoring: React.FC<StepProps> = ({ data, updateData })
                           <div className="text-sm text-muted-foreground">
                             Last sync: {integration.lastSync}
                           </div>
-                          <Button variant="outline" size="sm" className="mt-2">
+                          <Button 
+                            variant="outline" 
+                            size="sm" 
+                            className="mt-2"
+                            onClick={() => handleConfigureIntegration(integration.name)}
+                          >
                             {integration.status === 'connected' ? 'Configure' : 'Connect'}
                           </Button>
                         </div>
@@ -225,17 +414,73 @@ export const PerformanceMonitoring: React.FC<StepProps> = ({ data, updateData })
                 ))}
               </div>
 
-              <Card className="border-dashed">
-                <CardContent className="flex flex-col items-center justify-center py-8">
-                  <Zap className="w-12 h-12 text-gray-400 mb-4" />
-                  <h3 className="font-medium mb-2">Add New Integration</h3>
-                  <p className="text-sm text-muted-foreground text-center mb-4">
-                    Connect additional data sources and business systems to enhance your monitoring capabilities
+              {/* Suggested Integrations */}
+              <Card>
+                <CardHeader>
+                  <CardTitle>Recommended Integrations</CardTitle>
+                  <p className="text-sm text-muted-foreground">
+                    Popular integrations that enhance your performance monitoring
                   </p>
-                  <Button variant="outline">
-                    <Settings className="w-4 h-4 mr-2" />
-                    Browse Integrations
-                  </Button>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {suggestedIntegrations.filter(i => i.status === 'available').slice(0, 4).map((integration) => (
+                      <Card key={integration.name} className="border-dashed">
+                        <CardContent className="pt-6">
+                          <div className="space-y-3">
+                            <div className="flex items-center justify-between">
+                              <h4 className="font-medium">{integration.name}</h4>
+                              <Badge variant="outline">{integration.category}</Badge>
+                            </div>
+                            <p className="text-sm text-muted-foreground">{integration.description}</p>
+                            <div className="flex items-center justify-between text-xs text-muted-foreground">
+                              <span>Setup: {integration.setupTime}</span>
+                              <span>{integration.popularity}% use this</span>
+                            </div>
+                            <Button 
+                              variant="outline" 
+                              size="sm" 
+                              className="w-full"
+                              onClick={() => handleConfigureIntegration(integration.name)}
+                            >
+                              Connect Integration
+                            </Button>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Integration Setup Call-to-Action */}
+              <Card className="border-dashed border-green-200 bg-green-50">
+                <CardContent className="pt-6">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      <Link className="w-8 h-8 text-green-600" />
+                      <div>
+                        <h3 className="font-medium">Integration Setup</h3>
+                        <p className="text-sm text-muted-foreground">
+                          Connect at least 3 key integrations for comprehensive monitoring
+                        </p>
+                      </div>
+                    </div>
+                    <Button 
+                      onClick={() => setSetupProgress(prev => ({ ...prev, integrationsConnected: true }))}
+                      disabled={setupProgress.integrationsConnected}
+                      className="bg-green-600 hover:bg-green-700"
+                    >
+                      {setupProgress.integrationsConnected ? (
+                        <>
+                          <CheckCircle className="w-4 h-4 mr-2" />
+                          Connected
+                        </>
+                      ) : (
+                        'Mark as Connected'
+                      )}
+                    </Button>
+                  </div>
                 </CardContent>
               </Card>
             </TabsContent>
@@ -245,26 +490,81 @@ export const PerformanceMonitoring: React.FC<StepProps> = ({ data, updateData })
             </TabsContent>
           </Tabs>
 
-          {/* Complete Button */}
+          {/* Complete Performance Setup Button */}
           <div className="flex justify-end mt-6 pt-4 border-t">
-            <Button onClick={handleComplete} className="bg-green-600 hover:bg-green-700">
+            <Button 
+              onClick={handleComplete} 
+              className="bg-green-600 hover:bg-green-700"
+              size="lg"
+            >
+              <CheckCircle className="w-5 h-5 mr-2" />
               Complete Performance Setup
             </Button>
           </div>
         </CardContent>
       </Card>
 
-      {/* Complete Modal */}
+      {/* Setup Completion Modal */}
       {showCompleteModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
           <Card className="w-96">
-            <CardContent className="pt-6">
-              <div className="text-center">
-                <BarChart3 className="w-12 h-12 text-green-600 mx-auto mb-4" />
-                <h3 className="text-lg font-semibold mb-2">Performance Monitoring Configured!</h3>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Settings className="w-5 h-5 text-orange-600" />
+                Complete Setup Required
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
                 <p className="text-sm text-muted-foreground">
-                  Your performance monitoring dashboard is now active and tracking all key metrics.
+                  Please complete the following setup steps before finalizing your performance monitoring:
                 </p>
+                
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2">
+                    {setupProgress.dashboardConfigured ? (
+                      <CheckCircle className="w-4 h-4 text-green-600" />
+                    ) : (
+                      <div className="w-4 h-4 rounded-full border-2 border-gray-300" />
+                    )}
+                    <span className="text-sm">Configure Dashboard KPIs</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    {setupProgress.integrationsConnected ? (
+                      <CheckCircle className="w-4 h-4 text-green-600" />
+                    ) : (
+                      <div className="w-4 h-4 rounded-full border-2 border-gray-300" />
+                    )}
+                    <span className="text-sm">Connect Key Integrations</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    {setupProgress.alertsConfigured ? (
+                      <CheckCircle className="w-4 h-4 text-green-600" />
+                    ) : (
+                      <div className="w-4 h-4 rounded-full border-2 border-gray-300" />
+                    )}
+                    <span className="text-sm">Configure Smart Alerts</span>
+                  </div>
+                </div>
+
+                <div className="flex gap-2 pt-4">
+                  <Button 
+                    variant="outline" 
+                    className="flex-1"
+                    onClick={() => setShowCompleteModal(false)}
+                  >
+                    Continue Setup
+                  </Button>
+                  <Button 
+                    className="flex-1"
+                    onClick={() => {
+                      setShowCompleteModal(false);
+                      updateMonitoringData({ completed: true, partialSetup: true });
+                    }}
+                  >
+                    Complete Anyway
+                  </Button>
+                </div>
               </div>
             </CardContent>
           </Card>

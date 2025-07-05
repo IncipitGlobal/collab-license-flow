@@ -4,6 +4,8 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Label } from '@/components/ui/label';
 import { 
   TrendingUp, 
   TrendingDown, 
@@ -18,7 +20,12 @@ import {
   Globe,
   Users,
   FileText,
-  Zap
+  Zap,
+  CheckCircle,
+  Clock,
+  Eye,
+  Settings,
+  Layers
 } from 'lucide-react';
 
 interface PerformanceAnalyticsProps {
@@ -29,6 +36,14 @@ export const PerformanceAnalytics: React.FC<PerformanceAnalyticsProps> = ({ terr
   const [selectedMetric, setSelectedMetric] = useState('revenue');
   const [selectedPeriod, setSelectedPeriod] = useState('monthly');
   const [showReportModal, setShowReportModal] = useState(false);
+  const [showCompleteModal, setShowCompleteModal] = useState(false);
+  const [reportConfig, setReportConfig] = useState({
+    reportType: '',
+    timeRange: '',
+    metrics: [] as string[],
+    territories: [] as string[],
+    format: 'pdf'
+  });
 
   const analyticsData = {
     revenue: {
@@ -65,30 +80,83 @@ export const PerformanceAnalytics: React.FC<PerformanceAnalyticsProps> = ({ terr
     {
       id: 'quarterly-performance',
       name: 'Quarterly Performance Deep Dive',
-      description: 'Comprehensive analysis of quarterly performance metrics',
+      description: 'Comprehensive analysis of quarterly performance metrics across all territories',
       lastGenerated: '2024-06-15',
-      status: 'ready'
+      status: 'ready',
+      downloadCount: 23,
+      insights: ['Revenue up 18%', 'New territories added', 'Compliance improved']
     },
     {
       id: 'territory-comparison',
       name: 'Territory Comparison Analysis',
-      description: 'Side-by-side comparison of all active territories',
+      description: 'Side-by-side comparison of all active territories with growth projections',
       lastGenerated: '2024-06-10',
-      status: 'ready'
+      status: 'ready',
+      downloadCount: 15,
+      insights: ['APAC leading growth', 'EMEA compliance issues', 'Americas stable']
     },
     {
       id: 'predictive-forecast',
       name: 'Predictive Revenue Forecast',
-      description: 'AI-powered revenue predictions for next 12 months',
+      description: 'AI-powered revenue predictions for next 12 months with confidence intervals',
       lastGenerated: '2024-06-12',
-      status: 'generating'
+      status: 'generating',
+      downloadCount: 8,
+      insights: ['Q3 revenue: $425K projected', 'High confidence: 87%', 'Growth acceleration expected']
     }
+  ];
+
+  const availableMetrics = [
+    { id: 'revenue', label: 'Revenue Performance', icon: DollarSign },
+    { id: 'compliance', label: 'Compliance Scores', icon: CheckCircle },
+    { id: 'partnerships', label: 'Partnership Growth', icon: Users },
+    { id: 'engagement', label: 'Engagement Rates', icon: TrendingUp },
+    { id: 'territories', label: 'Territory Expansion', icon: Globe },
+    { id: 'risks', label: 'Risk Assessment', icon: Target }
+  ];
+
+  const availableTerritories = [
+    'North America', 'Europe', 'Asia Pacific', 'Latin America', 'Middle East & Africa'
   ];
 
   const currentData = analyticsData[selectedMetric as keyof typeof analyticsData];
 
   const handleGenerateCustomReport = () => {
     setShowReportModal(true);
+  };
+
+  const handleReportSubmit = () => {
+    console.log('Generating custom report with config:', reportConfig);
+    setShowReportModal(false);
+    // Simulate report generation
+    setTimeout(() => {
+      alert('Custom report generated successfully!');
+    }, 2000);
+  };
+
+  const handleCompleteSetup = () => {
+    setShowCompleteModal(true);
+    setTimeout(() => {
+      setShowCompleteModal(false);
+    }, 2000);
+  };
+
+  const handleMetricToggle = (metricId: string, checked: boolean) => {
+    setReportConfig(prev => ({
+      ...prev,
+      metrics: checked 
+        ? [...prev.metrics, metricId]
+        : prev.metrics.filter(m => m !== metricId)
+    }));
+  };
+
+  const handleTerritoryToggle = (territory: string, checked: boolean) => {
+    setReportConfig(prev => ({
+      ...prev,
+      territories: checked 
+        ? [...prev.territories, territory]
+        : prev.territories.filter(t => t !== territory)
+    }));
   };
 
   return (
@@ -238,27 +306,67 @@ export const PerformanceAnalytics: React.FC<PerformanceAnalyticsProps> = ({ terr
       {/* Custom Reports */}
       <Card>
         <CardHeader>
-          <CardTitle>Custom Reports</CardTitle>
+          <CardTitle>Custom Analytics Reports</CardTitle>
           <p className="text-sm text-muted-foreground">
-            Generate and manage custom analytics reports
+            Generate and manage custom analytics reports with advanced insights
           </p>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {customReports.map((report) => (
-              <Card key={report.id} className="border-dashed">
+              <Card key={report.id} className="relative">
                 <CardContent className="pt-6">
                   <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                      <h4 className="font-medium">{report.name}</h4>
+                    <div className="flex items-start justify-between">
+                      <h4 className="font-medium pr-2">{report.name}</h4>
                       <Badge variant={report.status === 'ready' ? 'default' : 'secondary'}>
-                        {report.status}
+                        {report.status === 'generating' ? (
+                          <>
+                            <Clock className="w-3 h-3 mr-1" />
+                            Generating
+                          </>
+                        ) : (
+                          <>
+                            <CheckCircle className="w-3 h-3 mr-1" />
+                            Ready
+                          </>
+                        )}
                       </Badge>
                     </div>
                     <p className="text-sm text-muted-foreground">{report.description}</p>
-                    <div className="flex items-center justify-between text-xs text-muted-foreground">
+                    
+                    {/* Key Insights */}
+                    <div className="space-y-1">
+                      <Label className="text-xs font-medium text-muted-foreground">Key Insights:</Label>
+                      {report.insights.map((insight, idx) => (
+                        <div key={idx} className="text-xs text-blue-600 flex items-center gap-1">
+                          <div className="w-1 h-1 bg-blue-600 rounded-full" />
+                          {insight}
+                        </div>
+                      ))}
+                    </div>
+                    
+                    <div className="flex items-center justify-between text-xs text-muted-foreground pt-2 border-t">
                       <span>Last: {report.lastGenerated}</span>
-                      <Button variant="outline" size="sm" disabled={report.status !== 'ready'}>
+                      <span>{report.downloadCount} downloads</span>
+                    </div>
+                    
+                    <div className="flex gap-2">
+                      <Button 
+                        variant="outline" 
+                        size="sm" 
+                        className="flex-1"
+                        disabled={report.status !== 'ready'}
+                      >
+                        <Eye className="w-3 h-3 mr-1" />
+                        Preview
+                      </Button>
+                      <Button 
+                        variant="outline" 
+                        size="sm" 
+                        className="flex-1"
+                        disabled={report.status !== 'ready'}
+                      >
                         <Download className="w-3 h-3 mr-1" />
                         Download
                       </Button>
@@ -271,22 +379,52 @@ export const PerformanceAnalytics: React.FC<PerformanceAnalyticsProps> = ({ terr
         </CardContent>
       </Card>
 
-      {/* Custom Report Modal */}
+      {/* Complete Analytics Setup */}
+      <Card className="border-dashed border-purple-200 bg-purple-50">
+        <CardContent className="pt-6">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <Layers className="w-8 h-8 text-purple-600" />
+              <div>
+                <h3 className="font-medium">Analytics Configuration Complete</h3>
+                <p className="text-sm text-muted-foreground">
+                  Enable advanced analytics features and automated reporting
+                </p>
+              </div>
+            </div>
+            <Button 
+              onClick={handleCompleteSetup}
+              className="bg-purple-600 hover:bg-purple-700"
+            >
+              <CheckCircle className="w-4 h-4 mr-2" />
+              Complete Performance Setup
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Generate Custom Report Modal */}
       {showReportModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <Card className="w-96 max-w-md">
+          <Card className="w-[600px] max-w-[90vw] max-h-[90vh] overflow-y-auto">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Zap className="w-5 h-5 text-purple-600" />
-                Generate Custom Report
+                Generate Custom Analytics Report
               </CardTitle>
+              <p className="text-sm text-muted-foreground">
+                Create a tailored analytics report with specific metrics and insights
+              </p>
             </CardHeader>
             <CardContent>
-              <div className="space-y-4">
+              <div className="space-y-6">
+                {/* Report Type */}
                 <div>
-                  <label className="text-sm font-medium">Report Type</label>
-                  <Select>
-                    <SelectTrigger className="mt-1">
+                  <Label className="text-sm font-medium">Report Type</Label>
+                  <Select value={reportConfig.reportType} onValueChange={(value) => 
+                    setReportConfig(prev => ({ ...prev, reportType: value }))
+                  }>
+                    <SelectTrigger className="mt-2">
                       <SelectValue placeholder="Select report type" />
                     </SelectTrigger>
                     <SelectContent>
@@ -294,24 +432,91 @@ export const PerformanceAnalytics: React.FC<PerformanceAnalyticsProps> = ({ terr
                       <SelectItem value="financial">Financial Summary</SelectItem>
                       <SelectItem value="compliance">Compliance Report</SelectItem>
                       <SelectItem value="predictive">Predictive Analytics</SelectItem>
+                      <SelectItem value="comparative">Territory Comparison</SelectItem>
+                      <SelectItem value="executive">Executive Dashboard</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
+
+                {/* Time Range */}
                 <div>
-                  <label className="text-sm font-medium">Time Range</label>
-                  <Select>
-                    <SelectTrigger className="mt-1">
+                  <Label className="text-sm font-medium">Time Range</Label>
+                  <Select value={reportConfig.timeRange} onValueChange={(value) => 
+                    setReportConfig(prev => ({ ...prev, timeRange: value }))
+                  }>
+                    <SelectTrigger className="mt-2">
                       <SelectValue placeholder="Select time range" />
                     </SelectTrigger>
                     <SelectContent>
+                      <SelectItem value="last7">Last 7 days</SelectItem>
                       <SelectItem value="last30">Last 30 days</SelectItem>
                       <SelectItem value="last90">Last 90 days</SelectItem>
                       <SelectItem value="quarter">This Quarter</SelectItem>
                       <SelectItem value="year">This Year</SelectItem>
+                      <SelectItem value="custom">Custom Range</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
-                <div className="flex gap-2 pt-4">
+
+                {/* Metrics Selection */}
+                <div>
+                  <Label className="text-sm font-medium mb-3 block">Include Metrics</Label>
+                  <div className="grid grid-cols-2 gap-3">
+                    {availableMetrics.map((metric) => (
+                      <div key={metric.id} className="flex items-center space-x-2">
+                        <Checkbox 
+                          id={metric.id}
+                          checked={reportConfig.metrics.includes(metric.id)}
+                          onCheckedChange={(checked) => handleMetricToggle(metric.id, checked as boolean)}
+                        />
+                        <Label htmlFor={metric.id} className="flex items-center gap-2 text-sm">
+                          <metric.icon className="w-4 h-4" />
+                          {metric.label}
+                        </Label>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Territory Selection */}
+                <div>
+                  <Label className="text-sm font-medium mb-3 block">Include Territories</Label>
+                  <div className="grid grid-cols-1 gap-2">
+                    {availableTerritories.map((territory) => (
+                      <div key={territory} className="flex items-center space-x-2">
+                        <Checkbox 
+                          id={territory}
+                          checked={reportConfig.territories.includes(territory)}
+                          onCheckedChange={(checked) => handleTerritoryToggle(territory, checked as boolean)}
+                        />
+                        <Label htmlFor={territory} className="text-sm">
+                          {territory}
+                        </Label>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Output Format */}
+                <div>
+                  <Label className="text-sm font-medium">Output Format</Label>
+                  <Select value={reportConfig.format} onValueChange={(value) => 
+                    setReportConfig(prev => ({ ...prev, format: value }))
+                  }>
+                    <SelectTrigger className="mt-2">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="pdf">PDF Document</SelectItem>
+                      <SelectItem value="excel">Excel Spreadsheet</SelectItem>
+                      <SelectItem value="powerpoint">PowerPoint Presentation</SelectItem>
+                      <SelectItem value="html">Interactive HTML</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                {/* Action Buttons */}
+                <div className="flex gap-3 pt-4">
                   <Button 
                     variant="outline" 
                     className="flex-1"
@@ -321,11 +526,30 @@ export const PerformanceAnalytics: React.FC<PerformanceAnalyticsProps> = ({ terr
                   </Button>
                   <Button 
                     className="flex-1 bg-purple-600 hover:bg-purple-700"
-                    onClick={() => setShowReportModal(false)}
+                    onClick={handleReportSubmit}
+                    disabled={!reportConfig.reportType || !reportConfig.timeRange}
                   >
+                    <FileText className="w-4 h-4 mr-2" />
                     Generate Report
                   </Button>
                 </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      )}
+
+      {/* Complete Setup Modal */}
+      {showCompleteModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+          <Card className="w-96">
+            <CardContent className="pt-6">
+              <div className="text-center">
+                <CheckCircle className="w-12 h-12 text-green-600 mx-auto mb-4" />
+                <h3 className="text-lg font-semibold mb-2">Analytics Setup Complete!</h3>
+                <p className="text-sm text-muted-foreground">
+                  Your advanced analytics dashboard is now fully configured and ready to provide insights.
+                </p>
               </div>
             </CardContent>
           </Card>
