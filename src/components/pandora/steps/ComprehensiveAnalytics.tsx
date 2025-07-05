@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -30,6 +29,7 @@ import {
   CheckCircle
 } from 'lucide-react';
 import { StepProps } from '@/types/pandora';
+import { PredictiveInsightActions } from './analytics/PredictiveInsightActions';
 
 export const ComprehensiveAnalytics: React.FC<StepProps> = ({ data, updateData }) => {
   const [selectedDashboard, setSelectedDashboard] = useState('executive');
@@ -37,6 +37,9 @@ export const ComprehensiveAnalytics: React.FC<StepProps> = ({ data, updateData }
   const [showSettingsModal, setShowSettingsModal] = useState(false);
   const [autoRefresh, setAutoRefresh] = useState(true);
   const [showExportModal, setShowExportModal] = useState(false);
+  const [showInsightActions, setShowInsightActions] = useState(false);
+  const [selectedInsight, setSelectedInsight] = useState<any>(null);
+  const [refreshing, setRefreshing] = useState(false);
 
   // Comprehensive analytics data
   const executiveMetrics = {
@@ -54,8 +57,8 @@ export const ComprehensiveAnalytics: React.FC<StepProps> = ({ data, updateData }
       title: 'Q4 Revenue Projection',
       prediction: '$3.2M (+15% vs Q3)',
       confidence: 87,
-      insight: 'Holiday season driving growth in EMEA and Americas',
-      recommendation: 'Consider increasing marketing spend by 20%',
+      insight: 'Holiday season driving growth in EMEA and Americas. Consumer demand for licensed content increases 40% during Q4 historically.',
+      recommendation: 'Consider increasing marketing spend by 20% and expanding content portfolio in high-performing territories',
       impact: 'high'
     },
     {
@@ -63,8 +66,8 @@ export const ComprehensiveAnalytics: React.FC<StepProps> = ({ data, updateData }
       title: 'Market Expansion Opportunity',
       prediction: 'Southeast Asia showing 340% growth potential',
       confidence: 73,
-      insight: 'Low competition, high demand for IP licensing',
-      recommendation: 'Prioritize expansion in Thailand and Vietnam',
+      insight: 'Low competition, high demand for IP licensing, favorable regulatory environment in Thailand and Vietnam',
+      recommendation: 'Prioritize expansion in Thailand and Vietnam, establish local partnerships within 90 days',
       impact: 'high'
     },
     {
@@ -72,8 +75,8 @@ export const ComprehensiveAnalytics: React.FC<StepProps> = ({ data, updateData }
       title: 'Partnership Risk Alert',
       prediction: '2 partnerships at risk of underperformance',
       confidence: 92,
-      insight: 'Engagement rates declining over 90 days',
-      recommendation: 'Schedule quarterly business reviews',
+      insight: 'Engagement rates declining over 90 days, communication frequency down 45%, revenue contribution below target',
+      recommendation: 'Schedule quarterly business reviews and implement performance improvement plans',
       impact: 'medium'
     }
   ];
@@ -143,13 +146,31 @@ export const ComprehensiveAnalytics: React.FC<StepProps> = ({ data, updateData }
     }
   ];
 
+  const handleRefresh = async () => {
+    setRefreshing(true);
+    // Simulate refresh delay
+    await new Promise(resolve => setTimeout(resolve, 2000));
+    setRefreshing(false);
+    console.log('Analytics data refreshed');
+  };
+
+  const handleCustomize = () => {
+    setShowSettingsModal(true);
+  };
+
+  const handleViewDetails = (insight: any) => {
+    setSelectedInsight(insight);
+    setShowInsightActions(true);
+  };
+
+  const handleCreateAction = (insight: any) => {
+    setSelectedInsight(insight);
+    setShowInsightActions(true);
+  };
+
   const handleExportData = (format: string) => {
     console.log('Exporting analytics data in format:', format);
     setShowExportModal(false);
-  };
-
-  const handleDashboardCustomization = () => {
-    setShowSettingsModal(true);
   };
 
   return (
@@ -173,7 +194,7 @@ export const ComprehensiveAnalytics: React.FC<StepProps> = ({ data, updateData }
             </TabsList>
 
             <TabsContent value="analytics" className="space-y-6">
-              {/* Dashboard Controls */}
+              {/* Enhanced Dashboard Controls */}
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-4">
                   <div className="flex items-center gap-2">
@@ -183,11 +204,10 @@ export const ComprehensiveAnalytics: React.FC<StepProps> = ({ data, updateData }
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        {customDashboards.map((dashboard) => (
-                          <SelectItem key={dashboard.id} value={dashboard.id}>
-                            {dashboard.name}
-                          </SelectItem>
-                        ))}
+                        <SelectItem value="executive">Executive Overview</SelectItem>
+                        <SelectItem value="financial">Financial Deep Dive</SelectItem>
+                        <SelectItem value="operational">Operational Excellence</SelectItem>
+                        <SelectItem value="strategic">Strategic Planning</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
@@ -215,11 +235,16 @@ export const ComprehensiveAnalytics: React.FC<StepProps> = ({ data, updateData }
                     <Download className="w-4 h-4 mr-2" />
                     Export
                   </Button>
-                  <Button variant="outline" size="sm">
-                    <RefreshCw className="w-4 h-4 mr-2" />
-                    Refresh
+                  <Button 
+                    variant="outline" 
+                    size="sm" 
+                    onClick={handleRefresh}
+                    disabled={refreshing}
+                  >
+                    <RefreshCw className={`w-4 h-4 mr-2 ${refreshing ? 'animate-spin' : ''}`} />
+                    {refreshing ? 'Refreshing...' : 'Refresh'}
                   </Button>
-                  <Button variant="outline" size="sm" onClick={handleDashboardCustomization}>
+                  <Button variant="outline" size="sm" onClick={handleCustomize}>
                     <Settings className="w-4 h-4 mr-2" />
                     Customize
                   </Button>
@@ -284,66 +309,6 @@ export const ComprehensiveAnalytics: React.FC<StepProps> = ({ data, updateData }
                         </div>
                       </div>
                       <Users className="w-8 h-8 text-purple-600" />
-                    </div>
-                  </CardContent>
-                </Card>
-
-                <Card className="bg-gradient-to-r from-orange-50 to-orange-100 border-orange-200">
-                  <CardContent className="pt-6">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <p className="text-sm text-orange-700 font-medium">Compliance Score</p>
-                        <div className="flex items-center gap-2 mt-1">
-                          <span className="text-2xl font-bold text-orange-900">
-                            {executiveMetrics.complianceScore.value}%
-                          </span>
-                          <Badge className="bg-orange-200 text-orange-800">
-                            <TrendingUp className="w-3 h-3 mr-1" />
-                            +{executiveMetrics.complianceScore.change}%
-                          </Badge>
-                        </div>
-                      </div>
-                      <Shield className="w-8 h-8 text-orange-600" />
-                    </div>
-                  </CardContent>
-                </Card>
-
-                <Card className="bg-gradient-to-r from-red-50 to-red-100 border-red-200">
-                  <CardContent className="pt-6">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <p className="text-sm text-red-700 font-medium">Risk Score</p>
-                        <div className="flex items-center gap-2 mt-1">
-                          <span className="text-2xl font-bold text-red-900">
-                            {executiveMetrics.riskScore.value}/10
-                          </span>
-                          <Badge className="bg-green-200 text-green-800">
-                            <TrendingUp className="w-3 h-3 mr-1 rotate-180" />
-                            {executiveMetrics.riskScore.change}
-                          </Badge>
-                        </div>
-                      </div>
-                      <Target className="w-8 h-8 text-red-600" />
-                    </div>
-                  </CardContent>
-                </Card>
-
-                <Card className="bg-gradient-to-r from-teal-50 to-teal-100 border-teal-200">
-                  <CardContent className="pt-6">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <p className="text-sm text-teal-700 font-medium">Profit Margin</p>
-                        <div className="flex items-center gap-2 mt-1">
-                          <span className="text-2xl font-bold text-teal-900">
-                            {executiveMetrics.profitMargin.value}%
-                          </span>
-                          <Badge className="bg-teal-200 text-teal-800">
-                            <TrendingUp className="w-3 h-3 mr-1" />
-                            +{executiveMetrics.profitMargin.change}%
-                          </Badge>
-                        </div>
-                      </div>
-                      <BarChart3 className="w-8 h-8 text-teal-600" />
                     </div>
                   </CardContent>
                 </Card>
@@ -495,11 +460,19 @@ export const ComprehensiveAnalytics: React.FC<StepProps> = ({ data, updateData }
                         </div>
                         
                         <div className="flex flex-col gap-2 ml-4">
-                          <Button variant="outline" size="sm">
+                          <Button 
+                            variant="outline" 
+                            size="sm"
+                            onClick={() => handleViewDetails(insight)}
+                          >
                             <Eye className="w-4 h-4 mr-1" />
                             View Details
                           </Button>
-                          <Button variant="outline" size="sm">
+                          <Button 
+                            variant="outline" 
+                            size="sm"
+                            onClick={() => handleCreateAction(insight)}
+                          >
                             <Activity className="w-4 h-4 mr-1" />
                             Create Action
                           </Button>
@@ -546,33 +519,34 @@ export const ComprehensiveAnalytics: React.FC<StepProps> = ({ data, updateData }
                   </p>
                 </CardHeader>
                 <CardContent className="space-y-6">
-                  {/* Dashboard Layout */}
                   <div>
                     <h3 className="font-medium mb-4">Dashboard Layout</h3>
                     <div className="grid grid-cols-2 gap-4">
-                      {customDashboards.map((dashboard) => (
-                        <Card key={dashboard.id} className="border-dashed">
-                          <CardContent className="pt-6">
-                            <div className="space-y-3">
-                              <div className="flex items-center justify-between">
-                                <h4 className="font-medium">{dashboard.name}</h4>
-                                <Switch defaultChecked />
-                              </div>
-                              <p className="text-sm text-muted-foreground">{dashboard.description}</p>
-                              <div className="text-xs text-muted-foreground">
-                                Widgets: {dashboard.widgets.join(', ')}
-                              </div>
-                              <div className="text-xs text-muted-foreground">
-                                Last updated: {dashboard.lastUpdated}
-                              </div>
+                      <Card className="border-dashed">
+                        <CardContent className="pt-6">
+                          <div className="space-y-3">
+                            <div className="flex items-center justify-between">
+                              <h4 className="font-medium">Executive Overview</h4>
+                              <Switch defaultChecked />
                             </div>
-                          </CardContent>
-                        </Card>
-                      ))}
+                            <p className="text-sm text-muted-foreground">High-level KPIs and strategic insights</p>
+                          </div>
+                        </CardContent>
+                      </Card>
+                      <Card className="border-dashed">
+                        <CardContent className="pt-6">
+                          <div className="space-y-3">
+                            <div className="flex items-center justify-between">
+                              <h4 className="font-medium">Financial Deep Dive</h4>
+                              <Switch defaultChecked />
+                            </div>
+                            <p className="text-sm text-muted-foreground">Detailed financial metrics and projections</p>
+                          </div>
+                        </CardContent>
+                      </Card>
                     </div>
                   </div>
 
-                  {/* Data Refresh Settings */}
                   <div>
                     <h3 className="font-medium mb-4">Data Refresh Settings</h3>
                     <div className="grid grid-cols-2 gap-4">
@@ -606,100 +580,23 @@ export const ComprehensiveAnalytics: React.FC<StepProps> = ({ data, updateData }
                       </div>
                     </div>
                   </div>
-
-                  {/* Access Control */}
-                  <div>
-                    <h3 className="font-medium mb-4">Access Control & Permissions</h3>
-                    <div className="space-y-3">
-                      {data.parties?.map((party) => (
-                        <div key={party.id} className="flex items-center justify-between p-3 border rounded-lg">
-                          <div className="flex items-center gap-3">
-                            <Lock className="w-4 h-4 text-muted-foreground" />
-                            <div>
-                              <span className="font-medium">{party.legalName}</span>
-                              <p className="text-sm text-muted-foreground">{party.role}</p>
-                            </div>
-                          </div>
-                          <Select defaultValue="view">
-                            <SelectTrigger className="w-32">
-                              <SelectValue />
-                            </SelectTrigger>
-                            <SelectContent>
-                              <SelectItem value="view">View Only</SelectItem>
-                              <SelectItem value="edit">Edit Access</SelectItem>
-                              <SelectItem value="admin">Admin Access</SelectItem>
-                              <SelectItem value="none">No Access</SelectItem>
-                            </SelectContent>
-                          </Select>
-                        </div>
-                      )) || (
-                        <p className="text-sm text-muted-foreground">No parties configured yet</p>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Notification Settings */}
-                  <div>
-                    <h3 className="font-medium mb-4">Alert & Notification Settings</h3>
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-2">
-                          <Bell className="w-4 h-4" />
-                          <span className="text-sm">Performance Alerts</span>
-                        </div>
-                        <Switch defaultChecked />
-                      </div>
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-2">
-                          <TrendingUp className="w-4 h-4" />
-                          <span className="text-sm">Trend Notifications</span>
-                        </div>
-                        <Switch defaultChecked />
-                      </div>
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-2">
-                          <Share className="w-4 h-4" />
-                          <span className="text-sm">Scheduled Reports</span>
-                        </div>
-                        <Switch />
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Export Configuration */}
-                  <div>
-                    <h3 className="font-medium mb-4">Export & Integration Settings</h3>
-                    <div className="space-y-3">
-                      <div>
-                        <Label>Default Export Format</Label>
-                        <Select defaultValue="pdf">
-                          <SelectTrigger className="mt-2">
-                            <SelectValue />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="pdf">PDF Report</SelectItem>
-                            <SelectItem value="excel">Excel Spreadsheet</SelectItem>
-                            <SelectItem value="powerpoint">PowerPoint</SelectItem>
-                            <SelectItem value="json">JSON Data</SelectItem>
-                          </SelectContent>
-                        </Select>
-                      </div>
-                      <div className="flex items-center justify-between">
-                        <span className="text-sm">Include Raw Data</span>
-                        <Switch />
-                      </div>
-                      <div className="flex items-center justify-between">
-                        <span className="text-sm">Watermark Reports</span>
-                        <Switch defaultChecked />
-                      </div>
-                    </div>
-                  </div>
                 </CardContent>
               </Card>
             </TabsContent>
           </Tabs>
         </CardContent>
       </Card>
+
+      {/* Insight Actions Modal */}
+      {showInsightActions && selectedInsight && (
+        <PredictiveInsightActions
+          insight={selectedInsight}
+          onClose={() => {
+            setShowInsightActions(false);
+            setSelectedInsight(null);
+          }}
+        />
+      )}
 
       {/* Export Modal */}
       {showExportModal && (
@@ -745,18 +642,82 @@ export const ComprehensiveAnalytics: React.FC<StepProps> = ({ data, updateData }
         </div>
       )}
 
-      {/* Settings Modal */}
+      {/* Enhanced Settings Modal */}
       {showSettingsModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <Card className="w-[600px] max-w-[90vw]">
+          <Card className="w-[800px] max-w-[90vw] max-h-[90vh] overflow-auto">
             <CardHeader>
               <CardTitle>Customize Analytics Dashboard</CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="space-y-4">
-                <p className="text-sm text-muted-foreground">
-                  Configure your dashboard layout, widgets, and data preferences
-                </p>
+              <div className="space-y-6">
+                <div>
+                  <h3 className="font-medium mb-4">Widget Configuration</h3>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm">Revenue Metrics</span>
+                        <Switch defaultChecked />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm">Territory Performance</span>
+                        <Switch defaultChecked />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm">Partnership Analytics</span>
+                        <Switch defaultChecked />
+                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm">Compliance Tracking</span>
+                        <Switch defaultChecked />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm">Risk Assessment</span>
+                        <Switch />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm">Predictive Insights</span>
+                        <Switch defaultChecked />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <h3 className="font-medium mb-4">Display Preferences</h3>
+                  <div className="space-y-3">
+                    <div>
+                      <Label>Theme</Label>
+                      <Select defaultValue="light">
+                        <SelectTrigger className="mt-2">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="light">Light Theme</SelectItem>
+                          <SelectItem value="dark">Dark Theme</SelectItem>
+                          <SelectItem value="auto">Auto (System)</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div>
+                      <Label>Chart Type</Label>
+                      <Select defaultValue="mixed">
+                        <SelectTrigger className="mt-2">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="mixed">Mixed Charts</SelectItem>
+                          <SelectItem value="bar">Bar Charts Only</SelectItem>
+                          <SelectItem value="line">Line Charts Only</SelectItem>
+                          <SelectItem value="donut">Donut Charts Only</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+                </div>
+
                 <div className="flex gap-2 pt-4">
                   <Button 
                     variant="outline" 

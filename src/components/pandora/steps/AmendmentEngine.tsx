@@ -1,9 +1,11 @@
-
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Switch } from '@/components/ui/switch';
+import { Label } from '@/components/ui/label';
 import { 
   Settings, 
   Play, 
@@ -20,15 +22,24 @@ import {
   Activity,
   Users,
   DollarSign,
-  Shield
+  Shield,
+  Plus,
+  Brain,
+  Bell,
+  Lock,
+  Database,
+  Workflow
 } from 'lucide-react';
 import { StepProps } from '@/types/pandora';
+import { TemplateManagement } from './amendment/TemplateManagement';
+import { TriggerCreation } from './amendment/TriggerCreation';
 
 export const AmendmentEngine: React.FC<StepProps> = ({ data, updateData }) => {
   const [selectedTrigger, setSelectedTrigger] = useState<string | null>(null);
   const [showEditModal, setShowEditModal] = useState(false);
   const [showWorkflowModal, setShowWorkflowModal] = useState(false);
   const [showDetailsModal, setShowDetailsModal] = useState(false);
+  const [showCreateTriggerModal, setShowCreateTriggerModal] = useState(false);
 
   // Mock triggers data
   const triggers = [
@@ -180,8 +191,9 @@ export const AmendmentEngine: React.FC<StepProps> = ({ data, updateData }) => {
         </CardHeader>
         <CardContent>
           <Tabs defaultValue="triggers" className="w-full">
-            <TabsList className="grid w-full grid-cols-3">
+            <TabsList className="grid w-full grid-cols-4">
               <TabsTrigger value="triggers">Triggers</TabsTrigger>
+              <TabsTrigger value="templates">Templates</TabsTrigger>
               <TabsTrigger value="history">Amendment History</TabsTrigger>
               <TabsTrigger value="settings">Settings</TabsTrigger>
             </TabsList>
@@ -194,7 +206,10 @@ export const AmendmentEngine: React.FC<StepProps> = ({ data, updateData }) => {
                     Configure automatic and manual triggers for contract amendments
                   </p>
                 </div>
-                <Button className="bg-purple-600 hover:bg-purple-700">
+                <Button 
+                  className="bg-purple-600 hover:bg-purple-700"
+                  onClick={() => setShowCreateTriggerModal(true)}
+                >
                   <Zap className="w-4 h-4 mr-2" />
                   Create New Trigger
                 </Button>
@@ -278,23 +293,41 @@ export const AmendmentEngine: React.FC<StepProps> = ({ data, updateData }) => {
                 ))}
               </div>
 
-              {/* Trigger Explanation */}
+              {/* Trigger Usage Guide */}
               <Card className="bg-blue-50 border-blue-200">
                 <CardContent className="pt-6">
                   <div className="flex items-start gap-3">
                     <Activity className="w-6 h-6 text-blue-600 mt-1" />
                     <div>
-                      <h3 className="font-medium text-blue-900 mb-2">How Amendment Triggers Work</h3>
-                      <div className="space-y-2 text-sm text-blue-800">
-                        <p><strong>Automatic Triggers:</strong> Run continuously, execute actions immediately when conditions are met</p>
-                        <p><strong>Manual Triggers:</strong> Flag conditions for human review, require approval before execution</p>
-                        <p><strong>Pause/Run Controls:</strong> Pause triggers during maintenance or sensitive periods, run to reactivate</p>
-                        <p><strong>Best Practices:</strong> Start with manual triggers, graduate to automatic as confidence builds</p>
+                      <h3 className="font-medium text-blue-900 mb-2">How to Get the Most from Amendment Triggers</h3>
+                      <div className="space-y-3 text-sm text-blue-800">
+                        <div>
+                          <strong>Pause/Run Strategy:</strong>
+                          <p>• <strong>Run:</strong> Activates trigger monitoring - conditions are continuously checked</p>
+                          <p>• <strong>Pause:</strong> Temporarily stops monitoring - use during maintenance or sensitive periods</p>
+                          <p>• <strong>Best Practice:</strong> Pause triggers before major system changes or contract renegotiations</p>
+                        </div>
+                        <div>
+                          <strong>Automatic vs Manual Execution:</strong>
+                          <p>• <strong>Automatic:</strong> Executes immediately when conditions are met (use for established, tested triggers)</p>
+                          <p>• <strong>Manual:</strong> Flags conditions for human review before execution (recommended for new triggers)</p>
+                          <p>• <strong>Graduation Path:</strong> Start manual → Monitor performance → Switch to automatic</p>
+                        </div>
+                        <div>
+                          <strong>Optimization Tips:</strong>
+                          <p>• Monitor trigger frequency - too frequent may indicate overly sensitive conditions</p>
+                          <p>• Review trigger history monthly to identify patterns and optimization opportunities</p>
+                          <p>• Use pause feature strategically during high-stakes negotiations</p>
+                        </div>
                       </div>
                     </div>
                   </div>
                 </CardContent>
               </Card>
+            </TabsContent>
+
+            <TabsContent value="templates" className="space-y-6">
+              <TemplateManagement onCreateTemplate={(template) => console.log('Template created:', template)} />
             </TabsContent>
 
             <TabsContent value="history" className="space-y-6">
@@ -395,35 +428,288 @@ export const AmendmentEngine: React.FC<StepProps> = ({ data, updateData }) => {
             </TabsContent>
 
             <TabsContent value="settings" className="space-y-6">
-              <Card>
-                <CardHeader>
-                  <CardTitle>Engine Configuration</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="grid grid-cols-2 gap-4">
-                    <div>
-                      <label className="text-sm font-medium">Execution Mode</label>
-                      <select className="w-full mt-1 px-3 py-2 border rounded-md">
-                        <option value="immediate">Immediate Execution</option>
-                        <option value="scheduled">Scheduled Execution</option>
-                        <option value="approval">Require Approval</option>
-                      </select>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {/* AI Configuration */}
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Brain className="w-5 h-5 text-purple-600" />
+                      AI Enhancement Settings
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <Label>AI-Powered Condition Analysis</Label>
+                        <p className="text-sm text-muted-foreground">Use AI to optimize trigger conditions</p>
+                      </div>
+                      <Switch defaultChecked />
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <Label>Smart Template Suggestions</Label>
+                        <p className="text-sm text-muted-foreground">AI suggests templates based on context</p>
+                      </div>
+                      <Switch defaultChecked />
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <Label>Predictive Amendment Alerts</Label>
+                        <p className="text-sm text-muted-foreground">Predict when amendments might be needed</p>
+                      </div>
+                      <Switch />
                     </div>
                     <div>
-                      <label className="text-sm font-medium">Notification Recipients</label>
-                      <select className="w-full mt-1 px-3 py-2 border rounded-md">
-                        <option value="all">All Stakeholders</option>
-                        <option value="legal">Legal Team Only</option>
-                        <option value="business">Business Team Only</option>
-                      </select>
+                      <Label>AI Confidence Threshold</Label>
+                      <Select defaultValue="75">
+                        <SelectTrigger className="mt-2">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="50">50% - Low confidence</SelectItem>
+                          <SelectItem value="75">75% - Medium confidence</SelectItem>
+                          <SelectItem value="90">90% - High confidence</SelectItem>
+                          <SelectItem value="95">95% - Very high confidence</SelectItem>
+                        </SelectContent>
+                      </Select>
                     </div>
-                  </div>
-                </CardContent>
-              </Card>
+                  </CardContent>
+                </Card>
+
+                {/* Engine Configuration */}
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Settings className="w-5 h-5 text-blue-600" />
+                      Engine Configuration
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div>
+                      <Label>Default Execution Mode</Label>
+                      <Select defaultValue="approval">
+                        <SelectTrigger className="mt-2">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="immediate">Immediate Execution</SelectItem>
+                          <SelectItem value="scheduled">Scheduled Execution</SelectItem>
+                          <SelectItem value="approval">Require Approval</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div>
+                      <Label>Trigger Evaluation Frequency</Label>
+                      <Select defaultValue="5">
+                        <SelectTrigger className="mt-2">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="1">Every minute</SelectItem>
+                          <SelectItem value="5">Every 5 minutes</SelectItem>
+                          <SelectItem value="15">Every 15 minutes</SelectItem>
+                          <SelectItem value="60">Every hour</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div>
+                      <Label>Maximum Concurrent Amendments</Label>
+                      <Select defaultValue="3">
+                        <SelectTrigger className="mt-2">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="1">1 amendment</SelectItem>
+                          <SelectItem value="3">3 amendments</SelectItem>
+                          <SelectItem value="5">5 amendments</SelectItem>
+                          <SelectItem value="unlimited">Unlimited</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Notification Settings */}
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Bell className="w-5 h-5 text-orange-600" />
+                      Notification Preferences
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div>
+                      <Label>Primary Recipients</Label>
+                      <Select defaultValue="all">
+                        <SelectTrigger className="mt-2">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="all">All Stakeholders</SelectItem>
+                          <SelectItem value="legal">Legal Team Only</SelectItem>
+                          <SelectItem value="business">Business Team Only</SelectItem>
+                          <SelectItem value="custom">Custom Recipients</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <Label>Email Notifications</Label>
+                        <Switch defaultChecked />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <Label>Slack Notifications</Label>
+                        <Switch />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <Label>SMS Alerts (Critical only)</Label>
+                        <Switch />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <Label>In-App Notifications</Label>
+                        <Switch defaultChecked />
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Security & Access */}
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Lock className="w-5 h-5 text-red-600" />
+                      Security & Access Control
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <Label>Require Multi-Factor Authentication</Label>
+                        <p className="text-sm text-muted-foreground">For high-impact amendments</p>
+                      </div>
+                      <Switch defaultChecked />
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <Label>Digital Signature Requirement</Label>
+                        <p className="text-sm text-muted-foreground">All amendments must be signed</p>
+                      </div>
+                      <Switch defaultChecked />
+                    </div>
+                    <div>
+                      <Label>Amendment Approval Hierarchy</Label>
+                      <Select defaultValue="standard">
+                        <SelectTrigger className="mt-2">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="none">No approval required</SelectItem>
+                          <SelectItem value="standard">Standard approval</SelectItem>
+                          <SelectItem value="enhanced">Enhanced approval</SelectItem>
+                          <SelectItem value="board">Board approval required</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Data & Backup */}
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Database className="w-5 h-5 text-green-600" />
+                      Data Management
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div>
+                      <Label>Amendment History Retention</Label>
+                      <Select defaultValue="unlimited">
+                        <SelectTrigger className="mt-2">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="1year">1 Year</SelectItem>
+                          <SelectItem value="3years">3 Years</SelectItem>
+                          <SelectItem value="7years">7 Years</SelectItem>
+                          <SelectItem value="unlimited">Unlimited</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <Label>Automatic Backups</Label>
+                        <p className="text-sm text-muted-foreground">Daily backups of all data</p>
+                      </div>
+                      <Switch defaultChecked />
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <Label>Audit Trail Logging</Label>
+                        <p className="text-sm text-muted-foreground">Comprehensive activity logs</p>
+                      </div>
+                      <Switch defaultChecked />
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Integration Settings */}
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Workflow className="w-5 h-5 text-indigo-600" />
+                      Integration & Workflow
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div>
+                      <Label>External System Integration</Label>
+                      <div className="mt-2 space-y-2">
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm">CRM Integration</span>
+                          <Switch />
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm">ERP Integration</span>
+                          <Switch />
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm">Document Management</span>
+                          <Switch defaultChecked />
+                        </div>
+                      </div>
+                    </div>
+                    <div>
+                      <Label>Workflow Automation Level</Label>
+                      <Select defaultValue="balanced">
+                        <SelectTrigger className="mt-2">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="minimal">Minimal automation</SelectItem>
+                          <SelectItem value="balanced">Balanced approach</SelectItem>
+                          <SelectItem value="aggressive">Aggressive automation</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
             </TabsContent>
           </Tabs>
         </CardContent>
       </Card>
+
+      {/* Create Trigger Modal */}
+      {showCreateTriggerModal && (
+        <TriggerCreation
+          onCreateTrigger={(trigger) => {
+            console.log('New trigger created:', trigger);
+            setShowCreateTriggerModal(false);
+          }}
+          onClose={() => setShowCreateTriggerModal(false)}
+        />
+      )}
 
       {/* Edit Trigger Modal */}
       {showEditModal && (
