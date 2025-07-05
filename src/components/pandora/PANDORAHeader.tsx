@@ -1,9 +1,10 @@
 
 import React from 'react';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Brain } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
+import { Brain, Download, Share, Settings } from 'lucide-react';
 import { PANDORAData } from '@/types/pandora';
+import { PANDORAAutoSaveIndicator } from './PANDORAAutoSaveIndicator';
 
 interface PANDORAHeaderProps {
   data: PANDORAData;
@@ -19,32 +20,36 @@ export const PANDORAHeader: React.FC<PANDORAHeaderProps> = ({
   return (
     <div className="flex justify-between items-center mb-6">
       <div>
-        <h1 className="text-3xl font-bold">Multi Asset Smart Licensing Agreement (PANDORA)</h1>
+        <h1 className="text-3xl font-bold">PANDORA Multi-Asset SLA</h1>
         <p className="text-muted-foreground">
-          Create, negotiate, and monitor complex multi-asset IP licenses with AI guidance
+          Advanced multi-party, multi-asset licensing agreement with AI-powered intelligence
         </p>
+        <div className="flex items-center gap-2 mt-2">
+          <PANDORAAutoSaveIndicator />
+        </div>
       </div>
       <div className="flex items-center gap-4">
         <Badge variant={data.aiRiskScore! <= 3 ? "default" : data.aiRiskScore! <= 7 ? "secondary" : "destructive"}>
           Risk Score: {data.aiRiskScore}/10
         </Badge>
-        {data.moduleStates?.performanceDashboard && (
-          <Badge variant="outline" className="text-green-600">
-            📊 Dashboard Active
-          </Badge>
-        )}
-        {data.moduleStates?.auditTrail && (
-          <Badge variant="outline" className="text-blue-600">
-            📝 Audit Active
-          </Badge>
-        )}
-        {data.moduleStates?.amendmentEngine && (
-          <Badge variant="outline" className="text-purple-600">
-            ⚙️ Amendment Active
-          </Badge>
-        )}
+        
+        <Button variant="outline" size="sm">
+          <Download className="w-4 h-4 mr-2" />
+          Export
+        </Button>
+        
+        <Button variant="outline" size="sm">
+          <Share className="w-4 h-4 mr-2" />
+          Share
+        </Button>
+        
+        <Button variant="outline" size="sm">
+          <Settings className="w-4 h-4 mr-2" />
+          Settings
+        </Button>
+        
         <Button
-          variant="outline"
+          variant={showAIAssistant ? "default" : "outline"}
           onClick={onToggleAIAssistant}
         >
           <Brain className="w-4 h-4 mr-2" />

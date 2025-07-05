@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+
+import React, { useState, useEffect } from 'react';
 import Layout from '@/components/Layout';
 import { 
   FileText, Users, Shield, MapPin, Calculator, CreditCard,
@@ -11,7 +12,10 @@ import { PANDORAAIAssistant } from '@/components/pandora/PANDORAAIAssistant';
 import { PANDORAHeader } from '@/components/pandora/PANDORAHeader';
 import { PANDORAProgress } from '@/components/pandora/PANDORAProgress';
 import { PANDORAMainContent } from '@/components/pandora/PANDORAMainContent';
+import { PANDORAProvider, usePANDORA } from '@/contexts/PANDORAContext';
 import { usePANDORAValidation } from '@/hooks/usePANDORAValidation';
+import { useAutoSave } from '@/hooks/useAutoSave';
+import { useAIIntegration } from '@/hooks/useAIIntegration';
 import { PANDORAData, Step } from '@/types/pandora';
 
 // Import all step components
@@ -37,23 +41,31 @@ import {
   ComprehensiveAnalytics, ScenarioSimulation 
 } from '@/components/pandora/steps/index';
 
-const initialPANDORAData: PANDORAData = {
-  completedSteps: [],
-  validationErrors: {},
-  aiRiskScore: 5,
-  aiSuggestions: [],
-  moduleStates: {
-    performanceDashboard: false,
-    auditTrail: false,
-    amendmentEngine: false
-  }
-};
-
-const MultiTokenSLA = () => {
+const MultiTokenSLAContent = () => {
   const [activeStep, setActiveStep] = useState(1);
-  const [pandoraData, setPANDORAData] = useState<PANDORAData>(initialPANDORAData);
   const [showAIAssistant, setShowAIAssistant] = useState(true);
-  const { validateStep } = usePANDORAValidation();
+  
+  const { state, updateData } = usePANDORA();
+  const { validateStep, isStepValid, calculateRiskScore } = usePANDORAValidation();
+  const { loadFromLocalStorage } = useAutoSave();
+  const { analyzeWithAI, isAnalyzing } = useAIIntegration();
+
+  // Load saved data on mount
+  useEffect(() => {
+    const savedData = loadFromLocalStorage();
+    if (savedData) {
+      updateData(savedData);
+      toast.success("Draft agreement loaded from your last session");
+    }
+  }, [loadFromLocalStorage, updateData]);
+
+  // Update risk score when data changes
+  useEffect(() => {
+    const newRiskScore = calculateRiskScore(state);
+    if (newRiskScore !== state.aiRiskScore) {
+      updateData({ aiRiskScore: newRiskScore });
+    }
+  }, [state, calculateRiskScore, updateData]);
 
   const steps: Step[] = [
     { id: 1, name: 'Agreement Initialisation', icon: FileText, required: true },
@@ -78,26 +90,22 @@ const MultiTokenSLA = () => {
     { id: 20, name: 'Scenario Simulation', icon: Brain, required: false }
   ];
 
-  const updatePANDORAData = (data: Partial<PANDORAData>) => {
-    setPANDORAData(prev => ({ ...prev, ...data }));
-  };
-
   const markStepCompleted = (stepId: string) => {
-    setPANDORAData(prev => ({
-      ...prev,
-      completedSteps: [...new Set([...prev.completedSteps, stepId])]
-    }));
+    updateData({
+      completedSteps: [...new Set([...state.completedSteps, stepId])]
+    });
   };
 
-  const handleNextStep = () => {
-    const errors = validateStep(activeStep, pandoraData);
+  const handleNextStep = async () => {
+    const errors = validateStep(activeStep, state);
+    const hasErrors = errors.filter(e => e.severity === 'error').length > 0;
     
-    if (errors.length === 0) {
+    if (!hasErrors) {
       markStepCompleted(`step${activeStep}`);
       
       // Auto-activate modules when reaching certain steps
       if (activeStep === 16) {
-        updatePANDORAData({
+        updateData({
           moduleStates: {
             performanceDashboard: true,
             auditTrail: true,
@@ -108,14 +116,28 @@ const MultiTokenSLA = () => {
       }
       
       setActiveStep(prev => Math.min(20, prev + 1));
-    } else {
-      setPANDORAData(prev => ({
-        ...prev,
-        validationErrors: {
-          ...prev.validationErrors,
-          [`step${activeStep}`]: errors
+      
+      // Run AI analysis every few steps
+      if (activeStep % 3 === 0 && !isAnalyzing) {
+        try {
+          await analyzeWithAI(state);
+          toast.success("AI analysis updated");
+        } catch (error) {
+          console.error('AI analysis failed:', error);
         }
-      }));
+      }
+    } else {
+      const errorMessages = errors
+        .filter(e => e.severity === 'error')
+        .map(e => e.message);
+      
+      updateData({
+        validationErrors: {
+          ...state.validationErrors,
+          [`step${activeStep}`]: errorMessages
+        }
+      });
+      
       toast.error("Please fix the validation errors before proceeding");
     }
   };
@@ -129,45 +151,45 @@ const MultiTokenSLA = () => {
   const renderStepContent = () => {
     switch (activeStep) {
       case 1:
-        return <AgreementInitialisation data={pandoraData} updateData={updatePANDORAData} />;
+        return <AgreementInitialisation data={state} updateData={updateData} />;
       case 2:
-        return <EntityManagement data={pandoraData} updateData={updatePANDORAData} />;
+        return <EntityManagement data={state} updateData={updateData} />;
       case 3:
-        return <IPAssetManagement data={pandoraData} updateData={updatePANDORAData} />;
+        return <IPAssetManagement data={state} updateData={updateData} />;
       case 4:
-        return <TerritoryMarket data={pandoraData} updateData={updatePANDORAData} />;
+        return <TerritoryMarket data={state} updateData={updateData} />;
       case 5:
-        return <FinancialTerms data={pandoraData} updateData={updatePANDORAData} />;
+        return <FinancialTerms data={state} updateData={updateData} />;
       case 6:
-        return <PaymentTerms data={pandoraData} updateData={updatePANDORAData} />;
+        return <PaymentTerms data={state} updateData={updateData} />;
       case 7:
-        return <ReportingAudit data={pandoraData} updateData={updatePANDORAData} />;
+        return <ReportingAudit data={state} updateData={updateData} />;
       case 8:
-        return <CoBrandingPartnership data={pandoraData} updateData={updatePANDORAData} />;
+        return <CoBrandingPartnership data={state} updateData={updateData} />;
       case 9:
-        return <LegalSafeguards data={pandoraData} updateData={updatePANDORAData} />;
+        return <LegalSafeguards data={state} updateData={updateData} />;
       case 10:
-        return <RoyaltyDistribution data={pandoraData} updateData={updatePANDORAData} />;
+        return <RoyaltyDistribution data={state} updateData={updateData} />;
       case 11:
-        return <UsageRestrictions data={pandoraData} updateData={updatePANDORAData} />;
+        return <UsageRestrictions data={state} updateData={updateData} />;
       case 12:
-        return <DownstreamDistribution data={pandoraData} updateData={updatePANDORAData} />;
+        return <DownstreamDistribution data={state} updateData={updateData} />;
       case 13:
-        return <UsageConditionTriggers data={pandoraData} updateData={updatePANDORAData} />;
+        return <UsageConditionTriggers data={state} updateData={updateData} />;
       case 14:
-        return <LegacyAssetReplacement data={pandoraData} updateData={updatePANDORAData} />;
+        return <LegacyAssetReplacement data={state} updateData={updateData} />;
       case 15:
-        return <IPGroupLicensing data={pandoraData} updateData={updatePANDORAData} />;
+        return <IPGroupLicensing data={state} updateData={updateData} />;
       case 16:
-        return <TokenizationVerification data={pandoraData} updateData={updatePANDORAData} />;
+        return <TokenizationVerification data={state} updateData={updateData} />;
       case 17:
-        return <PerformanceMonitoring data={pandoraData} updateData={updatePANDORAData} />;
+        return <PerformanceMonitoring data={state} updateData={updateData} />;
       case 18:
-        return <AmendmentEngine data={pandoraData} updateData={updatePANDORAData} />;
+        return <AmendmentEngine data={state} updateData={updateData} />;
       case 19:
-        return <ComprehensiveAnalytics data={pandoraData} updateData={updatePANDORAData} />;
+        return <ComprehensiveAnalytics data={state} updateData={updateData} />;
       case 20:
-        return <ScenarioSimulation data={pandoraData} updateData={updatePANDORAData} />;
+        return <ScenarioSimulation data={state} updateData={updateData} />;
       default:
         return <div>Step not implemented</div>;
     }
@@ -177,7 +199,7 @@ const MultiTokenSLA = () => {
     <Layout>
       <div className="container mx-auto py-6">
         <PANDORAHeader
-          data={pandoraData}
+          data={state}
           showAIAssistant={showAIAssistant}
           onToggleAIAssistant={() => setShowAIAssistant(!showAIAssistant)}
         />
@@ -185,7 +207,7 @@ const MultiTokenSLA = () => {
         <PANDORAProgress
           steps={steps}
           activeStep={activeStep}
-          completedSteps={pandoraData.completedSteps}
+          completedSteps={state.completedSteps}
           currentStepName={currentStepData?.name}
         />
 
@@ -195,10 +217,10 @@ const MultiTokenSLA = () => {
             <PANDORASteps 
               steps={steps} 
               activeStep={activeStep} 
-              completedSteps={pandoraData.completedSteps}
+              completedSteps={state.completedSteps}
               onStepClick={setActiveStep}
-              validationErrors={pandoraData.validationErrors}
-              moduleStates={pandoraData.moduleStates}
+              validationErrors={state.validationErrors}
+              moduleStates={state.moduleStates}
             />
           </div>
 
@@ -218,7 +240,7 @@ const MultiTokenSLA = () => {
             <div className="col-span-12 lg:col-span-3">
               <PANDORAAIAssistant 
                 currentStep={activeStep}
-                pandoraData={pandoraData}
+                pandoraData={state}
                 onSuggestionApply={(suggestion) => {
                   toast.success("AI suggestion applied");
                 }}
@@ -228,6 +250,14 @@ const MultiTokenSLA = () => {
         </div>
       </div>
     </Layout>
+  );
+};
+
+const MultiTokenSLA = () => {
+  return (
+    <PANDORAProvider>
+      <MultiTokenSLAContent />
+    </PANDORAProvider>
   );
 };
 
