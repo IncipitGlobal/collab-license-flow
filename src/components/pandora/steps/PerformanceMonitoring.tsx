@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -106,7 +105,7 @@ export const PerformanceMonitoring: React.FC<StepProps> = ({ data, updateData })
   const realTimeAlerts = [
     {
       id: '1',
-      type: 'performance',
+      type: 'performance' as const,
       severity: 'high' as const,
       title: 'Revenue Milestone Achieved',
       message: 'Q2 revenue target exceeded by 15% - consider scaling operations',
@@ -115,7 +114,7 @@ export const PerformanceMonitoring: React.FC<StepProps> = ({ data, updateData })
     },
     {
       id: '2',
-      type: 'compliance',
+      type: 'compliance' as const,
       severity: 'medium' as const,
       title: 'Compliance Review Due',
       message: 'GDPR compliance review scheduled for European territories',
@@ -124,7 +123,7 @@ export const PerformanceMonitoring: React.FC<StepProps> = ({ data, updateData })
     },
     {
       id: '3',
-      type: 'partnership',
+      type: 'partnership' as const,
       severity: 'low' as const,
       title: 'New Partnership Request',
       message: 'Potential partner from Asia-Pacific region submitted proposal',
