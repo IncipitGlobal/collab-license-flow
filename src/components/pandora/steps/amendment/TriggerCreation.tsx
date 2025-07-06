@@ -201,7 +201,7 @@ export const TriggerCreation: React.FC<TriggerCreationProps> = ({ onCreateTrigge
                   className="mt-1"
                 />
                 <p className="text-xs text-muted-foreground mt-1">
-                  Use operators like >, <, =, >=, <= and combine with AND/OR
+                  Use operators like {`>`}, {`<`}, =, {`>=`}, {`<=`} and combine with AND/OR
                 </p>
               </div>
 
@@ -212,9 +212,9 @@ export const TriggerCreation: React.FC<TriggerCreationProps> = ({ onCreateTrigge
                     <div>
                       <h4 className="font-medium text-blue-900">Condition Examples</h4>
                       <div className="text-sm text-blue-800 space-y-1 mt-2">
-                        <div>• <code>Revenue > $500,000</code> - When revenue exceeds half a million</div>
-                        <div>• <code>Compliance Score < 85%</code> - When compliance drops below 85%</div>
-                        <div>• <code>Market Penetration > 80% AND Territory = "EMEA"</code> - Complex conditions</div>
+                        <div>• <code>Revenue {`>`} $500,000</code> - When revenue exceeds half a million</div>
+                        <div>• <code>Compliance Score {`<`} 85%</code> - When compliance drops below 85%</div>
+                        <div>• <code>Market Penetration {`>`} 80% AND Territory = "EMEA"</code> - Complex conditions</div>
                       </div>
                     </div>
                   </div>
