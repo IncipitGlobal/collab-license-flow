@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import Layout from '@/components/Layout';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -33,7 +32,8 @@ import {
   MessageCircle,
   Download,
   Play,
-  Settings
+  Settings,
+  CheckCircle
 } from 'lucide-react';
 import { toast } from 'sonner';
 
