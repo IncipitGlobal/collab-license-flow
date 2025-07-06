@@ -39,7 +39,8 @@ import {
   Database,
   GitBranch,
   TestTube,
-  Brain
+  Brain,
+  DollarSign
 } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -74,8 +75,9 @@ interface TemplateManagementProps {
 export const TemplateManagement: React.FC<TemplateManagementProps> = ({ onCreateTemplate }) => {
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [showPreviewModal, setShowPreviewModal] = useState(false);
-  const [showImportModal, setShowImportModal] = useState(false);
+  const [showEditModal, setShowEditModal] = useState(false);
   const [showTestModal, setShowTestModal] = useState(false);
+  const [showImportModal, setShowImportModal] = useState(false);
   const [showAIAssistant, setShowAIAssistant] = useState(false);
   const [selectedTemplate, setSelectedTemplate] = useState<Template | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
@@ -95,6 +97,8 @@ export const TemplateManagement: React.FC<TemplateManagementProps> = ({ onCreate
     conditions: [] as string[],
     triggers: [] as string[]
   });
+
+  const [testResults, setTestResults] = useState<any>(null);
 
   // Enhanced mock template data
   const templates: Template[] = [
@@ -342,7 +346,63 @@ export const TemplateManagement: React.FC<TemplateManagementProps> = ({ onCreate
 
   const handleTestTemplate = (template: Template) => {
     setSelectedTemplate(template);
-    setShowTestModal(true);
+    toast.loading('Running template tests...');
+    
+    // Simulate test execution
+    setTimeout(() => {
+      const mockTestResults = {
+        passed: Math.random() > 0.3,
+        executionTime: Math.floor(Math.random() * 500) + 100,
+        coverage: Math.floor(Math.random() * 30) + 70,
+        issues: Math.random() > 0.7 ? [
+          'Variable validation needs improvement',
+          'Consider adding error handling for edge cases'
+        ] : [],
+        recommendations: [
+          'Template structure is well-formed',
+          'All required variables are properly defined'
+        ]
+      };
+      
+      setTestResults(mockTestResults);
+      setShowTestModal(true);
+      toast.success('Template test completed!');
+    }, 2000);
+  };
+
+  const handleEditTemplate = (template: Template) => {
+    setSelectedTemplate(template);
+    setNewTemplate({
+      name: template.name,
+      category: template.category,
+      description: template.description,
+      content: template.content,
+      variables: template.variables,
+      tags: template.tags,
+      isPublic: template.isPublic,
+      conditions: template.conditions,
+      triggers: template.triggers
+    });
+    setShowEditModal(true);
+  };
+
+  const handleCloneTemplate = (template: Template) => {
+    const clonedTemplate = {
+      ...template,
+      id: 'temp-' + Date.now(),
+      name: template.name + ' (Copy)',
+      status: 'draft' as const,
+      usage: 0,
+      lastUsed: 'Never',
+      version: '1.0',
+      createdDate: new Date().toISOString(),
+      lastModified: new Date().toISOString(),
+      approvals: 0,
+      isFavorite: false
+    };
+    
+    onCreateTemplate(clonedTemplate);
+    toast.success('Template cloned successfully!');
   };
 
   const handleFavoriteToggle = (templateId: string) => {
@@ -588,11 +648,21 @@ export const TemplateManagement: React.FC<TemplateManagementProps> = ({ onCreate
                   <TestTube className="w-3 h-3 mr-1" />
                   Test
                 </Button>
-                <Button variant="outline" size="sm" className="text-xs">
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  className="text-xs"
+                  onClick={() => handleEditTemplate(template)}
+                >
                   <Edit className="w-3 h-3 mr-1" />
                   Edit
                 </Button>
-                <Button variant="outline" size="sm" className="text-xs">
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  className="text-xs"
+                  onClick={() => handleCloneTemplate(template)}
+                >
                   <Copy className="w-3 h-3 mr-1" />
                   Clone
                 </Button>
@@ -817,6 +887,204 @@ export const TemplateManagement: React.FC<TemplateManagementProps> = ({ onCreate
                 >
                   <CheckCircle className="w-4 h-4 mr-2" />
                   Create Template
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      )}
+
+      {/* Edit Template Modal */}
+      {showEditModal && selectedTemplate && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+          <Card className="w-full max-w-6xl max-h-[90vh] overflow-auto">
+            <CardHeader className="flex flex-row items-center justify-between">
+              <CardTitle className="flex items-center gap-2">
+                <Edit className="w-5 h-5 text-blue-600" />
+                Edit Template: {selectedTemplate.name}
+              </CardTitle>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setShowEditModal(false)}
+              >
+                ✕
+              </Button>
+            </CardHeader>
+            <CardContent>
+              <Tabs defaultValue="basic" className="w-full">
+                <TabsList className="grid w-full grid-cols-4">
+                  <TabsTrigger value="basic">Basic Info</TabsTrigger>
+                  <TabsTrigger value="content">Content</TabsTrigger>
+                  <TabsTrigger value="advanced">Advanced</TabsTrigger>
+                  <TabsTrigger value="preview">Preview</TabsTrigger>
+                </TabsList>
+                
+                <TabsContent value="basic" className="space-y-4">
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <Label>Template Name</Label>
+                      <Input
+                        value={newTemplate.name}
+                        onChange={(e) => setNewTemplate(prev => ({ ...prev, name: e.target.value }))}
+                        className="mt-1"
+                      />
+                    </div>
+                    <div>
+                      <Label>Category</Label>
+                      <Select 
+                        value={newTemplate.category} 
+                        onValueChange={(value) => setNewTemplate(prev => ({ ...prev, category: value }))}
+                      >
+                        <SelectTrigger className="mt-1">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {templateCategories.map((cat) => (
+                            <SelectItem key={cat.value} value={cat.value}>
+                              {cat.icon} {cat.label}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+                  
+                  <div>
+                    <Label>Description</Label>
+                    <Textarea
+                      value={newTemplate.description}
+                      onChange={(e) => setNewTemplate(prev => ({ ...prev, description: e.target.value }))}
+                      rows={3}
+                      className="mt-1"
+                    />
+                  </div>
+                  
+                  <div className="flex items-center space-x-2">
+                    <Switch
+                      id="edit-public-template"
+                      checked={newTemplate.isPublic}
+                      onCheckedChange={(checked) => setNewTemplate(prev => ({ ...prev, isPublic: checked }))}
+                    />
+                    <Label htmlFor="edit-public-template">Make template public</Label>
+                  </div>
+                </TabsContent>
+                
+                <TabsContent value="content" className="space-y-4">
+                  <div>
+                    <Label>Template Content</Label>
+                    <Textarea
+                      value={newTemplate.content}
+                      onChange={(e) => handleContentChange(e.target.value)}
+                      rows={20}
+                      className="font-mono text-sm mt-1"
+                    />
+                  </div>
+                </TabsContent>
+                
+                <TabsContent value="advanced" className="space-y-4">
+                  <div>
+                    <Label>Trigger Conditions</Label>
+                    <Textarea
+                      placeholder="Enter conditions that trigger this template (one per line)"
+                      rows={4}
+                      className="mt-1"
+                    />
+                  </div>
+                </TabsContent>
+                
+                <TabsContent value="preview" className="space-y-4">
+                  <div className="bg-muted p-4 rounded-lg">
+                    <h4 className="font-medium mb-2">Template Preview</h4>
+                    <div className="whitespace-pre-wrap text-sm font-mono bg-background p-3 rounded border">
+                      {newTemplate.content}
+                    </div>
+                  </div>
+                </TabsContent>
+              </Tabs>
+
+              <div className="flex justify-between mt-6 pt-4 border-t">
+                <Button
+                  variant="outline"
+                  onClick={() => setShowEditModal(false)}
+                >
+                  Cancel
+                </Button>
+                <Button
+                  onClick={() => {
+                    toast.success('Template updated successfully!');
+                    setShowEditModal(false);
+                  }}
+                  className="bg-gradient-to-r from-green-600 to-blue-600 hover:from-green-700 hover:to-blue-700"
+                >
+                  <Save className="w-4 h-4 mr-2" />
+                  Save Changes
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      )}
+
+      {/* Test Modal */}
+      {showTestModal && selectedTemplate && testResults && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+          <Card className="w-full max-w-2xl max-h-[90vh] overflow-auto">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <TestTube className="w-5 h-5 text-blue-600" />
+                Test Results: {selectedTemplate.name}
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className={`p-4 rounded-lg ${testResults.passed ? 'bg-green-50 border border-green-200' : 'bg-red-50 border border-red-200'}`}>
+                <div className="flex items-center gap-2 mb-2">
+                  {testResults.passed ? 
+                    <CheckCircle className="w-5 h-5 text-green-600" /> :
+                    <AlertCircle className="w-5 h-5 text-red-600" />
+                  }
+                  <span className={`font-semibold ${testResults.passed ? 'text-green-800' : 'text-red-800'}`}>
+                    {testResults.passed ? 'All Tests Passed' : 'Tests Failed'}
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 gap-4 text-sm">
+                  <div>Execution Time: {testResults.executionTime}ms</div>
+                  <div>Coverage: {testResults.coverage}%</div>
+                </div>
+              </div>
+
+              {testResults.issues.length > 0 && (
+                <div>
+                  <h4 className="font-semibold text-red-800 mb-2">Issues Found</h4>
+                  <ul className="space-y-1">
+                    {testResults.issues.map((issue: string, idx: number) => (
+                      <li key={idx} className="text-sm text-red-700 flex items-center gap-2">
+                        <AlertCircle className="w-4 h-4" />
+                        {issue}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              <div>
+                <h4 className="font-semibold text-green-800 mb-2">Recommendations</h4>
+                <ul className="space-y-1">
+                  {testResults.recommendations.map((rec: string, idx: number) => (
+                    <li key={idx} className="text-sm text-green-700 flex items-center gap-2">
+                      <CheckCircle className="w-4 h-4" />
+                      {rec}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="flex gap-3 pt-4">
+                <Button variant="outline" onClick={() => setShowTestModal(false)} className="flex-1">
+                  Close
+                </Button>
+                <Button onClick={() => toast.success('Test report downloaded!')} className="flex-1">
+                  Download Report
                 </Button>
               </div>
             </CardContent>
