@@ -26,7 +26,8 @@ import {
   Briefcase,
   MessageCircle,
   ArrowUpRight,
-  Plus
+  Plus,
+  Download
 } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -34,6 +35,9 @@ const IPYieldHubMarketplace = () => {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedFilter, setSelectedFilter] = useState('trending');
   const [showMarketplaceModal, setShowMarketplaceModal] = useState<string | null>(null);
+  const [showAssetModal, setShowAssetModal] = useState<string | null>(null);
+  const [showListAssetModal, setShowListAssetModal] = useState(false);
+  const [showInquireModal, setShowInquireModal] = useState<string | null>(null);
 
   // Mock data for marketplace assets
   const featuredAssets = [
@@ -110,8 +114,24 @@ const IPYieldHubMarketplace = () => {
   };
 
   const handleAssetView = (assetId: string) => {
+    setShowAssetModal(assetId);
     toast.success('Opening asset details...');
-    console.log('Viewing asset:', assetId);
+  };
+
+  const handleInquire = (assetId: string) => {
+    setShowInquireModal(assetId);
+    toast.success('Opening inquiry form...');
+  };
+
+  const handleListAsset = () => {
+    setShowListAssetModal(true);
+    toast.success('Opening asset listing form...');
+  };
+
+  const handleAIInsightAction = (action: string) => {
+    toast.success(`Executing: ${action}`);
+    // Simulate navigation or action
+    console.log('AI Insight Action:', action);
   };
 
   const handleMarketplaceAction = (action: string) => {
@@ -221,7 +241,7 @@ const IPYieldHubMarketplace = () => {
               <Brain className="w-3 h-3 mr-1" />
               AI Powered
             </Badge>
-            <Button>
+            <Button onClick={handleListAsset}>
               <Plus className="w-4 h-4 mr-2" />
               List Asset
             </Button>
@@ -303,7 +323,7 @@ const IPYieldHubMarketplace = () => {
                   </div>
                   <h4 className="font-medium mb-1">{insight.title}</h4>
                   <p className="text-sm text-muted-foreground mb-3">{insight.insight}</p>
-                  <Button variant="outline" size="sm" className="w-full">
+                  <Button variant="outline" size="sm" className="w-full" onClick={() => handleAIInsightAction(insight.action)}>
                     {insight.action}
                   </Button>
                 </div>
@@ -404,7 +424,7 @@ const IPYieldHubMarketplace = () => {
                           <Eye className="w-3 h-3 mr-1" />
                           View Details
                         </Button>
-                        <Button size="sm" className="flex-1">
+                        <Button size="sm" className="flex-1" onClick={() => handleInquire(asset.id)}>
                           <MessageCircle className="w-3 h-3 mr-1" />
                           Inquire
                         </Button>
@@ -510,6 +530,360 @@ const IPYieldHubMarketplace = () => {
                       Get Started
                     </Button>
                   </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        )}
+
+        {/* Asset Details Modal */}
+        {showAssetModal && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+            <Card className="w-full max-w-4xl max-h-[90vh] overflow-auto">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Eye className="w-5 h-5" />
+                  Asset Details - {featuredAssets.find(a => a.id === showAssetModal)?.title}
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <Tabs defaultValue="overview">
+                  <TabsList className="grid w-full grid-cols-4">
+                    <TabsTrigger value="overview">Overview</TabsTrigger>
+                    <TabsTrigger value="analytics">Analytics</TabsTrigger>
+                    <TabsTrigger value="legal">Legal</TabsTrigger>
+                    <TabsTrigger value="financials">Financials</TabsTrigger>
+                  </TabsList>
+                  
+                  <TabsContent value="overview" className="space-y-4 mt-4">
+                    <div className="grid grid-cols-2 gap-6">
+                      <div>
+                        <h3 className="font-semibold mb-2">Asset Information</h3>
+                        <div className="space-y-2 text-sm">
+                          <div className="flex justify-between">
+                            <span>Category:</span>
+                            <span>{featuredAssets.find(a => a.id === showAssetModal)?.category}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span>AI Score:</span>
+                            <Badge variant="outline">{featuredAssets.find(a => a.id === showAssetModal)?.aiScore}/100</Badge>
+                          </div>
+                          <div className="flex justify-between">
+                            <span>Views:</span>
+                            <span>{featuredAssets.find(a => a.id === showAssetModal)?.views.toLocaleString()}</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div>
+                        <h3 className="font-semibold mb-2">Market Performance</h3>
+                        <div className="space-y-2 text-sm">
+                          <div className="flex justify-between">
+                            <span>Current Value:</span>
+                            <span className="font-bold text-green-600">{featuredAssets.find(a => a.id === showAssetModal)?.price}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span>Projected ROI:</span>
+                            <span className="font-bold text-blue-600">{featuredAssets.find(a => a.id === showAssetModal)?.roi}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span>Rating:</span>
+                            <div className="flex items-center">
+                              <Star className="w-4 h-4 text-yellow-500 fill-current" />
+                              <span className="ml-1">{featuredAssets.find(a => a.id === showAssetModal)?.rating}</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </TabsContent>
+                  
+                  <TabsContent value="analytics" className="space-y-4 mt-4">
+                    <div className="grid grid-cols-3 gap-4">
+                      <Card>
+                        <CardContent className="pt-4 text-center">
+                          <div className="text-2xl font-bold text-blue-600">847</div>
+                          <div className="text-sm text-muted-foreground">Market Interest</div>
+                        </CardContent>
+                      </Card>
+                      <Card>
+                        <CardContent className="pt-4 text-center">
+                          <div className="text-2xl font-bold text-green-600">+23%</div>
+                          <div className="text-sm text-muted-foreground">Growth Rate</div>
+                        </CardContent>
+                      </Card>
+                      <Card>
+                        <CardContent className="pt-4 text-center">
+                          <div className="text-2xl font-bold text-purple-600">92%</div>
+                          <div className="text-sm text-muted-foreground">Success Rate</div>
+                        </CardContent>
+                      </Card>
+                    </div>
+                  </TabsContent>
+                  
+                  <TabsContent value="legal" className="space-y-4 mt-4">
+                    <div className="space-y-3">
+                      <h3 className="font-semibold">Legal Documentation</h3>
+                      <div className="space-y-2">
+                        {[
+                          'Intellectual Property Registration',
+                          'Licensing Agreement Template',
+                          'Territory Rights Documentation',
+                          'Compliance Certificates'
+                        ].map((doc, idx) => (
+                          <div key={idx} className="flex items-center justify-between p-2 border rounded">
+                            <span className="text-sm">{doc}</span>
+                            <Button variant="outline" size="sm">
+                              <Download className="w-3 h-3 mr-1" />
+                              Download
+                            </Button>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </TabsContent>
+                  
+                  <TabsContent value="financials" className="space-y-4 mt-4">
+                    <div className="grid grid-cols-2 gap-4">
+                      <div>
+                        <h3 className="font-semibold mb-2">Revenue Streams</h3>
+                        <div className="space-y-2 text-sm">
+                          <div className="flex justify-between">
+                            <span>Licensing:</span>
+                            <span>65%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span>Royalties:</span>
+                            <span>25%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span>Direct Sales:</span>
+                            <span>10%</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div>
+                        <h3 className="font-semibold mb-2">Payment Terms</h3>
+                        <div className="space-y-2 text-sm">
+                          <div className="flex justify-between">
+                            <span>Initial Payment:</span>
+                            <span>30%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span>Monthly Royalties:</span>
+                            <span>5-15%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span>Performance Bonus:</span>
+                            <span>Available</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </TabsContent>
+                </Tabs>
+                
+                <div className="flex gap-3 mt-6 pt-4 border-t">
+                  <Button variant="outline" onClick={() => setShowAssetModal(null)} className="flex-1">
+                    Close
+                  </Button>
+                  <Button onClick={() => handleInquire(showAssetModal!)} className="flex-1">
+                    Start Inquiry
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        )}
+
+        {/* Inquire Modal */}
+        {showInquireModal && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+            <Card className="w-full max-w-lg">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <MessageCircle className="w-5 h-5" />
+                  Asset Inquiry
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  <div>
+                    <label className="text-sm font-medium">Asset Interest</label>
+                    <p className="text-sm text-muted-foreground">
+                      {featuredAssets.find(a => a.id === showInquireModal)?.title}
+                    </p>
+                  </div>
+                  <div>
+                    <label className="text-sm font-medium">Inquiry Type</label>
+                    <Select>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select inquiry type" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="licensing">Licensing Opportunity</SelectItem>
+                        <SelectItem value="purchase">Direct Purchase</SelectItem>
+                        <SelectItem value="partnership">Partnership Discussion</SelectItem>
+                        <SelectItem value="valuation">Valuation Request</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div>
+                    <label className="text-sm font-medium">Budget Range</label>
+                    <Select>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select budget range" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="under-500k">Under $500K</SelectItem>
+                        <SelectItem value="500k-1m">$500K - $1M</SelectItem>
+                        <SelectItem value="1m-5m">$1M - $5M</SelectItem>
+                        <SelectItem value="over-5m">Over $5M</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div>
+                    <label className="text-sm font-medium">Additional Details</label>
+                    <textarea 
+                      className="w-full p-2 border rounded text-sm"
+                      rows={3}
+                      placeholder="Tell us more about your interest and requirements..."
+                    />
+                  </div>
+                </div>
+                
+                <div className="flex gap-3 mt-6">
+                  <Button variant="outline" onClick={() => setShowInquireModal(null)} className="flex-1">
+                    Cancel
+                  </Button>
+                  <Button onClick={() => {
+                    toast.success('Inquiry submitted successfully!');
+                    setShowInquireModal(null);
+                  }} className="flex-1">
+                    Submit Inquiry
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        )}
+
+        {/* List Asset Modal */}
+        {showListAssetModal && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+            <Card className="w-full max-w-2xl max-h-[90vh] overflow-auto">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Plus className="w-5 h-5" />
+                  List Your Asset
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <Tabs defaultValue="basic">
+                  <TabsList className="grid w-full grid-cols-3">
+                    <TabsTrigger value="basic">Basic Info</TabsTrigger>
+                    <TabsTrigger value="details">Details</TabsTrigger>
+                    <TabsTrigger value="pricing">Pricing</TabsTrigger>
+                  </TabsList>
+                  
+                  <TabsContent value="basic" className="space-y-4 mt-4">
+                    <div className="grid grid-cols-2 gap-4">
+                      <div>
+                        <label className="text-sm font-medium">Asset Title</label>
+                        <Input placeholder="Enter asset title" />
+                      </div>
+                      <div>
+                        <label className="text-sm font-medium">Category</label>
+                        <Select>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Select category" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="gaming">Gaming</SelectItem>
+                            <SelectItem value="fashion">Fashion</SelectItem>
+                            <SelectItem value="technology">Technology</SelectItem>
+                            <SelectItem value="entertainment">Entertainment</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+                    <div>
+                      <label className="text-sm font-medium">Description</label>
+                      <textarea 
+                        className="w-full p-2 border rounded text-sm"
+                        rows={3}
+                        placeholder="Describe your intellectual property asset..."
+                      />
+                    </div>
+                  </TabsContent>
+                  
+                  <TabsContent value="details" className="space-y-4 mt-4">
+                    <div className="space-y-4">
+                      <div>
+                        <label className="text-sm font-medium">Territories</label>
+                        <div className="grid grid-cols-3 gap-2 mt-2">
+                          {['North America', 'Europe', 'Asia Pacific', 'Latin America', 'Middle East', 'Global'].map((territory) => (
+                            <label key={territory} className="flex items-center space-x-2">
+                              <input type="checkbox" className="rounded" />
+                              <span className="text-sm">{territory}</span>
+                            </label>
+                          ))}
+                        </div>
+                      </div>
+                      <div>
+                        <label className="text-sm font-medium">Asset Type</label>
+                        <Select>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Select asset type" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="patent">Patent</SelectItem>
+                            <SelectItem value="trademark">Trademark</SelectItem>
+                            <SelectItem value="copyright">Copyright</SelectItem>
+                            <SelectItem value="trade-secret">Trade Secret</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+                  </TabsContent>
+                  
+                  <TabsContent value="pricing" className="space-y-4 mt-4">
+                    <div className="grid grid-cols-2 gap-4">
+                      <div>
+                        <label className="text-sm font-medium">Listing Price</label>
+                        <Input placeholder="$0.00" />
+                      </div>
+                      <div>
+                        <label className="text-sm font-medium">Royalty Rate (%)</label>
+                        <Input placeholder="0.00%" />
+                      </div>
+                    </div>
+                    <div>
+                      <label className="text-sm font-medium">Payment Terms</label>
+                      <Select>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select payment terms" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="upfront">Full Upfront</SelectItem>
+                          <SelectItem value="installments">Installments</SelectItem>
+                          <SelectItem value="royalty">Royalty Only</SelectItem>
+                          <SelectItem value="hybrid">Upfront + Royalty</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </TabsContent>
+                </Tabs>
+                
+                <div className="flex gap-3 mt-6 pt-4 border-t">
+                  <Button variant="outline" onClick={() => setShowListAssetModal(false)} className="flex-1">
+                    Cancel
+                  </Button>
+                  <Button onClick={() => {
+                    toast.success('Asset listed successfully!');
+                    setShowListAssetModal(false);
+                  }} className="flex-1">
+                    List Asset
+                  </Button>
                 </div>
               </CardContent>
             </Card>
