@@ -194,9 +194,9 @@ export const ComprehensiveAnalytics: React.FC<StepProps> = ({ data, updateData }
             </TabsList>
 
             <TabsContent value="analytics" className="space-y-6">
-              {/* Enhanced Dashboard Controls */}
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-4">
+              {/* Enhanced Dashboard Controls - Fixed alignment */}
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div className="flex flex-wrap items-center gap-4">
                   <div className="flex items-center gap-2">
                     <Layers className="w-4 h-4 text-muted-foreground" />
                     <Select value={selectedDashboard} onValueChange={setSelectedDashboard}>
@@ -230,7 +230,7 @@ export const ComprehensiveAnalytics: React.FC<StepProps> = ({ data, updateData }
                     <Label className="text-sm">Auto-refresh</Label>
                   </div>
                 </div>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                   <Button variant="outline" size="sm" onClick={() => setShowExportModal(true)}>
                     <Download className="w-4 h-4 mr-2" />
                     Export

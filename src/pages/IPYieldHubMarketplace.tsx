@@ -1,69 +1,521 @@
 
-import React from 'react';
+import React, { useState } from 'react';
 import Layout from '@/components/Layout';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Globe, ShoppingBag, Zap } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Input } from '@/components/ui/input';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { 
+  Globe, 
+  ShoppingBag, 
+  Zap, 
+  TrendingUp, 
+  DollarSign, 
+  Users, 
+  Search,
+  Filter,
+  Star,
+  Eye,
+  Brain,
+  BarChart3,
+  Target,
+  Shield,
+  Clock,
+  Award,
+  Briefcase,
+  MessageCircle,
+  ArrowUpRight
+} from 'lucide-react';
+import { toast } from 'sonner';
 
 const IPYieldHubMarketplace = () => {
-  return (
-    <Layout>
-      <div className="flex justify-between items-center mb-6">
-        <div>
-          <h1 className="text-2xl font-bold">IP Yield Hub - Marketplace</h1>
-          <p className="text-gray-500">Browse and trade intellectual property assets</p>
-        </div>
-      </div>
-      
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
-        <Card>
-          <CardHeader className="pb-2">
-            <div className="w-12 h-12 rounded-lg bg-blue-500 flex items-center justify-center text-white mb-3">
-              <Globe size={24} />
-            </div>
-            <CardTitle>Global Marketplace</CardTitle>
-            <CardDescription>Access a worldwide network of IP assets and opportunities</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <p>Connect with partners and discover new intellectual property opportunities from around the world.</p>
-          </CardContent>
-        </Card>
-        
-        <Card>
-          <CardHeader className="pb-2">
-            <div className="w-12 h-12 rounded-lg bg-purple-500 flex items-center justify-center text-white mb-3">
-              <ShoppingBag size={24} />
-            </div>
-            <CardTitle>Asset Trading</CardTitle>
-            <CardDescription>Buy, sell, and license IP assets securely</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <p>Our secure platform enables seamless transactions for all your intellectual property needs.</p>
-          </CardContent>
-        </Card>
-        
-        <Card>
-          <CardHeader className="pb-2">
-            <div className="w-12 h-12 rounded-lg bg-green-500 flex items-center justify-center text-white mb-3">
-              <Zap size={24} />
-            </div>
-            <CardTitle>Quick Opportunities</CardTitle>
-            <CardDescription>Find trending and high-potential IP assets</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <p>Discover the latest trends and high-growth potential assets in the IP marketplace.</p>
-          </CardContent>
-        </Card>
-      </div>
-      
-      <Card className="mb-6">
-        <CardHeader>
-          <CardTitle>Featured Assets</CardTitle>
-          <CardDescription>Trending intellectual property available for licensing or purchase</CardDescription>
+  const [selectedCategory, setSelectedCategory] = useState('all');
+  const [selectedFilter, setSelectedFilter] = useState('trending');
+  const [showMarketplaceModal, setShowMarketplaceModal] = useState<string | null>(null);
+
+  // Mock data for marketplace assets
+  const featuredAssets = [
+    {
+      id: 'asset-001',
+      title: 'Premium Gaming IP Portfolio',
+      category: 'Gaming',
+      price: '$2.5M',
+      roi: '340%',
+      rating: 4.8,
+      views: 15420,
+      description: 'Comprehensive gaming IP including character designs, storylines, and interactive elements',
+      territories: ['North America', 'Europe', 'Asia Pacific'],
+      trending: true,
+      aiScore: 94
+    },
+    {
+      id: 'asset-002',
+      title: 'Fashion Brand Licensing Package',
+      category: 'Fashion',
+      price: '$850K',
+      roi: '225%',
+      rating: 4.6,
+      views: 8930,
+      description: 'Luxury fashion brand with established market presence and licensing opportunities',
+      territories: ['Europe', 'North America'],
+      trending: false,
+      aiScore: 87
+    },
+    {
+      id: 'asset-003',
+      title: 'Tech Patent Suite - AI/ML',
+      category: 'Technology',
+      price: '$4.2M',
+      roi: '280%',
+      rating: 4.9,
+      views: 22140,
+      description: 'Cutting-edge AI and machine learning patents with broad commercial applications',
+      territories: ['Global'],
+      trending: true,
+      aiScore: 96
+    }
+  ];
+
+  const aiInsights = [
+    {
+      type: 'opportunity',
+      title: 'High-Growth Sectors',
+      insight: 'Gaming and AI/ML IP showing 40% higher demand this quarter',
+      action: 'Explore gaming assets',
+      confidence: 89
+    },
+    {
+      type: 'risk',
+      title: 'Market Volatility Alert',
+      insight: 'Fashion IP experiencing seasonal fluctuation - consider timing',
+      action: 'Review market trends',
+      confidence: 76
+    },
+    {
+      type: 'recommendation',
+      title: 'Portfolio Diversification',
+      insight: 'Your current focus on tech IP could benefit from media/entertainment balance',
+      action: 'Browse entertainment',
+      confidence: 82
+    }
+  ];
+
+  const marketplaceStats = {
+    totalAssets: 12847,
+    totalValue: '$847M',
+    activeDeals: 234,
+    avgROI: '265%'
+  };
+
+  const handleAssetView = (assetId: string) => {
+    toast.success('Opening asset details...');
+    console.log('Viewing asset:', assetId);
+  };
+
+  const handleMarketplaceAction = (action: string) => {
+    setShowMarketplaceModal(action);
+  };
+
+  const renderMarketplaceCard = (type: 'global' | 'trading' | 'opportunities') => {
+    const cardData = {
+      global: {
+        icon: Globe,
+        title: 'Global Marketplace',
+        description: 'Access a worldwide network of IP assets and opportunities',
+        color: 'blue',
+        features: ['12,847 active assets', 'Global reach', 'Multi-currency support', 'Real-time valuations'],
+        aiSuggestions: [
+          'Trending: Gaming IP up 40% this month',
+          'Opportunity: Southeast Asia markets showing growth',
+          'Alert: New pharmaceutical patents available'
+        ]
+      },
+      trading: {
+        icon: ShoppingBag,
+        title: 'Asset Trading',
+        description: 'Buy, sell, and license IP assets securely',
+        color: 'purple',
+        features: ['Secure transactions', 'Smart contracts', 'Escrow services', 'Due diligence support'],
+        aiSuggestions: [
+          'Price Alert: Fashion IP 15% below market average',
+          'Match Found: 3 assets fit your portfolio criteria',
+          'Recommendation: Diversify into entertainment sector'
+        ]
+      },
+      opportunities: {
+        icon: Zap,
+        title: 'Quick Opportunities',
+        description: 'Find trending and high-potential IP assets',
+        color: 'green',
+        features: ['AI-powered matching', 'Trend analysis', 'ROI predictions', 'Market insights'],
+        aiSuggestions: [
+          'Hot Deal: AI patent suite with 340% projected ROI',
+          'Time Sensitive: Gaming IP licensing window closing',
+          'Emerging: Sustainable tech patents gaining traction'
+        ]
+      }
+    };
+
+    const data = cardData[type];
+    const IconComponent = data.icon;
+
+    return (
+      <Card className="group hover:shadow-lg transition-all duration-300 cursor-pointer" onClick={() => handleMarketplaceAction(type)}>
+        <CardHeader className="pb-4">
+          <div className={`w-12 h-12 rounded-lg bg-${data.color}-500 flex items-center justify-center text-white mb-3 group-hover:scale-110 transition-transform`}>
+            <IconComponent size={24} />
+          </div>
+          <CardTitle className="group-hover:text-blue-600 transition-colors">{data.title}</CardTitle>
+          <CardDescription>{data.description}</CardDescription>
         </CardHeader>
         <CardContent>
-          <p className="text-center py-12 text-gray-500">Connect to the marketplace to view featured assets</p>
+          <div className="space-y-4">
+            <div>
+              <h4 className="font-medium text-sm mb-2">Key Features</h4>
+              <div className="grid grid-cols-2 gap-1">
+                {data.features.map((feature, idx) => (
+                  <div key={idx} className="text-xs text-muted-foreground flex items-center">
+                    <div className="w-1 h-1 bg-gray-400 rounded-full mr-2" />
+                    {feature}
+                  </div>
+                ))}
+              </div>
+            </div>
+            
+            <div>
+              <h4 className="font-medium text-sm mb-2 flex items-center">
+                <Brain className="w-3 h-3 mr-1 text-purple-500" />
+                AI Insights
+              </h4>
+              <div className="space-y-1">
+                {data.aiSuggestions.slice(0, 2).map((suggestion, idx) => (
+                  <div key={idx} className="text-xs p-2 bg-gray-50 rounded text-gray-600">
+                    {suggestion}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <Button variant="outline" size="sm" className="w-full group-hover:bg-blue-50 group-hover:border-blue-200">
+              Explore {data.title}
+              <ArrowUpRight className="w-3 h-3 ml-1" />
+            </Button>
+          </div>
         </CardContent>
       </Card>
+    );
+  };
+
+  return (
+    <Layout>
+      <div className="space-y-6">
+        <div className="flex justify-between items-center">
+          <div>
+            <h1 className="text-2xl font-bold">IP Yield Hub - Marketplace</h1>
+            <p className="text-gray-500">Browse and trade intellectual property assets powered by AI intelligence</p>
+          </div>
+          <div className="flex items-center gap-4">
+            <Badge variant="outline" className="text-purple-600">
+              <Brain className="w-3 h-3 mr-1" />
+              AI Powered
+            </Badge>
+            <Button>
+              <Plus className="w-4 h-4 mr-2" />
+              List Asset
+            </Button>
+          </div>
+        </div>
+
+        {/* Marketplace Stats */}
+        <div className="grid grid-cols-4 gap-4">
+          <Card>
+            <CardContent className="pt-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm text-muted-foreground">Total Assets</p>
+                  <p className="text-2xl font-bold">{marketplaceStats.totalAssets.toLocaleString()}</p>
+                </div>
+                <Briefcase className="w-8 h-8 text-blue-500" />
+              </div>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent className="pt-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm text-muted-foreground">Total Value</p>
+                  <p className="text-2xl font-bold">{marketplaceStats.totalValue}</p>
+                </div>
+                <DollarSign className="w-8 h-8 text-green-500" />
+              </div>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent className="pt-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm text-muted-foreground">Active Deals</p>
+                  <p className="text-2xl font-bold">{marketplaceStats.activeDeals}</p>
+                </div>
+                <TrendingUp className="w-8 h-8 text-purple-500" />
+              </div>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent className="pt-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm text-muted-foreground">Avg ROI</p>
+                  <p className="text-2xl font-bold">{marketplaceStats.avgROI}</p>
+                </div>
+                <Award className="w-8 h-8 text-orange-500" />
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Main Marketplace Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {renderMarketplaceCard('global')}
+          {renderMarketplaceCard('trading')}
+          {renderMarketplaceCard('opportunities')}
+        </div>
+
+        {/* AI Insights Panel */}
+        <Card className="bg-gradient-to-r from-purple-50 to-blue-50 border-purple-200">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Brain className="w-5 h-5 text-purple-600" />
+              AI Market Intelligence
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="grid md:grid-cols-3 gap-4">
+              {aiInsights.map((insight, idx) => (
+                <div key={idx} className="bg-white p-4 rounded-lg border">
+                  <div className="flex items-center justify-between mb-2">
+                    <Badge variant={insight.type === 'opportunity' ? 'default' : insight.type === 'risk' ? 'destructive' : 'secondary'}>
+                      {insight.type}
+                    </Badge>
+                    <span className="text-xs text-muted-foreground">{insight.confidence}% confidence</span>
+                  </div>
+                  <h4 className="font-medium mb-1">{insight.title}</h4>
+                  <p className="text-sm text-muted-foreground mb-3">{insight.insight}</p>
+                  <Button variant="outline" size="sm" className="w-full">
+                    {insight.action}
+                  </Button>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Featured Assets */}
+        <Card>
+          <CardHeader>
+            <div className="flex items-center justify-between">
+              <div>
+                <CardTitle>Featured Assets</CardTitle>
+                <CardDescription>Trending intellectual property available for licensing or purchase</CardDescription>
+              </div>
+              <div className="flex gap-2">
+                <Select value={selectedCategory} onValueChange={setSelectedCategory}>
+                  <SelectTrigger className="w-40">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">All Categories</SelectItem>
+                    <SelectItem value="gaming">Gaming</SelectItem>
+                    <SelectItem value="fashion">Fashion</SelectItem>
+                    <SelectItem value="technology">Technology</SelectItem>
+                    <SelectItem value="entertainment">Entertainment</SelectItem>
+                  </SelectContent>
+                </Select>
+                <Select value={selectedFilter} onValueChange={setSelectedFilter}>
+                  <SelectTrigger className="w-32">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="trending">Trending</SelectItem>
+                    <SelectItem value="price-low">Price: Low</SelectItem>
+                    <SelectItem value="price-high">Price: High</SelectItem>
+                    <SelectItem value="roi">Best ROI</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {featuredAssets.map((asset) => (
+                <Card key={asset.id} className="group hover:shadow-lg transition-all duration-300">
+                  <CardContent className="pt-6">
+                    <div className="space-y-4">
+                      <div className="flex items-start justify-between">
+                        <div>
+                          <h3 className="font-semibold group-hover:text-blue-600 transition-colors">{asset.title}</h3>
+                          <p className="text-sm text-muted-foreground">{asset.category}</p>
+                        </div>
+                        {asset.trending && (
+                          <Badge className="bg-orange-100 text-orange-800">
+                            <TrendingUp className="w-3 h-3 mr-1" />
+                            Trending
+                          </Badge>
+                        )}
+                      </div>
+
+                      <p className="text-sm text-gray-600">{asset.description}</p>
+
+                      <div className="flex items-center justify-between text-sm">
+                        <div className="flex items-center gap-4">
+                          <div className="flex items-center">
+                            <Star className="w-4 h-4 text-yellow-500 fill-current" />
+                            <span className="ml-1">{asset.rating}</span>
+                          </div>
+                          <div className="flex items-center text-muted-foreground">
+                            <Eye className="w-4 h-4 mr-1" />
+                            {asset.views.toLocaleString()}
+                          </div>
+                        </div>
+                        <Badge variant="outline" className="text-purple-600">
+                          AI Score: {asset.aiScore}
+                        </Badge>
+                      </div>
+
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <span className="text-2xl font-bold text-green-600">{asset.price}</span>
+                          <div className="text-sm text-muted-foreground">Projected ROI: {asset.roi}</div>
+                        </div>
+                      </div>
+
+                      <div className="flex flex-wrap gap-1">
+                        {asset.territories.map((territory, idx) => (
+                          <Badge key={idx} variant="outline" className="text-xs">
+                            {territory}
+                          </Badge>
+                        ))}
+                      </div>
+
+                      <div className="flex gap-2">
+                        <Button variant="outline" size="sm" className="flex-1" onClick={() => handleAssetView(asset.id)}>
+                          <Eye className="w-3 h-3 mr-1" />
+                          View Details
+                        </Button>
+                        <Button size="sm" className="flex-1">
+                          <MessageCircle className="w-3 h-3 mr-1" />
+                          Inquire
+                        </Button>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Marketplace Action Modal */}
+        {showMarketplaceModal && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+            <Card className="w-full max-w-2xl max-h-[90vh] overflow-auto">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  {showMarketplaceModal === 'global' && <><Globe className="w-5 h-5" />Global Marketplace</>}
+                  {showMarketplaceModal === 'trading' && <><ShoppingBag className="w-5 h-5" />Asset Trading</>}
+                  {showMarketplaceModal === 'opportunities' && <><Zap className="w-5 h-5" />Quick Opportunities</>}
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-6">
+                  <p className="text-muted-foreground">
+                    Welcome to the {showMarketplaceModal} section. This is a comprehensive platform for IP asset management and trading.
+                  </p>
+                  
+                  <Tabs defaultValue="overview">
+                    <TabsList className="grid w-full grid-cols-3">
+                      <TabsTrigger value="overview">Overview</TabsTrigger>
+                      <TabsTrigger value="analytics">Analytics</TabsTrigger>
+                      <TabsTrigger value="tools">Tools</TabsTrigger>
+                    </TabsList>
+                    
+                    <TabsContent value="overview" className="space-y-4">
+                      <Card>
+                        <CardContent className="pt-6">
+                          <h3 className="font-semibold mb-2">Platform Features</h3>
+                          <div className="space-y-2">
+                            <div className="flex items-center gap-2">
+                              <Shield className="w-4 h-4 text-green-500" />
+                              <span className="text-sm">Secure blockchain-based transactions</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <Brain className="w-4 h-4 text-purple-500" />
+                              <span className="text-sm">AI-powered asset valuation</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <BarChart3 className="w-4 h-4 text-blue-500" />
+                              <span className="text-sm">Real-time market analytics</span>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </TabsContent>
+                    
+                    <TabsContent value="analytics" className="space-y-4">
+                      <div className="grid grid-cols-2 gap-4">
+                        <Card>
+                          <CardContent className="pt-6 text-center">
+                            <div className="text-2xl font-bold text-blue-600">15.4K</div>
+                            <div className="text-sm text-muted-foreground">Active Listings</div>
+                          </CardContent>
+                        </Card>
+                        <Card>
+                          <CardContent className="pt-6 text-center">
+                            <div className="text-2xl font-bold text-green-600">$2.1B</div>
+                            <div className="text-sm text-muted-foreground">Total Volume</div>
+                          </CardContent>
+                        </Card>
+                      </div>
+                    </TabsContent>
+                    
+                    <TabsContent value="tools" className="space-y-4">
+                      <div className="grid grid-cols-2 gap-2">
+                        <Button variant="outline" size="sm">
+                          <Search className="w-4 h-4 mr-2" />
+                          Advanced Search
+                        </Button>
+                        <Button variant="outline" size="sm">
+                          <Filter className="w-4 h-4 mr-2" />
+                          Smart Filters
+                        </Button>
+                        <Button variant="outline" size="sm">
+                          <Target className="w-4 h-4 mr-2" />
+                          Asset Matcher
+                        </Button>
+                        <Button variant="outline" size="sm">
+                          <Clock className="w-4 h-4 mr-2" />
+                          Watch List
+                        </Button>
+                      </div>
+                    </TabsContent>
+                  </Tabs>
+                  
+                  <div className="flex gap-3 pt-4">
+                    <Button variant="outline" onClick={() => setShowMarketplaceModal(null)} className="flex-1">
+                      Close
+                    </Button>
+                    <Button onClick={() => toast.success('Feature coming soon!')} className="flex-1">
+                      Get Started
+                    </Button>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        )}
+      </div>
     </Layout>
   );
 };
