@@ -239,9 +239,10 @@ export const PerformanceMonitoring: React.FC<StepProps> = ({ data, updateData })
     // This would open integration-specific configuration
   };
 
+  const [showBrowseIntegrationsModal, setShowBrowseIntegrationsModal] = useState(false);
+
   const handleBrowseIntegrations = () => {
-    console.log('Opening integration marketplace');
-    // This would show the full integration catalog
+    setShowBrowseIntegrationsModal(true);
   };
 
   return (
@@ -564,6 +565,49 @@ export const PerformanceMonitoring: React.FC<StepProps> = ({ data, updateData })
                     Complete Anyway
                   </Button>
                 </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      )}
+
+      {/* Browse Integrations Modal */}
+      {showBrowseIntegrationsModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <Card className="w-full max-w-4xl max-h-[90vh] overflow-auto">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Link className="w-5 h-5 text-purple-600" />
+                Integration Marketplace
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {suggestedIntegrations.map((integration) => (
+                  <Card key={integration.name} className="hover:shadow-md transition-shadow">
+                    <CardContent className="pt-4">
+                      <div className="space-y-3">
+                        <h4 className="font-medium">{integration.name}</h4>
+                        <Badge variant="secondary" className="text-xs">
+                          {integration.category}
+                        </Badge>
+                        <p className="text-sm text-muted-foreground">{integration.description}</p>
+                        <Button 
+                          variant="outline"
+                          size="sm" 
+                          className="w-full"
+                        >
+                          Connect
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+              <div className="flex gap-3 mt-6 pt-4 border-t">
+                <Button variant="outline" onClick={() => setShowBrowseIntegrationsModal(false)} className="flex-1">
+                  Close
+                </Button>
               </div>
             </CardContent>
           </Card>

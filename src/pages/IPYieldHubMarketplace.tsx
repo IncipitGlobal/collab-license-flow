@@ -128,10 +128,11 @@ const IPYieldHubMarketplace = () => {
     toast.success('Opening asset listing form...');
   };
 
+  const [showAIInsightModal, setShowAIInsightModal] = useState<string | null>(null);
+
   const handleAIInsightAction = (action: string) => {
-    toast.success(`Executing: ${action}`);
-    // Simulate navigation or action
-    console.log('AI Insight Action:', action);
+    setShowAIInsightModal(action);
+    toast.success(`Opening ${action}...`);
   };
 
   const handleMarketplaceAction = (action: string) => {
@@ -883,6 +884,168 @@ const IPYieldHubMarketplace = () => {
                     setShowListAssetModal(false);
                   }} className="flex-1">
                     List Asset
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        )}
+
+        {/* AI Insight Action Modal */}
+        {showAIInsightModal && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+            <Card className="w-full max-w-3xl max-h-[90vh] overflow-auto">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Brain className="w-5 h-5 text-purple-600" />
+                  {showAIInsightModal === 'Explore gaming assets' && 'Gaming IP Assets'}
+                  {showAIInsightModal === 'Review market trends' && 'Market Trends Analysis'}
+                  {showAIInsightModal === 'Browse entertainment' && 'Entertainment IP Portfolio'}
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-6">
+                  {showAIInsightModal === 'Explore gaming assets' && (
+                    <>
+                      <div className="bg-green-50 p-4 rounded-lg border border-green-200">
+                        <h3 className="font-semibold text-green-800 mb-2">Gaming Sector Growth</h3>
+                        <p className="text-sm text-green-700">
+                          Gaming IP has shown exceptional 40% growth this quarter, driven by mobile gaming expansion and esports popularity.
+                        </p>
+                      </div>
+                      
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        {[
+                          { name: 'Mobile Game Characters', value: '$1.2M', growth: '+45%', risk: 'Low' },
+                          { name: 'Esports Brand Rights', value: '$890K', growth: '+38%', risk: 'Medium' },
+                          { name: 'Gaming Soundtrack IP', value: '$650K', growth: '+52%', risk: 'Low' },
+                          { name: 'Virtual Asset Rights', value: '$2.1M', growth: '+67%', risk: 'High' }
+                        ].map((asset, idx) => (
+                          <Card key={idx}>
+                            <CardContent className="pt-4">
+                              <div className="space-y-2">
+                                <h4 className="font-medium">{asset.name}</h4>
+                                <div className="flex justify-between text-sm">
+                                  <span>Value:</span>
+                                  <span className="font-semibold text-green-600">{asset.value}</span>
+                                </div>
+                                <div className="flex justify-between text-sm">
+                                  <span>Growth:</span>
+                                  <span className="font-semibold text-blue-600">{asset.growth}</span>
+                                </div>
+                                <div className="flex justify-between text-sm">
+                                  <span>Risk:</span>
+                                  <Badge variant={asset.risk === 'Low' ? 'default' : asset.risk === 'Medium' ? 'secondary' : 'destructive'}>
+                                    {asset.risk}
+                                  </Badge>
+                                </div>
+                              </div>
+                            </CardContent>
+                          </Card>
+                        ))}
+                      </div>
+                    </>
+                  )}
+                  
+                  {showAIInsightModal === 'Review market trends' && (
+                    <>
+                      <div className="bg-yellow-50 p-4 rounded-lg border border-yellow-200">
+                        <h3 className="font-semibold text-yellow-800 mb-2">Market Volatility Alert</h3>
+                        <p className="text-sm text-yellow-700">
+                          Fashion IP experiencing seasonal fluctuations. Q4 typically shows 25% increase due to holiday licensing.
+                        </p>
+                      </div>
+                      
+                      <div className="space-y-4">
+                        <h3 className="font-semibold">Trending Sectors</h3>
+                        <div className="grid grid-cols-3 gap-4">
+                          {[
+                            { sector: 'Gaming', trend: '+40%', color: 'green' },
+                            { sector: 'Fashion', trend: '-12%', color: 'red' },
+                            { sector: 'Technology', trend: '+28%', color: 'blue' },
+                            { sector: 'Entertainment', trend: '+15%', color: 'purple' },
+                            { sector: 'Healthcare', trend: '+35%', color: 'teal' },
+                            { sector: 'Education', trend: '+22%', color: 'orange' }
+                          ].map((item, idx) => (
+                            <Card key={idx}>
+                              <CardContent className="pt-4 text-center">
+                                <h4 className="font-medium">{item.sector}</h4>
+                                <div className={`text-lg font-bold text-${item.color}-600`}>
+                                  {item.trend}
+                                </div>
+                              </CardContent>
+                            </Card>
+                          ))}
+                        </div>
+                        
+                        <div className="bg-blue-50 p-4 rounded-lg">
+                          <h4 className="font-medium text-blue-800 mb-2">Recommendations</h4>
+                          <ul className="text-sm text-blue-700 space-y-1">
+                            <li>• Consider timing fashion IP purchases for Q1 when prices are lower</li>
+                            <li>• Gaming and Technology sectors show sustained growth patterns</li>
+                            <li>• Healthcare IP emerging as new high-growth opportunity</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </>
+                  )}
+                  
+                  {showAIInsightModal === 'Browse entertainment' && (
+                    <>
+                      <div className="bg-purple-50 p-4 rounded-lg border border-purple-200">
+                        <h3 className="font-semibold text-purple-800 mb-2">Portfolio Diversification</h3>
+                        <p className="text-sm text-purple-700">
+                          Adding entertainment IP can balance your tech-heavy portfolio and provide stable recurring revenue streams.
+                        </p>
+                      </div>
+                      
+                      <div className="space-y-4">
+                        <h3 className="font-semibold">Available Entertainment Assets</h3>
+                        <div className="space-y-3">
+                          {[
+                            { title: 'Streaming Content Library', category: 'Video', value: '$3.2M', roi: '180%' },
+                            { title: 'Music Catalog Rights', category: 'Audio', value: '$1.8M', roi: '220%' },
+                            { title: 'Podcast Network IP', category: 'Audio', value: '$950K', roi: '165%' },
+                            { title: 'Documentary Series Rights', category: 'Video', value: '$1.4M', roi: '195%' }
+                          ].map((asset, idx) => (
+                            <Card key={idx} className="p-4">
+                              <div className="flex items-center justify-between">
+                                <div>
+                                  <h4 className="font-medium">{asset.title}</h4>
+                                  <p className="text-sm text-muted-foreground">{asset.category} Content</p>
+                                </div>
+                                <div className="text-right">
+                                  <div className="font-semibold text-green-600">{asset.value}</div>
+                                  <div className="text-sm text-blue-600">ROI: {asset.roi}</div>
+                                </div>
+                              </div>
+                            </Card>
+                          ))}
+                        </div>
+                        
+                        <div className="bg-green-50 p-4 rounded-lg">
+                          <h4 className="font-medium text-green-800 mb-2">Diversification Benefits</h4>
+                          <ul className="text-sm text-green-700 space-y-1">
+                            <li>• Reduces portfolio risk through sector diversification</li>
+                            <li>• Entertainment IP typically provides steady revenue streams</li>
+                            <li>• Complements technology assets with creative content</li>
+                            <li>• Strong performance during economic downturns</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </>
+                  )}
+                </div>
+                
+                <div className="flex gap-3 mt-6 pt-4 border-t">
+                  <Button variant="outline" onClick={() => setShowAIInsightModal(null)} className="flex-1">
+                    Close
+                  </Button>
+                  <Button onClick={() => {
+                    toast.success('Navigating to detailed analysis...');
+                    setShowAIInsightModal(null);
+                  }} className="flex-1">
+                    View Details
                   </Button>
                 </div>
               </CardContent>
