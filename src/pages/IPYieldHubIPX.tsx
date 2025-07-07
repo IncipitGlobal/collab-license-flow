@@ -5,12 +5,14 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { 
   Network, 
   Globe, 
   Zap, 
   TrendingUp, 
+  TrendingDown,
   BarChart3, 
   Brain, 
   DollarSign, 
@@ -33,6 +35,7 @@ import {
   Lightbulb,
   MessageCircle,
   Download,
+  Upload,
   Play,
   Settings,
   CheckCircle,
@@ -449,102 +452,309 @@ const IPYieldHubIPX = () => {
         {/* Demo Modal */}
         {showDemoModal && (
           <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-            <Card className="w-full max-w-4xl max-h-[90vh] overflow-auto">
+            <Card className="w-full max-w-5xl max-h-[90vh] overflow-auto">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Play className="w-5 h-5 text-blue-600" />
                   {showDemoModal} - Interactive Demo
                 </CardTitle>
+                <p className="text-sm text-muted-foreground mt-2">
+                  Experience the full power of AI-driven IP asset analysis with real-time simulations
+                </p>
               </CardHeader>
               <CardContent>
                 <Tabs defaultValue="simulation">
                   <TabsList className="grid w-full grid-cols-3">
                     <TabsTrigger value="simulation">Live Simulation</TabsTrigger>
-                    <TabsTrigger value="tutorial">Tutorial</TabsTrigger>
-                    <TabsTrigger value="sandbox">Sandbox</TabsTrigger>
+                    <TabsTrigger value="tutorial">Step-by-Step</TabsTrigger>
+                    <TabsTrigger value="sandbox">Interactive Sandbox</TabsTrigger>
                   </TabsList>
                   
                   <TabsContent value="simulation" className="space-y-4 mt-4">
-                    <div className="bg-gradient-to-r from-blue-50 to-purple-50 p-6 rounded-lg">
-                      <h3 className="font-semibold mb-4">Live {showDemoModal} Simulation</h3>
-                      <div className="grid grid-cols-2 gap-6">
-                        <div>
-                          <h4 className="font-medium mb-2">Sample Data Input</h4>
-                          <div className="space-y-2">
-                            <Input placeholder="IP Asset Name" defaultValue="Gaming Character IP" />
-                            <Select>
-                              <SelectTrigger>
-                                <SelectValue placeholder="Asset Category" />
-                              </SelectTrigger>
-                              <SelectContent>
-                                <SelectItem value="gaming">Gaming</SelectItem>
-                                <SelectItem value="entertainment">Entertainment</SelectItem>
-                                <SelectItem value="technology">Technology</SelectItem>
-                              </SelectContent>
-                            </Select>
-                            <Input placeholder="Market Value" defaultValue="$2,500,000" />
+                    <div className="bg-gradient-to-r from-blue-50 to-purple-50 p-6 rounded-lg border border-blue-200">
+                      <h3 className="font-semibold mb-4 flex items-center gap-2">
+                        <Zap className="w-5 h-5 text-blue-600" />
+                        Live {showDemoModal} Simulation
+                      </h3>
+                      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div className="space-y-4">
+                          <h4 className="font-medium mb-3 flex items-center gap-2">
+                            <Settings className="w-4 h-4" />
+                            Input Parameters
+                          </h4>
+                          <div className="space-y-3">
+                            <div>
+                              <Label htmlFor="asset-name" className="text-sm font-medium">IP Asset Name</Label>
+                              <Input id="asset-name" placeholder="Enter asset name" defaultValue="Gaming Character IP" className="mt-1" />
+                            </div>
+                            <div>
+                              <Label htmlFor="category" className="text-sm font-medium">Asset Category</Label>
+                              <Select>
+                                <SelectTrigger className="mt-1">
+                                  <SelectValue placeholder="Select category" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  <SelectItem value="gaming">Gaming & Interactive</SelectItem>
+                                  <SelectItem value="entertainment">Entertainment & Media</SelectItem>
+                                  <SelectItem value="technology">Technology & Software</SelectItem>
+                                  <SelectItem value="fashion">Fashion & Design</SelectItem>
+                                </SelectContent>
+                              </Select>
+                            </div>
+                            <div>
+                              <Label htmlFor="market-value" className="text-sm font-medium">Estimated Market Value</Label>
+                              <Input id="market-value" placeholder="Enter value" defaultValue="$2,500,000" className="mt-1" />
+                            </div>
+                            <div>
+                              <Label htmlFor="territory" className="text-sm font-medium">Primary Territory</Label>
+                              <Select>
+                                <SelectTrigger className="mt-1">
+                                  <SelectValue placeholder="Select territory" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  <SelectItem value="global">Global</SelectItem>
+                                  <SelectItem value="north-america">North America</SelectItem>
+                                  <SelectItem value="europe">Europe</SelectItem>
+                                  <SelectItem value="asia-pacific">Asia Pacific</SelectItem>
+                                </SelectContent>
+                              </Select>
+                            </div>
                           </div>
                         </div>
-                        <div>
-                          <h4 className="font-medium mb-2">AI Analysis Results</h4>
+                        <div className="space-y-4">
+                          <h4 className="font-medium mb-3 flex items-center gap-2">
+                            <Brain className="w-4 h-4 text-purple-600" />
+                            AI Analysis Results
+                          </h4>
                           <div className="space-y-3">
-                            <div className="flex justify-between items-center p-2 bg-white rounded">
-                              <span className="text-sm">Market Score:</span>
-                              <Badge className="bg-green-100 text-green-800">94/100</Badge>
+                            <div className="flex justify-between items-center p-3 bg-white rounded-lg border">
+                              <div>
+                                <span className="text-sm font-medium">Market Score</span>
+                                <p className="text-xs text-muted-foreground">Overall market potential</p>
+                              </div>
+                              <Badge className="bg-green-100 text-green-800 text-lg px-3 py-1">94/100</Badge>
                             </div>
-                            <div className="flex justify-between items-center p-2 bg-white rounded">
-                              <span className="text-sm">Risk Level:</span>
-                              <Badge variant="outline">Low</Badge>
+                            <div className="flex justify-between items-center p-3 bg-white rounded-lg border">
+                              <div>
+                                <span className="text-sm font-medium">Risk Assessment</span>
+                                <p className="text-xs text-muted-foreground">Investment risk level</p>
+                              </div>
+                              <Badge variant="outline" className="text-green-600 border-green-200">Low Risk</Badge>
                             </div>
-                            <div className="flex justify-between items-center p-2 bg-white rounded">
-                              <span className="text-sm">ROI Projection:</span>
-                              <span className="font-semibold text-blue-600">340%</span>
+                            <div className="flex justify-between items-center p-3 bg-white rounded-lg border">
+                              <div>
+                                <span className="text-sm font-medium">ROI Projection</span>
+                                <p className="text-xs text-muted-foreground">5-year projected return</p>
+                              </div>
+                              <span className="text-lg font-bold text-blue-600">340%</span>
+                            </div>
+                            <div className="flex justify-between items-center p-3 bg-white rounded-lg border">
+                              <div>
+                                <span className="text-sm font-medium">Confidence Level</span>
+                                <p className="text-xs text-muted-foreground">AI prediction accuracy</p>
+                              </div>
+                              <span className="text-lg font-bold text-purple-600">96%</span>
                             </div>
                           </div>
                         </div>
                       </div>
-                      <Button className="w-full mt-4">
-                        <Brain className="w-4 h-4 mr-2" />
-                        Run AI Analysis
-                      </Button>
+                      <div className="mt-6 pt-4 border-t border-blue-200">
+                        <Button className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white">
+                          <Brain className="w-4 h-4 mr-2" />
+                          Run AI Analysis
+                        </Button>
+                      </div>
                     </div>
                   </TabsContent>
                   
                   <TabsContent value="tutorial" className="space-y-4 mt-4">
-                    <div className="space-y-4">
-                      <h3 className="font-semibold">Step-by-Step Tutorial</h3>
-                      {[
-                        'Upload your IP asset documentation',
-                        'Configure analysis parameters',
-                        'Review AI-generated insights',
-                        'Export detailed reports',
-                        'Share results with stakeholders'
-                      ].map((step, idx) => (
-                        <div key={idx} className="flex items-start gap-3 p-3 border rounded">
-                          <div className="w-6 h-6 rounded-full bg-blue-500 text-white text-xs flex items-center justify-center font-semibold">
-                            {idx + 1}
-                          </div>
-                          <div>
-                            <div className="font-medium">{step}</div>
-                            <div className="text-sm text-muted-foreground">
-                              Learn how to {step.toLowerCase()} effectively
+                    <div className="space-y-6">
+                      <div className="text-center">
+                        <h3 className="font-semibold text-xl mb-2">Complete Asset Valuation Workflow</h3>
+                        <p className="text-muted-foreground">Follow these steps to maximize the accuracy of your IP valuations</p>
+                      </div>
+                      
+                      <div className="space-y-4">
+                        {[
+                          { 
+                            title: 'Data Collection & Upload', 
+                            desc: 'Gather and upload comprehensive IP documentation, financial records, and market data',
+                            time: '5-10 min',
+                            icon: Upload
+                          },
+                          { 
+                            title: 'Parameter Configuration', 
+                            desc: 'Set valuation parameters, risk tolerance, and analysis scope for accurate results',
+                            time: '3-5 min',
+                            icon: Settings
+                          },
+                          { 
+                            title: 'AI Analysis Execution', 
+                            desc: 'Let our advanced algorithms process your data and generate comprehensive insights',
+                            time: '2-3 min',
+                            icon: Brain
+                          },
+                          { 
+                            title: 'Results Review & Validation', 
+                            desc: 'Examine AI-generated valuations, risk assessments, and market projections',
+                            time: '10-15 min',
+                            icon: Eye
+                          },
+                          { 
+                            title: 'Report Generation & Export', 
+                            desc: 'Create detailed reports with executive summaries and technical appendices',
+                            time: '2-3 min',
+                            icon: Download
+                          },
+                          { 
+                            title: 'Stakeholder Collaboration', 
+                            desc: 'Share insights securely with team members and external stakeholders',
+                            time: '5 min',
+                            icon: Users
+                          }
+                        ].map((step, idx) => (
+                          <Card key={idx} className="p-4 hover:shadow-md transition-shadow">
+                            <div className="flex items-start gap-4">
+                              <div className="w-10 h-10 rounded-full bg-blue-500 text-white flex items-center justify-center font-semibold text-lg">
+                                {idx + 1}
+                              </div>
+                              <div className="flex-1">
+                                <div className="flex items-center gap-2 mb-2">
+                                  <step.icon className="w-4 h-4 text-blue-600" />
+                                  <h4 className="font-semibold">{step.title}</h4>
+                                  <Badge variant="outline" className="text-xs">
+                                    <Clock className="w-3 h-3 mr-1" />
+                                    {step.time}
+                                  </Badge>
+                                </div>
+                                <p className="text-sm text-muted-foreground">{step.desc}</p>
+                              </div>
                             </div>
-                          </div>
-                        </div>
-                      ))}
+                          </Card>
+                        ))}
+                      </div>
+                      
+                      <div className="bg-blue-50 p-4 rounded-lg border border-blue-200">
+                        <h4 className="font-medium text-blue-800 mb-2 flex items-center gap-2">
+                          <Lightbulb className="w-4 h-4" />
+                          Pro Tips for Best Results
+                        </h4>
+                        <ul className="text-sm text-blue-700 space-y-1">
+                          <li>• Ensure all IP documentation is current and complete</li>
+                          <li>• Include comparable market transactions for better accuracy</li>
+                          <li>• Consider multiple valuation scenarios (conservative, optimistic, realistic)</li>
+                          <li>• Regularly update valuations as market conditions change</li>
+                        </ul>
+                      </div>
                     </div>
                   </TabsContent>
                   
                   <TabsContent value="sandbox" className="space-y-4 mt-4">
-                    <div className="text-center py-8">
-                      <Brain className="w-16 h-16 mx-auto text-purple-500 mb-4" />
-                      <h3 className="font-semibold mb-2">Interactive Sandbox</h3>
-                      <p className="text-muted-foreground mb-4">
-                        Experiment with different scenarios and see real-time results
-                      </p>
-                      <Button>
-                        Launch Sandbox Environment
-                      </Button>
+                    <div className="space-y-6">
+                      <div className="text-center">
+                        <div className="w-16 h-16 mx-auto bg-purple-100 rounded-full flex items-center justify-center mb-4">
+                          <Brain className="w-8 h-8 text-purple-600" />
+                        </div>
+                        <h3 className="font-semibold text-xl mb-2">Interactive Sandbox Environment</h3>
+                        <p className="text-muted-foreground">
+                          Experiment with different valuation scenarios and parameters in real-time
+                        </p>
+                      </div>
+                      
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <Card className="p-4">
+                          <h4 className="font-semibold mb-3 flex items-center gap-2">
+                            <Target className="w-4 h-4 text-green-600" />
+                            Scenario Testing
+                          </h4>
+                          <div className="space-y-3">
+                            <Button variant="outline" className="w-full justify-start">
+                              <TrendingUp className="w-4 h-4 mr-2" />
+                              Bull Market Scenario
+                            </Button>
+                            <Button variant="outline" className="w-full justify-start">
+                              <TrendingDown className="w-4 h-4 mr-2" />
+                              Bear Market Scenario
+                            </Button>
+                            <Button variant="outline" className="w-full justify-start">
+                              <BarChart3 className="w-4 h-4 mr-2" />
+                              Competitive Analysis
+                            </Button>
+                            <Button variant="outline" className="w-full justify-start">
+                              <DollarSign className="w-4 h-4 mr-2" />
+                              Revenue Projections
+                            </Button>
+                          </div>
+                        </Card>
+                        
+                        <Card className="p-4">
+                          <h4 className="font-semibold mb-3 flex items-center gap-2">
+                            <Calculator className="w-4 h-4 text-blue-600" />
+                            Parameter Adjustment
+                          </h4>
+                          <div className="space-y-3">
+                            <div>
+                              <Label className="text-sm">Risk Tolerance</Label>
+                              <div className="flex gap-2 mt-1">
+                                <Button variant="outline" size="sm">Low</Button>
+                                <Button variant="outline" size="sm">Medium</Button>
+                                <Button size="sm">High</Button>
+                              </div>
+                            </div>
+                            <div>
+                              <Label className="text-sm">Time Horizon</Label>
+                              <Select>
+                                <SelectTrigger className="mt-1">
+                                  <SelectValue placeholder="Select period" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  <SelectItem value="1year">1 Year</SelectItem>
+                                  <SelectItem value="3years">3 Years</SelectItem>
+                                  <SelectItem value="5years">5 Years</SelectItem>
+                                  <SelectItem value="10years">10 Years</SelectItem>
+                                </SelectContent>
+                              </Select>
+                            </div>
+                          </div>
+                        </Card>
+                      </div>
+                      
+                      <div className="bg-gradient-to-r from-purple-50 to-blue-50 p-6 rounded-lg border border-purple-200">
+                        <h4 className="font-semibold mb-3 text-center">Sandbox Features</h4>
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                          <div>
+                            <div className="w-12 h-12 mx-auto bg-white rounded-full flex items-center justify-center mb-2">
+                              <Zap className="w-6 h-6 text-yellow-500" />
+                            </div>
+                            <p className="text-sm font-medium">Real-time Results</p>
+                          </div>
+                          <div>
+                            <div className="w-12 h-12 mx-auto bg-white rounded-full flex items-center justify-center mb-2">
+                              <Shield className="w-6 h-6 text-green-500" />
+                            </div>
+                            <p className="text-sm font-medium">Safe Testing</p>
+                          </div>
+                          <div>
+                            <div className="w-12 h-12 mx-auto bg-white rounded-full flex items-center justify-center mb-2">
+                              <LineChart className="w-6 h-6 text-blue-500" />
+                            </div>
+                            <p className="text-sm font-medium">Visual Analytics</p>
+                          </div>
+                          <div>
+                            <div className="w-12 h-12 mx-auto bg-white rounded-full flex items-center justify-center mb-2">
+                              <Download className="w-6 h-6 text-purple-500" />
+                            </div>
+                            <p className="text-sm font-medium">Export Results</p>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <div className="text-center">
+                        <Button size="lg" className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700">
+                          <Play className="w-4 h-4 mr-2" />
+                          Launch Sandbox Environment
+                        </Button>
+                      </div>
                     </div>
                   </TabsContent>
                 </Tabs>
