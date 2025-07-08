@@ -407,22 +407,137 @@ const IPYieldHubIPX = () => {
                     </div>
                   </TabsContent>
                   
-                  <TabsContent value="features" className="space-y-4 mt-4">
-                    <div className="space-y-3">
-                      {[
-                        'Real-time data processing',
-                        'Advanced machine learning algorithms',
-                        'Comprehensive reporting dashboard',
-                        'API integration capabilities',
-                        'Custom alert system'
-                      ].map((feature, idx) => (
-                        <div key={idx} className="flex items-center gap-2">
-                          <CheckCircle className="w-4 h-4 text-green-500" />
-                          <span className="text-sm">{feature}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </TabsContent>
+                   <TabsContent value="features" className="space-y-4 mt-4">
+                     {selectedCard === 'Asset Valuation' && (
+                       <div className="space-y-4">
+                         <h3 className="font-semibold text-lg">Advanced Valuation Features</h3>
+                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                           <Card className="p-4">
+                             <h4 className="font-medium mb-2 flex items-center gap-2">
+                               <Brain className="w-4 h-4 text-purple-600" />
+                               AI Valuation Engine
+                             </h4>
+                             <div className="space-y-2 text-sm">
+                               <div className="flex items-center gap-2">
+                                 <CheckCircle className="w-3 h-3 text-green-500" />
+                                 <span>Neural network-based pricing models</span>
+                               </div>
+                               <div className="flex items-center gap-2">
+                                 <CheckCircle className="w-3 h-3 text-green-500" />
+                                 <span>Real-time market data integration</span>
+                               </div>
+                               <div className="flex items-center gap-2">
+                                 <CheckCircle className="w-3 h-3 text-green-500" />
+                                 <span>Multi-factor risk assessment</span>
+                               </div>
+                             </div>
+                           </Card>
+                           <Card className="p-4">
+                             <h4 className="font-medium mb-2 flex items-center gap-2">
+                               <BarChart3 className="w-4 h-4 text-blue-600" />
+                               Market Analysis
+                             </h4>
+                             <div className="space-y-2 text-sm">
+                               <div className="flex items-center gap-2">
+                                 <CheckCircle className="w-3 h-3 text-green-500" />
+                                 <span>Comparative market analysis</span>
+                               </div>
+                               <div className="flex items-center gap-2">
+                                 <CheckCircle className="w-3 h-3 text-green-500" />
+                                 <span>Industry trend correlation</span>
+                               </div>
+                               <div className="flex items-center gap-2">
+                                 <CheckCircle className="w-3 h-3 text-green-500" />
+                                 <span>Territory-specific valuations</span>
+                               </div>
+                             </div>
+                           </Card>
+                           <Card className="p-4">
+                             <h4 className="font-medium mb-2 flex items-center gap-2">
+                               <Calculator className="w-4 h-4 text-green-600" />
+                               Financial Modeling
+                             </h4>
+                             <div className="space-y-2 text-sm">
+                               <div className="flex items-center gap-2">
+                                 <CheckCircle className="w-3 h-3 text-green-500" />
+                                 <span>DCF and NPV calculations</span>
+                               </div>
+                               <div className="flex items-center gap-2">
+                                 <CheckCircle className="w-3 h-3 text-green-500" />
+                                 <span>Revenue projection models</span>
+                               </div>
+                               <div className="flex items-center gap-2">
+                                 <CheckCircle className="w-3 h-3 text-green-500" />
+                                 <span>Scenario sensitivity analysis</span>
+                               </div>
+                             </div>
+                           </Card>
+                           <Card className="p-4">
+                             <h4 className="font-medium mb-2 flex items-center gap-2">
+                               <Target className="w-4 h-4 text-red-600" />
+                               Risk Assessment
+                             </h4>
+                             <div className="space-y-2 text-sm">
+                               <div className="flex items-center gap-2">
+                                 <CheckCircle className="w-3 h-3 text-green-500" />
+                                 <span>Legal risk evaluation</span>
+                               </div>
+                               <div className="flex items-center gap-2">
+                                 <CheckCircle className="w-3 h-3 text-green-500" />
+                                 <span>Market volatility analysis</span>
+                               </div>
+                               <div className="flex items-center gap-2">
+                                 <CheckCircle className="w-3 h-3 text-green-500" />
+                                 <span>Competitive threat assessment</span>
+                               </div>
+                             </div>
+                           </Card>
+                         </div>
+                       </div>
+                     )}
+
+                     {selectedCard === 'Performance Analytics' && (
+                       <div className="space-y-4">
+                         <h3 className="font-semibold text-lg">Performance Monitoring Features</h3>
+                         <div className="space-y-3">
+                           {[
+                             'Real-time performance dashboards',
+                             'KPI tracking and alerts',
+                             'Revenue stream analysis',
+                             'Usage pattern recognition',
+                             'Predictive performance modeling',
+                             'Benchmark comparison tools'
+                           ].map((feature, idx) => (
+                             <div key={idx} className="flex items-center gap-2">
+                               <CheckCircle className="w-4 h-4 text-green-500" />
+                               <span className="text-sm">{feature}</span>
+                             </div>
+                           ))}
+                         </div>
+                       </div>
+                     )}
+
+                     {selectedCard === 'Market Insights' && (
+                       <div className="space-y-4">
+                         <h3 className="font-semibold text-lg">Market Intelligence Features</h3>
+                         <div className="space-y-3">
+                           {[
+                             'Global market trend analysis',
+                             'Competitive landscape mapping',
+                             'Opportunity identification',
+                             'Industry report generation',
+                             'Strategic recommendation engine',
+                             'Market timing optimization'
+                           ].map((feature, idx) => (
+                             <div key={idx} className="flex items-center gap-2">
+                               <CheckCircle className="w-4 h-4 text-green-500" />
+                               <span className="text-sm">{feature}</span>
+                             </div>
+                           ))}
+                         </div>
+                       </div>
+                     )}
+                   </TabsContent>
                   
                   <TabsContent value="pricing" className="space-y-4 mt-4">
                     <div className="text-center">

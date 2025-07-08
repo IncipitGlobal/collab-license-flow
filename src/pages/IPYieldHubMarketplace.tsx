@@ -463,42 +463,196 @@ const IPYieldHubMarketplace = () => {
                     </TabsList>
                     
                     <TabsContent value="overview" className="space-y-4">
-                      <Card>
-                        <CardContent className="pt-6">
-                          <h3 className="font-semibold mb-2">Platform Features</h3>
-                          <div className="space-y-2">
-                            <div className="flex items-center gap-2">
-                              <Shield className="w-4 h-4 text-green-500" />
-                              <span className="text-sm">Secure blockchain-based transactions</span>
-                            </div>
-                            <div className="flex items-center gap-2">
-                              <Brain className="w-4 h-4 text-purple-500" />
-                              <span className="text-sm">AI-powered asset valuation</span>
-                            </div>
-                            <div className="flex items-center gap-2">
-                              <BarChart3 className="w-4 h-4 text-blue-500" />
-                              <span className="text-sm">Real-time market analytics</span>
-                            </div>
-                          </div>
-                        </CardContent>
-                      </Card>
+                      {showMarketplaceModal === 'global' && (
+                        <div className="space-y-4">
+                          <Card>
+                            <CardContent className="pt-6">
+                              <h3 className="font-semibold mb-3">Global Marketplace Overview</h3>
+                              <div className="grid grid-cols-2 gap-4 mb-4">
+                                <div className="text-center p-3 bg-blue-50 rounded-lg">
+                                  <div className="text-2xl font-bold text-blue-600">156</div>
+                                  <div className="text-sm text-muted-foreground">Countries</div>
+                                </div>
+                                <div className="text-center p-3 bg-green-50 rounded-lg">
+                                  <div className="text-2xl font-bold text-green-600">24/7</div>
+                                  <div className="text-sm text-muted-foreground">Trading</div>
+                                </div>
+                              </div>
+                              <div className="space-y-2">
+                                <div className="flex items-center gap-2">
+                                  <Globe className="w-4 h-4 text-blue-500" />
+                                  <span className="text-sm">Access to worldwide IP markets and opportunities</span>
+                                </div>
+                                <div className="flex items-center gap-2">
+                                  <Shield className="w-4 h-4 text-green-500" />
+                                  <span className="text-sm">Secure international transaction protocols</span>
+                                </div>
+                                <div className="flex items-center gap-2">
+                                  <Users className="w-4 h-4 text-purple-500" />
+                                  <span className="text-sm">Connect with verified global partners</span>
+                                </div>
+                              </div>
+                            </CardContent>
+                          </Card>
+                        </div>
+                      )}
+
+                      {showMarketplaceModal === 'trading' && (
+                        <div className="space-y-4">
+                          <Card>
+                            <CardContent className="pt-6">
+                              <h3 className="font-semibold mb-3">Asset Trading Platform</h3>
+                              <div className="grid grid-cols-2 gap-4 mb-4">
+                                <div className="text-center p-3 bg-purple-50 rounded-lg">
+                                  <div className="text-2xl font-bold text-purple-600">$2.1B</div>
+                                  <div className="text-sm text-muted-foreground">Volume</div>
+                                </div>
+                                <div className="text-center p-3 bg-orange-50 rounded-lg">
+                                  <div className="text-2xl font-bold text-orange-600">2.3min</div>
+                                  <div className="text-sm text-muted-foreground">Avg Trade</div>
+                                </div>
+                              </div>
+                              <div className="space-y-2">
+                                <div className="flex items-center gap-2">
+                                  <Zap className="w-4 h-4 text-yellow-500" />
+                                  <span className="text-sm">Lightning-fast trade execution and settlement</span>
+                                </div>
+                                <div className="flex items-center gap-2">
+                                  <BarChart3 className="w-4 h-4 text-blue-500" />
+                                  <span className="text-sm">Advanced trading tools and analytics</span>
+                                </div>
+                                <div className="flex items-center gap-2">
+                                  <DollarSign className="w-4 h-4 text-green-500" />
+                                  <span className="text-sm">Competitive pricing and low transaction fees</span>
+                                </div>
+                              </div>
+                            </CardContent>
+                          </Card>
+                        </div>
+                      )}
+
+                      {showMarketplaceModal === 'opportunities' && (
+                        <div className="space-y-4">
+                          <Card>
+                            <CardContent className="pt-6">
+                              <h3 className="font-semibold mb-3">Quick Opportunities</h3>
+                              <div className="grid grid-cols-2 gap-4 mb-4">
+                                <div className="text-center p-3 bg-red-50 rounded-lg">
+                                  <div className="text-2xl font-bold text-red-600">34</div>
+                                  <div className="text-sm text-muted-foreground">Active</div>
+                                </div>
+                                <div className="text-center p-3 bg-blue-50 rounded-lg">
+                                  <div className="text-2xl font-bold text-blue-600">48h</div>
+                                  <div className="text-sm text-muted-foreground">Avg Close</div>
+                                </div>
+                              </div>
+                              <div className="space-y-2">
+                                <div className="flex items-center gap-2">
+                                  <Zap className="w-4 h-4 text-yellow-500" />
+                                  <span className="text-sm">Time-sensitive high-value opportunities</span>
+                                </div>
+                                <div className="flex items-center gap-2">
+                                  <Brain className="w-4 h-4 text-purple-500" />
+                                  <span className="text-sm">AI-curated deals matching your preferences</span>
+                                </div>
+                                <div className="flex items-center gap-2">
+                                  <TrendingUp className="w-4 h-4 text-green-500" />
+                                  <span className="text-sm">Premium ROI potential with verified assets</span>
+                                </div>
+                              </div>
+                            </CardContent>
+                          </Card>
+                        </div>
+                      )}
                     </TabsContent>
                     
                     <TabsContent value="analytics" className="space-y-4">
-                      <div className="grid grid-cols-2 gap-4">
-                        <Card>
-                          <CardContent className="pt-6 text-center">
-                            <div className="text-2xl font-bold text-blue-600">15.4K</div>
-                            <div className="text-sm text-muted-foreground">Active Listings</div>
-                          </CardContent>
-                        </Card>
-                        <Card>
-                          <CardContent className="pt-6 text-center">
-                            <div className="text-2xl font-bold text-green-600">$2.1B</div>
-                            <div className="text-sm text-muted-foreground">Total Volume</div>
-                          </CardContent>
-                        </Card>
-                      </div>
+                      {showMarketplaceModal === 'global' && (
+                        <div className="grid grid-cols-2 gap-4">
+                          <Card>
+                            <CardContent className="pt-6 text-center">
+                              <div className="text-2xl font-bold text-blue-600">15.4K</div>
+                              <div className="text-sm text-muted-foreground">Global Listings</div>
+                            </CardContent>
+                          </Card>
+                          <Card>
+                            <CardContent className="pt-6 text-center">
+                              <div className="text-2xl font-bold text-green-600">89%</div>
+                              <div className="text-sm text-muted-foreground">Success Rate</div>
+                            </CardContent>
+                          </Card>
+                          <Card>
+                            <CardContent className="pt-6 text-center">
+                              <div className="text-2xl font-bold text-purple-600">156</div>
+                              <div className="text-sm text-muted-foreground">Countries</div>
+                            </CardContent>
+                          </Card>
+                          <Card>
+                            <CardContent className="pt-6 text-center">
+                              <div className="text-2xl font-bold text-orange-600">$2.1B</div>
+                              <div className="text-sm text-muted-foreground">Total Volume</div>
+                            </CardContent>
+                          </Card>
+                        </div>
+                      )}
+
+                      {showMarketplaceModal === 'trading' && (
+                        <div className="grid grid-cols-2 gap-4">
+                          <Card>
+                            <CardContent className="pt-6 text-center">
+                              <div className="text-2xl font-bold text-blue-600">2,847</div>
+                              <div className="text-sm text-muted-foreground">Daily Trades</div>
+                            </CardContent>
+                          </Card>
+                          <Card>
+                            <CardContent className="pt-6 text-center">
+                              <div className="text-2xl font-bold text-green-600">0.15%</div>
+                              <div className="text-sm text-muted-foreground">Trading Fee</div>
+                            </CardContent>
+                          </Card>
+                          <Card>
+                            <CardContent className="pt-6 text-center">
+                              <div className="text-2xl font-bold text-purple-600">2.3min</div>
+                              <div className="text-sm text-muted-foreground">Avg Settlement</div>
+                            </CardContent>
+                          </Card>
+                          <Card>
+                            <CardContent className="pt-6 text-center">
+                              <div className="text-2xl font-bold text-orange-600">99.8%</div>
+                              <div className="text-sm text-muted-foreground">Uptime</div>
+                            </CardContent>
+                          </Card>
+                        </div>
+                      )}
+
+                      {showMarketplaceModal === 'opportunities' && (
+                        <div className="grid grid-cols-2 gap-4">
+                          <Card>
+                            <CardContent className="pt-6 text-center">
+                              <div className="text-2xl font-bold text-red-600">34</div>
+                              <div className="text-sm text-muted-foreground">Active Deals</div>
+                            </CardContent>
+                          </Card>
+                          <Card>
+                            <CardContent className="pt-6 text-center">
+                              <div className="text-2xl font-bold text-green-600">315%</div>
+                              <div className="text-sm text-muted-foreground">Avg ROI</div>
+                            </CardContent>
+                          </Card>
+                          <Card>
+                            <CardContent className="pt-6 text-center">
+                              <div className="text-2xl font-bold text-blue-600">48h</div>
+                              <div className="text-sm text-muted-foreground">Avg Close Time</div>
+                            </CardContent>
+                          </Card>
+                          <Card>
+                            <CardContent className="pt-6 text-center">
+                              <div className="text-2xl font-bold text-purple-600">$500K</div>
+                              <div className="text-sm text-muted-foreground">Min Investment</div>
+                            </CardContent>
+                          </Card>
+                        </div>
+                      )}
                     </TabsContent>
                     
                     <TabsContent value="tools" className="space-y-4">
