@@ -1,7 +1,9 @@
 
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import Layout from '@/components/Layout';
+import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
+import { AppSidebar } from "@/components/AppSidebar"
+import Navbar from '@/components/Navbar';
 import MenuTabs from '@/components/dashboard/MenuTabs';
 import Stats from '@/components/dashboard/Stats';
 import Tasks from '@/components/dashboard/Tasks';
@@ -89,14 +91,27 @@ const Dashboard = () => {
   ];
   
   return (
-    <Layout>
-      <div className="flex justify-between items-center mb-6">
-        <h1 className="text-2xl font-bold">Dashboard</h1>
-        <Button className="bg-brand-purple hover:bg-brand-dark-purple">
-          <Plus size={18} className="mr-2" />
-          Add Widget
-        </Button>
-      </div>
+    <SidebarProvider>
+      <div className="min-h-screen flex w-full">
+        <AppSidebar />
+        
+        <div className="flex-1 flex flex-col">
+          <header className="h-12 flex items-center border-b bg-background">
+            <SidebarTrigger className="ml-2" />
+            <Navbar>
+              <div className="flex-1" />
+            </Navbar>
+          </header>
+          
+          <main className="flex-1 overflow-y-auto p-4 md:p-6">
+            <div className="container mx-auto max-w-7xl">
+              <div className="flex justify-between items-center mb-6">
+                <h1 className="text-2xl font-bold">Dashboard</h1>
+                <Button className="bg-primary hover:bg-primary/90">
+                  <Plus size={18} className="mr-2" />
+                  Add Widget
+                </Button>
+              </div>
       
       <Tabs defaultValue="all" className="w-full mb-6">
         <TabsList className="grid grid-cols-4 w-full max-w-md">
@@ -209,7 +224,11 @@ const Dashboard = () => {
           <MonetizationDashboard />
         </TabsContent>
       </Tabs>
-    </Layout>
+            </div>
+          </main>
+        </div>
+      </div>
+    </SidebarProvider>
   );
 };
 
