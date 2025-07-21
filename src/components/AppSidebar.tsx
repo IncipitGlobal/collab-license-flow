@@ -1,3 +1,4 @@
+
 import { useState } from "react"
 import { 
   Home, 
@@ -30,7 +31,6 @@ import {
   SidebarMenuSub,
   SidebarMenuSubButton,
   SidebarMenuSubItem,
-  SidebarTrigger,
   useSidebar,
 } from "@/components/ui/sidebar"
 import {
@@ -77,12 +77,23 @@ export function AppSidebar() {
   const location = useLocation()
   const currentPath = location.pathname
 
-  const [licensingOpen, setLicensingOpen] = useState(false)
-  const [royalFinOpen, setRoyalFinOpen] = useState(false)
-  const [ipYieldOpen, setIPYieldOpen] = useState(false)
+  // Initialize state based on current path
+  const [licensingOpen, setLicensingOpen] = useState(() => 
+    licensingItems.some(item => currentPath.startsWith(item.url.split('/')[1] ? `/${item.url.split('/')[1]}` : item.url))
+  )
+  const [royalFinOpen, setRoyalFinOpen] = useState(() => 
+    royalFinItems.some(item => currentPath.startsWith('/royalfin'))
+  )
+  const [ipYieldOpen, setIPYieldOpen] = useState(() => 
+    ipYieldItems.some(item => currentPath.startsWith('/ipyieldhub'))
+  )
 
-  const isActive = (path: string) => currentPath === path
-  const isInSection = (items: any[]) => items.some(item => isActive(item.url))
+  const isActive = (path: string) => {
+    if (path === '/dashboard') {
+      return currentPath === '/dashboard' || currentPath === '/'
+    }
+    return currentPath === path
+  }
   
   const getNavCls = ({ isActive }: { isActive: boolean }) =>
     isActive ? "bg-muted text-primary font-medium" : "hover:bg-muted/50"
@@ -90,9 +101,7 @@ export function AppSidebar() {
   const isCollapsed = state === "collapsed"
 
   return (
-    <Sidebar
-      collapsible="icon"
-    >
+    <Sidebar collapsible="icon">
       <SidebarContent>
         <SidebarGroup>
           <SidebarGroupLabel>Main</SidebarGroupLabel>
@@ -115,13 +124,15 @@ export function AppSidebar() {
         <SidebarGroup>
           <SidebarGroupContent>
             <SidebarMenu>
-              <Collapsible open={licensingOpen || isInSection(licensingItems)} onOpenChange={setLicensingOpen}>
+              <Collapsible open={licensingOpen} onOpenChange={setLicensingOpen}>
                 <SidebarMenuItem>
                   <CollapsibleTrigger asChild>
                     <SidebarMenuButton>
                       <FileText className="mr-2 h-4 w-4" />
                       {!isCollapsed && <span>Licensing</span>}
-                      {!isCollapsed && <ChevronRight className="ml-auto h-4 w-4 transition-transform group-data-[state=open]:rotate-90" />}
+                      {!isCollapsed && (
+                        <ChevronRight className={`ml-auto h-4 w-4 transition-transform ${licensingOpen ? 'rotate-90' : ''}`} />
+                      )}
                     </SidebarMenuButton>
                   </CollapsibleTrigger>
                   <CollapsibleContent>
@@ -141,13 +152,15 @@ export function AppSidebar() {
                 </SidebarMenuItem>
               </Collapsible>
 
-              <Collapsible open={royalFinOpen || isInSection(royalFinItems)} onOpenChange={setRoyalFinOpen}>
+              <Collapsible open={royalFinOpen} onOpenChange={setRoyalFinOpen}>
                 <SidebarMenuItem>
                   <CollapsibleTrigger asChild>
                     <SidebarMenuButton>
                       <TrendingUp className="mr-2 h-4 w-4" />
                       {!isCollapsed && <span>RoyalFin</span>}
-                      {!isCollapsed && <ChevronRight className="ml-auto h-4 w-4 transition-transform group-data-[state=open]:rotate-90" />}
+                      {!isCollapsed && (
+                        <ChevronRight className={`ml-auto h-4 w-4 transition-transform ${royalFinOpen ? 'rotate-90' : ''}`} />
+                      )}
                     </SidebarMenuButton>
                   </CollapsibleTrigger>
                   <CollapsibleContent>
@@ -167,13 +180,15 @@ export function AppSidebar() {
                 </SidebarMenuItem>
               </Collapsible>
 
-              <Collapsible open={ipYieldOpen || isInSection(ipYieldItems)} onOpenChange={setIPYieldOpen}>
+              <Collapsible open={ipYieldOpen} onOpenChange={setIPYieldOpen}>
                 <SidebarMenuItem>
                   <CollapsibleTrigger asChild>
                     <SidebarMenuButton>
                       <Building className="mr-2 h-4 w-4" />
                       {!isCollapsed && <span>IP Yield Hub</span>}
-                      {!isCollapsed && <ChevronRight className="ml-auto h-4 w-4 transition-transform group-data-[state=open]:rotate-90" />}
+                      {!isCollapsed && (
+                        <ChevronRight className={`ml-auto h-4 w-4 transition-transform ${ipYieldOpen ? 'rotate-90' : ''}`} />
+                      )}
                     </SidebarMenuButton>
                   </CollapsibleTrigger>
                   <CollapsibleContent>
