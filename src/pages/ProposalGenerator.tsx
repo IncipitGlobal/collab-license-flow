@@ -22,7 +22,11 @@ import {
   Users,
   Send,
   CreditCard,
-  Plus
+  Plus,
+  MessageSquare,
+  Lightbulb,
+  Sparkles,
+  Bot
 } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
@@ -67,6 +71,157 @@ const ExecutiveTemplateThumbnail = () => (
     <div className="w-1/4 h-2 bg-gray-900 mt-3 ml-auto"></div>
   </div>
 );
+
+// Executive Proposal Template
+const ExecutiveProposalTemplate = ({
+  title, subtitle, client, clientCompany, proposalDate, validUntil,
+  authorName, authorTitle, authorEmail, authorPhone,
+  companyName, companyAddress, companyWebsite,
+  projectDescription, projectScope, deliverables,
+  timeline, pricing, terms
+}: TemplateProps) => {
+  const total = pricing.reduce((sum, item) => sum + item.price, 0);
+  
+  return (
+    <div className="bg-white font-sans min-h-[297mm]">
+      {/* Cover Page */}
+      <div className="flex flex-col justify-center items-center h-screen p-12 text-center">
+        <div className="w-32 h-1 bg-gray-900 mb-16"></div>
+        <h1 className="text-5xl font-light mb-4 text-gray-900">{title}</h1>
+        <p className="text-xl text-gray-600 mb-16 max-w-2xl">{subtitle}</p>
+        
+        <div className="mb-16">
+          <div className="text-sm text-gray-500 uppercase tracking-wider mb-2">Prepared for</div>
+          <div className="text-2xl font-light">{client}</div>
+          <div className="text-lg text-gray-600">{clientCompany}</div>
+        </div>
+        
+        <div className="border-t border-gray-200 pt-8 text-sm text-gray-500">
+          <div>{companyName}</div>
+          <div>{proposalDate}</div>
+        </div>
+        
+        <div className="w-32 h-1 bg-gray-900 mt-16 ml-auto"></div>
+      </div>
+      
+      {/* Executive Summary */}
+      <div className="p-12 border-t border-gray-200">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-3xl font-light mb-8 text-gray-900">Executive Summary</h2>
+          <div className="space-y-6 text-gray-700 leading-relaxed">
+            <p className="text-lg">{projectDescription}</p>
+            <p>{projectScope}</p>
+          </div>
+        </div>
+      </div>
+      
+      {/* Key Deliverables */}
+      <div className="p-12 bg-gray-50">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-3xl font-light mb-8 text-gray-900">Strategic Deliverables</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {deliverables.map((item, index) => (
+              <div key={index} className="bg-white p-6 rounded-lg shadow-sm border">
+                <div className="flex items-start">
+                  <div className="w-8 h-8 bg-gray-900 text-white rounded-full flex items-center justify-center text-sm font-medium mr-4 mt-1">
+                    {index + 1}
+                  </div>
+                  <p className="text-gray-700">{item}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+      
+      {/* Timeline */}
+      <div className="p-12">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-3xl font-light mb-8 text-gray-900">Implementation Timeline</h2>
+          <div className="space-y-8">
+            {timeline.map((phase, index) => (
+              <div key={index} className="flex">
+                <div className="w-24 text-right pr-8">
+                  <div className="text-sm font-medium text-gray-900">{phase.duration}</div>
+                </div>
+                <div className="flex-1 border-l-2 border-gray-200 pl-8 pb-8">
+                  <div className="w-4 h-4 bg-gray-900 rounded-full -ml-2 mb-4"></div>
+                  <h3 className="text-xl font-medium mb-2">{phase.phase}</h3>
+                  <p className="text-gray-600">{phase.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+      
+      {/* Investment */}
+      <div className="p-12 bg-gray-50">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-3xl font-light mb-8 text-gray-900">Investment Summary</h2>
+          <div className="bg-white rounded-lg shadow-sm border overflow-hidden">
+            <table className="w-full">
+              <thead>
+                <tr className="border-b border-gray-200">
+                  <th className="px-8 py-4 text-left text-gray-900 font-medium">Component</th>
+                  <th className="px-8 py-4 text-right text-gray-900 font-medium">Investment</th>
+                </tr>
+              </thead>
+              <tbody>
+                {pricing.map((item, index) => (
+                  <tr key={index} className="border-b border-gray-100">
+                    <td className="px-8 py-4 text-gray-700">{item.item}</td>
+                    <td className="px-8 py-4 text-right text-gray-900">${item.price.toLocaleString()}</td>
+                  </tr>
+                ))}
+              </tbody>
+              <tfoot>
+                <tr className="bg-gray-900 text-white">
+                  <td className="px-8 py-6 font-medium">Total Investment</td>
+                  <td className="px-8 py-6 text-right text-xl font-bold">${total.toLocaleString()}</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+      
+      {/* Terms */}
+      <div className="p-12">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-3xl font-light mb-8 text-gray-900">Terms & Conditions</h2>
+          <div className="prose text-gray-700 leading-relaxed whitespace-pre-line">
+            {terms}
+          </div>
+        </div>
+      </div>
+      
+      {/* Signature */}
+      <div className="p-12 border-t border-gray-200">
+        <div className="max-w-4xl mx-auto">
+          <div className="flex justify-between">
+            <div className="w-1/2 pr-8">
+              <div className="border-b border-gray-300 pb-4 mb-4">
+                <div className="text-sm text-gray-500 mb-16">Client Signature</div>
+                <div className="text-sm text-gray-900 font-medium">{client}</div>
+                <div className="text-sm text-gray-600">{clientCompany}</div>
+              </div>
+              <div className="text-xs text-gray-500">Date: _______________</div>
+            </div>
+            <div className="w-1/2 pl-8">
+              <div className="border-b border-gray-300 pb-4 mb-4">
+                <div className="text-sm text-gray-500 mb-16">Company Representative</div>
+                <div className="text-sm text-gray-900 font-medium">{authorName}</div>
+                <div className="text-sm text-gray-600">{authorTitle}</div>
+              </div>
+              <div className="text-xs text-gray-500">Date: _______________</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
 
 const CreativeTemplateThumbnail = () => (
   <div className="h-16 w-full bg-white rounded border-2 border-gray-200 flex flex-col justify-center items-center p-1">

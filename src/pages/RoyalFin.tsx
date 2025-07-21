@@ -93,12 +93,7 @@ const RoyalFin = () => {
       title: "Generate Statements",
       description: "Create royalty statements for all active agreements",
       icon: <FileText size={20} />,
-      action: () => {
-        toast({
-          title: "Generating statements",
-          description: "Royalty statements are being generated and will be ready shortly."
-        });
-      }
+      action: () => navigate('/royalfin/statements/generate')
     },
     {
       title: "Financial Dashboard",

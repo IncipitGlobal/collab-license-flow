@@ -14,6 +14,9 @@ import RoyalFinPayments from './pages/RoyalFinPayments';
 import RoyalFinPaymentProcess from './pages/RoyalFinPaymentProcess';
 import RoyalFinReportGenerator from './pages/RoyalFinReportGenerator';
 import RoyalFinReportPreview from './pages/RoyalFinReportPreview';
+import RoyaltyStatementGenerator from './pages/RoyaltyStatementGenerator';
+import AgreementRepositoryPage from './pages/AgreementRepositoryPage';
+import ContractEditorPage from './pages/ContractEditorPage';
 import RoyaltySmartBuilder from './pages/RoyaltySmartBuilder';
 import SmartLicensingAgreement from './pages/SmartLicensingAgreement';
 import MultiTokenSLA from './pages/MultiTokenSLA';
@@ -54,9 +57,14 @@ function App() {
         <Route path="/royalfin/sla-builder" element={<SmartLicensingAgreement />} />
         <Route path="/pandora-sla" element={<MultiTokenSLA />} />
         <Route path="/agreements" element={<AgreementRepository />} />
+        <Route path="/agreements/repository" element={<AgreementRepositoryPage />} />
         <Route path="/agreements/templates" element={<AgreementTemplates />} />
         <Route path="/agreements/editor" element={<AgreementEditor />} />
         <Route path="/contracts" element={<ContractRepository />} />
+        <Route path="/contracts/editor" element={<ContractEditorPage />} />
+        <Route path="/contracts/repository" element={<ContractRepository />} />
+        <Route path="/royalfin/royalty" element={<RoyalFinDashboard />} />
+        <Route path="/royalfin/statements/generate" element={<RoyaltyStatementGenerator />} />
         <Route path="/licensing" element={<Licensing />} />
         <Route path="/licensing/builder" element={<LicensingBuilder />} />
         <Route path="/proposals" element={<ProposalGenerator />} />
