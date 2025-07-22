@@ -11,8 +11,6 @@ import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { FileText, Download, Eye, Building, Laptop, Bot, Sparkles } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
-import ProposalTemplates from '@/components/proposals/ProposalTemplates';
-import ProposalAIAssistant from '@/components/proposals/ProposalAIAssistant';
 
 const ProposalGenerator = () => {
   const [selectedTemplate, setSelectedTemplate] = useState<'executive' | 'modern'>('executive');
@@ -31,11 +29,6 @@ const ProposalGenerator = () => {
       title: `${template === 'executive' ? 'Executive' : 'Modern'} Template Selected`,
       description: `Switched to ${template} template with optimized design and content structure.`
     });
-  };
-
-  const handleAISuggestionApply = (suggestion: string) => {
-    // This would integrate the AI suggestion into the proposal content
-    console.log('Applying AI suggestion:', suggestion);
   };
 
   const handleGenerateProposal = () => {
@@ -219,7 +212,25 @@ const ProposalGenerator = () => {
 
             {/* Right Column - AI Assistant */}
             <div>
-              <ProposalAIAssistant onSuggestionApply={handleAISuggestionApply} />
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center">
+                    <Bot className="mr-2 h-5 w-5 text-blue-500" />
+                    AI Assistant
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    <p className="text-sm text-gray-600">
+                      Get AI-powered suggestions to enhance your proposal content and strategy.
+                    </p>
+                    <Button variant="outline" className="w-full">
+                      <Sparkles className="mr-2 h-4 w-4" />
+                      Get Content Suggestions
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
             </div>
           </div>
         ) : (
@@ -235,7 +246,20 @@ const ProposalGenerator = () => {
               </Badge>
             </CardHeader>
             <CardContent>
-              <ProposalTemplates template={selectedTemplate} projectData={projectData} />
+              <div className="bg-gray-50 p-8 rounded-lg min-h-96">
+                <h2 className="text-2xl font-bold mb-4">{projectData.title}</h2>
+                <p className="text-gray-600 mb-6">{projectData.description}</p>
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <h4 className="font-semibold">Industry</h4>
+                    <p className="text-gray-600">{projectData.industry}</p>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold">Budget</h4>
+                    <p className="text-gray-600">{projectData.budget}</p>
+                  </div>
+                </div>
+              </div>
             </CardContent>
           </Card>
         )}

@@ -6,17 +6,12 @@ import CreateProjectDialog from '@/components/projects/CreateProjectDialog';
 import ProjectCard from '@/components/projects/ProjectCard';
 import { Button } from '@/components/ui/button';
 import { Plus, Search, Filter, Grid3X3, List } from 'lucide-react';
-import MenuTabs from '@/components/dashboard/MenuTabs';
 import { useToast } from '@/hooks/use-toast';
-import { Card } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Input } from '@/components/ui/input';
-import { Badge } from '@/components/ui/badge';
 import { useNavigate } from 'react-router-dom';
 
 const Projects = () => {
-  const tabs = ['All Projects', 'My Projects', 'Archived'];
-  const [activeTab, setActiveTab] = useState(tabs[0]);
   const [createDialogOpen, setCreateDialogOpen] = useState(false);
   const [viewMode, setViewMode] = useState<'grid' | 'kanban'>('grid');
   const navigate = useNavigate();
@@ -31,7 +26,11 @@ const Projects = () => {
       team: ["JD", "AR", "MK"],
       dueDate: "2025-06-30",
       tags: ["Merchandise", "Global"],
-      status: "In Progress"
+      status: "In Progress",
+      budget: "$500,000",
+      revenue: "$1,200,000",
+      client: "Incipit Corp",
+      startDate: "2025-01-15"
     },
     {
       id: 2,
@@ -41,7 +40,11 @@ const Projects = () => {
       team: ["JD", "TW"],
       dueDate: "2025-07-15",
       tags: ["Sports", "Apparel"],
-      status: "Planning"
+      status: "Planning",
+      budget: "$350,000",
+      revenue: "$800,000",
+      client: "Athletic Brands Inc",
+      startDate: "2025-02-01"
     },
     {
       id: 3,
@@ -51,7 +54,11 @@ const Projects = () => {
       team: ["AR", "BL", "MK"],
       dueDate: "2025-05-22",
       tags: ["Toys", "Animation"],
-      status: "Review"
+      status: "Review",
+      budget: "$280,000",
+      revenue: "$950,000",
+      client: "Animation Studios",
+      startDate: "2024-12-10"
     },
     {
       id: 4,
@@ -61,7 +68,11 @@ const Projects = () => {
       team: ["JD", "TL"],
       dueDate: "2025-08-10",
       tags: ["Digital", "Media"],
-      status: "Planning"
+      status: "Planning",
+      budget: "$450,000",
+      revenue: "$1,500,000",
+      client: "StreamTech Media",
+      startDate: "2025-03-01"
     }
   ];
   
@@ -74,7 +85,6 @@ const Projects = () => {
   };
 
   const handleOpenProject = (projectId: number) => {
-    // Navigate to the project details page
     navigate(`/project-details/${projectId}`);
   };
   

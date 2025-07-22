@@ -1,466 +1,384 @@
 
 import React, { useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import Layout from '@/components/Layout';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
-import { CustomProgress } from '@/components/ui/custom-progress';
-import { toast } from '@/hooks/use-toast';
-import { FileTree, FileTreeItem } from '@/components/ui/file-tree';
-import {
-  Calendar,
-  Clock,
+import { Progress } from '@/components/ui/progress';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { 
+  ArrowLeft, 
+  Calendar, 
+  DollarSign, 
+  Users, 
+  Clock, 
+  Target,
   FileText,
   MessageSquare,
-  Users,
-  Plus,
-  Share2,
-  Mail,
-  Phone,
-  File,
-  BellRing,
-  CheckCircle,
-  X,
-  Coins,
-  Activity,
-  BarChart,
-  ChartGantt,
-  BrainCircuit
+  BarChart3,
+  Settings
 } from 'lucide-react';
-import ProjectChat from '@/components/projects/ProjectChat';
-import ProjectTeam from '@/components/projects/ProjectTeam';
-import ProjectMilestones from '@/components/projects/ProjectMilestones';
-import ProjectFinance from '@/components/projects/ProjectFinance';
-import BudgetAnalyzer from '@/components/projects/BudgetAnalyzer';
-import ActivityInsights from '@/components/projects/ActivityInsights';
-import TimelineAnalytics from '@/components/projects/TimelineAnalytics';
-import ProjectAIAssistant from '@/components/projects/ProjectAIAssistant';
-import AddTaskDialog from '@/components/projects/AddTaskDialog';
-import GenerateProposalDialog from '@/components/projects/GenerateProposalDialog';
-import CreateInvoiceDialog from '@/components/projects/CreateInvoiceDialog';
+import { useToast } from '@/hooks/use-toast';
 
 const ProjectDetails = () => {
-  const { id } = useParams<{id: string}>();
-  const [activeTab, setActiveTab] = useState('overview');
-  const [addTaskDialogOpen, setAddTaskDialogOpen] = useState(false);
-  const [generateProposalDialogOpen, setGenerateProposalDialogOpen] = useState(false);
-  const [createInvoiceDialogOpen, setCreateInvoiceDialogOpen] = useState(false);
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const { toast } = useToast();
   
-  // Mock project data (in a real app, you would fetch this based on the id)
-  const project = {
-    id: Number(id),
-    title: "Incipit Licensing Program",
-    description: "Global merchandise licensing program with retail distribution and e-commerce channels. This project involves multiple stakeholders across different regions and requires careful coordination of licensing agreements, legal compliance, and distribution logistics.",
-    progress: 65,
-    startDate: "2025-01-15",
-    dueDate: "2025-06-30",
-    team: [
-      { id: 1, name: "Jane Doe", role: "Project Lead", avatar: "JD" },
-      { id: 2, name: "Alex Rivera", role: "Legal Advisor", avatar: "AR" },
-      { id: 3, name: "Mike Kim", role: "Marketing Director", avatar: "MK" }
-    ],
-    tags: ["Merchandise", "Global", "Retail"],
-    status: "In Progress"
-  };
-  
-  // Mock files structure
-  const files: FileTreeItem[] = [
-    {
-      id: "agreements",
-      name: "Agreements",
-      type: "folder",
-      children: [
-        { id: "licensing-1", name: "Master Licensing Agreement.docx", type: "file" },
-        { id: "distribution-1", name: "Distribution Agreement.pdf", type: "file" }
+  // Mock project data - in a real app, this would be fetched based on the ID
+  const projects = {
+    '1': {
+      id: 1,
+      title: "Incipit Licensing Program",
+      description: "Global merchandise licensing program with retail distribution and e-commerce channels. This comprehensive project involves establishing licensing partnerships across multiple territories and product categories.",
+      progress: 65,
+      team: [
+        { id: 1, name: "John Doe", role: "Project Manager", avatar: "JD" },
+        { id: 2, name: "Alice Rivera", role: "Legal Counsel", avatar: "AR" },
+        { id: 3, name: "Mike Kumar", role: "Business Development", avatar: "MK" }
+      ],
+      dueDate: "2025-06-30",
+      tags: ["Merchandise", "Global", "Retail"],
+      status: "In Progress",
+      budget: "$500,000",
+      spent: "$325,000",
+      revenue: "$1,200,000",
+      client: "Incipit Corporation",
+      startDate: "2025-01-15",
+      milestones: [
+        { id: 1, title: "Contract Negotiation", status: "Completed", date: "2025-02-15" },
+        { id: 2, title: "Partner Onboarding", status: "In Progress", date: "2025-04-01" },
+        { id: 3, title: "Product Launch", status: "Pending", date: "2025-06-15" },
+        { id: 4, title: "Performance Review", status: "Pending", date: "2025-06-30" }
+      ],
+      recentActivity: [
+        { id: 1, action: "Contract signed with European distributor", date: "2025-01-20", user: "Alice Rivera" },
+        { id: 2, action: "Budget approved for marketing campaign", date: "2025-01-18", user: "John Doe" },
+        { id: 3, action: "New team member added to project", date: "2025-01-15", user: "Mike Kumar" }
       ]
     },
-    {
-      id: "contracts",
-      name: "Contracts",
-      type: "folder",
-      children: [
-        { id: "contract-1", name: "Manufacturer Contract.docx", type: "file" },
-        { id: "contract-2", name: "Retailer Terms.pdf", type: "file" }
+    '2': {
+      id: 2,
+      title: "Sports Brand Licensing",
+      description: "New athletic apparel line collaboration with international distribution partners. Focus on premium athletic wear with innovative materials and technology integration.",
+      progress: 42,
+      team: [
+        { id: 1, name: "John Doe", role: "Project Manager", avatar: "JD" },
+        { id: 4, name: "Tom Wilson", role: "Product Designer", avatar: "TW" }
+      ],
+      dueDate: "2025-07-15",
+      tags: ["Sports", "Apparel", "Technology"],
+      status: "Planning",
+      budget: "$350,000",
+      spent: "$147,000",
+      revenue: "$800,000",
+      client: "Athletic Brands Inc",
+      startDate: "2025-02-01",
+      milestones: [
+        { id: 1, title: "Market Research", status: "Completed", date: "2025-02-15" },
+        { id: 2, title: "Design Phase", status: "In Progress", date: "2025-04-01" },
+        { id: 3, title: "Prototype Testing", status: "Pending", date: "2025-05-15" },
+        { id: 4, title: "Mass Production", status: "Pending", date: "2025-07-01" }
+      ],
+      recentActivity: [
+        { id: 1, action: "Design prototypes approved", date: "2025-01-22", user: "Tom Wilson" },
+        { id: 2, action: "Manufacturing partner selected", date: "2025-01-20", user: "John Doe" },
+        { id: 3, action: "Market research completed", date: "2025-01-18", user: "Tom Wilson" }
       ]
     },
-    {
-      id: "assets",
-      name: "Assets",
-      type: "folder",
-      children: [
-        { id: "branding", name: "Brand Guidelines.pdf", type: "file" },
-        { id: "logo", name: "Logo Pack.zip", type: "file" }
+    '3': {
+      id: 3,
+      title: "Character Merchandise",
+      description: "Toy product line based on popular animated series characters. Includes action figures, collectibles, and interactive toys with digital integration.",
+      progress: 78,
+      team: [
+        { id: 2, name: "Alice Rivera", role: "Legal Counsel", avatar: "AR" },
+        { id: 5, name: "Bob Lee", role: "Creative Director", avatar: "BL" },
+        { id: 3, name: "Mike Kumar", role: "Business Development", avatar: "MK" }
+      ],
+      dueDate: "2025-05-22",
+      tags: ["Toys", "Animation", "Collectibles"],
+      status: "Review",
+      budget: "$280,000",
+      spent: "$218,400",
+      revenue: "$950,000",
+      client: "Animation Studios Ltd",
+      startDate: "2024-12-10",
+      milestones: [
+        { id: 1, title: "Character Rights Secured", status: "Completed", date: "2024-12-20" },
+        { id: 2, title: "Product Design", status: "Completed", date: "2025-01-30" },
+        { id: 3, title: "Quality Testing", status: "In Progress", date: "2025-04-15" },
+        { id: 4, title: "Market Launch", status: "Pending", date: "2025-05-20" }
+      ],
+      recentActivity: [
+        { id: 1, action: "Quality testing phase initiated", date: "2025-01-21", user: "Bob Lee" },
+        { id: 2, action: "Marketing materials finalized", date: "2025-01-19", user: "Mike Kumar" },
+        { id: 3, action: "Production samples approved", date: "2025-01-17", user: "Alice Rivera" }
       ]
     }
-  ];
-  
-  const handleInviteTeam = () => {
-    toast({
-      title: "Invitation Sent",
-      description: "Team members have been invited to the project."
-    });
   };
-  
-  const handleOpenFile = (item: FileTreeItem) => {
-    if (item.type === 'file') {
-      toast({
-        title: "Opening File",
-        description: `${item.name} is being opened.`
-      });
+
+  const project = projects[id as keyof typeof projects];
+
+  if (!project) {
+    return (
+      <Layout>
+        <div className="text-center py-12">
+          <h2 className="text-2xl font-bold text-gray-900 mb-4">Project Not Found</h2>
+          <p className="text-gray-600 mb-6">The project you're looking for doesn't exist or has been removed.</p>
+          <Button onClick={() => navigate('/projects')} className="bg-brand-purple hover:bg-brand-dark-purple">
+            <ArrowLeft className="mr-2 h-4 w-4" />
+            Back to Projects
+          </Button>
+        </div>
+      </Layout>
+    );
+  }
+
+  const getStatusColor = (status: string) => {
+    switch (status) {
+      case 'Completed': return 'bg-green-100 text-green-800';
+      case 'In Progress': return 'bg-blue-100 text-blue-800';
+      case 'Planning': return 'bg-yellow-100 text-yellow-800';
+      case 'Review': return 'bg-purple-100 text-purple-800';
+      case 'Pending': return 'bg-gray-100 text-gray-800';
+      default: return 'bg-gray-100 text-gray-800';
     }
   };
-  
-  const handleShareProject = () => {
-    toast({
-      title: "Share Options",
-      description: "Project sharing options displayed."
-    });
-  };
 
-  const handleAddTask = (task: any) => {
-    toast({
-      title: "Task Added",
-      description: `Task "${task.title}" has been added to the project.`
-    });
-  };
-
-  const handleGenerateProposal = () => {
-    setGenerateProposalDialogOpen(true);
-  };
-
-  const handleCreateInvoice = () => {
-    setCreateInvoiceDialogOpen(true);
-  };
-
-  // New handlers for the quick action buttons
-  const handleCreateAgreement = () => {
-    toast({
-      title: "Create Agreement",
-      description: "Redirecting to Agreement Editor."
-    });
-    window.location.href = '/agreements/editor';
-  };
-
-  const handleSendMessage = () => {
-    toast({
-      title: "Message",
-      description: "Opening message composer."
-    });
-    setActiveTab('chat');
-  };
-
-  const handleSendEmail = () => {
-    toast({
-      title: "Email",
-      description: "Opening email composer."
-    });
-  };
-
-  const handleUploadDocument = () => {
-    toast({
-      title: "Upload Document",
-      description: "File upload dialog opened."
-    });
-  };
-
-  const handleSetReminder = () => {
-    toast({
-      title: "Reminder",
-      description: "Set a reminder for this project."
-    });
-  };
+  const budgetUsed = (parseFloat(project.spent.replace('$', '').replace(',', '')) / parseFloat(project.budget.replace('$', '').replace(',', ''))) * 100;
 
   return (
     <Layout>
-      <div className="mb-6">
-        <div className="flex justify-between items-start mb-4">
-          <div>
-            <div className="flex items-center gap-2 mb-2">
-              <h1 className="text-2xl font-bold">{project.title}</h1>
-              <Badge className="bg-amber-100 text-amber-800">{project.status}</Badge>
-            </div>
-            <p className="text-gray-500">{project.description}</p>
-          </div>
-          
-          <div className="flex gap-2">
-            <Button variant="outline" onClick={handleShareProject}>
-              <Share2 size={16} className="mr-2" />
-              Share
+      <div className="space-y-6">
+        {/* Header */}
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-4">
+            <Button variant="outline" onClick={() => navigate('/projects')}>
+              <ArrowLeft className="mr-2 h-4 w-4" />
+              Back
             </Button>
-            <Button 
-              className="bg-brand-purple hover:bg-brand-dark-purple"
-              onClick={() => setAddTaskDialogOpen(true)}
-            >
-              <Plus size={16} className="mr-2" />
-              Add Task
+            <div>
+              <h1 className="text-2xl font-bold">{project.title}</h1>
+              <p className="text-gray-500">Client: {project.client}</p>
+            </div>
+          </div>
+          <div className="flex items-center space-x-2">
+            <Badge className={getStatusColor(project.status)}>
+              {project.status}
+            </Badge>
+            <Button variant="outline">
+              <Settings className="mr-2 h-4 w-4" />
+              Settings
             </Button>
           </div>
         </div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+
+        {/* Key Metrics */}
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
           <Card>
-            <CardContent className="p-4 flex flex-col items-center justify-center">
-              <Calendar className="text-brand-purple mb-1" size={20} />
-              <p className="text-xs text-gray-500">Start Date</p>
-              <p className="font-medium">{new Date(project.startDate).toLocaleDateString()}</p>
+            <CardContent className="p-6">
+              <div className="flex items-center">
+                <Target className="h-8 w-8 text-blue-500" />
+                <div className="ml-4">
+                  <p className="text-sm font-medium text-gray-500">Progress</p>
+                  <div className="flex items-center space-x-2">
+                    <Progress value={project.progress} className="flex-1" />
+                    <span className="text-2xl font-bold">{project.progress}%</span>
+                  </div>
+                </div>
+              </div>
             </CardContent>
           </Card>
+
           <Card>
-            <CardContent className="p-4 flex flex-col items-center justify-center">
-              <Calendar className="text-brand-purple mb-1" size={20} />
-              <p className="text-xs text-gray-500">Due Date</p>
-              <p className="font-medium">{new Date(project.dueDate).toLocaleDateString()}</p>
+            <CardContent className="p-6">
+              <div className="flex items-center">
+                <DollarSign className="h-8 w-8 text-green-500" />
+                <div className="ml-4">
+                  <p className="text-sm font-medium text-gray-500">Budget Usage</p>
+                  <div className="text-2xl font-bold">{budgetUsed.toFixed(0)}%</div>
+                  <p className="text-xs text-gray-500">{project.spent} of {project.budget}</p>
+                </div>
+              </div>
             </CardContent>
           </Card>
+
           <Card>
-            <CardContent className="p-4 flex flex-col items-center justify-center">
-              <Users className="text-brand-purple mb-1" size={20} />
-              <p className="text-xs text-gray-500">Team</p>
-              <p className="font-medium">{project.team.length} Members</p>
+            <CardContent className="p-6">
+              <div className="flex items-center">
+                <BarChart3 className="h-8 w-8 text-purple-500" />
+                <div className="ml-4">
+                  <p className="text-sm font-medium text-gray-500">Expected Revenue</p>
+                  <div className="text-2xl font-bold">{project.revenue}</div>
+                  <p className="text-xs text-gray-500">Projected total</p>
+                </div>
+              </div>
             </CardContent>
           </Card>
+
           <Card>
-            <CardContent className="p-4 flex flex-col items-center justify-center">
-              <Clock className="text-brand-purple mb-1" size={20} />
-              <p className="text-xs text-gray-500">Progress</p>
-              <div className="w-full mt-1">
-                <CustomProgress value={project.progress} className="h-2 bg-gray-100" indicatorClassName="bg-brand-purple" />
-                <p className="text-xs text-center mt-1">{project.progress}%</p>
+            <CardContent className="p-6">
+              <div className="flex items-center">
+                <Calendar className="h-8 w-8 text-orange-500" />
+                <div className="ml-4">
+                  <p className="text-sm font-medium text-gray-500">Due Date</p>
+                  <div className="text-2xl font-bold">{new Date(project.dueDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</div>
+                  <p className="text-xs text-gray-500">{project.dueDate}</p>
+                </div>
               </div>
             </CardContent>
           </Card>
         </div>
-        
-        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="bg-gray-100 p-1 mb-4 rounded-md">
+
+        {/* Main Content */}
+        <Tabs defaultValue="overview" className="w-full">
+          <TabsList>
             <TabsTrigger value="overview">Overview</TabsTrigger>
-            <TabsTrigger value="team">Team</TabsTrigger>
-            <TabsTrigger value="documents">Documents</TabsTrigger>
             <TabsTrigger value="milestones">Milestones</TabsTrigger>
-            <TabsTrigger value="finance">Finance</TabsTrigger>
-            <TabsTrigger value="budget">Budget Analysis</TabsTrigger>
-            <TabsTrigger value="insights">Insights</TabsTrigger>
-            <TabsTrigger value="timeline">Timeline</TabsTrigger>
-            <TabsTrigger value="chat">Communications</TabsTrigger>
-            <TabsTrigger value="ai-assistant" className="flex items-center">
-              <BrainCircuit className="mr-1 h-3.5 w-3.5" /> AI Assistant
-            </TabsTrigger>
+            <TabsTrigger value="team">Team</TabsTrigger>
+            <TabsTrigger value="activity">Activity</TabsTrigger>
           </TabsList>
-          
-          <TabsContent value="overview" className="mt-0">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="md:col-span-2">
-                <Card className="mb-6">
-                  <CardHeader>
-                    <CardTitle>Project Timeline</CardTitle>
-                    <CardDescription>Track project progress against milestones</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <ProjectMilestones />
-                  </CardContent>
-                </Card>
-                
+
+          <TabsContent value="overview" className="space-y-6">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <div className="lg:col-span-2">
                 <Card>
                   <CardHeader>
-                    <CardTitle>Recent Activity</CardTitle>
-                    <CardDescription>Latest project updates and changes</CardDescription>
+                    <CardTitle>Project Description</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <div className="space-y-4">
-                      {[1, 2, 3].map((i) => (
-                        <div key={i} className="flex gap-3 pb-4 border-b border-gray-100">
-                          <Avatar className="w-8 h-8">
-                            <AvatarFallback>{project.team[i % 3].avatar}</AvatarFallback>
-                          </Avatar>
-                          <div>
-                            <p className="text-sm"><span className="font-medium">{project.team[i % 3].name}</span> updated the <span className="text-brand-purple">Distribution Agreement</span></p>
-                            <p className="text-xs text-gray-500">{i} hour{i > 1 ? 's' : ''} ago</p>
-                          </div>
-                        </div>
-                      ))}
+                    <p className="text-gray-700 leading-relaxed">{project.description}</p>
+                    <div className="mt-4">
+                      <h4 className="font-semibold mb-2">Tags</h4>
+                      <div className="flex flex-wrap gap-2">
+                        {project.tags.map((tag, index) => (
+                          <Badge key={index} variant="secondary">{tag}</Badge>
+                        ))}
+                      </div>
                     </div>
                   </CardContent>
                 </Card>
               </div>
               
               <div>
-                <Card className="mb-6">
-                  <CardHeader>
-                    <CardTitle>Team</CardTitle>
-                    <CardDescription>Project participants</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-3">
-                      {project.team.map((member) => (
-                        <div key={member.id} className="flex items-center gap-2 p-2 rounded-md hover:bg-gray-50">
-                          <Avatar>
-                            <AvatarFallback className="bg-brand-light-purple text-brand-dark-purple">
-                              {member.avatar}
-                            </AvatarFallback>
-                          </Avatar>
-                          <div>
-                            <p className="font-medium text-sm">{member.name}</p>
-                            <p className="text-xs text-gray-500">{member.role}</p>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                    <Button variant="outline" className="w-full mt-3" onClick={handleInviteTeam}>
-                      <Plus size={16} className="mr-1" /> Invite Member
-                    </Button>
-                  </CardContent>
-                </Card>
-                
                 <Card>
                   <CardHeader>
-                    <CardTitle>Quick Actions</CardTitle>
-                    <CardDescription>Common project tasks</CardDescription>
+                    <CardTitle>Project Details</CardTitle>
                   </CardHeader>
-                  <CardContent>
-                    <div className="space-y-2">
-                      <Button variant="outline" className="w-full justify-start">
-                        <FileText size={16} className="mr-2" /> Create Agreement
-                      </Button>
-                      <Button variant="outline" className="w-full justify-start">
-                        <MessageSquare size={16} className="mr-2" /> Send Message
-                      </Button>
-                      <Button variant="outline" className="w-full justify-start">
-                        <Mail size={16} className="mr-2" /> Send Email
-                      </Button>
-                      <Button variant="outline" className="w-full justify-start">
-                        <File size={16} className="mr-2" /> Upload Document
-                      </Button>
-                      <Button variant="outline" className="w-full justify-start">
-                        <BellRing size={16} className="mr-2" /> Set Reminder
-                      </Button>
+                  <CardContent className="space-y-4">
+                    <div className="flex items-center">
+                      <Clock className="h-4 w-4 text-gray-500 mr-2" />
+                      <div>
+                        <p className="text-sm font-medium">Start Date</p>
+                        <p className="text-sm text-gray-500">{project.startDate}</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center">
+                      <Calendar className="h-4 w-4 text-gray-500 mr-2" />
+                      <div>
+                        <p className="text-sm font-medium">Due Date</p>
+                        <p className="text-sm text-gray-500">{project.dueDate}</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center">
+                      <Users className="h-4 w-4 text-gray-500 mr-2" />
+                      <div>
+                        <p className="text-sm font-medium">Team Size</p>
+                        <p className="text-sm text-gray-500">{project.team.length} members</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center">
+                      <DollarSign className="h-4 w-4 text-gray-500 mr-2" />
+                      <div>
+                        <p className="text-sm font-medium">Budget</p>
+                        <p className="text-sm text-gray-500">{project.budget}</p>
+                      </div>
                     </div>
                   </CardContent>
                 </Card>
               </div>
             </div>
           </TabsContent>
-          
-          <TabsContent value="team" className="mt-0">
-            <ProjectTeam team={project.team} onInvite={handleInviteTeam} />
-          </TabsContent>
-          
-          <TabsContent value="documents" className="mt-0">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="col-span-1">
-                <Card>
-                  <CardHeader>
-                    <CardTitle>Project Files</CardTitle>
-                    <CardDescription>Browse project documents</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <FileTree
-                      items={files}
-                      onSelect={handleOpenFile}
-                      initialExpanded={["agreements"]}
-                      className="max-h-[500px] overflow-auto"
-                    />
-                    <Button className="w-full mt-4">
-                      <Plus size={16} className="mr-2" /> Upload File
-                    </Button>
-                  </CardContent>
-                </Card>
-              </div>
-              <div className="md:col-span-2">
-                <Card>
-                  <CardHeader>
-                    <CardTitle>Recent Documents</CardTitle>
-                    <CardDescription>Recently updated files</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-3">
-                      {[
-                        { name: "Master Licensing Agreement.docx", type: "Agreement", date: "2 days ago", user: "JD" },
-                        { name: "Distribution Agreement.pdf", type: "Agreement", date: "1 week ago", user: "AR" },
-                        { name: "Brand Guidelines.pdf", type: "Asset", date: "2 weeks ago", user: "MK" }
-                      ].map((doc, i) => (
-                        <div key={i} className="flex justify-between items-center p-3 rounded-md bg-gray-50 hover:bg-gray-100 cursor-pointer">
-                          <div className="flex items-center gap-3">
-                            <FileText className="text-brand-purple" size={20} />
-                            <div>
-                              <p className="font-medium">{doc.name}</p>
-                              <div className="flex items-center gap-2 text-xs text-gray-500">
-                                <Badge variant="outline" className="text-xs">{doc.type}</Badge>
-                                <span>Updated {doc.date}</span>
-                              </div>
-                            </div>
-                          </div>
-                          <Avatar className="w-6 h-6">
-                            <AvatarFallback className="text-xs">{doc.user}</AvatarFallback>
-                          </Avatar>
-                        </div>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-              </div>
-            </div>
-          </TabsContent>
-          
-          <TabsContent value="milestones" className="mt-0">
+
+          <TabsContent value="milestones" className="space-y-4">
             <Card>
               <CardHeader>
                 <CardTitle>Project Milestones</CardTitle>
-                <CardDescription>Track key project deliverables</CardDescription>
               </CardHeader>
               <CardContent>
-                <ProjectMilestones />
+                <div className="space-y-4">
+                  {project.milestones.map((milestone) => (
+                    <div key={milestone.id} className="flex items-center justify-between p-4 border rounded-lg">
+                      <div className="flex items-center space-x-3">
+                        <div className={`w-3 h-3 rounded-full ${
+                          milestone.status === 'Completed' ? 'bg-green-500' :
+                          milestone.status === 'In Progress' ? 'bg-blue-500' : 'bg-gray-300'
+                        }`} />
+                        <div>
+                          <h4 className="font-medium">{milestone.title}</h4>
+                          <p className="text-sm text-gray-500">Due: {milestone.date}</p>
+                        </div>
+                      </div>
+                      <Badge className={getStatusColor(milestone.status)}>
+                        {milestone.status}
+                      </Badge>
+                    </div>
+                  ))}
+                </div>
               </CardContent>
             </Card>
           </TabsContent>
-          
-          <TabsContent value="finance" className="mt-0">
-            <ProjectFinance projectId={Number(id)} />
+
+          <TabsContent value="team" className="space-y-4">
+            <Card>
+              <CardHeader>
+                <CardTitle>Team Members</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  {project.team.map((member) => (
+                    <div key={member.id} className="flex items-center space-x-4 p-4 border rounded-lg">
+                      <div className="w-12 h-12 bg-brand-purple text-white rounded-full flex items-center justify-center font-semibold">
+                        {member.avatar}
+                      </div>
+                      <div>
+                        <h4 className="font-medium">{member.name}</h4>
+                        <p className="text-sm text-gray-500">{member.role}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
           </TabsContent>
-          
-          <TabsContent value="budget" className="mt-0">
-            <BudgetAnalyzer projectId={Number(id)} />
-          </TabsContent>
-          
-          <TabsContent value="insights" className="mt-0">
-            <ActivityInsights projectId={Number(id)} />
-          </TabsContent>
-          
-          <TabsContent value="timeline" className="mt-0">
-            <TimelineAnalytics projectId={Number(id)} />
-          </TabsContent>
-          
-          <TabsContent value="chat" className="mt-0">
-            <ProjectChat projectId={project.id} team={project.team} />
-          </TabsContent>
-          
-          <TabsContent value="ai-assistant" className="mt-0">
-            <ProjectAIAssistant projectId={Number(id)} projectTitle={project.title} />
+
+          <TabsContent value="activity" className="space-y-4">
+            <Card>
+              <CardHeader>
+                <CardTitle>Recent Activity</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  {project.recentActivity.map((activity) => (
+                    <div key={activity.id} className="flex items-start space-x-3 p-4 border rounded-lg">
+                      <MessageSquare className="w-5 h-5 text-blue-500 mt-0.5" />
+                      <div className="flex-1">
+                        <p className="text-sm">{activity.action}</p>
+                        <div className="flex items-center justify-between mt-1">
+                          <p className="text-xs text-gray-500">by {activity.user}</p>
+                          <p className="text-xs text-gray-500">{activity.date}</p>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
           </TabsContent>
         </Tabs>
       </div>
-      
-      {/* Dialogs */}
-      <AddTaskDialog 
-        open={addTaskDialogOpen}
-        onOpenChange={setAddTaskDialogOpen}
-        projectTeam={project.team}
-        onSubmit={handleAddTask}
-      />
-      
-      <GenerateProposalDialog 
-        open={generateProposalDialogOpen}
-        onOpenChange={setGenerateProposalDialogOpen}
-        projectId={Number(id)}
-      />
-      
-      <CreateInvoiceDialog 
-        open={createInvoiceDialogOpen}
-        onOpenChange={setCreateInvoiceDialogOpen}
-        projectId={Number(id)}
-      />
     </Layout>
   );
 };
