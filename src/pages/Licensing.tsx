@@ -12,11 +12,9 @@ import LicensingOverview from '@/components/licensing/LicensingOverview';
 import LicensingTemplates from '@/components/licensing/LicensingTemplates';
 import LicensingRepository from '@/components/licensing/LicensingRepository';
 import LicensingAIAssistant from '@/components/licensing/LicensingAIAssistant';
-import BudgetInsights from '@/components/licensing/BudgetInsights';
-import RecentlyGenerated from '@/components/licensing/RecentlyGenerated';
 
 const Licensing = () => {
-  const tabs = ['Agreements', 'Contracts', 'Templates', 'Repository', 'AI Assistant', 'Budget Insights', 'Recently Generated'];
+  const tabs = ['Agreements', 'Contracts', 'Templates', 'Repository', 'AI Assistant'];
   const [activeTab, setActiveTab] = useState(tabs[0]);
   const navigate = useNavigate();
   const {
@@ -197,10 +195,9 @@ const Licensing = () => {
         });
         break;
       case "budget":
-        setActiveTab('Budget Insights');
         toast({
-          title: "Budget Insights Loading",
-          description: "Opening comprehensive budget analysis dashboard..."
+          title: "Budget Insights Processing",
+          description: "AI is analyzing financial data to provide budget optimization recommendations..."
         });
         break;
       case "progress":
@@ -403,8 +400,6 @@ const Licensing = () => {
       {activeTab === 'Templates' && <LicensingTemplates />}
       {activeTab === 'Repository' && <LicensingRepository />}
       {activeTab === 'AI Assistant' && <LicensingAIAssistant />}
-      {activeTab === 'Budget Insights' && <BudgetInsights />}
-      {activeTab === 'Recently Generated' && <RecentlyGenerated />}
     </Layout>;
 };
 
