@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter, CardDescription } from '@/components/ui/card';
@@ -498,6 +497,299 @@ Date:                                       Date:`,
     lastUpdated: '2025-04-15',
     tags: ['services', 'consulting', 'professional', 'contract'],
     popularityScore: 91
+  },
+  {
+    id: 'template-influencer-agreement',
+    name: 'Influencer Partnership Agreement',
+    category: 'partnership',
+    description: 'Comprehensive agreement for influencer marketing partnerships and brand collaborations.',
+    content: `INFLUENCER PARTNERSHIP AGREEMENT
+
+THIS INFLUENCER PARTNERSHIP AGREEMENT (the "Agreement") is made and entered into as of [DATE], by and between [BRAND NAME] ("Brand"), and [INFLUENCER NAME] ("Influencer").
+
+WHEREAS, Brand desires to engage Influencer to promote Brand's products and services through social media and other digital channels;
+
+WHEREAS, Influencer has expertise in content creation and maintains a significant social media following;
+
+NOW, THEREFORE, in consideration of the mutual covenants and agreements set forth herein, the parties agree as follows:
+
+1. SCOPE OF SERVICES
+
+1.1 Content Creation. Influencer shall create and publish content promoting Brand's products/services as specified in the Content Schedule attached as Exhibit A.
+
+1.2 Platforms. Content shall be published on the following platforms: [LIST PLATFORMS].
+
+1.3 Content Requirements. All content must:
+- Comply with FTC disclosure requirements
+- Align with Brand's messaging and values
+- Meet quality standards specified in Brand Guidelines
+
+2. COMPENSATION
+
+2.1 Fee Structure. Brand shall compensate Influencer as follows:
+- Base fee: $[AMOUNT] per post/video
+- Performance bonuses based on engagement metrics
+- Additional compensation for exclusive content
+
+2.2 Payment Terms. Payment shall be made within [DAYS] days of content publication and approval.
+
+3. CONTENT OWNERSHIP AND RIGHTS
+
+3.1 Content License. Influencer grants Brand a non-exclusive license to use, reproduce, and distribute the created content for marketing purposes.
+
+3.2 Influencer Rights. Influencer retains ownership of their personal brand and likeness.
+
+4. EXCLUSIVITY AND COMPETING BRANDS
+
+4.1 Category Exclusivity. During the term, Influencer shall not promote competing brands in the [PRODUCT CATEGORY] category.
+
+4.2 Disclosure of Conflicts. Influencer shall disclose any potential conflicts of interest.
+
+5. PERFORMANCE METRICS
+
+5.1 Minimum Engagement. Influencer warrants minimum engagement rates of [PERCENTAGE]% on sponsored content.
+
+5.2 Reporting. Influencer shall provide monthly performance reports including reach, engagement, and conversion metrics.
+
+6. COMPLIANCE AND LEGAL REQUIREMENTS
+
+6.1 FTC Compliance. All sponsored content must include proper disclosure hashtags (#ad, #sponsored, #partnership).
+
+6.2 Platform Guidelines. Content must comply with all applicable social media platform guidelines.
+
+7. TERM AND TERMINATION
+
+7.1 Term. This Agreement shall commence on [START DATE] and continue for [DURATION].
+
+7.2 Termination. Either party may terminate with [NOTICE PERIOD] written notice for breach or convenience.
+
+8. CONFIDENTIALITY
+
+8.1 Confidential Information. Influencer agrees to maintain confidentiality of Brand's proprietary information, upcoming product launches, and marketing strategies.
+
+9. INDEMNIFICATION
+
+9.1 Mutual Indemnification. Each party shall indemnify the other against claims arising from their breach of this Agreement.
+
+IN WITNESS WHEREOF, the parties have executed this Agreement as of the date first above written.
+
+[BRAND NAME]                                 [INFLUENCER NAME]
+By: __________________________              By: __________________________
+Name:                                       Name:
+Title:                                      Date:
+Date:`,
+    lastUpdated: '2025-07-20',
+    tags: ['influencer', 'marketing', 'social-media', 'content-creation'],
+    popularityScore: 93
+  },
+  {
+    id: 'template-subscription-service-agreement',
+    name: 'Subscription Service Agreement',
+    category: 'services',
+    description: 'Terms of service for subscription-based digital services with billing and cancellation policies.',
+    content: `SUBSCRIPTION SERVICE AGREEMENT
+
+THIS SUBSCRIPTION SERVICE AGREEMENT (the "Agreement") governs your use of [SERVICE NAME] subscription service provided by [COMPANY NAME] ("Company").
+
+1. SERVICE DESCRIPTION
+
+1.1 Service Overview. Company provides [DESCRIPTION OF SERVICE] through a subscription-based model.
+
+1.2 Service Tiers. The following subscription plans are available:
+- Basic Plan: $[AMOUNT]/month
+- Premium Plan: $[AMOUNT]/month  
+- Enterprise Plan: $[AMOUNT]/month
+
+2. SUBSCRIPTION TERMS
+
+2.1 Billing Cycle. Subscriptions are billed [MONTHLY/ANNUALLY] in advance.
+
+2.2 Automatic Renewal. Subscriptions automatically renew unless cancelled before the renewal date.
+
+2.3 Price Changes. Company may change subscription prices with [NOTICE PERIOD] days' notice.
+
+3. PAYMENT AND BILLING
+
+3.1 Payment Methods. Accepted payment methods include credit cards, debit cards, and electronic bank transfers.
+
+3.2 Failed Payments. If payment fails, service may be suspended after [GRACE PERIOD].
+
+3.3 Refunds. Refunds are provided according to our refund policy outlined in Section 7.
+
+4. USER OBLIGATIONS
+
+4.1 Account Security. Users must maintain the security of their account credentials.
+
+4.2 Acceptable Use. Users must comply with the Acceptable Use Policy attached as Exhibit A.
+
+4.3 Prohibited Activities. Users shall not:
+- Share account access with unauthorized persons
+- Attempt to circumvent service limitations
+- Engage in illegal activities
+
+5. SERVICE AVAILABILITY
+
+5.1 Uptime Commitment. Company strives to maintain [PERCENTAGE]% service availability.
+
+5.2 Maintenance Windows. Scheduled maintenance will be performed during off-peak hours with advance notice.
+
+6. DATA AND PRIVACY
+
+6.1 Data Ownership. Users retain ownership of their data stored in the service.
+
+6.2 Privacy Policy. Use of the service is subject to Company's Privacy Policy.
+
+6.3 Data Backup. Company performs regular backups but users are responsible for maintaining their own backups.
+
+7. CANCELLATION AND REFUNDS
+
+7.1 Cancellation. Users may cancel their subscription at any time through their account settings.
+
+7.2 Refund Policy. 
+- Monthly subscriptions: No refunds for partial months
+- Annual subscriptions: Pro-rated refunds available within first 30 days
+
+7.3 Account Termination. Upon cancellation, access to the service will continue until the end of the billing period.
+
+8. LIMITATION OF LIABILITY
+
+8.1 Service Availability. Company is not liable for service interruptions beyond our control.
+
+8.2 Data Loss. Users are responsible for backing up their data. Company's liability for data loss is limited to [AMOUNT].
+
+9. MODIFICATIONS TO TERMS
+
+9.1 Updates. Company may update these terms with [NOTICE PERIOD] days' notice via email or service notifications.
+
+10. GOVERNING LAW
+
+10.1 Jurisdiction. This Agreement is governed by the laws of [JURISDICTION].
+
+By subscribing to the service, you acknowledge that you have read, understood, and agree to be bound by these terms.
+
+Effective Date: [DATE]
+[COMPANY NAME]`,
+    lastUpdated: '2025-07-18',
+    tags: ['subscription', 'SaaS', 'billing', 'terms-of-service'],
+    popularityScore: 91
+  },
+  {
+    id: 'template-event-planning-agreement',
+    name: 'Event Planning Services Agreement',
+    category: 'services',
+    description: 'Comprehensive agreement for event planning services including scope, timeline, and payment terms.',
+    content: `EVENT PLANNING SERVICES AGREEMENT
+
+THIS EVENT PLANNING SERVICES AGREEMENT (the "Agreement") is made and entered into as of [DATE], by and between [CLIENT NAME] ("Client"), and [PLANNER NAME] ("Event Planner").
+
+WHEREAS, Client desires to engage Event Planner to provide event planning services for [EVENT DESCRIPTION];
+
+NOW, THEREFORE, in consideration of the mutual covenants and agreements set forth herein, the parties agree as follows:
+
+1. EVENT DETAILS
+
+1.1 Event Information:
+- Event Type: [EVENT TYPE]
+- Date: [EVENT DATE]
+- Time: [START TIME] to [END TIME]
+- Venue: [VENUE NAME AND ADDRESS]
+- Expected Attendance: [NUMBER] guests
+
+2. SCOPE OF SERVICES
+
+2.1 Planning Services. Event Planner shall provide:
+- Complete event design and coordination
+- Vendor selection and management
+- Timeline development and management
+- Day-of event coordination
+- Post-event wrap-up
+
+2.2 Specific Deliverables:
+- Detailed event timeline
+- Vendor contracts and coordination
+- Setup and breakdown supervision
+- Emergency contingency planning
+
+3. COMPENSATION AND PAYMENT
+
+3.1 Service Fee. Client shall pay Event Planner a total fee of $[AMOUNT] for services.
+
+3.2 Payment Schedule:
+- Initial deposit: $[AMOUNT] upon signing
+- Second payment: $[AMOUNT] by [DATE]
+- Final payment: $[AMOUNT] by [DATE]
+
+3.3 Additional Costs. Client is responsible for all vendor payments, supplies, and other event-related expenses.
+
+4. CLIENT RESPONSIBILITIES
+
+4.1 Decision Making. Client shall make timely decisions on all matters requiring approval.
+
+4.2 Vendor Payments. Client shall pay all vendors directly unless otherwise agreed.
+
+4.3 Information Provision. Client shall provide all necessary information and access required for event planning.
+
+5. VENDOR MANAGEMENT
+
+5.1 Vendor Selection. Event Planner will recommend vendors but Client retains final approval authority.
+
+5.2 Vendor Contracts. Vendor contracts will be between Client and vendors directly.
+
+5.3 Vendor Coordination. Event Planner will coordinate with all vendors on Client's behalf.
+
+6. TIMELINE AND MILESTONES
+
+6.1 Planning Timeline. Key milestones are outlined in the attached Project Timeline (Exhibit A).
+
+6.2 Changes to Timeline. Significant changes may result in additional fees.
+
+7. CANCELLATION AND CHANGES
+
+7.1 Event Cancellation. If Client cancels:
+- More than [DAYS] days before: [REFUND PERCENTAGE]% refund
+- [DAYS] to [DAYS] days before: [REFUND PERCENTAGE]% refund  
+- Less than [DAYS] days before: No refund
+
+7.2 Scope Changes. Changes to the scope of services may result in additional fees.
+
+8. FORCE MAJEURE
+
+8.1 Unforeseeable Events. Neither party is liable for delays or cancellations due to circumstances beyond their control (weather, natural disasters, government restrictions, etc.).
+
+9. INSURANCE AND LIABILITY
+
+9.1 Event Planner Insurance. Event Planner maintains professional liability and general liability insurance.
+
+9.2 Client Insurance. Client is encouraged to obtain event insurance and liability coverage.
+
+9.3 Limitation of Liability. Event Planner's liability is limited to the amount of fees paid under this Agreement.
+
+10. INTELLECTUAL PROPERTY
+
+10.1 Event Design. Original event designs and concepts created by Event Planner remain their intellectual property.
+
+10.2 Photography Rights. Event Planner may photograph the event for portfolio and marketing purposes.
+
+11. CONFIDENTIALITY
+
+11.1 Private Information. Event Planner agrees to maintain confidentiality of all private Client information.
+
+12. GENERAL PROVISIONS
+
+12.1 Entire Agreement. This Agreement constitutes the entire understanding between the parties.
+
+12.2 Governing Law. This Agreement shall be governed by the laws of [STATE].
+
+IN WITNESS WHEREOF, the parties have executed this Agreement as of the date first above written.
+
+[CLIENT NAME]                                [EVENT PLANNER NAME]
+By: __________________________              By: __________________________
+Name:                                       Name:
+Title:                                      Title:
+Date:                                       Date:`,
+    lastUpdated: '2025-07-16',
+    tags: ['event-planning', 'services', 'coordination', 'hospitality'],
+    popularityScore: 88
   }
 ];
 
