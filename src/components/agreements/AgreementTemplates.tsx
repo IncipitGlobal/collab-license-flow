@@ -532,6 +532,423 @@ _____________________            _____________________`,
     lastUpdated: '2024-01-09',
     tags: ['api', 'integration', 'usage-limits', 'security'],
     popularityScore: 86
+  },
+  {
+    id: 'licensing-film-production',
+    name: 'Film Production License Agreement',
+    category: 'licensing',
+    description: 'Comprehensive licensing agreement for film and media production rights.',
+    content: `FILM PRODUCTION LICENSE AGREEMENT
+
+This Film Production License Agreement ("Agreement") is between [RIGHTS HOLDER] ("Licensor") and [PRODUCTION COMPANY] ("Licensee").
+
+1. GRANT OF RIGHTS
+Licensor grants Licensee the exclusive right to produce, distribute, and exploit a film based on [SOURCE MATERIAL].
+
+2. LICENSED RIGHTS
+- Motion picture rights
+- Television rights
+- Streaming and digital distribution rights
+- Merchandising rights (limited to [SCOPE])
+
+3. TERRITORY AND TERM
+- Territory: [GEOGRAPHIC SCOPE]
+- Term: [YEARS] from first commercial release
+- Option period: [MONTHS] to commence production
+
+4. FINANCIAL TERMS
+- Option payment: $[AMOUNT]
+- Purchase price: $[AMOUNT]
+- Producer's share: [%] of net profits
+- Minimum guarantee: $[AMOUNT]
+
+5. CREATIVE CONTROL
+- Director approval required for major changes
+- Licensor consultation rights on casting
+- Final cut approval process
+
+6. DELIVERY REQUIREMENTS
+- Principal photography must commence by [DATE]
+- First cut delivery within [MONTHS]
+- Final delivery specifications as per Schedule A
+
+IN WITNESS WHEREOF, the parties have executed this Agreement.
+
+[LICENSOR NAME]                   [LICENSEE NAME]
+_____________________            _____________________`,
+    lastUpdated: '2024-01-25',
+    tags: ['film', 'media', 'production', 'entertainment', 'exclusive'],
+    popularityScore: 87
+  },
+  {
+    id: 'partnership-research-development',
+    name: 'Research & Development Partnership',
+    category: 'partnership',
+    description: 'Collaborative R&D agreement for joint research initiatives and IP development.',
+    content: `RESEARCH & DEVELOPMENT PARTNERSHIP AGREEMENT
+
+This R&D Partnership Agreement ("Agreement") is between [RESEARCH PARTNER A] and [RESEARCH PARTNER B].
+
+1. RESEARCH OBJECTIVES
+The parties agree to collaborate on research and development of [RESEARCH SCOPE].
+
+2. RESOURCE CONTRIBUTIONS
+Partner A Contributions:
+- Funding: $[AMOUNT]
+- Personnel: [NUMBER] researchers
+- Equipment/Facilities: [LIST]
+
+Partner B Contributions:
+- Funding: $[AMOUNT]
+- Personnel: [NUMBER] researchers
+- Proprietary technology: [LIST]
+
+3. GOVERNANCE STRUCTURE
+- Joint Steering Committee
+- Technical working groups
+- Quarterly progress reviews
+- Annual budget planning
+
+4. INTELLECTUAL PROPERTY
+- Joint ownership of developed IP
+- Background IP remains with originating party
+- Patent filing and maintenance cost sharing
+- Licensing rights for commercialization
+
+5. CONFIDENTIALITY
+Strict confidentiality of all research data and findings for [PERIOD] years.
+
+6. PUBLICATION RIGHTS
+Joint approval required for academic publications and conference presentations.
+
+IN WITNESS WHEREOF, the parties have executed this Agreement.
+
+[PARTNER A]                       [PARTNER B]
+_____________________            _____________________`,
+    lastUpdated: '2024-01-23',
+    tags: ['research', 'development', 'collaboration', 'ip-sharing', 'innovation'],
+    popularityScore: 84
+  },
+  {
+    id: 'employment-non-disclosure',
+    name: 'Employee Non-Disclosure Agreement',
+    category: 'employment',
+    description: 'Comprehensive NDA for employees with trade secrets and confidentiality provisions.',
+    content: `EMPLOYEE NON-DISCLOSURE AGREEMENT
+
+This Non-Disclosure Agreement ("Agreement") is between [COMPANY NAME] ("Company") and [EMPLOYEE NAME] ("Employee").
+
+1. CONFIDENTIAL INFORMATION
+Employee acknowledges access to confidential information including:
+- Trade secrets and proprietary processes
+- Customer lists and business relationships
+- Financial information and pricing data
+- Marketing strategies and business plans
+- Technical specifications and designs
+
+2. NON-DISCLOSURE OBLIGATIONS
+Employee agrees to:
+- Maintain strict confidentiality of all information
+- Not disclose to third parties without written consent
+- Use information solely for company business
+- Return all materials upon termination
+
+3. NON-COMPETE PROVISIONS
+For [PERIOD] after termination, Employee agrees not to:
+- Work for direct competitors in [TERRITORY]
+- Solicit company customers or clients
+- Recruit other employees
+
+4. NON-SOLICITATION
+Employee shall not solicit company customers for [PERIOD] after termination.
+
+5. REMEDIES
+Breach may result in injunctive relief and monetary damages.
+
+6. SURVIVAL
+These obligations survive termination of employment.
+
+IN WITNESS WHEREOF, the parties have executed this Agreement.
+
+[COMPANY NAME]                    [EMPLOYEE NAME]
+_____________________            _____________________`,
+    lastUpdated: '2024-01-21',
+    tags: ['nda', 'confidentiality', 'non-compete', 'trade-secrets', 'employment'],
+    popularityScore: 92
+  },
+  {
+    id: 'service-digital-marketing',
+    name: 'Digital Marketing Services Agreement',
+    category: 'service',
+    description: 'Comprehensive digital marketing services agreement with performance metrics.',
+    content: `DIGITAL MARKETING SERVICES AGREEMENT
+
+This Digital Marketing Services Agreement ("Agreement") is between [MARKETING AGENCY] ("Agency") and [CLIENT NAME] ("Client").
+
+1. SERVICES PROVIDED
+Agency shall provide the following services:
+- Search Engine Optimization (SEO)
+- Pay-Per-Click (PPC) advertising management
+- Social media marketing and management
+- Content creation and strategy
+- Analytics and reporting
+
+2. PERFORMANCE METRICS
+- Website traffic increase: [%] within [TIMEFRAME]
+- Lead generation: [NUMBER] qualified leads monthly
+- Social media engagement: [%] increase
+- Return on ad spend (ROAS): minimum [RATIO]
+
+3. COMPENSATION STRUCTURE
+- Monthly retainer: $[AMOUNT]
+- Performance bonuses based on KPI achievement
+- Ad spend budget: $[AMOUNT] monthly
+- Additional services: [RATE] per hour
+
+4. CLIENT RESPONSIBILITIES
+- Provide necessary access to platforms and accounts
+- Approve marketing materials within [TIMEFRAME]
+- Maintain brand guidelines compliance
+- Provide product/service information
+
+5. REPORTING AND ANALYTICS
+Monthly reports including:
+- Traffic and conversion metrics
+- Campaign performance analysis
+- Recommendations for optimization
+- Budget utilization summary
+
+6. TERM AND TERMINATION
+Initial term of [MONTHS] with [NOTICE PERIOD] termination clause.
+
+IN WITNESS WHEREOF, the parties have executed this Agreement.
+
+[AGENCY NAME]                     [CLIENT NAME]
+_____________________            _____________________`,
+    lastUpdated: '2024-01-19',
+    tags: ['digital-marketing', 'seo', 'ppc', 'social-media', 'performance'],
+    popularityScore: 89
+  },
+  {
+    id: 'distribution-retail-partnership',
+    name: 'Retail Distribution Partnership',
+    category: 'distribution',
+    description: 'Partnership agreement for retail distribution with merchandising and support terms.',
+    content: `RETAIL DISTRIBUTION PARTNERSHIP AGREEMENT
+
+This Retail Distribution Agreement ("Agreement") is between [MANUFACTURER] ("Supplier") and [RETAIL CHAIN] ("Retailer").
+
+1. PRODUCT DISTRIBUTION
+Retailer agrees to carry and promote Supplier's products across [NUMBER] store locations.
+
+2. PRODUCT CATEGORIES
+- Primary product lines: [LIST]
+- Seasonal products: [LIST]
+- New product introduction process
+- SKU management and optimization
+
+3. PRICING AND MARGINS
+- Wholesale pricing: [DISCOUNT %] off MSRP
+- Volume incentives: [TIER STRUCTURE]
+- Promotional pricing agreements
+- Price protection policies
+
+4. MERCHANDISING SUPPORT
+Supplier shall provide:
+- Point-of-sale materials
+- Product training for staff
+- In-store demonstrations
+- Seasonal promotional campaigns
+
+5. INVENTORY MANAGEMENT
+- Minimum stock levels by location
+- Automated replenishment system
+- Return policy for unsold merchandise
+- Damaged goods handling procedures
+
+6. PERFORMANCE REQUIREMENTS
+- Minimum annual purchase commitment: $[AMOUNT]
+- Market share targets by category
+- Customer satisfaction standards
+- Promotional compliance requirements
+
+IN WITNESS WHEREOF, the parties have executed this Agreement.
+
+[SUPPLIER NAME]                   [RETAILER NAME]
+_____________________            _____________________`,
+    lastUpdated: '2024-01-17',
+    tags: ['retail', 'distribution', 'merchandising', 'inventory', 'partnership'],
+    popularityScore: 86
+  },
+  {
+    id: 'technology-cloud-hosting',
+    name: 'Cloud Hosting Service Agreement',
+    category: 'technology',
+    description: 'Comprehensive cloud hosting agreement with SLA and security provisions.',
+    content: `CLOUD HOSTING SERVICE AGREEMENT
+
+This Cloud Hosting Agreement ("Agreement") is between [HOSTING PROVIDER] ("Provider") and [CUSTOMER NAME] ("Customer").
+
+1. HOSTING SERVICES
+Provider shall provide cloud hosting services including:
+- Virtual server instances
+- Data storage and backup
+- Network connectivity and bandwidth
+- Security monitoring and protection
+- Technical support and maintenance
+
+2. SERVICE LEVEL AGREEMENT
+- Uptime guarantee: 99.9% monthly
+- Network availability: 99.95%
+- Support response times:
+  * Critical issues: [TIME]
+  * Standard issues: [TIME]
+- Data backup frequency: Daily
+
+3. RESOURCE ALLOCATION
+- CPU allocation: [CORES/VCPUS]
+- RAM allocation: [AMOUNT] GB
+- Storage space: [AMOUNT] GB
+- Monthly bandwidth: [AMOUNT] GB
+- Scaling options available
+
+4. SECURITY MEASURES
+- SSL certificate included
+- DDoS protection and mitigation
+- Regular security updates and patches
+- Firewall configuration and management
+- Compliance with [STANDARDS]
+
+5. DATA PROTECTION
+- Customer data remains customer property
+- Regular automated backups
+- Data portability upon termination
+- GDPR/privacy law compliance
+
+6. FEES AND BILLING
+- Monthly hosting fee: $[AMOUNT]
+- Overage charges for excess usage
+- Setup and migration fees: $[AMOUNT]
+- Payment terms: [NET TERMS]
+
+IN WITNESS WHEREOF, the parties have executed this Agreement.
+
+[PROVIDER NAME]                   [CUSTOMER NAME]
+_____________________            _____________________`,
+    lastUpdated: '2024-01-13',
+    tags: ['cloud-hosting', 'sla', 'security', 'uptime', 'data-protection'],
+    popularityScore: 88
+  },
+  {
+    id: 'licensing-software-reseller',
+    name: 'Software Reseller License Agreement',
+    category: 'licensing',
+    description: 'Agreement for authorized resellers of software products with support obligations.',
+    content: `SOFTWARE RESELLER LICENSE AGREEMENT
+
+This Software Reseller Agreement ("Agreement") is between [SOFTWARE COMPANY] ("Licensor") and [RESELLER NAME] ("Reseller").
+
+1. APPOINTMENT
+Licensor appoints Reseller as an authorized reseller of [SOFTWARE PRODUCTS] in [TERRITORY].
+
+2. LICENSE GRANT
+- Non-exclusive right to market and sell licensed software
+- Right to use trademarks and marketing materials
+- Access to reseller portal and resources
+- Technical documentation and training materials
+
+3. RESELLER OBLIGATIONS
+- Maintain certified sales and technical staff
+- Meet minimum annual sales targets: $[AMOUNT]
+- Provide first-level customer support
+- Comply with software licensing terms
+- Maintain adequate insurance coverage
+
+4. PRICING AND COMMISSIONS
+- Reseller discount: [%] off list price
+- Volume discounts available per tier structure
+- Special promotional pricing programs
+- Commission structure for referrals
+
+5. MARKETING SUPPORT
+Licensor shall provide:
+- Marketing development funds: $[AMOUNT] annually
+- Lead sharing and referral program
+- Joint marketing campaign opportunities
+- Trade show and event support
+
+6. SUPPORT AND TRAINING
+- Technical training programs
+- Sales certification requirements
+- Access to support resources
+- Regular product update briefings
+
+IN WITNESS WHEREOF, the parties have executed this Agreement.
+
+[LICENSOR NAME]                   [RESELLER NAME]
+_____________________            _____________________`,
+    lastUpdated: '2024-01-07',
+    tags: ['software', 'reseller', 'licensing', 'support', 'training'],
+    popularityScore: 85
+  },
+  {
+    id: 'partnership-co-marketing',
+    name: 'Co-Marketing Partnership Agreement',
+    category: 'partnership',
+    description: 'Strategic co-marketing agreement for joint promotional activities and brand collaboration.',
+    content: `CO-MARKETING PARTNERSHIP AGREEMENT
+
+This Co-Marketing Partnership Agreement ("Agreement") is between [PARTNER COMPANY A] and [PARTNER COMPANY B].
+
+1. PARTNERSHIP OBJECTIVES
+The parties agree to collaborate on marketing initiatives to:
+- Expand market reach and customer base
+- Share marketing costs and resources
+- Cross-promote complementary products/services
+- Enhance brand visibility and recognition
+
+2. MARKETING ACTIVITIES
+Joint marketing efforts shall include:
+- Co-branded advertising campaigns
+- Joint trade show participation
+- Shared content creation and distribution
+- Cross-promotional email marketing
+- Social media collaboration
+- Webinar and event partnerships
+
+3. FINANCIAL ARRANGEMENTS
+- Marketing budget contribution: 50/50 split
+- Lead sharing and attribution model
+- Revenue sharing for joint sales: [%]/[%]
+- Cost allocation for specific campaigns
+
+4. BRAND GUIDELINES
+- Approval process for co-branded materials
+- Logo usage and placement requirements
+- Message consistency and brand alignment
+- Quality standards and approval workflows
+
+5. PERFORMANCE METRICS
+Success measured by:
+- Lead generation and qualification
+- Brand awareness metrics
+- Website traffic and engagement
+- Sales attribution and conversion rates
+- Social media reach and engagement
+
+6. INTELLECTUAL PROPERTY
+- Joint ownership of co-created content
+- License to use partner's brand elements
+- Protection of confidential information
+- Rights to marketing materials post-termination
+
+IN WITNESS WHEREOF, the parties have executed this Agreement.
+
+[PARTNER A]                       [PARTNER B]
+_____________________            _____________________`,
+    lastUpdated: '2024-01-01',
+    tags: ['co-marketing', 'joint-promotion', 'brand-collaboration', 'lead-sharing'],
+    popularityScore: 83
   }
 ];
 
