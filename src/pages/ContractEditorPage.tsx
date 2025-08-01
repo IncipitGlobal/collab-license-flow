@@ -8,6 +8,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { 
   Save, 
   Eye, 
@@ -21,12 +22,20 @@ import {
   CheckCircle,
   AlertTriangle,
   Plus,
-  Minus,
   Edit,
-  History
+  History,
+  ArrowLeft,
+  Sparkles,
+  Shield,
+  DollarSign,
+  Calendar,
+  Globe,
+  FileCheck,
+  Settings
 } from 'lucide-react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useToast } from '@/hooks/use-toast';
+import { TeamInvite } from '@/components/agreements/TeamInvite';
 
 interface ContractClause {
   id: string;
@@ -49,12 +58,19 @@ const ContractEditorPage = () => {
   const { toast } = useToast();
   const contractId = searchParams.get('id');
   const isEditing = !!contractId;
+  const [isEditingTitle, setIsEditingTitle] = useState(false);
+  const [showTeamInvite, setShowTeamInvite] = useState(false);
+  const [activeSection, setActiveSection] = useState('overview');
 
   const [contractData, setContractData] = useState({
     title: isEditing ? 'Music Publishing Agreement - Universal Records' : '',
     type: 'licensing',
     status: 'draft',
-    description: ''
+    description: '',
+    value: '$500,000',
+    duration: '2 years',
+    territory: 'Worldwide',
+    effectiveDate: '2025-01-01'
   });
 
   const [parties, setParties] = useState<ContractParty[]>(
@@ -113,6 +129,22 @@ const ContractEditorPage = () => {
     });
   };
 
+  const handleExport = () => {
+    toast({
+      title: "Export started",
+      description: "Your contract is being prepared for download...",
+    });
+  };
+
+  const handleTitleSave = (newTitle: string) => {
+    setContractData({...contractData, title: newTitle});
+    setIsEditingTitle(false);
+    toast({
+      title: "Title updated",
+      description: "Contract title has been updated successfully.",
+    });
+  };
+
   const handleAIAnalysis = () => {
     toast({
       title: "AI Analysis Started",
@@ -149,23 +181,73 @@ const ContractEditorPage = () => {
   return (
     <Layout>
       <div className="space-y-6">
-        <div className="flex justify-between items-center">
-          <div>
-            <h1 className="text-3xl font-bold">
-              {isEditing ? 'Edit Contract' : 'Create New Contract'}
-            </h1>
-            <p className="text-muted-foreground">
-              {isEditing ? 'Modify and optimize your contract' : 'Build a comprehensive intellectual property contract'}
-            </p>
+        {/* Enhanced Header */}
+        <div className="flex justify-between items-start">
+          <div className="space-y-2">
+            <div className="flex items-center gap-2">
+              <Button 
+                variant="ghost" 
+                size="sm" 
+                className="gap-2 text-gray-500"
+                onClick={() => navigate('/contracts/repository')}
+              >
+                <ArrowLeft size={16} />
+                Back to Contracts
+              </Button>
+            </div>
+            
+            <div className="flex items-center gap-3">
+              <div className="p-2 bg-blue-100 rounded-lg">
+                <FileText className="h-6 w-6 text-blue-600" />
+              </div>
+              <div>
+                {isEditingTitle ? (
+                  <Input
+                    value={contractData.title}
+                    onChange={(e) => setContractData({...contractData, title: e.target.value})}
+                    onBlur={() => handleTitleSave(contractData.title)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') handleTitleSave(contractData.title);
+                      if (e.key === 'Escape') setIsEditingTitle(false);
+                    }}
+                    className="text-3xl font-bold border-none p-0 h-auto"
+                    autoFocus
+                  />
+                ) : (
+                  <h1 
+                    className="text-3xl font-bold cursor-pointer hover:text-blue-600 transition-colors"
+                    onClick={() => setIsEditingTitle(true)}
+                  >
+                    {contractData.title || 'Untitled Contract'}
+                  </h1>
+                )}
+                <div className="flex items-center gap-4 text-sm text-muted-foreground">
+                  <span className="flex items-center gap-1">
+                    <Clock className="h-3 w-3" />
+                    Last edited 10 minutes ago
+                  </span>
+                  <Badge variant="outline">{contractData.status}</Badge>
+                  <span className="flex items-center gap-1">
+                    <DollarSign className="h-3 w-3" />
+                    {contractData.value}
+                  </span>
+                </div>
+              </div>
+            </div>
           </div>
+          
           <div className="flex gap-2">
-            <Button variant="outline" onClick={() => navigate('/contracts/repository')}>
-              <History className="mr-2 h-4 w-4" />
-              Back to Repository
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setShowTeamInvite(true)}
+            >
+              <Users className="mr-2 h-4 w-4" />
+              Invite Team
             </Button>
-            <Button variant="outline">
-              <Eye className="mr-2 h-4 w-4" />
-              Preview
+            <Button variant="outline" size="sm" onClick={handleExport}>
+              <Download className="mr-2 h-4 w-4" />
+              Export PDF
             </Button>
             <Button onClick={handleSave} className="bg-primary hover:bg-primary/90">
               <Save className="mr-2 h-4 w-4" />
@@ -174,32 +256,89 @@ const ContractEditorPage = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Main Editor */}
-          <div className="lg:col-span-2 space-y-6">
-            <Tabs defaultValue="details" className="w-full">
-              <TabsList className="grid w-full grid-cols-3">
-                <TabsTrigger value="details">Contract Details</TabsTrigger>
-                <TabsTrigger value="parties">Parties</TabsTrigger>
-                <TabsTrigger value="clauses">Clauses</TabsTrigger>
-              </TabsList>
+        {/* Quick Stats */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <Card>
+            <CardContent className="p-4">
+              <div className="flex items-center gap-2">
+                <Calendar className="h-4 w-4 text-blue-500" />
+                <div>
+                  <p className="text-xs text-muted-foreground">Duration</p>
+                  <p className="font-semibold">{contractData.duration}</p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent className="p-4">
+              <div className="flex items-center gap-2">
+                <Globe className="h-4 w-4 text-green-500" />
+                <div>
+                  <p className="text-xs text-muted-foreground">Territory</p>
+                  <p className="font-semibold">{contractData.territory}</p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent className="p-4">
+              <div className="flex items-center gap-2">
+                <Users className="h-4 w-4 text-purple-500" />
+                <div>
+                  <p className="text-xs text-muted-foreground">Parties</p>
+                  <p className="font-semibold">{parties.length}</p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent className="p-4">
+              <div className="flex items-center gap-2">
+                <FileCheck className="h-4 w-4 text-orange-500" />
+                <div>
+                  <p className="text-xs text-muted-foreground">Clauses</p>
+                  <p className="font-semibold">{clauses.length}</p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
 
-              <TabsContent value="details" className="space-y-4">
-                <Card>
-                  <CardHeader>
-                    <CardTitle>Basic Information</CardTitle>
-                    <CardDescription>Essential contract details and classification</CardDescription>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    <div>
-                      <Label htmlFor="title">Contract Title</Label>
-                      <Input
-                        id="title"
-                        value={contractData.title}
-                        onChange={(e) => setContractData({...contractData, title: e.target.value})}
-                        placeholder="Enter contract title"
-                      />
-                    </div>
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+          {/* Enhanced Main Editor */}
+          <div className="lg:col-span-3 space-y-6">
+            {/* Section Navigation */}
+            <div className="flex gap-2 overflow-x-auto pb-2">
+              {[
+                { id: 'overview', label: 'Overview', icon: FileText },
+                { id: 'parties', label: 'Parties', icon: Users },
+                { id: 'terms', label: 'Terms', icon: Settings },
+                { id: 'clauses', label: 'Clauses', icon: FileCheck },
+                { id: 'financial', label: 'Financial', icon: DollarSign },
+                { id: 'legal', label: 'Legal', icon: Shield }
+              ].map(section => (
+                <Button
+                  key={section.id}
+                  variant={activeSection === section.id ? "default" : "outline"}
+                  size="sm"
+                  className="whitespace-nowrap"
+                  onClick={() => setActiveSection(section.id)}
+                >
+                  <section.icon className="h-4 w-4 mr-2" />
+                  {section.label}
+                </Button>
+              ))}
+            </div>
+
+            {/* Dynamic Content Based on Active Section */}
+            {activeSection === 'overview' && (
+              <Card>
+                <CardHeader>
+                  <CardTitle>Contract Overview</CardTitle>
+                  <CardDescription>Basic information and contract summary</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="grid grid-cols-2 gap-4">
                     <div>
                       <Label htmlFor="type">Contract Type</Label>
                       <Select value={contractData.type} onValueChange={(value) => setContractData({...contractData, type: value})}>
@@ -215,140 +354,149 @@ const ContractEditorPage = () => {
                       </Select>
                     </div>
                     <div>
-                      <Label htmlFor="description">Description</Label>
-                      <Textarea
-                        id="description"
-                        value={contractData.description}
-                        onChange={(e) => setContractData({...contractData, description: e.target.value})}
-                        placeholder="Describe the purpose and scope of this contract"
-                        rows={4}
+                      <Label htmlFor="value">Contract Value</Label>
+                      <Input
+                        id="value"
+                        value={contractData.value}
+                        onChange={(e) => setContractData({...contractData, value: e.target.value})}
+                        placeholder="$0"
                       />
                     </div>
-                  </CardContent>
-                </Card>
-              </TabsContent>
+                  </div>
+                  <div>
+                    <Label htmlFor="description">Description</Label>
+                    <Textarea
+                      id="description"
+                      value={contractData.description}
+                      onChange={(e) => setContractData({...contractData, description: e.target.value})}
+                      placeholder="Describe the purpose and scope of this contract"
+                      rows={4}
+                    />
+                  </div>
+                </CardContent>
+              </Card>
+            )}
 
-              <TabsContent value="parties" className="space-y-4">
-                <Card>
-                  <CardHeader>
-                    <div className="flex justify-between items-center">
-                      <div>
-                        <CardTitle>Contract Parties</CardTitle>
-                        <CardDescription>Define all parties involved in this contract</CardDescription>
-                      </div>
-                      <Button onClick={addParty} size="sm">
-                        <Plus className="mr-2 h-4 w-4" />
-                        Add Party
-                      </Button>
+            {activeSection === 'parties' && (
+              <Card>
+                <CardHeader>
+                  <div className="flex justify-between items-center">
+                    <div>
+                      <CardTitle>Contract Parties</CardTitle>
+                      <CardDescription>Define all parties involved in this contract</CardDescription>
                     </div>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    {parties.map((party) => (
-                      <div key={party.id} className="p-4 border rounded-lg space-y-3">
-                        <div className="grid grid-cols-2 gap-3">
-                          <div>
-                            <Label>Party Name</Label>
-                            <Input
-                              value={party.name}
-                              onChange={(e) => {
-                                setParties(parties.map(p => p.id === party.id ? {...p, name: e.target.value} : p));
-                              }}
-                              placeholder="Company or individual name"
-                            />
-                          </div>
-                          <div>
-                            <Label>Role</Label>
-                            <Select value={party.type} onValueChange={(value) => {
-                              setParties(parties.map(p => p.id === party.id ? {...p, type: value as any} : p));
-                            }}>
-                              <SelectTrigger>
-                                <SelectValue />
-                              </SelectTrigger>
-                              <SelectContent>
-                                <SelectItem value="licensor">Licensor</SelectItem>
-                                <SelectItem value="licensee">Licensee</SelectItem>
-                                <SelectItem value="distributor">Distributor</SelectItem>
-                                <SelectItem value="partner">Partner</SelectItem>
-                              </SelectContent>
-                            </Select>
-                          </div>
+                    <Button onClick={addParty} size="sm">
+                      <Plus className="mr-2 h-4 w-4" />
+                      Add Party
+                    </Button>
+                  </div>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  {parties.map((party) => (
+                    <div key={party.id} className="p-4 border rounded-lg space-y-3">
+                      <div className="grid grid-cols-2 gap-3">
+                        <div>
+                          <Label>Party Name</Label>
+                          <Input
+                            value={party.name}
+                            onChange={(e) => {
+                              setParties(parties.map(p => p.id === party.id ? {...p, name: e.target.value} : p));
+                            }}
+                            placeholder="Company or individual name"
+                          />
                         </div>
                         <div>
-                          <Label>Contact Information</Label>
-                          <Input
-                            value={party.contact}
-                            onChange={(e) => {
-                              setParties(parties.map(p => p.id === party.id ? {...p, contact: e.target.value} : p));
-                            }}
-                            placeholder="Email or contact details"
-                          />
+                          <Label>Role</Label>
+                          <Select value={party.type} onValueChange={(value) => {
+                            setParties(parties.map(p => p.id === party.id ? {...p, type: value as any} : p));
+                          }}>
+                            <SelectTrigger>
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="licensor">Licensor</SelectItem>
+                              <SelectItem value="licensee">Licensee</SelectItem>
+                              <SelectItem value="distributor">Distributor</SelectItem>
+                              <SelectItem value="partner">Partner</SelectItem>
+                            </SelectContent>
+                          </Select>
                         </div>
                       </div>
-                    ))}
-                  </CardContent>
-                </Card>
-              </TabsContent>
-
-              <TabsContent value="clauses" className="space-y-4">
-                <Card>
-                  <CardHeader>
-                    <div className="flex justify-between items-center">
                       <div>
-                        <CardTitle>Contract Clauses</CardTitle>
-                        <CardDescription>Build your contract with standardized and custom clauses</CardDescription>
-                      </div>
-                      <Button onClick={addClause} size="sm">
-                        <Plus className="mr-2 h-4 w-4" />
-                        Add Clause
-                      </Button>
-                    </div>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    {clauses.map((clause) => (
-                      <div key={clause.id} className="p-4 border rounded-lg space-y-3">
-                        <div className="flex justify-between items-center">
-                          <Input
-                            value={clause.title}
-                            onChange={(e) => updateClause(clause.id, 'title', e.target.value)}
-                            placeholder="Clause title"
-                            className="font-medium"
-                          />
-                          <Badge variant={clause.type === 'ai-generated' ? 'default' : 'secondary'}>
-                            {clause.type === 'ai-generated' ? 'AI Generated' : clause.type}
-                          </Badge>
-                        </div>
-                        <Textarea
-                          value={clause.content}
-                          onChange={(e) => updateClause(clause.id, 'content', e.target.value)}
-                          placeholder="Enter clause content"
-                          rows={4}
+                        <Label>Contact Information</Label>
+                        <Input
+                          value={party.contact}
+                          onChange={(e) => {
+                            setParties(parties.map(p => p.id === party.id ? {...p, contact: e.target.value} : p));
+                          }}
+                          placeholder="Email or contact details"
                         />
-                        {clause.aiSuggestion && (
-                          <div className="bg-blue-50 p-3 rounded-md border border-blue-200">
-                            <div className="flex items-start gap-2">
-                              <Lightbulb className="h-4 w-4 text-blue-500 mt-0.5" />
-                              <div>
-                                <p className="text-sm font-medium text-blue-800">AI Suggestion</p>
-                                <p className="text-sm text-blue-700">{clause.aiSuggestion}</p>
-                              </div>
+                      </div>
+                    </div>
+                  ))}
+                </CardContent>
+              </Card>
+            )}
+
+            {activeSection === 'clauses' && (
+              <Card>
+                <CardHeader>
+                  <div className="flex justify-between items-center">
+                    <div>
+                      <CardTitle>Contract Clauses</CardTitle>
+                      <CardDescription>Build your contract with standardized and custom clauses</CardDescription>
+                    </div>
+                    <Button onClick={addClause} size="sm">
+                      <Plus className="mr-2 h-4 w-4" />
+                      Add Clause
+                    </Button>
+                  </div>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  {clauses.map((clause) => (
+                    <div key={clause.id} className="p-4 border rounded-lg space-y-3">
+                      <div className="flex justify-between items-center">
+                        <Input
+                          value={clause.title}
+                          onChange={(e) => updateClause(clause.id, 'title', e.target.value)}
+                          placeholder="Clause title"
+                          className="font-medium"
+                        />
+                        <Badge variant={clause.type === 'ai-generated' ? 'default' : 'secondary'}>
+                          {clause.type === 'ai-generated' ? 'AI Generated' : clause.type}
+                        </Badge>
+                      </div>
+                      <Textarea
+                        value={clause.content}
+                        onChange={(e) => updateClause(clause.id, 'content', e.target.value)}
+                        placeholder="Enter clause content"
+                        rows={4}
+                      />
+                      {clause.aiSuggestion && (
+                        <div className="bg-blue-50 p-3 rounded-md border border-blue-200">
+                          <div className="flex items-start gap-2">
+                            <Lightbulb className="h-4 w-4 text-blue-500 mt-0.5" />
+                            <div>
+                              <p className="text-sm font-medium text-blue-800">AI Suggestion</p>
+                              <p className="text-sm text-blue-700">{clause.aiSuggestion}</p>
                             </div>
                           </div>
-                        )}
-                      </div>
-                    ))}
-                  </CardContent>
-                </Card>
-              </TabsContent>
-            </Tabs>
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </CardContent>
+              </Card>
+            )}
           </div>
 
-          {/* AI Assistant Sidebar */}
+          {/* Enhanced AI Assistant Sidebar */}
           <div className="space-y-6">
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <Lightbulb className="h-5 w-5" />
-                  AI Insights
+                  <Sparkles className="h-5 w-5 text-purple-500" />
+                  Smart Insights
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
@@ -365,9 +513,9 @@ const ContractEditorPage = () => {
                     </div>
                   </div>
                 ))}
-                <Button onClick={handleAIAnalysis} className="w-full">
+                <Button className="w-full">
                   <Lightbulb className="mr-2 h-4 w-4" />
-                  Run AI Analysis
+                  Run Smart Analysis
                 </Button>
               </CardContent>
             </Card>
@@ -397,6 +545,13 @@ const ContractEditorPage = () => {
             </Card>
           </div>
         </div>
+
+        {/* Team Invite Modal */}
+        <TeamInvite
+          isOpen={showTeamInvite}
+          onClose={() => setShowTeamInvite(false)}
+          documentName={contractData.title}
+        />
       </div>
     </Layout>
   );

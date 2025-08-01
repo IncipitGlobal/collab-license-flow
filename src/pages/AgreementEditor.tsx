@@ -39,6 +39,7 @@ import { VersionHistory } from '@/components/agreements/VersionHistory';
 import { ReviewPanel } from '@/components/agreements/ReviewPanel';
 import { DocumentPreview } from '@/components/agreements/DocumentPreview';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { TeamInvite } from '@/components/agreements/TeamInvite';
 
 const AgreementEditor = () => {
   const location = useLocation();
@@ -52,8 +53,10 @@ const AgreementEditor = () => {
   const [activeTab, setActiveTab] = useState('editor');
   const [showAI, setShowAI] = useState(false);
   const [showPreview, setShowPreview] = useState(false);
+  const [showTeamInvite, setShowTeamInvite] = useState(false);
   const { toast } = useToast();
   const [documentContent, setDocumentContent] = useState('');
+  const [isEditingTitle, setIsEditingTitle] = useState(false);
 
   // Get content from template or use default
   const getInitialContent = () => {
@@ -156,6 +159,21 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
     }
   };
 
+  const handleExport = () => {
+    toast({
+      title: "Export started",
+      description: "Your document is being prepared for download...",
+    });
+    
+    // Simulate export process
+    setTimeout(() => {
+      toast({
+        title: "Export complete",
+        description: `${documentName} has been exported as PDF`,
+      });
+    }, 2000);
+  };
+
   const toggleAIAssistant = () => {
     setShowAI(!showAI);
     if (!showAI) {
@@ -176,6 +194,15 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
   
   const handleContentChange = (newContent: string) => {
     setDocumentContent(newContent);
+  };
+
+  const handleTitleSave = (newTitle: string) => {
+    setDocumentName(newTitle);
+    setIsEditingTitle(false);
+    toast({
+      title: "Title updated",
+      description: "Document title has been updated successfully.",
+    });
   };
 
   return (
@@ -200,7 +227,31 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
                 <FileText size={24} className="text-brand-purple" />
               </div>
               <div>
-                <h1 className="text-2xl font-bold">{documentName}</h1>
+                {isEditingTitle ? (
+                  <div className="flex items-center gap-2">
+                    <Input
+                      value={documentName}
+                      onChange={(e) => setDocumentName(e.target.value)}
+                      onBlur={() => handleTitleSave(documentName)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                          handleTitleSave(documentName);
+                        } else if (e.key === 'Escape') {
+                          setIsEditingTitle(false);
+                        }
+                      }}
+                      className="text-2xl font-bold border-none p-0 h-auto"
+                      autoFocus
+                    />
+                  </div>
+                ) : (
+                  <h1 
+                    className="text-2xl font-bold cursor-pointer hover:text-brand-purple transition-colors"
+                    onClick={() => setIsEditingTitle(true)}
+                  >
+                    {documentName}
+                  </h1>
+                )}
                 <p className="text-sm text-gray-500">Last edited 10 minutes ago</p>
               </div>
             </div>
@@ -218,13 +269,26 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
                 variant="outline"
                 size="sm"
                 className="gap-1"
+                onClick={() => setShowTeamInvite(true)}
+              >
+                <Users size={16} className="mr-1" />
+                <span className="hidden sm:inline">Invite</span>
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                className="gap-1"
                 onClick={toggleAIAssistant}
               >
                 <Sparkles size={16} className={showAI ? "text-brand-purple" : ""} />
                 AI Assistant
                 {showAI && <Badge variant="secondary" className="h-5 ml-1">Active</Badge>}
               </Button>
-              <Button variant="outline" size="sm">
+              <Button 
+                variant="outline" 
+                size="sm"
+                onClick={handleExport}
+              >
                 <Download size={16} className="mr-2" />
                 Export
               </Button>
@@ -412,6 +476,13 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
             </Card>
           </div>
         )}
+
+        {/* Team Invite Modal */}
+        <TeamInvite
+          isOpen={showTeamInvite}
+          onClose={() => setShowTeamInvite(false)}
+          documentName={documentName}
+        />
       </div>
     </Layout>
   );
