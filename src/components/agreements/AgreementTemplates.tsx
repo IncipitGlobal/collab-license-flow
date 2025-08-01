@@ -1,1096 +1,1140 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-  CardFooter,
-} from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { FileText, Eye, Calendar } from 'lucide-react';
-import { useToast } from '@/hooks/use-toast';
+import React from 'react';
 
-export type AgreementCategory = 'licensing' | 'partnership' | 'employment' | 'service' | 'distribution' | 'technology';
-export type TemplateCategory = 'licensing' | 'distribution' | 'partnership' | 'copyright' | 'co-branding' | 'services';
-
-export interface AgreementTemplate {
-  id: string;
-  name: string;
-  description: string;
-  content: string;
-  category: AgreementCategory;
-  lastUpdated: string;
-  tags: string[];
-  popularityScore: number;
-}
+export type TemplateCategory = 'licensing' | 'distribution' | 'partnership' | 'copyright' | 'co-branding' | 'services' | 'all';
 
 export interface Template {
   id: string;
   name: string;
-  description: string;
-  content: string;
   category: TemplateCategory;
-  lastUpdated: string;
+  description: string;
   tags: string[];
-  popularityScore: number;
+  content: string;
 }
+
+const templates: Template[] = [
+  {
+    id: 'licensing-1',
+    name: 'Brand Licensing Agreement',
+    category: 'licensing',
+    description: 'Agreement for licensing brand assets and intellectual property',
+    tags: ['brand', 'licensing', 'intellectual property'],
+    content: `BRAND LICENSING AGREEMENT
+
+This Brand Licensing Agreement ("Agreement") is made as of [DATE] by and between [LICENSOR NAME] ("Licensor") and [LICENSEE NAME] ("Licensee").
+
+1. GRANT OF LICENSE
+Licensor grants Licensee a non-exclusive, non-transferable license to use the Licensed Brand Assets as defined herein.
+
+2. TERM
+The term of this Agreement shall commence on [START DATE] and continue for [DURATION].
+
+3. LICENSE FEE
+Licensee shall pay Licensor a license fee of $[AMOUNT] payable as follows: [PAYMENT TERMS].
+
+4. USE OF LICENSED MATERIALS
+Licensee agrees to use the Licensed Brand Assets only in accordance with the guidelines provided by Licensor.
+
+5. TERMINATION
+Either party may terminate this Agreement upon [NOTICE PERIOD] written notice.
+
+6. MISCELLANEOUS
+This Agreement constitutes the entire agreement between the parties and supersedes all prior agreements.`
+  },
+  {
+    id: 'licensing-2',
+    name: 'Software Licensing Agreement',
+    category: 'licensing',
+    description: 'License agreement for software usage and distribution',
+    tags: ['software', 'license', 'distribution'],
+    content: `SOFTWARE LICENSING AGREEMENT
+
+This Software Licensing Agreement ("Agreement") is entered into as of [DATE] by and between [LICENSOR NAME] ("Licensor") and [LICENSEE NAME] ("Licensee").
+
+1. LICENSE GRANT
+Licensor grants Licensee a [exclusive/non-exclusive], [perpetual/term-based] license to use the Software as defined herein.
+
+2. RESTRICTIONS
+Licensee shall not copy, modify, or distribute the Software except as expressly permitted.
+
+3. PAYMENT
+Licensee agrees to pay Licensor $[AMOUNT] as license fees according to the schedule.
+
+4. SUPPORT AND MAINTENANCE
+Licensor will provide support and maintenance services as described in Exhibit A.
+
+5. TERM AND TERMINATION
+This Agreement shall remain in effect until terminated by either party with [NOTICE PERIOD] notice.
+
+6. WARRANTY DISCLAIMER
+The Software is provided "as is" without warranties of any kind.`
+  },
+  {
+    id: 'licensing-3',
+    name: 'Trademark Licensing Agreement',
+    category: 'licensing',
+    description: 'Agreement for licensing trademark rights',
+    tags: ['trademark', 'license', 'brand'],
+    content: `TRADEMARK LICENSING AGREEMENT
+
+This Trademark Licensing Agreement ("Agreement") is made effective as of [DATE] by and between [TRADEMARK OWNER] ("Licensor") and [LICENSEE] ("Licensee").
+
+1. LICENSE GRANT
+Licensor grants Licensee the right to use the Trademark in connection with the products/services described herein.
+
+2. QUALITY CONTROL
+Licensee agrees to maintain the quality standards set by Licensor.
+
+3. ROYALTIES
+Licensee shall pay Licensor royalties of [PERCENTAGE]% of net sales.
+
+4. TERM
+The term of this Agreement shall be [DURATION] unless terminated earlier.
+
+5. TERMINATION
+Licensor may terminate this Agreement upon breach by Licensee.
+
+6. MISCELLANEOUS
+This Agreement shall be governed by the laws of [JURISDICTION].`
+  },
+  {
+    id: 'licensing-4',
+    name: 'Music Licensing Agreement',
+    category: 'licensing',
+    description: 'License for music usage and distribution',
+    tags: ['music', 'license', 'distribution'],
+    content: `MUSIC LICENSING AGREEMENT
+
+This Music Licensing Agreement ("Agreement") is entered into on [DATE] by and between [RIGHTS HOLDER] ("Licensor") and [LICENSEE] ("Licensee").
+
+1. GRANT OF LICENSE
+Licensor grants Licensee a license to use the musical works described herein.
+
+2. USAGE
+Licensee may use the music for [specified purposes].
+
+3. FEES
+Licensee shall pay Licensor $[AMOUNT] as license fees.
+
+4. TERM
+This Agreement is effective from [START DATE] to [END DATE].
+
+5. TERMINATION
+Either party may terminate with [NOTICE PERIOD] notice.
+
+6. WARRANTIES
+Licensor warrants that it has the rights to grant this license.`
+  },
+  {
+    id: 'licensing-5',
+    name: 'Patent Licensing Agreement',
+    category: 'licensing',
+    description: 'Agreement for licensing patent rights',
+    tags: ['patent', 'license', 'technology'],
+    content: `PATENT LICENSING AGREEMENT
+
+This Patent Licensing Agreement ("Agreement") is made as of [DATE] by and between [PATENT OWNER] ("Licensor") and [LICENSEE] ("Licensee").
+
+1. LICENSE GRANT
+Licensor grants Licensee a license to make, use, and sell products covered by the patent(s).
+
+2. ROYALTIES
+Licensee shall pay royalties as specified in Exhibit A.
+
+3. TERM
+The term shall continue until the expiration of the patent(s) or termination.
+
+4. CONFIDENTIALITY
+Both parties agree to maintain confidentiality of proprietary information.
+
+5. TERMINATION
+This Agreement may be terminated upon breach or insolvency.
+
+6. GOVERNING LAW
+This Agreement shall be governed by the laws of [JURISDICTION].`
+  },
+  {
+    id: 'licensing-6',
+    name: 'Content Licensing Agreement',
+    category: 'licensing',
+    description: 'License agreement for digital content usage',
+    tags: ['content', 'license', 'digital'],
+    content: `CONTENT LICENSING AGREEMENT
+
+This Content Licensing Agreement ("Agreement") is entered into on [DATE] by and between [CONTENT OWNER] ("Licensor") and [LICENSEE] ("Licensee").
+
+1. LICENSE GRANT
+Licensor grants Licensee a license to use the digital content described herein.
+
+2. PERMITTED USES
+Licensee may use the content for [specified purposes].
+
+3. FEES AND PAYMENT
+Licensee agrees to pay $[AMOUNT] as license fees.
+
+4. TERM AND TERMINATION
+This Agreement is effective for [DURATION] and may be terminated with notice.
+
+5. WARRANTIES AND REPRESENTATIONS
+Licensor represents it has the rights to license the content.
+
+6. LIMITATION OF LIABILITY
+Neither party shall be liable for indirect damages.`
+  },
+
+  // New Copyright Templates
+  {
+    id: 'copyright-14',
+    name: 'Photography Copyright License',
+    category: 'copyright',
+    description: 'License agreement for photography usage rights',
+    tags: ['photography', 'license', 'usage rights'],
+    content: `PHOTOGRAPHY COPYRIGHT LICENSE AGREEMENT
+
+This Photography Copyright License Agreement is entered into on [DATE], between [PHOTOGRAPHER NAME] ("Licensor") and [CLIENT NAME] ("Licensee").
+
+WHEREAS, Licensor owns the copyright to certain photographic works described herein;
+
+WHEREAS, Licensee desires to obtain a license to use such photographic works;
+
+NOW, THEREFORE, the parties agree as follows:
+
+1. GRANT OF LICENSE
+Licensor hereby grants to Licensee a [exclusive/non-exclusive] license to use the photographic works for [commercial/editorial/personal] purposes.
+
+2. USAGE RIGHTS
+- Print media: [specify limitations]
+- Digital media: [specify limitations]
+- Duration: [specify term]
+- Territory: [specify geographic scope]
+
+3. COPYRIGHT NOTICE
+All uses must include proper copyright attribution: "© [YEAR] [PHOTOGRAPHER NAME]"
+
+4. COMPENSATION
+License fee: $[AMOUNT]
+Additional usage fees: [specify rates]
+
+5. RESTRICTIONS
+Licensee may not modify, alter, or create derivative works without written consent.`
+  },
+  {
+    id: 'copyright-15',
+    name: 'Software Copyright Assignment',
+    category: 'copyright',
+    description: 'Assignment of software copyright from developer to company',
+    tags: ['software', 'copyright', 'assignment', 'developer'],
+    content: `SOFTWARE COPYRIGHT ASSIGNMENT AGREEMENT
+
+This Agreement is made between [DEVELOPER NAME] ("Assignor") and [COMPANY NAME] ("Assignee").
+
+1. ASSIGNMENT OF RIGHTS
+Assignor hereby assigns, transfers, and conveys to Assignee all right, title, and interest in and to the software program(s) described as: [SOFTWARE DESCRIPTION]
+
+2. SCOPE OF ASSIGNMENT
+This assignment includes:
+- Source code and object code
+- Documentation and specifications
+- All derivative works and modifications
+- All copyright, patent, and trade secret rights
+
+3. REPRESENTATIONS
+Assignor represents that:
+- The software is original work
+- No third-party rights are infringed
+- Assignor has full authority to make this assignment
+
+4. CONSIDERATION
+In consideration for this assignment, Assignee agrees to pay $[AMOUNT].
+
+5. MORAL RIGHTS
+Assignor waives all moral rights in the software to the extent permitted by law.`
+  },
+  {
+    id: 'copyright-16',
+    name: 'Website Content Copyright License',
+    category: 'copyright',
+    description: 'License for website content usage and distribution',
+    tags: ['website', 'content', 'digital rights'],
+    content: `WEBSITE CONTENT COPYRIGHT LICENSE
+
+This License Agreement governs the use of website content owned by [CONTENT OWNER] ("Licensor") and licensed to [LICENSEE NAME] ("Licensee").
+
+1. LICENSED CONTENT
+This license covers:
+- Text content and articles
+- Images and graphics
+- Video and audio materials
+- Interactive elements
+
+2. PERMITTED USES
+Licensee may:
+- Display content on designated websites
+- Modify content for formatting purposes
+- Translate content with attribution
+
+3. RESTRICTIONS
+Licensee may not:
+- Redistribute content to third parties
+- Use content for competing websites
+- Remove copyright notices
+
+4. ATTRIBUTION REQUIREMENTS
+All content must include: "Content licensed from [LICENSOR NAME]"
+
+5. LICENSE TERM
+This license is effective for [DURATION] beginning [START DATE].`
+  },
+  {
+    id: 'copyright-17',
+    name: 'Book Publishing Copyright Agreement',
+    category: 'copyright',
+    description: 'Copyright agreement between author and publisher',
+    tags: ['book', 'publishing', 'author rights'],
+    content: `BOOK PUBLISHING COPYRIGHT AGREEMENT
+
+This Agreement is between [AUTHOR NAME] ("Author") and [PUBLISHER NAME] ("Publisher") regarding the book titled "[BOOK TITLE]".
+
+1. GRANT OF RIGHTS
+Author grants Publisher the exclusive right to publish, distribute, and sell the Work in the following formats:
+- Print editions (hardcover/paperback)
+- Digital editions (e-book)
+- Audio editions
+
+2. TERRITORY AND TERM
+- Territory: [specify regions]
+- Initial term: [duration]
+- Renewal options: [specify conditions]
+
+3. ROYALTIES
+- Print editions: [percentage]% of net receipts
+- Digital editions: [percentage]% of net receipts
+- Audio editions: [percentage]% of net receipts
+
+4. AUTHOR RESPONSIBILITIES
+- Deliver completed manuscript by [DATE]
+- Provide marketing support as reasonably requested
+- Ensure work is original and non-infringing
+
+5. REVERSION OF RIGHTS
+Rights revert to Author if work goes out of print for [duration].`
+  },
+  {
+    id: 'copyright-18',
+    name: 'Artwork Copyright Commission',
+    category: 'copyright',
+    description: 'Commission agreement for custom artwork creation',
+    tags: ['artwork', 'commission', 'custom work'],
+    content: `ARTWORK COPYRIGHT COMMISSION AGREEMENT
+
+This Commission Agreement is between [ARTIST NAME] ("Artist") and [CLIENT NAME] ("Client") for the creation of original artwork.
+
+1. COMMISSIONED WORK
+Artist agrees to create original artwork according to the following specifications:
+- Medium: [specify medium]
+- Size: [dimensions]
+- Subject matter: [description]
+- Completion date: [DATE]
+
+2. COPYRIGHT OWNERSHIP
+Upon full payment, copyright ownership transfers to Client, including:
+- Right to reproduce and display
+- Right to create derivative works
+- Right to distribute and sell
+
+3. ARTIST'S RIGHTS
+Artist retains the right to:
+- Display work in portfolio
+- Use for promotional purposes
+- Attribution credit
+
+4. PAYMENT TERMS
+- Total fee: $[AMOUNT]
+- Payment schedule: [specify schedule]
+- Additional costs: [materials, shipping, etc.]
+
+5. REVISIONS
+Up to [NUMBER] revisions included; additional revisions at $[RATE] per hour.`
+  },
+  {
+    id: 'copyright-19',
+    name: 'Video Content Copyright License',
+    category: 'copyright',
+    description: 'License agreement for video content usage rights',
+    tags: ['video', 'content', 'broadcast rights'],
+    content: `VIDEO CONTENT COPYRIGHT LICENSE AGREEMENT
+
+This Agreement is between [CONTENT OWNER] ("Licensor") and [LICENSEE NAME] ("Licensee") regarding video content titled "[VIDEO TITLE]".
+
+1. LICENSED CONTENT
+This license covers the video content including:
+- Video footage and audio
+- Graphics and titles
+- Music and sound effects (if owned by Licensor)
+
+2. USAGE RIGHTS GRANTED
+Licensee may:
+- Broadcast on specified channels/platforms
+- Stream online within territory
+- Edit for time constraints (with approval)
+
+3. TERRITORY AND EXCLUSIVITY
+- Territory: [specify regions]
+- Exclusivity: [exclusive/non-exclusive]
+- Competing content restrictions: [specify]
+
+4. LICENSE TERM
+- Initial term: [duration]
+- Renewal options: [specify terms]
+- Termination conditions: [specify]
+
+5. LICENSE FEE
+- Initial license fee: $[AMOUNT]
+- Renewal fees: [specify rates]
+- Revenue sharing: [if applicable]
+
+6. TECHNICAL SPECIFICATIONS
+Content delivered in format: [specify technical requirements]`
+  },
+
+  // New Co-Branding Templates
+  {
+    id: 'co-branding-7',
+    name: 'Product Co-Branding Partnership',
+    category: 'co-branding',
+    description: 'Joint product development and branding agreement',
+    tags: ['product', 'joint venture', 'development'],
+    content: `PRODUCT CO-BRANDING PARTNERSHIP AGREEMENT
+
+This Agreement is between [COMPANY A] and [COMPANY B] for joint product development and co-branding.
+
+1. PARTNERSHIP SCOPE
+The parties agree to jointly develop and market the product described as: [PRODUCT DESCRIPTION]
+
+2. BRAND INTEGRATION
+- Both company logos will be displayed with equal prominence
+- Product name: [CO-BRANDED PRODUCT NAME]
+- Branding guidelines: [specify requirements]
+
+3. DEVELOPMENT RESPONSIBILITIES
+Company A responsibilities:
+- [list specific contributions]
+
+Company B responsibilities:
+- [list specific contributions]
+
+4. REVENUE SHARING
+- Manufacturing costs: [split arrangement]
+- Marketing costs: [split arrangement]
+- Net revenue split: [percentage for each party]
+
+5. INTELLECTUAL PROPERTY
+- Joint ownership of co-developed IP
+- Individual companies retain existing IP
+- New joint IP ownership: [specify arrangement]
+
+6. MARKETING AND DISTRIBUTION
+- Joint marketing campaigns required
+- Distribution channels: [specify arrangements]
+- Sales territory allocation: [specify regions]`
+  },
+  {
+    id: 'co-branding-8',
+    name: 'Event Co-Sponsorship Agreement',
+    category: 'co-branding',
+    description: 'Co-branding agreement for event sponsorship',
+    tags: ['event', 'sponsorship', 'marketing'],
+    content: `EVENT CO-SPONSORSHIP AGREEMENT
+
+This Agreement is between [SPONSOR A] and [SPONSOR B] for co-sponsorship of [EVENT NAME].
+
+1. EVENT DETAILS
+- Event: [EVENT NAME]
+- Date(s): [EVENT DATES]
+- Location: [VENUE]
+- Expected attendance: [NUMBER]
+
+2. CO-SPONSORSHIP BENEFITS
+Both sponsors receive:
+- Equal logo placement on all materials
+- Speaking opportunities at event
+- Booth space allocation
+- Attendee contact information
+
+3. FINANCIAL OBLIGATIONS
+- Total sponsorship cost: $[AMOUNT]
+- Sponsor A contribution: $[AMOUNT] ([PERCENTAGE]%)
+- Sponsor B contribution: $[AMOUNT] ([PERCENTAGE]%)
+
+4. MARKETING RIGHTS
+- Joint press releases
+- Social media co-promotion
+- Cross-promotional opportunities
+- Use of event footage and photos
+
+5. EXCLUSIVITY
+Neither sponsor may participate in competing events within [TIME PERIOD] in the same market.
+
+6. PERFORMANCE METRICS
+Success will be measured by:
+- Attendance numbers
+- Lead generation
+- Brand awareness metrics`
+  },
+  {
+    id: 'co-branding-9',
+    name: 'Restaurant Co-Branding Menu',
+    category: 'co-branding',
+    description: 'Co-branding agreement for restaurant menu items',
+    tags: ['restaurant', 'food', 'menu collaboration'],
+    content: `RESTAURANT CO-BRANDING MENU AGREEMENT
+
+This Agreement is between [RESTAURANT NAME] ("Restaurant") and [BRAND NAME] ("Brand Partner") for co-branded menu items.
+
+1. CO-BRANDED MENU ITEMS
+The parties agree to create and offer:
+- [list specific menu items]
+- Featuring Brand Partner's products/flavors
+- Co-branded naming and presentation
+
+2. BRANDING REQUIREMENTS
+- Menu items clearly identify both brands
+- Point-of-sale materials feature both logos
+- Staff training on brand story and ingredients
+
+3. SUPPLY AND QUALITY
+Brand Partner agrees to:
+- Provide ingredients/products at agreed pricing
+- Maintain consistent quality standards
+- Ensure reliable supply chain
+
+4. REVENUE ARRANGEMENT
+- Menu pricing: [specify pricing strategy]
+- Revenue split: [percentage arrangement]
+- Minimum volume commitments: [specify targets]
+
+5. MARKETING SUPPORT
+- Joint promotional campaigns
+- Social media cross-promotion
+- Special launch events
+- Customer sampling programs
+
+6. EXCLUSIVITY
+Restaurant agrees not to partner with competing brands in the same category during the term.
+
+7. TERM AND PERFORMANCE
+- Initial term: [duration]
+- Performance metrics: [sales targets, customer feedback]
+- Renewal conditions: [specify requirements]`
+  },
+  {
+    id: 'co-branding-10',
+    name: 'Technology Integration Co-Brand',
+    category: 'co-branding',
+    description: 'Co-branding for integrated technology solutions',
+    tags: ['technology', 'integration', 'software'],
+    content: `TECHNOLOGY INTEGRATION CO-BRANDING AGREEMENT
+
+This Agreement is between [TECH COMPANY A] and [TECH COMPANY B] for integrated technology solutions.
+
+1. INTEGRATION SCOPE
+The parties will integrate their technologies to create:
+- [describe integrated solution]
+- Combined functionality and features
+- Unified user experience
+
+2. CO-BRANDING ELEMENTS
+- Joint product naming convention
+- Shared marketing materials
+- Combined technical documentation
+- Dual-branded user interface elements
+
+3. TECHNICAL RESPONSIBILITIES
+Company A provides:
+- [list technical contributions]
+- API access and documentation
+- Technical support for integration
+
+Company B provides:
+- [list technical contributions]
+- Integration development resources
+- Quality assurance testing
+
+4. GO-TO-MARKET STRATEGY
+- Joint sales approach
+- Combined pricing model
+- Shared customer support
+- Coordinated product launches
+
+5. INTELLECTUAL PROPERTY
+- Each party retains ownership of existing IP
+- Joint ownership of integration-specific developments
+- License grants for necessary underlying technology
+
+6. REVENUE MODEL
+- Customer acquisition: [responsibility split]
+- Revenue sharing: [percentage breakdown]
+- Support costs: [allocation method]`
+  },
+  {
+    id: 'co-branding-11',
+    name: 'Fashion Brand Collaboration',
+    category: 'co-branding',
+    description: 'Limited edition fashion collaboration agreement',
+    tags: ['fashion', 'collaboration', 'limited edition'],
+    content: `FASHION BRAND COLLABORATION AGREEMENT
+
+This Agreement is between [BRAND A] and [BRAND B] for a limited edition fashion collaboration.
+
+1. COLLABORATION OVERVIEW
+The parties agree to create a limited edition collection featuring:
+- [number] pieces combining both brand aesthetics
+- Exclusive designs unavailable elsewhere
+- Limited production run of [quantity] units
+
+2. DESIGN AND DEVELOPMENT
+- Joint design sessions and approval process
+- Brand A contributes: [specific expertise/materials]
+- Brand B contributes: [specific expertise/materials]
+- Final design approval required from both parties
+
+3. PRODUCTION AND QUALITY
+- Manufacturing location: [specify]
+- Quality control standards: [both brands' standards apply]
+- Production timeline: [specify key dates]
+- Packaging and presentation requirements
+
+4. BRANDING AND MARKETING
+- Co-branded labels and packaging
+- Joint marketing campaign launch
+- Shared social media promotion
+- Celebrity/influencer endorsements: [specify arrangement]
+
+5. DISTRIBUTION AND SALES
+- Exclusive retail partners: [list approved retailers]
+- Online sales channels: [specify platforms]
+- Geographic distribution: [territory allocation]
+- Pricing strategy: [retail price points]
+
+6. FINANCIAL TERMS
+- Development costs: [split arrangement]
+- Manufacturing costs: [allocation method]
+- Marketing investment: [budget and split]
+- Revenue sharing: [percentage after costs]
+
+7. LIMITED EDITION NATURE
+- No reproduction or extension without mutual consent
+- Archive samples retained by each brand
+- Future collaboration options: [specify terms]`
+  },
+  {
+    id: 'co-branding-12',
+    name: 'Hotel and Brand Partnership',
+    category: 'co-branding',
+    description: 'Hospitality co-branding and guest experience agreement',
+    tags: ['hospitality', 'hotel', 'guest experience'],
+    content: `HOTEL AND BRAND PARTNERSHIP AGREEMENT
+
+This Agreement is between [HOTEL NAME] ("Hotel") and [BRAND NAME] ("Brand Partner") for enhanced guest experiences.
+
+1. PARTNERSHIP OVERVIEW
+Brand Partner will provide products/services to enhance the Hotel's guest experience through:
+- Branded amenities in guest rooms
+- Exclusive services for hotel guests
+- Co-branded marketing initiatives
+
+2. BRAND INTEGRATION
+- Guest room amenities featuring Brand Partner products
+- Lobby and common area branding elements
+- Staff uniforms and training incorporating brand elements
+- Menu items or spa services branded with Partner brand
+
+3. GUEST EXPERIENCE ENHANCEMENTS
+Brand Partner provides:
+- [list specific products/services]
+- Training for hotel staff on brand story
+- Marketing materials for guest information
+- Special offers exclusive to hotel guests
+
+4. MARKETING AND PROMOTION
+- Joint advertising campaigns
+- Social media cross-promotion
+- Travel blogger and influencer partnerships
+- Loyalty program integration opportunities
+
+5. QUALITY STANDARDS
+- All branded elements must meet both parties' quality standards
+- Regular quality audits and assessments
+- Guest feedback monitoring and response protocols
+- Brand compliance requirements
+
+6. FINANCIAL ARRANGEMENT
+- Brand Partner investment: $[AMOUNT] for setup and ongoing support
+- Revenue sharing from incremental bookings: [percentage]
+- Cost of branded amenities: [allocation method]
+- Marketing co-investment: [budget split]
+
+7. EXCLUSIVITY
+Hotel agrees not to partner with competing brands in the same category during the partnership term.
+
+8. PERFORMANCE METRICS
+Success measured by:
+- Guest satisfaction scores
+- Brand awareness metrics
+- Revenue per available room (RevPAR) improvement
+- Repeat guest percentages`
+  },
+
+  // New Services Templates
+  {
+    id: 'services-13',
+    name: 'Digital Marketing Services Agreement',
+    category: 'services',
+    description: 'Comprehensive digital marketing services contract',
+    tags: ['digital marketing', 'SEO', 'social media', 'advertising'],
+    content: `DIGITAL MARKETING SERVICES AGREEMENT
+
+This Agreement is between [AGENCY NAME] ("Agency") and [CLIENT NAME] ("Client") for digital marketing services.
+
+1. SERVICES PROVIDED
+Agency will provide the following digital marketing services:
+- Search Engine Optimization (SEO)
+- Pay-per-click (PPC) advertising management
+- Social media marketing and management
+- Content creation and marketing
+- Email marketing campaigns
+- Analytics and reporting
+
+2. SCOPE OF WORK
+SEO Services:
+- Keyword research and optimization
+- On-page and technical SEO
+- Link building and outreach
+- Monthly SEO reports
+
+PPC Management:
+- Campaign setup and optimization
+- Ad copy creation and testing
+- Bid management and budget optimization
+- Monthly PPC performance reports
+
+Social Media:
+- Content calendar development
+- Daily posting and engagement
+- Community management
+- Monthly social media analytics
+
+3. PERFORMANCE METRICS
+- Website traffic increase: [target percentage]
+- Lead generation goals: [number per month]
+- Social media growth: [follower targets]
+- Return on ad spend (ROAS): [target ratio]
+
+4. CLIENT RESPONSIBILITIES
+- Provide necessary access to accounts and platforms
+- Approve content and campaigns in timely manner
+- Provide brand guidelines and assets
+- Monthly budget allocation: $[AMOUNT]
+
+5. REPORTING AND COMMUNICATION
+- Monthly comprehensive reports delivered by [date]
+- Bi-weekly strategy calls
+- Quarterly strategy reviews and optimization
+
+6. TERMS AND PRICING
+- Monthly retainer: $[AMOUNT]
+- Ad spend budget: $[AMOUNT] (separate from retainer)
+- Additional services: [hourly rate or project fees]
+- Contract term: [duration] with [notice period] for termination`
+  },
+  {
+    id: 'services-14',
+    name: 'IT Support Services Contract',
+    category: 'services',
+    description: 'Managed IT support and maintenance services agreement',
+    tags: ['IT support', 'managed services', 'technical support'],
+    content: `MANAGED IT SUPPORT SERVICES AGREEMENT
+
+This Agreement is between [IT SERVICE PROVIDER] ("Provider") and [CLIENT COMPANY] ("Client") for managed IT support services.
+
+1. SERVICES OVERVIEW
+Provider will deliver comprehensive IT support including:
+- Help desk and technical support
+- Network monitoring and maintenance
+- Server management and backup services
+- Cybersecurity monitoring and updates
+- Hardware and software procurement assistance
+
+2. SERVICE LEVEL COMMITMENTS
+Help Desk Support:
+- Response time: [X] hours for critical issues
+- Response time: [X] hours for standard issues
+- Availability: [hours] Monday through Friday
+
+Network Monitoring:
+- 24/7 automated monitoring
+- Proactive issue identification and resolution
+- Monthly network performance reports
+
+Backup Services:
+- Daily automated backups
+- Monthly backup restoration testing
+- [retention period] data retention policy
+
+3. SUPPORT TIERS
+Tier 1 - Critical Issues:
+- System outages affecting business operations
+- Security breaches or threats
+- Data loss or corruption
+- Target resolution: [timeframe]
+
+Tier 2 - Standard Issues:
+- Software problems and errors
+- Hardware troubleshooting
+- User access and permission issues
+- Target resolution: [timeframe]
+
+Tier 3 - General Support:
+- User training and guidance
+- Software installations and updates
+- General IT consultation
+- Target resolution: [timeframe]
+
+4. CYBERSECURITY SERVICES
+- Antivirus and anti-malware management
+- Firewall configuration and monitoring
+- Security patch management
+- Monthly security assessment reports
+- Incident response procedures
+
+5. PRICING STRUCTURE
+- Monthly base fee: $[AMOUNT] for up to [number] users
+- Additional users: $[RATE] per user per month
+- On-site support: $[HOURLY RATE] when required
+- After-hours emergency support: $[PREMIUM RATE]
+
+6. CLIENT RESPONSIBILITIES
+- Provide necessary access to systems and facilities
+- Notify Provider of any changes to IT environment
+- Follow security policies and procedures
+- Maintain current licensing for software`
+  },
+  {
+    id: 'services-15',
+    name: 'Accounting and Bookkeeping Services',
+    category: 'services',
+    description: 'Professional accounting and financial services agreement',
+    tags: ['accounting', 'bookkeeping', 'financial services', 'tax'],
+    content: `ACCOUNTING AND BOOKKEEPING SERVICES AGREEMENT
+
+This Agreement is between [ACCOUNTING FIRM] ("Accountant") and [CLIENT NAME] ("Client") for professional accounting services.
+
+1. SERVICES PROVIDED
+Monthly Bookkeeping:
+- Transaction recording and categorization
+- Bank and credit card reconciliations
+- Accounts payable and receivable management
+- Monthly financial statement preparation
+- Sales tax return preparation and filing
+
+Quarterly Services:
+- Quarterly financial review and analysis
+- Estimated tax payment calculations
+- Payroll tax return filings
+- Financial performance reporting
+
+Annual Services:
+- Annual tax return preparation and filing
+- Year-end financial statement preparation
+- Tax planning and consultation
+- Annual business review and analysis
+
+2. DELIVERABLES AND TIMELINE
+Monthly Deliverables (due by [date] of following month):
+- Profit & Loss Statement
+- Balance Sheet
+- Cash Flow Statement
+- Accounts Aging Reports
+
+Quarterly Deliverables (due by [date] of following month):
+- Quarterly business review report
+- Tax estimates and planning recommendations
+
+Annual Deliverables:
+- Complete tax returns by [date]
+- Annual financial statements by [date]
+
+3. CLIENT RESPONSIBILITIES
+- Provide all necessary financial documents and records
+- Maintain organized record-keeping system
+- Respond promptly to requests for information
+- Review and approve financial statements
+- Provide access to bank accounts and financial systems
+
+4. PRICING STRUCTURE
+- Monthly bookkeeping: $[AMOUNT] per month
+- Quarterly services: $[AMOUNT] per quarter
+- Annual tax preparation: $[AMOUNT]
+- Additional consulting: $[HOURLY RATE] per hour
+
+5. CONFIDENTIALITY
+Accountant agrees to maintain strict confidentiality of all Client financial information and will not disclose any information without written consent.
+
+6. PROFESSIONAL STANDARDS
+All services will be performed in accordance with generally accepted accounting principles (GAAP) and applicable professional standards.`
+  },
+  {
+    id: 'services-16',
+    name: 'Legal Services Retainer Agreement',
+    category: 'services',
+    description: 'Retainer agreement for ongoing legal services',
+    tags: ['legal services', 'retainer', 'law firm', 'legal counsel'],
+    content: `LEGAL SERVICES RETAINER AGREEMENT
+
+This Agreement is between [LAW FIRM NAME] ("Firm") and [CLIENT NAME] ("Client") for ongoing legal services.
+
+1. SCOPE OF LEGAL SERVICES
+The Firm agrees to provide legal services including:
+- General legal counsel and advice
+- Contract review and negotiation
+- Employment law matters
+- Business formation and corporate governance
+- Intellectual property protection
+- Dispute resolution and litigation support
+
+2. RETAINER ARRANGEMENT
+- Monthly retainer fee: $[AMOUNT]
+- Hourly rate for partners: $[RATE]
+- Hourly rate for associates: $[RATE]
+- Hourly rate for paralegals: $[RATE]
+- Retainer credits applied against monthly billable hours
+
+3. SERVICE DELIVERY
+Response Time Commitments:
+- Urgent matters: Same business day response
+- Standard inquiries: Within 24 hours
+- Document review: Within [timeframe] based on complexity
+- Contract negotiations: Prompt turnaround based on deal timeline
+
+4. COMMUNICATION AND REPORTING
+- Monthly billing statements with detailed time entries
+- Quarterly legal updates on relevant law changes
+- Annual legal audit and compliance review
+- Regular check-ins to discuss ongoing legal needs
+
+5. ADDITIONAL SERVICES
+Services not covered by retainer (billed separately):
+- Litigation and court appearances
+- Complex transactions requiring extensive time
+- Regulatory filings and applications
+- Due diligence for acquisitions
+
+6. CLIENT COOPERATION
+Client agrees to:
+- Provide complete and accurate information
+- Respond promptly to requests for documents and information
+- Keep Firm informed of material business developments
+- Follow legal advice and recommendations
+
+7. CONFIDENTIALITY AND PRIVILEGE
+All communications between Client and Firm are protected by attorney-client privilege and will be kept strictly confidential.
+
+8. TERMINATION
+Either party may terminate this agreement with [notice period] written notice. Client remains responsible for all fees incurred prior to termination.`
+  },
+  {
+    id: 'services-17',
+    name: 'Construction Services Contract',
+    category: 'services',
+    description: 'General construction services agreement',
+    tags: ['construction', 'contractor', 'building services', 'project management'],
+    content: `CONSTRUCTION SERVICES AGREEMENT
+
+This Agreement is between [CONTRACTOR NAME] ("Contractor") and [CLIENT NAME] ("Client") for construction services.
+
+1. PROJECT DESCRIPTION
+Contractor agrees to provide construction services for the project described as:
+- Project location: [ADDRESS]
+- Scope of work: [DETAILED DESCRIPTION]
+- Project specifications: [REFERENCE TO PLANS/SPECS]
+- Estimated completion date: [DATE]
+
+2. CONTRACTOR SERVICES
+Contractor will provide:
+- All labor, materials, and equipment necessary for project completion
+- Project management and supervision
+- Coordination with subcontractors and suppliers
+- Compliance with all applicable building codes and regulations
+- Daily cleanup and site maintenance
+
+3. CONTRACT PRICE AND PAYMENT SCHEDULE
+- Total contract price: $[AMOUNT]
+- Payment schedule:
+  * Down payment: $[AMOUNT] upon signing
+  * Progress payments: [percentage]% upon completion of each phase
+  * Final payment: [percentage]% upon project completion and approval
+
+4. CHANGE ORDERS
+- All changes to the original scope must be documented in writing
+- Change order pricing: Cost plus [percentage]% markup
+- Client approval required before proceeding with changes
+- Time extensions granted for approved change orders
+
+5. PROJECT TIMELINE
+- Start date: [DATE]
+- Substantial completion: [DATE]
+- Final completion: [DATE]
+- Liquidated damages: $[AMOUNT] per day for delays (if applicable)
+
+6. WARRANTIES AND GUARANTEES
+- One-year warranty on all workmanship
+- Material warranties as provided by manufacturers
+- Contractor responsible for correcting defects during warranty period
+
+7. INSURANCE AND BONDING
+Contractor maintains:
+- General liability insurance: $[AMOUNT]
+- Workers' compensation insurance
+- Performance bond: [if required]
+- Payment bond: [if required]
+
+8. PERMITS AND INSPECTIONS
+- Contractor responsible for obtaining all necessary permits
+- Client responsible for permit fees
+- Contractor coordinates all required inspections
+- Work performed in accordance with approved plans`
+  },
+  {
+    id: 'services-18',
+    name: 'Consulting Services Agreement',
+    category: 'services',
+    description: 'Professional consulting services contract',
+    tags: ['consulting', 'advisory', 'professional services', 'strategy'],
+    content: `PROFESSIONAL CONSULTING SERVICES AGREEMENT
+
+This Agreement is between [CONSULTANT NAME] ("Consultant") and [CLIENT NAME] ("Client") for professional consulting services.
+
+1. CONSULTING SERVICES
+Consultant agrees to provide the following services:
+- Strategic planning and business development
+- Process improvement and optimization
+- Market research and competitive analysis
+- Project management and implementation support
+- Training and knowledge transfer
+
+2. PROJECT SCOPE
+Phase 1: Assessment and Analysis ([duration])
+- Current state analysis
+- Stakeholder interviews
+- Process mapping and documentation
+- Gap analysis and recommendations
+
+Phase 2: Strategy Development ([duration])
+- Strategic planning workshops
+- Action plan development
+- Resource requirement analysis
+- Implementation timeline creation
+
+Phase 3: Implementation Support ([duration])
+- Change management support
+- Training program delivery
+- Progress monitoring and adjustment
+- Knowledge transfer to internal team
+
+3. DELIVERABLES
+- Current state assessment report
+- Strategic plan document
+- Implementation roadmap
+- Training materials and documentation
+- Monthly progress reports
+
+4. PROJECT MANAGEMENT
+- Weekly status calls with key stakeholders
+- Monthly steering committee presentations
+- Quarterly executive briefings
+- Project completion report and recommendations
+
+5. PRICING AND PAYMENT TERMS
+- Total project fee: $[AMOUNT]
+- Payment structure: [milestone-based/monthly/hourly]
+- Expense reimbursement: Actual costs with receipts
+- Additional work: $[HOURLY RATE] for scope changes
+
+6. CONSULTANT OBLIGATIONS
+- Dedicate necessary time and resources to project success
+- Maintain professional standards and confidentiality
+- Provide expert advice based on industry best practices
+- Transfer knowledge to Client team members
+
+7. CLIENT OBLIGATIONS
+- Provide access to necessary personnel and information
+- Dedicate internal resources to support project activities
+- Make timely decisions on recommendations
+- Facilitate access to stakeholders and data
+
+8. INTELLECTUAL PROPERTY
+- Pre-existing IP remains with respective owners
+- Custom methodologies and frameworks developed remain with Consultant
+- Final deliverables and recommendations become Client property
+- Client receives license to use methodologies for internal purposes`
+  }
+];
 
 interface AgreementTemplatesProps {
   showUseButtons?: boolean;
   showPreviewButtons?: boolean;
   onSelectTemplate?: (template: Template) => void;
   searchQuery?: string;
-  filterCategory?: string | TemplateCategory;
+  filterCategory?: TemplateCategory;
 }
-
-const agreementTemplates: AgreementTemplate[] = [
-  {
-    id: 'licensing-music-publishing',
-    name: 'Music Publishing Agreement',
-    category: 'licensing',
-    description: 'Comprehensive agreement for music publishing rights and royalty distribution.',
-    content: `MUSIC PUBLISHING AGREEMENT
-
-This Music Publishing Agreement ("Agreement") is entered into on [DATE] between [PUBLISHER NAME] ("Publisher") and [SONGWRITER/COMPOSER NAME] ("Writer").
-
-1. GRANT OF RIGHTS
-Writer hereby grants to Publisher the exclusive right to publish, administer, and exploit the musical compositions listed in Schedule A ("Compositions").
-
-2. TERRITORY
-This Agreement covers worldwide rights unless otherwise specified.
-
-3. TERM
-This Agreement shall commence on [START DATE] and continue for a period of [TERM] years.
-
-4. ROYALTY SPLITS
-- Mechanical royalties: Writer [%] / Publisher [%]
-- Performance royalties: Writer [%] / Publisher [%]
-- Synchronization fees: Writer [%] / Publisher [%]
-
-5. ADVANCE
-Publisher shall pay Writer an advance of $[AMOUNT] upon execution of this Agreement.
-
-6. ACCOUNTING
-Publisher shall provide quarterly statements and payments within 60 days after each calendar quarter.
-
-IN WITNESS WHEREOF, the parties have executed this Agreement.
-
-[PUBLISHER NAME]                    [WRITER NAME]
-_____________________              _____________________`,
-    lastUpdated: '2024-01-15',
-    tags: ['music', 'publishing', 'royalties', 'exclusive'],
-    popularityScore: 88
-  },
-  {
-    id: 'partnership-joint-venture',
-    name: 'Joint Venture Partnership Agreement',
-    category: 'partnership',
-    description: 'Strategic partnership agreement for joint business ventures and shared resources.',
-    content: `JOINT VENTURE PARTNERSHIP AGREEMENT
-
-This Joint Venture Partnership Agreement ("Agreement") is made between [COMPANY A NAME] and [COMPANY B NAME] on [DATE].
-
-1. PURPOSE
-The parties agree to form a joint venture for the purpose of [VENTURE PURPOSE].
-
-2. CONTRIBUTIONS
-Each party shall contribute the following:
-Company A: [LIST CONTRIBUTIONS]
-Company B: [LIST CONTRIBUTIONS]
-
-3. MANAGEMENT STRUCTURE
-- Joint management committee with equal representation
-- All major decisions require unanimous consent
-- Day-to-day operations managed by [DESIGNATED PARTY]
-
-4. PROFIT AND LOSS SHARING
-Profits and losses shall be shared equally (50/50) unless otherwise agreed.
-
-5. INTELLECTUAL PROPERTY
-All IP developed jointly shall be owned equally by both parties.
-
-6. TERM AND TERMINATION
-This Agreement shall continue for [TERM] years or until the venture objectives are achieved.
-
-IN WITNESS WHEREOF, the parties have executed this Agreement.
-
-[COMPANY A]                        [COMPANY B]
-_____________________             _____________________`,
-    lastUpdated: '2024-01-12',
-    tags: ['joint-venture', 'partnership', 'shared-resources', 'collaboration'],
-    popularityScore: 85
-  },
-  {
-    id: 'employment-executive-contract',
-    name: 'Executive Employment Contract',
-    category: 'employment',
-    description: 'Comprehensive executive-level employment agreement with performance incentives.',
-    content: `EXECUTIVE EMPLOYMENT CONTRACT
-
-This Executive Employment Contract ("Agreement") is between [COMPANY NAME] ("Company") and [EXECUTIVE NAME] ("Executive").
-
-1. POSITION AND DUTIES
-Executive is appointed as [TITLE] with the following responsibilities:
-[LIST DUTIES AND RESPONSIBILITIES]
-
-2. COMPENSATION PACKAGE
-- Base Salary: $[AMOUNT] annually
-- Performance Bonus: Up to [%] of base salary
-- Stock Options: [NUMBER] shares vesting over [PERIOD]
-- Benefits: Health, dental, vision, 401(k) matching
-
-3. PERFORMANCE METRICS
-Executive's performance will be evaluated based on:
-[LIST PERFORMANCE CRITERIA]
-
-4. CONFIDENTIALITY AND NON-COMPETE
-Executive agrees to maintain confidentiality and not compete for [PERIOD] after termination.
-
-5. TERMINATION CONDITIONS
-- With Cause: Immediate termination without severance
-- Without Cause: [NOTICE PERIOD] notice and [SEVERANCE AMOUNT] severance
-
-6. EQUITY AND INCENTIVES
-[DETAILED EQUITY STRUCTURE AND VESTING SCHEDULE]
-
-IN WITNESS WHEREOF, the parties have executed this Agreement.
-
-[COMPANY NAME]                     [EXECUTIVE NAME]
-_____________________             _____________________`,
-    lastUpdated: '2024-01-10',
-    tags: ['executive', 'employment', 'compensation', 'equity'],
-    popularityScore: 82
-  },
-  {
-    id: 'service-consulting-retainer',
-    name: 'Consulting Retainer Agreement',
-    category: 'service',
-    description: 'Ongoing consulting services agreement with monthly retainer structure.',
-    content: `CONSULTING RETAINER AGREEMENT
-
-This Consulting Retainer Agreement ("Agreement") is between [CLIENT NAME] ("Client") and [CONSULTANT NAME] ("Consultant").
-
-1. SERVICES
-Consultant shall provide the following services:
-[DETAILED SERVICE DESCRIPTION]
-
-2. RETAINER STRUCTURE
-- Monthly Retainer: $[AMOUNT]
-- Included Hours: [NUMBER] hours per month
-- Overage Rate: $[RATE] per hour
-- Payment Terms: Monthly in advance
-
-3. DELIVERABLES
-Consultant shall provide:
-[LIST OF DELIVERABLES AND TIMELINES]
-
-4. INTELLECTUAL PROPERTY
-All work product shall be owned by Client upon full payment.
-
-5. CONFIDENTIALITY
-Consultant shall maintain strict confidentiality of Client information.
-
-6. TERM
-This Agreement shall continue on a month-to-month basis until terminated by either party with [NOTICE PERIOD] notice.
-
-IN WITNESS WHEREOF, the parties have executed this Agreement.
-
-[CLIENT NAME]                      [CONSULTANT NAME]
-_____________________             _____________________`,
-    lastUpdated: '2024-01-08',
-    tags: ['consulting', 'retainer', 'monthly', 'professional-services'],
-    popularityScore: 89
-  },
-  {
-    id: 'distribution-exclusive-territory',
-    name: 'Exclusive Territory Distribution Agreement',
-    category: 'distribution',
-    description: 'Exclusive distribution rights agreement for specific territories and products.',
-    content: `EXCLUSIVE TERRITORY DISTRIBUTION AGREEMENT
-
-This Distribution Agreement ("Agreement") is between [MANUFACTURER NAME] ("Manufacturer") and [DISTRIBUTOR NAME] ("Distributor").
-
-1. APPOINTMENT
-Manufacturer appoints Distributor as exclusive distributor for [PRODUCTS] in [TERRITORY].
-
-2. PRODUCTS AND TERRITORY
-- Products: [DETAILED PRODUCT LIST]
-- Territory: [SPECIFIC GEOGRAPHIC BOUNDARIES]
-- Exclusivity: Full territorial exclusivity
-
-3. DISTRIBUTOR OBLIGATIONS
-- Minimum purchase commitments: $[AMOUNT] annually
-- Marketing and promotion requirements
-- Customer service and support obligations
-
-4. PRICING AND TERMS
-- Wholesale pricing as per Schedule A
-- Payment terms: [NET TERMS]
-- Volume discounts: [DISCOUNT STRUCTURE]
-
-5. MARKETING SUPPORT
-Manufacturer shall provide:
-[LIST MARKETING SUPPORT AND MATERIALS]
-
-6. PERFORMANCE STANDARDS
-Distributor must achieve minimum sales targets of $[AMOUNT] annually.
-
-IN WITNESS WHEREOF, the parties have executed this Agreement.
-
-[MANUFACTURER NAME]               [DISTRIBUTOR NAME]
-_____________________            _____________________`,
-    lastUpdated: '2024-01-05',
-    tags: ['distribution', 'exclusive', 'territory', 'sales-targets'],
-    popularityScore: 86
-  },
-  {
-    id: 'technology-saas-license',
-    name: 'SaaS Software License Agreement',
-    category: 'technology',
-    description: 'Software-as-a-Service licensing agreement with subscription terms.',
-    content: `SAAS SOFTWARE LICENSE AGREEMENT
-
-This SaaS License Agreement ("Agreement") is between [SOFTWARE COMPANY] ("Provider") and [CUSTOMER NAME] ("Customer").
-
-1. SOFTWARE LICENSE
-Provider grants Customer a non-exclusive license to use [SOFTWARE NAME] during the subscription term.
-
-2. SUBSCRIPTION TERMS
-- Subscription Type: [PLAN NAME]
-- Monthly Fee: $[AMOUNT]
-- User Limit: [NUMBER] users
-- Storage Limit: [AMOUNT] GB
-
-3. SERVICE LEVELS
-- Uptime Guarantee: 99.9%
-- Support Response: [TIME FRAME]
-- Data Backup: Daily automated backups
-
-4. DATA SECURITY
-Provider shall maintain industry-standard security measures including:
-[LIST SECURITY MEASURES]
-
-5. CUSTOMER RESPONSIBILITIES
-- Proper use of software
-- Data backup (customer responsibility)
-- User access management
-
-6. TERMINATION
-Either party may terminate with [NOTICE PERIOD] notice. Customer data will be available for [PERIOD] after termination.
-
-IN WITNESS WHEREOF, the parties have executed this Agreement.
-
-[PROVIDER NAME]                   [CUSTOMER NAME]
-_____________________            _____________________`,
-    lastUpdated: '2024-01-03',
-    tags: ['saas', 'software', 'subscription', 'cloud'],
-    popularityScore: 91
-  },
-  {
-    id: 'licensing-trademark-license',
-    name: 'Trademark License Agreement',
-    category: 'licensing',
-    description: 'Agreement for licensing trademark rights with quality control provisions.',
-    content: `TRADEMARK LICENSE AGREEMENT
-
-This Trademark License Agreement ("Agreement") is entered into between [LICENSOR NAME] ("Licensor") and [LICENSEE NAME] ("Licensee").
-
-1. GRANT OF LICENSE
-Licensor grants Licensee a non-exclusive license to use the trademark "[TRADEMARK NAME]" in connection with [PRODUCTS/SERVICES].
-
-2. QUALITY STANDARDS
-Licensee shall maintain quality standards equivalent to Licensor's own products and submit samples for approval.
-
-3. ROYALTY PAYMENTS
-Licensee shall pay Licensor [%] of net sales as royalty, with minimum annual payments of $[AMOUNT].
-
-4. TERRITORIAL RESTRICTIONS
-License is limited to [TERRITORY] and may not be sublicensed without written consent.
-
-5. MARKETING AND ADVERTISING
-All advertising materials must be approved by Licensor prior to use.
-
-6. TERMINATION
-Agreement terminates automatically upon breach of quality standards or non-payment of royalties.
-
-IN WITNESS WHEREOF, the parties have executed this Agreement.
-
-[LICENSOR NAME]                    [LICENSEE NAME]
-_____________________             _____________________`,
-    lastUpdated: '2024-01-20',
-    tags: ['trademark', 'licensing', 'quality-control', 'royalties'],
-    popularityScore: 84
-  },
-  {
-    id: 'partnership-strategic-alliance',
-    name: 'Strategic Alliance Partnership',
-    category: 'partnership',
-    description: 'Long-term strategic partnership for market development and resource sharing.',
-    content: `STRATEGIC ALLIANCE PARTNERSHIP AGREEMENT
-
-This Strategic Alliance Agreement ("Agreement") is between [PARTNER A] and [PARTNER B] effective [DATE].
-
-1. ALLIANCE PURPOSE
-The parties agree to collaborate on [SPECIFIC OBJECTIVES] to enhance market position and operational efficiency.
-
-2. RESOURCE COMMITMENT
-Each party commits the following resources:
-- Financial contribution: $[AMOUNT]
-- Personnel allocation: [NUMBER] FTEs
-- Technology/IP sharing: [DETAILS]
-
-3. GOVERNANCE STRUCTURE
-- Alliance Steering Committee with equal representation
-- Quarterly business reviews
-- Annual strategy planning sessions
-
-4. REVENUE SHARING
-Net revenues from alliance activities shall be split [%] / [%] based on contribution levels.
-
-5. INTELLECTUAL PROPERTY
-Joint IP developed shall be co-owned with shared exploitation rights.
-
-6. PERFORMANCE METRICS
-Success measured by [SPECIFIC KPIs] with quarterly assessments.
-
-IN WITNESS WHEREOF, the parties have executed this Agreement.
-
-[PARTNER A]                       [PARTNER B]
-_____________________            _____________________`,
-    lastUpdated: '2024-01-18',
-    tags: ['strategic-alliance', 'collaboration', 'market-development', 'co-ownership'],
-    popularityScore: 87
-  },
-  {
-    id: 'employment-contractor-agreement',
-    name: 'Independent Contractor Agreement',
-    category: 'employment',
-    description: 'Comprehensive agreement for independent contractor relationships.',
-    content: `INDEPENDENT CONTRACTOR AGREEMENT
-
-This Independent Contractor Agreement ("Agreement") is between [COMPANY NAME] ("Company") and [CONTRACTOR NAME] ("Contractor").
-
-1. SERVICES
-Contractor shall provide [DESCRIPTION OF SERVICES] as an independent contractor, not an employee.
-
-2. COMPENSATION
-- Project Fee: $[AMOUNT] or
-- Hourly Rate: $[RATE] per hour
-- Payment Schedule: [TERMS]
-
-3. DELIVERABLES
-Contractor shall deliver:
-[LIST OF SPECIFIC DELIVERABLES AND DEADLINES]
-
-4. INTELLECTUAL PROPERTY
-All work product shall be considered "work for hire" and owned by Company.
-
-5. CONFIDENTIALITY
-Contractor shall maintain confidentiality of all proprietary information.
-
-6. TERMINATION
-Either party may terminate with [NOTICE PERIOD] written notice.
-
-IN WITNESS WHEREOF, the parties have executed this Agreement.
-
-[COMPANY NAME]                    [CONTRACTOR NAME]
-_____________________            _____________________`,
-    lastUpdated: '2024-01-16',
-    tags: ['independent-contractor', 'work-for-hire', 'project-based', 'confidentiality'],
-    popularityScore: 90
-  },
-  {
-    id: 'service-maintenance-agreement',
-    name: 'Equipment Maintenance Service Agreement',
-    category: 'service',
-    description: 'Comprehensive maintenance service agreement with SLA provisions.',
-    content: `EQUIPMENT MAINTENANCE SERVICE AGREEMENT
-
-This Maintenance Service Agreement ("Agreement") is between [SERVICE PROVIDER] and [CLIENT NAME].
-
-1. EQUIPMENT COVERED
-This agreement covers maintenance of [EQUIPMENT LIST] located at [CLIENT LOCATION].
-
-2. SERVICE LEVELS
-- Response Time: [TIME] for critical issues
-- Resolution Time: [TIME] for standard maintenance
-- Scheduled Maintenance: [FREQUENCY]
-
-3. SERVICE FEES
-- Monthly Service Fee: $[AMOUNT]
-- Emergency Call-out Fee: $[AMOUNT]
-- Parts and Materials: At cost plus [%] markup
-
-4. WARRANTIES
-Service Provider warrants all work for [PERIOD] and guarantees parts for [PERIOD].
-
-5. LIABILITY
-Service Provider's liability is limited to the monthly service fee amount.
-
-6. TERM
-Agreement term is [DURATION] with automatic renewal unless terminated with [NOTICE] notice.
-
-IN WITNESS WHEREOF, the parties have executed this Agreement.
-
-[SERVICE PROVIDER]                [CLIENT NAME]
-_____________________            _____________________`,
-    lastUpdated: '2024-01-14',
-    tags: ['maintenance', 'service-level', 'equipment', 'warranty'],
-    popularityScore: 83
-  },
-  {
-    id: 'distribution-online-marketplace',
-    name: 'Online Marketplace Distribution Agreement',
-    category: 'distribution',
-    description: 'Agreement for distributing products through online marketplace platforms.',
-    content: `ONLINE MARKETPLACE DISTRIBUTION AGREEMENT
-
-This Distribution Agreement ("Agreement") is between [SUPPLIER NAME] ("Supplier") and [MARKETPLACE OPERATOR] ("Operator").
-
-1. DISTRIBUTION RIGHTS
-Operator is granted non-exclusive rights to distribute Supplier's products through [MARKETPLACE NAME].
-
-2. PRODUCT SPECIFICATIONS
-Products must meet marketplace standards including:
-- Quality requirements
-- Packaging specifications  
-- Documentation requirements
-
-3. PRICING AND FEES
-- Commission Rate: [%] of gross sales
-- Listing Fees: $[AMOUNT] per product
-- Transaction Fees: [%] of each sale
-
-4. INVENTORY MANAGEMENT
-- Supplier maintains inventory levels
-- Operator provides sales forecasting
-- Return/refund policies as per marketplace terms
-
-5. MARKETING SUPPORT
-Operator provides:
-- Product listing optimization
-- Promotional opportunities
-- Customer analytics
-
-6. PERFORMANCE STANDARDS
-Minimum performance requirements:
-- Order fulfillment rate: [%]
-- Customer satisfaction score: [RATING]
-
-IN WITNESS WHEREOF, the parties have executed this Agreement.
-
-[SUPPLIER NAME]                   [MARKETPLACE OPERATOR]
-_____________________            _____________________`,
-    lastUpdated: '2024-01-11',
-    tags: ['online-marketplace', 'e-commerce', 'commission', 'fulfillment'],
-    popularityScore: 88
-  },
-  {
-    id: 'technology-api-license',
-    name: 'API License and Integration Agreement',
-    category: 'technology',
-    description: 'Agreement for licensing API access with integration and usage terms.',
-    content: `API LICENSE AND INTEGRATION AGREEMENT
-
-This API License Agreement ("Agreement") is between [API PROVIDER] ("Provider") and [INTEGRATOR NAME] ("Integrator").
-
-1. API LICENSE GRANT
-Provider grants Integrator a non-exclusive license to access and use [API NAME] for [INTENDED USE].
-
-2. USAGE LIMITATIONS
-- API calls per month: [NUMBER]
-- Rate limiting: [CALLS] per second
-- Data retention: [PERIOD] maximum
-
-3. INTEGRATION REQUIREMENTS
-- Authentication via [METHOD]
-- Compliance with API documentation
-- Error handling and retry logic
-
-4. FEES AND PAYMENT
-- Setup Fee: $[AMOUNT]
-- Monthly Usage Fee: $[AMOUNT] per [UNIT]
-- Overage Charges: $[RATE] per additional [UNIT]
-
-5. DATA SECURITY
-- Encryption in transit and at rest
-- Compliance with [SECURITY STANDARDS]
-- Regular security assessments
-
-6. SERVICE LEVELS
-- API Availability: 99.9% uptime
-- Response Time: [TIME] average
-- Support Response: [TIME] for issues
-
-IN WITNESS WHEREOF, the parties have executed this Agreement.
-
-[API PROVIDER]                    [INTEGRATOR NAME]
-_____________________            _____________________`,
-    lastUpdated: '2024-01-09',
-    tags: ['api', 'integration', 'usage-limits', 'security'],
-    popularityScore: 86
-  },
-  {
-    id: 'licensing-film-production',
-    name: 'Film Production License Agreement',
-    category: 'licensing',
-    description: 'Comprehensive licensing agreement for film and media production rights.',
-    content: `FILM PRODUCTION LICENSE AGREEMENT
-
-This Film Production License Agreement ("Agreement") is between [RIGHTS HOLDER] ("Licensor") and [PRODUCTION COMPANY] ("Licensee").
-
-1. GRANT OF RIGHTS
-Licensor grants Licensee the exclusive right to produce, distribute, and exploit a film based on [SOURCE MATERIAL].
-
-2. LICENSED RIGHTS
-- Motion picture rights
-- Television rights
-- Streaming and digital distribution rights
-- Merchandising rights (limited to [SCOPE])
-
-3. TERRITORY AND TERM
-- Territory: [GEOGRAPHIC SCOPE]
-- Term: [YEARS] from first commercial release
-- Option period: [MONTHS] to commence production
-
-4. FINANCIAL TERMS
-- Option payment: $[AMOUNT]
-- Purchase price: $[AMOUNT]
-- Producer's share: [%] of net profits
-- Minimum guarantee: $[AMOUNT]
-
-5. CREATIVE CONTROL
-- Director approval required for major changes
-- Licensor consultation rights on casting
-- Final cut approval process
-
-6. DELIVERY REQUIREMENTS
-- Principal photography must commence by [DATE]
-- First cut delivery within [MONTHS]
-- Final delivery specifications as per Schedule A
-
-IN WITNESS WHEREOF, the parties have executed this Agreement.
-
-[LICENSOR NAME]                   [LICENSEE NAME]
-_____________________            _____________________`,
-    lastUpdated: '2024-01-25',
-    tags: ['film', 'media', 'production', 'entertainment', 'exclusive'],
-    popularityScore: 87
-  },
-  {
-    id: 'partnership-research-development',
-    name: 'Research & Development Partnership',
-    category: 'partnership',
-    description: 'Collaborative R&D agreement for joint research initiatives and IP development.',
-    content: `RESEARCH & DEVELOPMENT PARTNERSHIP AGREEMENT
-
-This R&D Partnership Agreement ("Agreement") is between [RESEARCH PARTNER A] and [RESEARCH PARTNER B].
-
-1. RESEARCH OBJECTIVES
-The parties agree to collaborate on research and development of [RESEARCH SCOPE].
-
-2. RESOURCE CONTRIBUTIONS
-Partner A Contributions:
-- Funding: $[AMOUNT]
-- Personnel: [NUMBER] researchers
-- Equipment/Facilities: [LIST]
-
-Partner B Contributions:
-- Funding: $[AMOUNT]
-- Personnel: [NUMBER] researchers
-- Proprietary technology: [LIST]
-
-3. GOVERNANCE STRUCTURE
-- Joint Steering Committee
-- Technical working groups
-- Quarterly progress reviews
-- Annual budget planning
-
-4. INTELLECTUAL PROPERTY
-- Joint ownership of developed IP
-- Background IP remains with originating party
-- Patent filing and maintenance cost sharing
-- Licensing rights for commercialization
-
-5. CONFIDENTIALITY
-Strict confidentiality of all research data and findings for [PERIOD] years.
-
-6. PUBLICATION RIGHTS
-Joint approval required for academic publications and conference presentations.
-
-IN WITNESS WHEREOF, the parties have executed this Agreement.
-
-[PARTNER A]                       [PARTNER B]
-_____________________            _____________________`,
-    lastUpdated: '2024-01-23',
-    tags: ['research', 'development', 'collaboration', 'ip-sharing', 'innovation'],
-    popularityScore: 84
-  },
-  {
-    id: 'employment-non-disclosure',
-    name: 'Employee Non-Disclosure Agreement',
-    category: 'employment',
-    description: 'Comprehensive NDA for employees with trade secrets and confidentiality provisions.',
-    content: `EMPLOYEE NON-DISCLOSURE AGREEMENT
-
-This Non-Disclosure Agreement ("Agreement") is between [COMPANY NAME] ("Company") and [EMPLOYEE NAME] ("Employee").
-
-1. CONFIDENTIAL INFORMATION
-Employee acknowledges access to confidential information including:
-- Trade secrets and proprietary processes
-- Customer lists and business relationships
-- Financial information and pricing data
-- Marketing strategies and business plans
-- Technical specifications and designs
-
-2. NON-DISCLOSURE OBLIGATIONS
-Employee agrees to:
-- Maintain strict confidentiality of all information
-- Not disclose to third parties without written consent
-- Use information solely for company business
-- Return all materials upon termination
-
-3. NON-COMPETE PROVISIONS
-For [PERIOD] after termination, Employee agrees not to:
-- Work for direct competitors in [TERRITORY]
-- Solicit company customers or clients
-- Recruit other employees
-
-4. NON-SOLICITATION
-Employee shall not solicit company customers for [PERIOD] after termination.
-
-5. REMEDIES
-Breach may result in injunctive relief and monetary damages.
-
-6. SURVIVAL
-These obligations survive termination of employment.
-
-IN WITNESS WHEREOF, the parties have executed this Agreement.
-
-[COMPANY NAME]                    [EMPLOYEE NAME]
-_____________________            _____________________`,
-    lastUpdated: '2024-01-21',
-    tags: ['nda', 'confidentiality', 'non-compete', 'trade-secrets', 'employment'],
-    popularityScore: 92
-  },
-  {
-    id: 'service-digital-marketing',
-    name: 'Digital Marketing Services Agreement',
-    category: 'service',
-    description: 'Comprehensive digital marketing services agreement with performance metrics.',
-    content: `DIGITAL MARKETING SERVICES AGREEMENT
-
-This Digital Marketing Services Agreement ("Agreement") is between [MARKETING AGENCY] ("Agency") and [CLIENT NAME] ("Client").
-
-1. SERVICES PROVIDED
-Agency shall provide the following services:
-- Search Engine Optimization (SEO)
-- Pay-Per-Click (PPC) advertising management
-- Social media marketing and management
-- Content creation and strategy
-- Analytics and reporting
-
-2. PERFORMANCE METRICS
-- Website traffic increase: [%] within [TIMEFRAME]
-- Lead generation: [NUMBER] qualified leads monthly
-- Social media engagement: [%] increase
-- Return on ad spend (ROAS): minimum [RATIO]
-
-3. COMPENSATION STRUCTURE
-- Monthly retainer: $[AMOUNT]
-- Performance bonuses based on KPI achievement
-- Ad spend budget: $[AMOUNT] monthly
-- Additional services: [RATE] per hour
-
-4. CLIENT RESPONSIBILITIES
-- Provide necessary access to platforms and accounts
-- Approve marketing materials within [TIMEFRAME]
-- Maintain brand guidelines compliance
-- Provide product/service information
-
-5. REPORTING AND ANALYTICS
-Monthly reports including:
-- Traffic and conversion metrics
-- Campaign performance analysis
-- Recommendations for optimization
-- Budget utilization summary
-
-6. TERM AND TERMINATION
-Initial term of [MONTHS] with [NOTICE PERIOD] termination clause.
-
-IN WITNESS WHEREOF, the parties have executed this Agreement.
-
-[AGENCY NAME]                     [CLIENT NAME]
-_____________________            _____________________`,
-    lastUpdated: '2024-01-19',
-    tags: ['digital-marketing', 'seo', 'ppc', 'social-media', 'performance'],
-    popularityScore: 89
-  },
-  {
-    id: 'distribution-retail-partnership',
-    name: 'Retail Distribution Partnership',
-    category: 'distribution',
-    description: 'Partnership agreement for retail distribution with merchandising and support terms.',
-    content: `RETAIL DISTRIBUTION PARTNERSHIP AGREEMENT
-
-This Retail Distribution Agreement ("Agreement") is between [MANUFACTURER] ("Supplier") and [RETAIL CHAIN] ("Retailer").
-
-1. PRODUCT DISTRIBUTION
-Retailer agrees to carry and promote Supplier's products across [NUMBER] store locations.
-
-2. PRODUCT CATEGORIES
-- Primary product lines: [LIST]
-- Seasonal products: [LIST]
-- New product introduction process
-- SKU management and optimization
-
-3. PRICING AND MARGINS
-- Wholesale pricing: [DISCOUNT %] off MSRP
-- Volume incentives: [TIER STRUCTURE]
-- Promotional pricing agreements
-- Price protection policies
-
-4. MERCHANDISING SUPPORT
-Supplier shall provide:
-- Point-of-sale materials
-- Product training for staff
-- In-store demonstrations
-- Seasonal promotional campaigns
-
-5. INVENTORY MANAGEMENT
-- Minimum stock levels by location
-- Automated replenishment system
-- Return policy for unsold merchandise
-- Damaged goods handling procedures
-
-6. PERFORMANCE REQUIREMENTS
-- Minimum annual purchase commitment: $[AMOUNT]
-- Market share targets by category
-- Customer satisfaction standards
-- Promotional compliance requirements
-
-IN WITNESS WHEREOF, the parties have executed this Agreement.
-
-[SUPPLIER NAME]                   [RETAILER NAME]
-_____________________            _____________________`,
-    lastUpdated: '2024-01-17',
-    tags: ['retail', 'distribution', 'merchandising', 'inventory', 'partnership'],
-    popularityScore: 86
-  },
-  {
-    id: 'technology-cloud-hosting',
-    name: 'Cloud Hosting Service Agreement',
-    category: 'technology',
-    description: 'Comprehensive cloud hosting agreement with SLA and security provisions.',
-    content: `CLOUD HOSTING SERVICE AGREEMENT
-
-This Cloud Hosting Agreement ("Agreement") is between [HOSTING PROVIDER] ("Provider") and [CUSTOMER NAME] ("Customer").
-
-1. HOSTING SERVICES
-Provider shall provide cloud hosting services including:
-- Virtual server instances
-- Data storage and backup
-- Network connectivity and bandwidth
-- Security monitoring and protection
-- Technical support and maintenance
-
-2. SERVICE LEVEL AGREEMENT
-- Uptime guarantee: 99.9% monthly
-- Network availability: 99.95%
-- Support response times:
-  * Critical issues: [TIME]
-  * Standard issues: [TIME]
-- Data backup frequency: Daily
-
-3. RESOURCE ALLOCATION
-- CPU allocation: [CORES/VCPUS]
-- RAM allocation: [AMOUNT] GB
-- Storage space: [AMOUNT] GB
-- Monthly bandwidth: [AMOUNT] GB
-- Scaling options available
-
-4. SECURITY MEASURES
-- SSL certificate included
-- DDoS protection and mitigation
-- Regular security updates and patches
-- Firewall configuration and management
-- Compliance with [STANDARDS]
-
-5. DATA PROTECTION
-- Customer data remains customer property
-- Regular automated backups
-- Data portability upon termination
-- GDPR/privacy law compliance
-
-6. FEES AND BILLING
-- Monthly hosting fee: $[AMOUNT]
-- Overage charges for excess usage
-- Setup and migration fees: $[AMOUNT]
-- Payment terms: [NET TERMS]
-
-IN WITNESS WHEREOF, the parties have executed this Agreement.
-
-[PROVIDER NAME]                   [CUSTOMER NAME]
-_____________________            _____________________`,
-    lastUpdated: '2024-01-13',
-    tags: ['cloud-hosting', 'sla', 'security', 'uptime', 'data-protection'],
-    popularityScore: 88
-  },
-  {
-    id: 'licensing-software-reseller',
-    name: 'Software Reseller License Agreement',
-    category: 'licensing',
-    description: 'Agreement for authorized resellers of software products with support obligations.',
-    content: `SOFTWARE RESELLER LICENSE AGREEMENT
-
-This Software Reseller Agreement ("Agreement") is between [SOFTWARE COMPANY] ("Licensor") and [RESELLER NAME] ("Reseller").
-
-1. APPOINTMENT
-Licensor appoints Reseller as an authorized reseller of [SOFTWARE PRODUCTS] in [TERRITORY].
-
-2. LICENSE GRANT
-- Non-exclusive right to market and sell licensed software
-- Right to use trademarks and marketing materials
-- Access to reseller portal and resources
-- Technical documentation and training materials
-
-3. RESELLER OBLIGATIONS
-- Maintain certified sales and technical staff
-- Meet minimum annual sales targets: $[AMOUNT]
-- Provide first-level customer support
-- Comply with software licensing terms
-- Maintain adequate insurance coverage
-
-4. PRICING AND COMMISSIONS
-- Reseller discount: [%] off list price
-- Volume discounts available per tier structure
-- Special promotional pricing programs
-- Commission structure for referrals
-
-5. MARKETING SUPPORT
-Licensor shall provide:
-- Marketing development funds: $[AMOUNT] annually
-- Lead sharing and referral program
-- Joint marketing campaign opportunities
-- Trade show and event support
-
-6. SUPPORT AND TRAINING
-- Technical training programs
-- Sales certification requirements
-- Access to support resources
-- Regular product update briefings
-
-IN WITNESS WHEREOF, the parties have executed this Agreement.
-
-[LICENSOR NAME]                   [RESELLER NAME]
-_____________________            _____________________`,
-    lastUpdated: '2024-01-07',
-    tags: ['software', 'reseller', 'licensing', 'support', 'training'],
-    popularityScore: 85
-  },
-  {
-    id: 'partnership-co-marketing',
-    name: 'Co-Marketing Partnership Agreement',
-    category: 'partnership',
-    description: 'Strategic co-marketing agreement for joint promotional activities and brand collaboration.',
-    content: `CO-MARKETING PARTNERSHIP AGREEMENT
-
-This Co-Marketing Partnership Agreement ("Agreement") is between [PARTNER COMPANY A] and [PARTNER COMPANY B].
-
-1. PARTNERSHIP OBJECTIVES
-The parties agree to collaborate on marketing initiatives to:
-- Expand market reach and customer base
-- Share marketing costs and resources
-- Cross-promote complementary products/services
-- Enhance brand visibility and recognition
-
-2. MARKETING ACTIVITIES
-Joint marketing efforts shall include:
-- Co-branded advertising campaigns
-- Joint trade show participation
-- Shared content creation and distribution
-- Cross-promotional email marketing
-- Social media collaboration
-- Webinar and event partnerships
-
-3. FINANCIAL ARRANGEMENTS
-- Marketing budget contribution: 50/50 split
-- Lead sharing and attribution model
-- Revenue sharing for joint sales: [%]/[%]
-- Cost allocation for specific campaigns
-
-4. BRAND GUIDELINES
-- Approval process for co-branded materials
-- Logo usage and placement requirements
-- Message consistency and brand alignment
-- Quality standards and approval workflows
-
-5. PERFORMANCE METRICS
-Success measured by:
-- Lead generation and qualification
-- Brand awareness metrics
-- Website traffic and engagement
-- Sales attribution and conversion rates
-- Social media reach and engagement
-
-6. INTELLECTUAL PROPERTY
-- Joint ownership of co-created content
-- License to use partner's brand elements
-- Protection of confidential information
-- Rights to marketing materials post-termination
-
-IN WITNESS WHEREOF, the parties have executed this Agreement.
-
-[PARTNER A]                       [PARTNER B]
-_____________________            _____________________`,
-    lastUpdated: '2024-01-01',
-    tags: ['co-marketing', 'joint-promotion', 'brand-collaboration', 'lead-sharing'],
-    popularityScore: 83
-  }
-];
-
-const categories = [
-  { id: 'licensing', name: 'Licensing Agreements', color: 'blue' },
-  { id: 'partnership', name: 'Partnership Agreements', color: 'green' },
-  { id: 'employment', name: 'Employment Contracts', color: 'purple' },
-  { id: 'service', name: 'Service Agreements', color: 'amber' },
-  { id: 'distribution', name: 'Distribution Agreements', color: 'red' },
-  { id: 'technology', name: 'Technology Agreements', color: 'indigo' },
-];
-
-const getColorClass = (color: string) => {
-  switch (color) {
-    case 'blue': return 'bg-blue-100 text-blue-800';
-    case 'green': return 'bg-green-100 text-green-800';
-    case 'purple': return 'bg-purple-100 text-purple-800';
-    case 'amber': return 'bg-amber-100 text-amber-800';
-    case 'red': return 'bg-red-100 text-red-800';
-    case 'indigo': return 'bg-indigo-100 text-indigo-800';
-    default: return 'bg-gray-100 text-gray-800';
-  }
-};
-
-const getCategoryColor = (categoryId: AgreementCategory) => {
-  const category = categories.find(c => c.id === categoryId);
-  return category ? category.color : 'gray';
-};
-
-const getCategoryName = (categoryId: AgreementCategory) => {
-  const category = categories.find(c => c.id === categoryId);
-  return category ? category.name : 'Uncategorized';
-};
-
-export const getTemplateById = (id: string): AgreementTemplate | undefined => {
-  return agreementTemplates.find(template => template.id === id);
-};
 
 const AgreementTemplates: React.FC<AgreementTemplatesProps> = ({
   showUseButtons = true,
-  showPreviewButtons = false,
+  showPreviewButtons = true,
   onSelectTemplate,
   searchQuery = '',
-  filterCategory = 'all'
+  filterCategory = 'all',
 }) => {
-  const navigate = useNavigate();
-  const { toast } = useToast();
-
-  const filteredTemplates = agreementTemplates.filter(template => {
-    if (filterCategory !== 'all' && template.category !== filterCategory) {
-      return false;
-    }
-    
-    if (searchQuery && searchQuery.trim() !== '') {
-      const search = searchQuery.toLowerCase();
-      return (
-        template.name.toLowerCase().includes(search) ||
-        template.description.toLowerCase().includes(search) ||
-        template.tags.some(tag => tag.toLowerCase().includes(search)) ||
-        getCategoryName(template.category).toLowerCase().includes(search)
-      );
-    }
-    
-    return true;
+  const filteredTemplates = templates.filter(template => {
+    const matchesCategory = filterCategory === 'all' || template.category === filterCategory;
+    const matchesSearch = template.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      template.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      template.tags.some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase()));
+    return matchesCategory && matchesSearch;
   });
 
-  const handleUseTemplate = (template: AgreementTemplate) => {
-    navigate(`/agreements/editor?template=${template.id}`);
-    toast({
-      title: "Template Applied",
-      description: `${template.name} has been loaded in the editor`,
-    });
-  };
-
-  const handlePreviewTemplate = (template: AgreementTemplate) => {
-    if (onSelectTemplate) {
-      onSelectTemplate(template as Template);
-    }
-  };
-
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {filteredTemplates.length === 0 ? (
-        <div className="col-span-1 md:col-span-2 lg:col-span-3 text-center py-12">
-          <p className="text-gray-500">No agreement templates found matching your criteria</p>
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      {filteredTemplates.map(template => (
+        <div key={template.id} className="border rounded-md p-4 shadow-sm hover:shadow-md transition-shadow cursor-pointer">
+          <h3 className="text-lg font-semibold mb-1">{template.name}</h3>
+          <p className="text-sm text-gray-600 mb-2">{template.description}</p>
+          <div className="flex flex-wrap gap-1 mb-3">
+            {template.tags.map(tag => (
+              <span key={tag} className="text-xs bg-gray-200 rounded px-2 py-0.5">{tag}</span>
+            ))}
+          </div>
+          <div className="flex gap-2">
+            {showPreviewButtons && (
+              <button
+                className="text-sm text-brand-purple hover:underline"
+                onClick={() => onSelectTemplate && onSelectTemplate(template)}
+                type="button"
+              >
+                Preview
+              </button>
+            )}
+            {showUseButtons && (
+              <button
+                className="text-sm bg-brand-purple text-white px-3 py-1 rounded hover:bg-brand-dark-purple"
+                onClick={() => onSelectTemplate && onSelectTemplate(template)}
+                type="button"
+              >
+                Use Template
+              </button>
+            )}
+          </div>
         </div>
-      ) : (
-        filteredTemplates.map(template => (
-          <Card key={template.id} className="overflow-hidden">
-            <div className={`h-1.5 ${getColorClass(getCategoryColor(template.category))}`}></div>
-            <CardHeader className="pb-2">
-              <div className="flex items-center justify-between">
-                <Badge variant="outline" className={getColorClass(getCategoryColor(template.category))}>
-                  {getCategoryName(template.category)}
-                </Badge>
-                <div className="flex items-center gap-1">
-                  <Calendar size={12} className="text-gray-500" />
-                  <span className="text-xs text-gray-500">{template.lastUpdated}</span>
-                </div>
-              </div>
-              <CardTitle className="text-lg mt-2 flex items-start gap-2">
-                <FileText size={18} className="mt-1 text-gray-500" />
-                <span>{template.name}</span>
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="pb-2">
-              <p className="text-sm text-gray-600 mb-3">{template.description}</p>
-              <div className="flex flex-wrap gap-2">
-                {template.tags.map(tag => (
-                  <Badge key={tag} variant="secondary" className="text-xs">
-                    {tag}
-                  </Badge>
-                ))}
-              </div>
-            </CardContent>
-            <CardFooter className="flex justify-between pt-2">
-              <div className="flex items-center gap-1">
-                <div className="bg-gray-100 text-gray-800 text-xs px-2 py-0.5 rounded-full">
-                  {template.popularityScore}% popularity
-                </div>
-              </div>
-              <div className="flex gap-2">
-                {showPreviewButtons && (
-                  <Button size="sm" variant="outline" onClick={() => handlePreviewTemplate(template)}>
-                    <Eye size={14} className="mr-1" />
-                    Preview
-                  </Button>
-                )}
-                {showUseButtons && (
-                  <Button 
-                    size="sm" 
-                    className="bg-brand-purple hover:bg-brand-dark-purple"
-                    onClick={() => handleUseTemplate(template)}
-                  >
-                    Use Template
-                  </Button>
-                )}
-              </div>
-            </CardFooter>
-          </Card>
-        ))
-      )}
+      ))}
     </div>
   );
 };

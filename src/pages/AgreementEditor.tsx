@@ -178,6 +178,69 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
     setDocumentContent(newContent);
   };
 
+  // New handler functions for the enhanced buttons
+  const handleExport = () => {
+    // Create a simple text export of the document
+    const exportContent = `${documentName}\n\nLast edited: ${new Date().toLocaleString()}\n\n${documentContent}`;
+    const blob = new Blob([exportContent], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${documentName.replace(/\s+/g, '_')}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    
+    toast({
+      title: "Document exported",
+      description: "Your document has been exported successfully.",
+    });
+  };
+
+  const handleDuplicate = () => {
+    // Navigate to a new document with the same content
+    const newDocumentId = `agr-${Math.random().toString(36).substr(2, 9)}`;
+    navigate(`/agreements/editor?id=${newDocumentId}&template=duplicate`, {
+      state: { 
+        duplicatedContent: documentContent,
+        originalName: documentName 
+      }
+    });
+    
+    toast({
+      title: "Document duplicated",
+      description: `A copy of "${documentName}" has been created.`,
+    });
+  };
+
+  const handleShare = () => {
+    // Create a shareable link (mock implementation)
+    const shareableLink = `${window.location.origin}/agreements/editor?id=${documentId}&view=readonly`;
+    
+    // Copy to clipboard
+    navigator.clipboard.writeText(shareableLink).then(() => {
+      toast({
+        title: "Shareable link copied",
+        description: "The document link has been copied to your clipboard.",
+      });
+    }).catch(() => {
+      toast({
+        title: "Share link ready",
+        description: `Share this link: ${shareableLink}`,
+      });
+    });
+  };
+
+  const handlePreview = () => {
+    setShowPreview(!showPreview);
+    
+    toast({
+      title: showPreview ? "Preview closed" : "Preview opened",
+      description: showPreview ? "Returning to editor mode" : "Document preview is now active",
+    });
+  };
+
   return (
     <Layout>
       <div className="w-full transition-all duration-300">
@@ -224,7 +287,11 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
                 AI Assistant
                 {showAI && <Badge variant="secondary" className="h-5 ml-1">Active</Badge>}
               </Button>
-              <Button variant="outline" size="sm">
+              <Button 
+                variant="outline" 
+                size="sm"
+                onClick={handleExport}
+              >
                 <Download size={16} className="mr-2" />
                 Export
               </Button>
@@ -268,16 +335,63 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
                 </TabsList>
 
                 <div className="flex items-center gap-2">
-                  <Button variant="ghost" size="sm" className="gap-1 h-8">
+                  <Button 
+                    variant="ghost" 
+                    size="sm" 
+                    className="gap-1 h-8"
+                    onClick={handleDuplicate}
+                  >
                     <Copy size={14} />
                     <span className="hidden sm:inline">Duplicate</span>
                   </Button>
-                  <Button variant="ghost" size="sm" className="gap-1 h-8">
+                  <Button 
+                    variant="ghost" 
+                    size="sm" 
+                    className="gap-1 h-8"
+                    onClick={handleShare}
+                  >
                     <Users size={14} />
                     <span className="hidden sm:inline">Share</span>
                   </Button>
+                  <Button 
+                    variant="ghost" 
+                    size="sm" 
+                    className={`gap-1 h-8 ${showPreview ? 'bg-brand-purple/10 text-brand-purple' : ''}`}
+                    onClick={handlePreview}
+                  >
+                    <Eye size={14} />
+                    <span className="hidden sm:inline">Preview</span>
+                  </Button>
                 </div>
               </div>
+
+              {/* Show preview overlay when preview mode is active */}
+              {showPreview && (
+                <div className="absolute inset-0 z-10 bg-white border-2 border-brand-purple rounded-lg m-4 overflow-hidden">
+                  <div className="flex justify-between items-center p-4 border-b bg-gray-50">
+                    <h3 className="text-lg font-semibold">Document Preview</h3>
+                    <Button 
+                      variant="outline" 
+                      size="sm"
+                      onClick={handlePreview}
+                    >
+                      <ArrowLeft size={16} className="mr-2" />
+                      Back to Editor
+                    </Button>
+                  </div>
+                  <ScrollArea className="h-[600px] p-6">
+                    <div className="prose max-w-none">
+                      <h1 className="text-2xl font-bold mb-4">{documentName}</h1>
+                      <div className="text-sm text-gray-500 mb-6">
+                        Generated on {new Date().toLocaleDateString()}
+                      </div>
+                      <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed">
+                        {documentContent}
+                      </pre>
+                    </div>
+                  </ScrollArea>
+                </div>
+              )}
 
               <TabsContent value="editor" className="mt-0 px-0 pt-0 pb-0">
                 <div className="grid grid-cols-1 gap-0 lg:gap-4">
@@ -371,13 +485,13 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
               </TabsContent>
             </Tabs>
             
-            {activeTab === "editor" && (
+            {activeTab === "editor" && !showPreview && (
               <CardFooter className="justify-end gap-2 py-3 border-t">
                 <Sheet>
                   <SheetTrigger asChild>
                     <Button variant="outline">
                       <Eye size={16} className="mr-2" />
-                      Preview
+                      Quick Preview
                     </Button>
                   </SheetTrigger>
                   <SheetContent side="right" className="w-full sm:w-3/4 sm:max-w-md overflow-y-auto">
