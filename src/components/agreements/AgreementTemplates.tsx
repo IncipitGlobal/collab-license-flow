@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import Layout from '@/components/Layout';
 import {
   Card,
   CardContent,
@@ -10,17 +9,14 @@ import {
   CardFooter,
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { ScrollArea } from '@/components/ui/scroll-area';
-import { FileText, Plus, Search, Filter, Eye, Check, Calendar } from 'lucide-react';
+import { FileText, Eye, Calendar } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
-type AgreementCategory = 'licensing' | 'partnership' | 'employment' | 'service' | 'distribution' | 'technology';
+export type AgreementCategory = 'licensing' | 'partnership' | 'employment' | 'service' | 'distribution' | 'technology';
+export type TemplateCategory = 'licensing' | 'distribution' | 'partnership' | 'copyright' | 'co-branding' | 'services';
 
-interface AgreementTemplate {
+export interface AgreementTemplate {
   id: string;
   name: string;
   description: string;
@@ -29,6 +25,25 @@ interface AgreementTemplate {
   lastUpdated: string;
   tags: string[];
   popularityScore: number;
+}
+
+export interface Template {
+  id: string;
+  name: string;
+  description: string;
+  content: string;
+  category: TemplateCategory;
+  lastUpdated: string;
+  tags: string[];
+  popularityScore: number;
+}
+
+interface AgreementTemplatesProps {
+  showUseButtons?: boolean;
+  showPreviewButtons?: boolean;
+  onSelectTemplate?: (template: Template) => void;
+  searchQuery?: string;
+  filterCategory?: string | TemplateCategory;
 }
 
 const agreementTemplates: AgreementTemplate[] = [
@@ -273,6 +288,250 @@ _____________________            _____________________`,
     lastUpdated: '2024-01-03',
     tags: ['saas', 'software', 'subscription', 'cloud'],
     popularityScore: 91
+  },
+  {
+    id: 'licensing-trademark-license',
+    name: 'Trademark License Agreement',
+    category: 'licensing',
+    description: 'Agreement for licensing trademark rights with quality control provisions.',
+    content: `TRADEMARK LICENSE AGREEMENT
+
+This Trademark License Agreement ("Agreement") is entered into between [LICENSOR NAME] ("Licensor") and [LICENSEE NAME] ("Licensee").
+
+1. GRANT OF LICENSE
+Licensor grants Licensee a non-exclusive license to use the trademark "[TRADEMARK NAME]" in connection with [PRODUCTS/SERVICES].
+
+2. QUALITY STANDARDS
+Licensee shall maintain quality standards equivalent to Licensor's own products and submit samples for approval.
+
+3. ROYALTY PAYMENTS
+Licensee shall pay Licensor [%] of net sales as royalty, with minimum annual payments of $[AMOUNT].
+
+4. TERRITORIAL RESTRICTIONS
+License is limited to [TERRITORY] and may not be sublicensed without written consent.
+
+5. MARKETING AND ADVERTISING
+All advertising materials must be approved by Licensor prior to use.
+
+6. TERMINATION
+Agreement terminates automatically upon breach of quality standards or non-payment of royalties.
+
+IN WITNESS WHEREOF, the parties have executed this Agreement.
+
+[LICENSOR NAME]                    [LICENSEE NAME]
+_____________________             _____________________`,
+    lastUpdated: '2024-01-20',
+    tags: ['trademark', 'licensing', 'quality-control', 'royalties'],
+    popularityScore: 84
+  },
+  {
+    id: 'partnership-strategic-alliance',
+    name: 'Strategic Alliance Partnership',
+    category: 'partnership',
+    description: 'Long-term strategic partnership for market development and resource sharing.',
+    content: `STRATEGIC ALLIANCE PARTNERSHIP AGREEMENT
+
+This Strategic Alliance Agreement ("Agreement") is between [PARTNER A] and [PARTNER B] effective [DATE].
+
+1. ALLIANCE PURPOSE
+The parties agree to collaborate on [SPECIFIC OBJECTIVES] to enhance market position and operational efficiency.
+
+2. RESOURCE COMMITMENT
+Each party commits the following resources:
+- Financial contribution: $[AMOUNT]
+- Personnel allocation: [NUMBER] FTEs
+- Technology/IP sharing: [DETAILS]
+
+3. GOVERNANCE STRUCTURE
+- Alliance Steering Committee with equal representation
+- Quarterly business reviews
+- Annual strategy planning sessions
+
+4. REVENUE SHARING
+Net revenues from alliance activities shall be split [%] / [%] based on contribution levels.
+
+5. INTELLECTUAL PROPERTY
+Joint IP developed shall be co-owned with shared exploitation rights.
+
+6. PERFORMANCE METRICS
+Success measured by [SPECIFIC KPIs] with quarterly assessments.
+
+IN WITNESS WHEREOF, the parties have executed this Agreement.
+
+[PARTNER A]                       [PARTNER B]
+_____________________            _____________________`,
+    lastUpdated: '2024-01-18',
+    tags: ['strategic-alliance', 'collaboration', 'market-development', 'co-ownership'],
+    popularityScore: 87
+  },
+  {
+    id: 'employment-contractor-agreement',
+    name: 'Independent Contractor Agreement',
+    category: 'employment',
+    description: 'Comprehensive agreement for independent contractor relationships.',
+    content: `INDEPENDENT CONTRACTOR AGREEMENT
+
+This Independent Contractor Agreement ("Agreement") is between [COMPANY NAME] ("Company") and [CONTRACTOR NAME] ("Contractor").
+
+1. SERVICES
+Contractor shall provide [DESCRIPTION OF SERVICES] as an independent contractor, not an employee.
+
+2. COMPENSATION
+- Project Fee: $[AMOUNT] or
+- Hourly Rate: $[RATE] per hour
+- Payment Schedule: [TERMS]
+
+3. DELIVERABLES
+Contractor shall deliver:
+[LIST OF SPECIFIC DELIVERABLES AND DEADLINES]
+
+4. INTELLECTUAL PROPERTY
+All work product shall be considered "work for hire" and owned by Company.
+
+5. CONFIDENTIALITY
+Contractor shall maintain confidentiality of all proprietary information.
+
+6. TERMINATION
+Either party may terminate with [NOTICE PERIOD] written notice.
+
+IN WITNESS WHEREOF, the parties have executed this Agreement.
+
+[COMPANY NAME]                    [CONTRACTOR NAME]
+_____________________            _____________________`,
+    lastUpdated: '2024-01-16',
+    tags: ['independent-contractor', 'work-for-hire', 'project-based', 'confidentiality'],
+    popularityScore: 90
+  },
+  {
+    id: 'service-maintenance-agreement',
+    name: 'Equipment Maintenance Service Agreement',
+    category: 'service',
+    description: 'Comprehensive maintenance service agreement with SLA provisions.',
+    content: `EQUIPMENT MAINTENANCE SERVICE AGREEMENT
+
+This Maintenance Service Agreement ("Agreement") is between [SERVICE PROVIDER] and [CLIENT NAME].
+
+1. EQUIPMENT COVERED
+This agreement covers maintenance of [EQUIPMENT LIST] located at [CLIENT LOCATION].
+
+2. SERVICE LEVELS
+- Response Time: [TIME] for critical issues
+- Resolution Time: [TIME] for standard maintenance
+- Scheduled Maintenance: [FREQUENCY]
+
+3. SERVICE FEES
+- Monthly Service Fee: $[AMOUNT]
+- Emergency Call-out Fee: $[AMOUNT]
+- Parts and Materials: At cost plus [%] markup
+
+4. WARRANTIES
+Service Provider warrants all work for [PERIOD] and guarantees parts for [PERIOD].
+
+5. LIABILITY
+Service Provider's liability is limited to the monthly service fee amount.
+
+6. TERM
+Agreement term is [DURATION] with automatic renewal unless terminated with [NOTICE] notice.
+
+IN WITNESS WHEREOF, the parties have executed this Agreement.
+
+[SERVICE PROVIDER]                [CLIENT NAME]
+_____________________            _____________________`,
+    lastUpdated: '2024-01-14',
+    tags: ['maintenance', 'service-level', 'equipment', 'warranty'],
+    popularityScore: 83
+  },
+  {
+    id: 'distribution-online-marketplace',
+    name: 'Online Marketplace Distribution Agreement',
+    category: 'distribution',
+    description: 'Agreement for distributing products through online marketplace platforms.',
+    content: `ONLINE MARKETPLACE DISTRIBUTION AGREEMENT
+
+This Distribution Agreement ("Agreement") is between [SUPPLIER NAME] ("Supplier") and [MARKETPLACE OPERATOR] ("Operator").
+
+1. DISTRIBUTION RIGHTS
+Operator is granted non-exclusive rights to distribute Supplier's products through [MARKETPLACE NAME].
+
+2. PRODUCT SPECIFICATIONS
+Products must meet marketplace standards including:
+- Quality requirements
+- Packaging specifications  
+- Documentation requirements
+
+3. PRICING AND FEES
+- Commission Rate: [%] of gross sales
+- Listing Fees: $[AMOUNT] per product
+- Transaction Fees: [%] of each sale
+
+4. INVENTORY MANAGEMENT
+- Supplier maintains inventory levels
+- Operator provides sales forecasting
+- Return/refund policies as per marketplace terms
+
+5. MARKETING SUPPORT
+Operator provides:
+- Product listing optimization
+- Promotional opportunities
+- Customer analytics
+
+6. PERFORMANCE STANDARDS
+Minimum performance requirements:
+- Order fulfillment rate: [%]
+- Customer satisfaction score: [RATING]
+
+IN WITNESS WHEREOF, the parties have executed this Agreement.
+
+[SUPPLIER NAME]                   [MARKETPLACE OPERATOR]
+_____________________            _____________________`,
+    lastUpdated: '2024-01-11',
+    tags: ['online-marketplace', 'e-commerce', 'commission', 'fulfillment'],
+    popularityScore: 88
+  },
+  {
+    id: 'technology-api-license',
+    name: 'API License and Integration Agreement',
+    category: 'technology',
+    description: 'Agreement for licensing API access with integration and usage terms.',
+    content: `API LICENSE AND INTEGRATION AGREEMENT
+
+This API License Agreement ("Agreement") is between [API PROVIDER] ("Provider") and [INTEGRATOR NAME] ("Integrator").
+
+1. API LICENSE GRANT
+Provider grants Integrator a non-exclusive license to access and use [API NAME] for [INTENDED USE].
+
+2. USAGE LIMITATIONS
+- API calls per month: [NUMBER]
+- Rate limiting: [CALLS] per second
+- Data retention: [PERIOD] maximum
+
+3. INTEGRATION REQUIREMENTS
+- Authentication via [METHOD]
+- Compliance with API documentation
+- Error handling and retry logic
+
+4. FEES AND PAYMENT
+- Setup Fee: $[AMOUNT]
+- Monthly Usage Fee: $[AMOUNT] per [UNIT]
+- Overage Charges: $[RATE] per additional [UNIT]
+
+5. DATA SECURITY
+- Encryption in transit and at rest
+- Compliance with [SECURITY STANDARDS]
+- Regular security assessments
+
+6. SERVICE LEVELS
+- API Availability: 99.9% uptime
+- Response Time: [TIME] average
+- Support Response: [TIME] for issues
+
+IN WITNESS WHEREOF, the parties have executed this Agreement.
+
+[API PROVIDER]                    [INTEGRATOR NAME]
+_____________________            _____________________`,
+    lastUpdated: '2024-01-09',
+    tags: ['api', 'integration', 'usage-limits', 'security'],
+    popularityScore: 86
   }
 ];
 
@@ -307,41 +566,22 @@ const getCategoryName = (categoryId: AgreementCategory) => {
   return category ? category.name : 'Uncategorized';
 };
 
-const AgreementTemplatesPage = () => {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedTemplate, setSelectedTemplate] = useState<AgreementTemplate | null>(null);
-  const [previewOpen, setPreviewOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState<string>('all');
+export const getTemplateById = (id: string): AgreementTemplate | undefined => {
+  return agreementTemplates.find(template => template.id === id);
+};
+
+const AgreementTemplates: React.FC<AgreementTemplatesProps> = ({
+  showUseButtons = true,
+  showPreviewButtons = false,
+  onSelectTemplate,
+  searchQuery = '',
+  filterCategory = 'all'
+}) => {
   const navigate = useNavigate();
   const { toast } = useToast();
-  
-  const handleCreateTemplate = () => {
-    navigate('/agreements/editor');
-  };
-  
-  const handlePreviewTemplate = (template: AgreementTemplate) => {
-    setSelectedTemplate(template);
-    setPreviewOpen(true);
-  };
-  
-  const handleUseTemplate = () => {
-    if (!selectedTemplate) return;
-    
-    navigate(`/agreements/editor?template=${selectedTemplate.id}`);
-    setPreviewOpen(false);
-    
-    toast({
-      title: "Template Applied",
-      description: `${selectedTemplate.name} has been loaded in the editor`,
-    });
-  };
-
-  const handleTabChange = (value: string) => {
-    setActiveTab(value);
-  };
 
   const filteredTemplates = agreementTemplates.filter(template => {
-    if (activeTab !== 'all' && template.category !== activeTab) {
+    if (filterCategory !== 'all' && template.category !== filterCategory) {
       return false;
     }
     
@@ -357,229 +597,85 @@ const AgreementTemplatesPage = () => {
     
     return true;
   });
-  
+
+  const handleUseTemplate = (template: AgreementTemplate) => {
+    navigate(`/agreements/editor?template=${template.id}`);
+    toast({
+      title: "Template Applied",
+      description: `${template.name} has been loaded in the editor`,
+    });
+  };
+
+  const handlePreviewTemplate = (template: AgreementTemplate) => {
+    if (onSelectTemplate) {
+      onSelectTemplate(template as Template);
+    }
+  };
+
   return (
-    <Layout>
-      <div className="flex justify-between items-center mb-6">
-        <div>
-          <h1 className="text-2xl font-bold">Agreement Templates</h1>
-          <p className="text-gray-500">Professional agreement templates for your business needs</p>
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {filteredTemplates.length === 0 ? (
+        <div className="col-span-1 md:col-span-2 lg:col-span-3 text-center py-12">
+          <p className="text-gray-500">No agreement templates found matching your criteria</p>
         </div>
-        <Button className="bg-brand-purple hover:bg-brand-dark-purple" onClick={handleCreateTemplate}>
-          <Plus size={18} className="mr-2" />
-          Create Template
-        </Button>
-      </div>
-      
-      <Card className="mb-6">
-        <CardContent className="pt-6">
-          <div className="flex flex-col sm:flex-row gap-4">
-            <div className="flex flex-1 relative">
-              <Search className="absolute left-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-500" />
-              <Input 
-                placeholder="Search agreement templates..." 
-                className="flex-1 pl-8"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-              />
-            </div>
-            <Button variant="outline" className="whitespace-nowrap">
-              <Filter size={18} className="mr-2" />
-              Filter
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
-      
-      <Tabs defaultValue="all" value={activeTab} onValueChange={handleTabChange} className="mb-6">
-        <TabsList className="overflow-x-auto flex-nowrap">
-          <TabsTrigger value="all">All Templates</TabsTrigger>
-          <TabsTrigger value="licensing">Licensing</TabsTrigger>
-          <TabsTrigger value="partnership">Partnership</TabsTrigger>
-          <TabsTrigger value="employment">Employment</TabsTrigger>
-          <TabsTrigger value="service">Service</TabsTrigger>
-          <TabsTrigger value="distribution">Distribution</TabsTrigger>
-          <TabsTrigger value="technology">Technology</TabsTrigger>
-        </TabsList>
-        
-        <TabsContent value="all" className="pt-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredTemplates.length === 0 ? (
-              <div className="col-span-1 md:col-span-2 lg:col-span-3 text-center py-12">
-                <p className="text-gray-500">No agreement templates found matching your criteria</p>
-              </div>
-            ) : (
-              filteredTemplates.map(template => (
-                <Card key={template.id} className="overflow-hidden">
-                  <div className={`h-1.5 ${getColorClass(getCategoryColor(template.category))}`}></div>
-                  <CardHeader className="pb-2">
-                    <div className="flex items-center justify-between">
-                      <Badge variant="outline" className={getColorClass(getCategoryColor(template.category))}>
-                        {getCategoryName(template.category)}
-                      </Badge>
-                      <div className="flex items-center gap-1">
-                        <Calendar size={12} className="text-gray-500" />
-                        <span className="text-xs text-gray-500">{template.lastUpdated}</span>
-                      </div>
-                    </div>
-                    <CardTitle className="text-lg mt-2 flex items-start gap-2">
-                      <FileText size={18} className="mt-1 text-gray-500" />
-                      <span>{template.name}</span>
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="pb-2">
-                    <p className="text-sm text-gray-600 mb-3">{template.description}</p>
-                    <div className="flex flex-wrap gap-2">
-                      {template.tags.map(tag => (
-                        <Badge key={tag} variant="secondary" className="text-xs">
-                          {tag}
-                        </Badge>
-                      ))}
-                    </div>
-                  </CardContent>
-                  <CardFooter className="flex justify-between pt-2">
-                    <div className="flex items-center gap-1">
-                      <div className="bg-gray-100 text-gray-800 text-xs px-2 py-0.5 rounded-full">
-                        {template.popularityScore}% popularity
-                      </div>
-                    </div>
-                    <div className="flex gap-2">
-                      <Button size="sm" variant="outline" onClick={() => handlePreviewTemplate(template)}>
-                        <Eye size={14} className="mr-1" />
-                        Preview
-                      </Button>
-                      <Button 
-                        size="sm" 
-                        className="bg-brand-purple hover:bg-brand-dark-purple"
-                        onClick={() => {
-                          navigate(`/agreements/editor?template=${template.id}`);
-                          toast({
-                            title: "Template Applied",
-                            description: `${template.name} has been loaded in the editor`,
-                          });
-                        }}
-                      >
-                        Use Template
-                      </Button>
-                    </div>
-                  </CardFooter>
-                </Card>
-              ))
-            )}
-          </div>
-        </TabsContent>
-        
-        {categories.map((category) => (
-          <TabsContent key={category.id} value={category.id} className="pt-4">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredTemplates.filter(t => t.category === category.id).map(template => (
-                <Card key={template.id} className="overflow-hidden">
-                  <div className={`h-1.5 ${getColorClass(category.color)}`}></div>
-                  <CardHeader className="pb-2">
-                    <div className="flex items-center justify-between">
-                      <Badge variant="outline" className={getColorClass(category.color)}>
-                        {category.name}
-                      </Badge>
-                      <div className="flex items-center gap-1">
-                        <Calendar size={12} className="text-gray-500" />
-                        <span className="text-xs text-gray-500">{template.lastUpdated}</span>
-                      </div>
-                    </div>
-                    <CardTitle className="text-lg mt-2 flex items-start gap-2">
-                      <FileText size={18} className="mt-1 text-gray-500" />
-                      <span>{template.name}</span>
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="pb-2">
-                    <p className="text-sm text-gray-600 mb-3">{template.description}</p>
-                    <div className="flex flex-wrap gap-2">
-                      {template.tags.map(tag => (
-                        <Badge key={tag} variant="secondary" className="text-xs">
-                          {tag}
-                        </Badge>
-                      ))}
-                    </div>
-                  </CardContent>
-                  <CardFooter className="flex justify-between pt-2">
-                    <div className="flex items-center gap-1">
-                      <div className="bg-gray-100 text-gray-800 text-xs px-2 py-0.5 rounded-full">
-                        {template.popularityScore}% popularity
-                      </div>
-                    </div>
-                    <div className="flex gap-2">
-                      <Button size="sm" variant="outline" onClick={() => handlePreviewTemplate(template)}>
-                        <Eye size={14} className="mr-1" />
-                        Preview
-                      </Button>
-                      <Button 
-                        size="sm" 
-                        className="bg-brand-purple hover:bg-brand-dark-purple"
-                        onClick={() => {
-                          navigate(`/agreements/editor?template=${template.id}`);
-                          toast({
-                            title: "Template Applied",
-                            description: `${template.name} has been loaded in the editor`,
-                          });
-                        }}
-                      >
-                        Use Template
-                      </Button>
-                    </div>
-                  </CardFooter>
-                </Card>
-              ))}
-            </div>
-          </TabsContent>
-        ))}
-      </Tabs>
-      
-      {/* Preview Dialog */}
-      <Dialog open={previewOpen} onOpenChange={setPreviewOpen}>
-        <DialogContent className="max-w-4xl">
-          <DialogHeader>
-            <DialogTitle>{selectedTemplate?.name}</DialogTitle>
-            <DialogDescription>{selectedTemplate?.description}</DialogDescription>
-          </DialogHeader>
-          
-          <div className="mt-4 space-y-4">
-            <div className="flex flex-wrap gap-2">
-              {selectedTemplate?.tags.map(tag => (
-                <Badge key={tag} variant="secondary">
-                  {tag}
+      ) : (
+        filteredTemplates.map(template => (
+          <Card key={template.id} className="overflow-hidden">
+            <div className={`h-1.5 ${getColorClass(getCategoryColor(template.category))}`}></div>
+            <CardHeader className="pb-2">
+              <div className="flex items-center justify-between">
+                <Badge variant="outline" className={getColorClass(getCategoryColor(template.category))}>
+                  {getCategoryName(template.category)}
                 </Badge>
-              ))}
-            </div>
-            
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-sm">Agreement Preview</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <ScrollArea className="h-[400px]">
-                  <pre className="whitespace-pre-wrap text-sm font-mono">
-                    {selectedTemplate?.content}
-                  </pre>
-                </ScrollArea>
-              </CardContent>
-            </Card>
-            
-            <div className="flex justify-end gap-2">
-              <Button variant="outline" onClick={() => setPreviewOpen(false)}>
-                Cancel
-              </Button>
-              <Button 
-                className="bg-brand-purple hover:bg-brand-dark-purple"
-                onClick={handleUseTemplate}
-              >
-                <Check size={16} className="mr-2" />
-                Use This Template
-              </Button>
-            </div>
-          </div>
-        </DialogContent>
-      </Dialog>
-    </Layout>
+                <div className="flex items-center gap-1">
+                  <Calendar size={12} className="text-gray-500" />
+                  <span className="text-xs text-gray-500">{template.lastUpdated}</span>
+                </div>
+              </div>
+              <CardTitle className="text-lg mt-2 flex items-start gap-2">
+                <FileText size={18} className="mt-1 text-gray-500" />
+                <span>{template.name}</span>
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="pb-2">
+              <p className="text-sm text-gray-600 mb-3">{template.description}</p>
+              <div className="flex flex-wrap gap-2">
+                {template.tags.map(tag => (
+                  <Badge key={tag} variant="secondary" className="text-xs">
+                    {tag}
+                  </Badge>
+                ))}
+              </div>
+            </CardContent>
+            <CardFooter className="flex justify-between pt-2">
+              <div className="flex items-center gap-1">
+                <div className="bg-gray-100 text-gray-800 text-xs px-2 py-0.5 rounded-full">
+                  {template.popularityScore}% popularity
+                </div>
+              </div>
+              <div className="flex gap-2">
+                {showPreviewButtons && (
+                  <Button size="sm" variant="outline" onClick={() => handlePreviewTemplate(template)}>
+                    <Eye size={14} className="mr-1" />
+                    Preview
+                  </Button>
+                )}
+                {showUseButtons && (
+                  <Button 
+                    size="sm" 
+                    className="bg-brand-purple hover:bg-brand-dark-purple"
+                    onClick={() => handleUseTemplate(template)}
+                  >
+                    Use Template
+                  </Button>
+                )}
+              </div>
+            </CardFooter>
+          </Card>
+        ))
+      )}
+    </div>
   );
 };
 
-export default AgreementTemplatesPage;
+export default AgreementTemplates;

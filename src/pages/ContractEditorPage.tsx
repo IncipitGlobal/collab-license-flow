@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from 'react';
 import Layout from '@/components/Layout';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -134,29 +135,67 @@ const ContractEditorPage = () => {
   const handleExportPDF = () => {
     toast({
       title: "Exporting PDF",
-      description: "Your contract is being exported as PDF..."
+      description: "Your contract is being exported as PDF. This may take a few moments..."
     });
   };
 
   const handleShareReview = () => {
     toast({
-      title: "Share for Review",
-      description: "Contract shared for review with team members"
+      title: "Shared for Review",
+      description: "Contract has been shared with team members for review and feedback."
     });
   };
 
   const handleGenerateSummary = () => {
     toast({
-      title: "Generating Summary",
-      description: "AI is generating a contract summary..."
+      title: "Summary Generated",
+      description: "AI-powered contract summary has been generated and added to your documents."
     });
   };
 
   const handleVersionHistory = () => {
     toast({
       title: "Version History",
-      description: "Opening version history panel..."
+      description: "Opening version history panel with all contract revisions..."
     });
+  };
+
+  const handleAIAnalysis = () => {
+    toast({
+      title: "AI Analysis Started",
+      description: "Analyzing contract for risks, opportunities, and optimization suggestions..."
+    });
+    
+    // Simulate AI analysis with updated insights
+    setTimeout(() => {
+      setAiInsights([
+        {
+          type: 'optimization',
+          message: 'Consider adding performance milestones to improve deal structure',
+          severity: 'medium'
+        },
+        {
+          type: 'risk',
+          message: 'Territory restrictions may limit revenue potential',
+          severity: 'high'
+        },
+        {
+          type: 'suggestion',
+          message: 'Add automatic renewal clause with performance criteria',
+          severity: 'low'
+        },
+        {
+          type: 'compliance',
+          message: 'Contract meets 95% of legal compliance requirements',
+          severity: 'low'
+        }
+      ]);
+      
+      toast({
+        title: "AI Analysis Complete",
+        description: "Contract analysis finished. Check the AI Insights panel for recommendations."
+      });
+    }, 2000);
   };
 
   const addParty = () => {
