@@ -1,3 +1,4 @@
+
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Index from './pages/Index';
 import Dashboard from './pages/Dashboard';
@@ -33,7 +34,6 @@ import IPYieldHubPrism from './pages/IPYieldHubPrism';
 import KnowledgeBase from './pages/KnowledgeBase';
 import Profile from './pages/Profile';
 import NotFound from './pages/NotFound';
-import ContractTemplates from '@/pages/ContractTemplates';
 
 function App() {
   return (
@@ -74,7 +74,6 @@ function App() {
         <Route path="/ipyieldhub/prism" element={<IPYieldHubPrism />} />
         <Route path="/knowledge" element={<KnowledgeBase />} />
         <Route path="/profile" element={<Profile />} />
-        <Route path="/contracts/templates" element={<ContractTemplates />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Router>
