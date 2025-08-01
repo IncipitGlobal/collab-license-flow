@@ -1,6 +1,7 @@
+
 import React from 'react';
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
-import Index from '@/pages';
+import Index from '@/pages/Index';
 import Dashboard from '@/pages/Dashboard';
 import Projects from '@/pages/Projects';
 import ProjectDetails from '@/pages/ProjectDetails';
@@ -8,8 +9,8 @@ import AgreementRepositoryPage from '@/pages/AgreementRepositoryPage';
 import AgreementTemplates from '@/pages/AgreementTemplates';
 import AgreementEditor from '@/pages/AgreementEditor';
 import AgreementRepository from '@/pages/AgreementRepository';
-import ContractTemplatesPage from '@/pages/ContractTemplates';
-import ContractEditorPage from '@/pages/ContractEditor';
+import ContractTemplates from '@/pages/ContractTemplates';
+import ContractEditorPage from '@/pages/ContractEditorPage';
 import ContractRepository from '@/pages/ContractRepository';
 import Licensing from '@/pages/Licensing';
 import LicensingBuilder from '@/pages/LicensingBuilder';
@@ -48,7 +49,7 @@ function App() {
         <Route path="/agreements/templates" element={<AgreementTemplates />} />
         <Route path="/agreements/editor" element={<AgreementEditor />} />
         <Route path="/agreements/repository" element={<AgreementRepository />} />
-        <Route path="/contracts/templates" element={<ContractTemplatesPage />} />
+        <Route path="/contracts/templates" element={<ContractTemplates />} />
         <Route path="/contracts/editor" element={<ContractEditorPage />} />
         <Route path="/contracts/repository" element={<ContractRepository />} />
         <Route path="/licensing" element={<Licensing />} />
