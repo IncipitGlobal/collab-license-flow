@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Layout from '@/components/Layout';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -8,6 +8,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { 
   Save, 
   Eye, 
@@ -25,7 +26,7 @@ import {
   Edit,
   History
 } from 'lucide-react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams, useLocation } from 'react-router-dom';
 import { useToast } from '@/hooks/use-toast';
 
 interface ContractClause {
@@ -45,48 +46,22 @@ interface ContractParty {
 
 const ContractEditorPage = () => {
   const [searchParams] = useSearchParams();
+  const location = useLocation();
   const navigate = useNavigate();
   const { toast } = useToast();
   const contractId = searchParams.get('id');
   const isEditing = !!contractId;
 
   const [contractData, setContractData] = useState({
-    title: isEditing ? 'Music Publishing Agreement - Universal Records' : '',
+    title: '',
     type: 'licensing',
     status: 'draft',
     description: ''
   });
 
-  const [parties, setParties] = useState<ContractParty[]>(
-    isEditing ? [
-      { id: '1', name: 'Universal Records', type: 'licensor', contact: 'legal@universal.com' },
-      { id: '2', name: 'Artist Collective', type: 'licensee', contact: 'contracts@artistcollective.com' }
-    ] : []
-  );
-
-  const [clauses, setClauses] = useState<ContractClause[]>(
-    isEditing ? [
-      {
-        id: '1',
-        title: 'Grant of Rights',
-        content: 'Licensor hereby grants to Licensee an exclusive license to use, reproduce, and distribute the licensed intellectual property...',
-        type: 'standard'
-      },
-      {
-        id: '2',
-        title: 'Royalty Terms',
-        content: 'Licensee shall pay Licensor a royalty of fifteen percent (15%) of net revenues...',
-        type: 'custom',
-        aiSuggestion: 'Consider implementing tiered royalty structure based on sales volume'
-      },
-      {
-        id: '3',
-        title: 'Territory',
-        content: 'This agreement covers worldwide distribution rights excluding...',
-        type: 'ai-generated'
-      }
-    ] : []
-  );
+  const [previewOpen, setPreviewOpen] = useState(false);
+  const [parties, setParties] = useState<ContractParty[]>([]);
+  const [clauses, setClauses] = useState<ContractClause[]>([]);
 
   const [aiInsights, setAiInsights] = useState([
     {
@@ -106,6 +81,45 @@ const ContractEditorPage = () => {
     }
   ]);
 
+  // Handle template data from navigation state
+  useEffect(() => {
+    if (location.state) {
+      const templateData = location.state as { title: string; content: string };
+      setContractData(prev => ({
+        ...prev,
+        title: templateData.title,
+        description: templateData.content
+      }));
+    } else if (isEditing) {
+      // Load existing contract data
+      setContractData({
+        title: 'Music Publishing Agreement - Universal Records',
+        type: 'licensing',
+        status: 'draft',
+        description: ''
+      });
+      setParties([
+        { id: '1', name: 'Universal Records', type: 'licensor', contact: 'legal@universal.com' },
+        { id: '2', name: 'Artist Collective', type: 'licensee', contact: 'contracts@artistcollective.com' }
+      ]);
+      setClauses([
+        {
+          id: '1',
+          title: 'Grant of Rights',
+          content: 'Licensor hereby grants to Licensee an exclusive license to use, reproduce, and distribute the licensed intellectual property...',
+          type: 'standard'
+        },
+        {
+          id: '2',
+          title: 'Royalty Terms',
+          content: 'Licensee shall pay Licensor a royalty of fifteen percent (15%) of net revenues...',
+          type: 'custom',
+          aiSuggestion: 'Consider implementing tiered royalty structure based on sales volume'
+        }
+      ]);
+    }
+  }, [location.state, isEditing]);
+
   const handleSave = () => {
     toast({
       title: "Contract saved",
@@ -113,10 +127,35 @@ const ContractEditorPage = () => {
     });
   };
 
-  const handleAIAnalysis = () => {
+  const handlePreview = () => {
+    setPreviewOpen(true);
+  };
+
+  const handleExportPDF = () => {
     toast({
-      title: "AI Analysis Started",
-      description: "Analyzing contract for optimization opportunities..."
+      title: "Exporting PDF",
+      description: "Your contract is being exported as PDF..."
+    });
+  };
+
+  const handleShareReview = () => {
+    toast({
+      title: "Share for Review",
+      description: "Contract shared for review with team members"
+    });
+  };
+
+  const handleGenerateSummary = () => {
+    toast({
+      title: "Generating Summary",
+      description: "AI is generating a contract summary..."
+    });
+  };
+
+  const handleVersionHistory = () => {
+    toast({
+      title: "Version History",
+      description: "Opening version history panel..."
     });
   };
 
@@ -163,7 +202,7 @@ const ContractEditorPage = () => {
               <History className="mr-2 h-4 w-4" />
               Back to Repository
             </Button>
-            <Button variant="outline">
+            <Button variant="outline" onClick={handlePreview}>
               <Eye className="mr-2 h-4 w-4" />
               Preview
             </Button>
@@ -221,7 +260,8 @@ const ContractEditorPage = () => {
                         value={contractData.description}
                         onChange={(e) => setContractData({...contractData, description: e.target.value})}
                         placeholder="Describe the purpose and scope of this contract"
-                        rows={4}
+                        rows={8}
+                        className="min-h-[200px]"
                       />
                     </div>
                   </CardContent>
@@ -377,19 +417,35 @@ const ContractEditorPage = () => {
                 <CardTitle>Contract Actions</CardTitle>
               </CardHeader>
               <CardContent className="space-y-2">
-                <Button variant="outline" className="w-full justify-start">
+                <Button 
+                  variant="outline" 
+                  className="w-full justify-start"
+                  onClick={handleExportPDF}
+                >
                   <Download className="mr-2 h-4 w-4" />
                   Export as PDF
                 </Button>
-                <Button variant="outline" className="w-full justify-start">
+                <Button 
+                  variant="outline" 
+                  className="w-full justify-start"
+                  onClick={handleShareReview}
+                >
                   <Share className="mr-2 h-4 w-4" />
                   Share for Review
                 </Button>
-                <Button variant="outline" className="w-full justify-start">
+                <Button 
+                  variant="outline" 
+                  className="w-full justify-start"
+                  onClick={handleGenerateSummary}
+                >
                   <FileText className="mr-2 h-4 w-4" />
                   Generate Summary
                 </Button>
-                <Button variant="outline" className="w-full justify-start">
+                <Button 
+                  variant="outline" 
+                  className="w-full justify-start"
+                  onClick={handleVersionHistory}
+                >
                   <Clock className="mr-2 h-4 w-4" />
                   Version History
                 </Button>
@@ -398,6 +454,46 @@ const ContractEditorPage = () => {
           </div>
         </div>
       </div>
+
+      {/* Preview Dialog */}
+      <Dialog open={previewOpen} onOpenChange={setPreviewOpen}>
+        <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>Contract Preview</DialogTitle>
+            <DialogDescription>
+              Preview of {contractData.title || 'Untitled Contract'}
+            </DialogDescription>
+          </DialogHeader>
+          
+          <div className="mt-4 space-y-4">
+            <Card>
+              <CardHeader>
+                <div className="flex justify-between items-center">
+                  <CardTitle className="text-xl">{contractData.title}</CardTitle>
+                  <Badge variant="outline">{contractData.type}</Badge>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <div className="prose max-w-none">
+                  <pre className="whitespace-pre-wrap text-sm">
+                    {contractData.description || 'No contract content available.'}
+                  </pre>
+                </div>
+              </CardContent>
+            </Card>
+            
+            <div className="flex justify-end gap-2">
+              <Button variant="outline" onClick={() => setPreviewOpen(false)}>
+                Close Preview
+              </Button>
+              <Button onClick={handleExportPDF}>
+                <Download className="mr-2 h-4 w-4" />
+                Export as PDF
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </Layout>
   );
 };

@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Layout from '@/components/Layout';
@@ -426,7 +425,7 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
 
 10. TERM AND TERMINATION
 
-10.1 Term. This Agreement shall commence on the date first written above and continue for [TERM].
+10.1 Term. This Agreement shall commence on [DATE] and continue for [TERM].
 
 10.2 Termination for Breach. Either party may terminate for material breach upon [NOTICE PERIOD] written notice.
 
@@ -1092,15 +1091,20 @@ const ContractTemplatesPage = () => {
     setPreviewOpen(true);
   };
   
-  const handleUseTemplate = () => {
-    if (!selectedTemplate) return;
+  const handleUseTemplate = (template: ContractTemplate) => {
+    // Navigate to contract editor with template data
+    const templateData = {
+      title: template.name,
+      content: template.content
+    };
     
-    navigate(`/contracts/editor?template=${selectedTemplate.id}`);
-    setPreviewOpen(false);
+    navigate('/contracts/editor', { 
+      state: templateData
+    });
     
     toast({
       title: "Template Applied",
-      description: `${selectedTemplate.name} has been loaded in the editor`,
+      description: `${template.name} has been loaded in the contract editor`,
     });
   };
 
@@ -1221,13 +1225,7 @@ const ContractTemplatesPage = () => {
                       <Button 
                         size="sm" 
                         className="bg-brand-purple hover:bg-brand-dark-purple"
-                        onClick={() => {
-                          navigate(`/contracts/editor?template=${template.id}`);
-                          toast({
-                            title: "Template Applied",
-                            description: `${template.name} has been loaded in the editor`,
-                          });
-                        }}
+                        onClick={() => handleUseTemplate(template)}
                       >
                         Use Template
                       </Button>
@@ -1284,13 +1282,7 @@ const ContractTemplatesPage = () => {
                       <Button 
                         size="sm" 
                         className="bg-brand-purple hover:bg-brand-dark-purple"
-                        onClick={() => {
-                          navigate(`/contracts/editor?template=${template.id}`);
-                          toast({
-                            title: "Template Applied",
-                            description: `${template.name} has been loaded in the editor`,
-                          });
-                        }}
+                        onClick={() => handleUseTemplate(template)}
                       >
                         Use Template
                       </Button>
@@ -1339,7 +1331,12 @@ const ContractTemplatesPage = () => {
               </Button>
               <Button 
                 className="bg-brand-purple hover:bg-brand-dark-purple"
-                onClick={handleUseTemplate}
+                onClick={() => {
+                  if (selectedTemplate) {
+                    handleUseTemplate(selectedTemplate);
+                    setPreviewOpen(false);
+                  }
+                }}
               >
                 <Check size={16} className="mr-2" />
                 Use This Template
