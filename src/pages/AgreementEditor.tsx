@@ -26,6 +26,9 @@ import {
   FileSymlink,
   ArrowLeft,
   Eye,
+  Plus,
+  UserPlus,
+  PenTool,
 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -39,6 +42,127 @@ import { VersionHistory } from '@/components/agreements/VersionHistory';
 import { ReviewPanel } from '@/components/agreements/ReviewPanel';
 import { DocumentPreview } from '@/components/agreements/DocumentPreview';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { DigitalSignature } from '@/components/shared/DigitalSignature';
+
+// Add Users Dialog Component
+const AddUsersDialog = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) => {
+  const [email, setEmail] = useState('');
+  const [permission, setPermission] = useState('edit');
+  const { toast } = useToast();
+  
+  const [collaborators, setCollaborators] = useState([
+    { id: 1, name: 'John Doe', email: 'john@example.com', avatar: '', initials: 'JD', permission: 'edit', status: 'active' },
+    { id: 2, name: 'Jane Smith', email: 'jane@example.com', avatar: '', initials: 'JS', permission: 'view', status: 'active' },
+  ]);
+
+  const handleAddUser = () => {
+    if (email) {
+      const newUser = {
+        id: Date.now(),
+        name: email.split('@')[0],
+        email,
+        avatar: '',
+        initials: email.substring(0, 2).toUpperCase(),
+        permission,
+        status: 'pending'
+      };
+      setCollaborators([...collaborators, newUser]);
+      setEmail('');
+      toast({
+        title: "User invited",
+        description: `Invitation sent to ${email}`,
+      });
+    }
+  };
+
+  const removeUser = (userId: number) => {
+    setCollaborators(collaborators.filter(user => user.id !== userId));
+    toast({
+      title: "User removed",
+      description: "User has been removed from the document",
+    });
+  };
+
+  return (
+    <Dialog open={isOpen} onOpenChange={onClose}>
+      <DialogContent className="sm:max-w-md">
+        <DialogHeader>
+          <DialogTitle>Manage Document Access</DialogTitle>
+          <DialogDescription>
+            Add collaborators to work together on this document
+          </DialogDescription>
+        </DialogHeader>
+        
+        <div className="space-y-4">
+          {/* Add new user */}
+          <div className="space-y-3">
+            <div className="flex gap-2">
+              <Input
+                placeholder="Enter email address"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="flex-1"
+              />
+              <select 
+                value={permission}
+                onChange={(e) => setPermission(e.target.value)}
+                className="px-3 py-2 border rounded-md text-sm"
+              >
+                <option value="edit">Can edit</option>
+                <option value="view">Can view</option>
+                <option value="comment">Can comment</option>
+              </select>
+            </div>
+            <Button 
+              onClick={handleAddUser}
+              className="w-full bg-brand-purple hover:bg-brand-dark-purple"
+              disabled={!email}
+            >
+              <UserPlus size={16} className="mr-2" />
+              Send Invitation
+            </Button>
+          </div>
+
+          {/* Current collaborators */}
+          <div className="space-y-2">
+            <h4 className="font-medium text-sm">Current Collaborators</h4>
+            <div className="space-y-2 max-h-48 overflow-y-auto">
+              {collaborators.map((user) => (
+                <div key={user.id} className="flex items-center justify-between p-2 border rounded-md">
+                  <div className="flex items-center gap-2">
+                    <Avatar className="h-8 w-8">
+                      <AvatarImage src={user.avatar} />
+                      <AvatarFallback className="text-xs">{user.initials}</AvatarFallback>
+                    </Avatar>
+                    <div>
+                      <p className="font-medium text-sm">{user.name}</p>
+                      <p className="text-xs text-muted-foreground">{user.email}</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Badge variant={user.status === 'active' ? 'default' : 'secondary'} className="text-xs">
+                      {user.permission}
+                    </Badge>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      onClick={() => removeUser(user.id)}
+                      className="h-6 w-6 p-0 text-red-500 hover:text-red-700"
+                    >
+                      ×
+                    </Button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+};
 
 const AgreementEditor = () => {
   const location = useLocation();
@@ -52,11 +176,18 @@ const AgreementEditor = () => {
   const [activeTab, setActiveTab] = useState('editor');
   const [showAI, setShowAI] = useState(false);
   const [showPreview, setShowPreview] = useState(false);
+  const [showAddUsers, setShowAddUsers] = useState(false);
   const { toast } = useToast();
   const [documentContent, setDocumentContent] = useState('');
+  const [showDigitalSignature, setShowDigitalSignature] = useState(false);
 
-  // Get content from template or use default
+  // Get content from template, navigation state, or use default
   const getInitialContent = () => {
+    // Check if template content was passed via navigation state
+    if (location.state?.templateContent) {
+      return location.state.templateContent;
+    }
+    
     if (templateId) {
       const template = getTemplateById(templateId);
       if (template) {
@@ -93,8 +224,20 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
     return '';
   };
 
-  // Set document name based on template or ID
+  // Set document name based on template, navigation state, or ID
   useEffect(() => {
+    // Check if template name was passed via navigation state
+    if (location.state?.templateName) {
+      setDocumentName(location.state.templateName);
+      setDocumentContent(location.state.templateContent || '');
+      
+      toast({
+        title: "Template Applied",
+        description: `${location.state.templateName} has been loaded in the editor`,
+      });
+      return;
+    }
+    
     if (templateId) {
       const template = getTemplateById(templateId);
       if (template) {
@@ -133,7 +276,7 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
     if (documentContent === '') {
       setDocumentContent(getInitialContent());
     }
-  }, [documentId, documentType, templateId]);
+  }, [documentId, documentType, templateId, location.state]);
 
   const handleInsertClause = (clause: string) => {
     toast({
@@ -266,6 +409,24 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
                 <h1 className="text-2xl font-bold">{documentName}</h1>
                 <p className="text-sm text-gray-500">Last edited 10 minutes ago</p>
               </div>
+              {/* Collaborators avatars */}
+              <div className="flex items-center gap-1 ml-4">
+                <Avatar className="h-8 w-8 border-2 border-white">
+                  <AvatarFallback className="text-xs bg-blue-500 text-white">JD</AvatarFallback>
+                </Avatar>
+                <Avatar className="h-8 w-8 border-2 border-white -ml-2">
+                  <AvatarFallback className="text-xs bg-green-500 text-white">JS</AvatarFallback>
+                </Avatar>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="h-8 w-8 p-0 rounded-full border-2 border-dashed"
+                  onClick={() => setShowAddUsers(true)}
+                >
+                  <Plus size={14} />
+                </Button>
+                <Badge variant="secondary" className="ml-2 text-xs">2 Active</Badge>
+              </div>
             </div>
             <div className="flex gap-2 flex-wrap">
               <Button
@@ -385,9 +546,35 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
                       <div className="text-sm text-gray-500 mb-6">
                         Generated on {new Date().toLocaleDateString()}
                       </div>
-                      <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed">
-                        {documentContent}
-                      </pre>
+                      <div className="bg-white border rounded-lg p-6 shadow-sm">
+                        <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed text-gray-800">
+                          {documentContent}
+                        </pre>
+                      </div>
+                      
+                      {/* Digital Signature Section in Preview */}
+                      <div className="mt-8 p-4 border-t">
+                        <div className="flex justify-between items-center mb-4">
+                          <h3 className="text-lg font-semibold">Digital Signatures</h3>
+                          <Button
+                            onClick={() => setShowDigitalSignature(true)}
+                            className="bg-brand-purple hover:bg-brand-dark-purple"
+                          >
+                            <PenTool size={16} className="mr-2" />
+                            Sign Document
+                          </Button>
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <div className="p-3 border rounded-lg">
+                            <p className="font-medium">John Doe</p>
+                            <p className="text-sm text-green-600">✓ Signed on {new Date().toLocaleDateString()}</p>
+                          </div>
+                          <div className="p-3 border rounded-lg">
+                            <p className="font-medium">Jane Smith</p>
+                            <p className="text-sm text-orange-600">⏳ Pending signature</p>
+                          </div>
+                        </div>
+                      </div>
                     </div>
                   </ScrollArea>
                 </div>
@@ -486,22 +673,34 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
             </Tabs>
             
             {activeTab === "editor" && !showPreview && (
-              <CardFooter className="justify-end gap-2 py-3 border-t">
-                <Sheet>
-                  <SheetTrigger asChild>
-                    <Button variant="outline">
-                      <Eye size={16} className="mr-2" />
-                      Quick Preview
-                    </Button>
-                  </SheetTrigger>
-                  <SheetContent side="right" className="w-full sm:w-3/4 sm:max-w-md overflow-y-auto">
-                    <DocumentPreview content={documentContent} documentName={documentName} />
-                  </SheetContent>
-                </Sheet>
-                <Button onClick={handleSave} className="bg-brand-purple hover:bg-brand-dark-purple">
-                  <Save size={16} className="mr-2" />
-                  Save Changes
-                </Button>
+              <CardFooter className="justify-between py-3 border-t">
+                <div className="flex gap-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setShowDigitalSignature(true)}
+                  >
+                    <PenTool size={16} className="mr-2" />
+                    Digital Signature
+                  </Button>
+                </div>
+                <div className="flex gap-2">
+                  <Sheet>
+                    <SheetTrigger asChild>
+                      <Button variant="outline">
+                        <Eye size={16} className="mr-2" />
+                        Quick Preview
+                      </Button>
+                    </SheetTrigger>
+                    <SheetContent side="right" className="w-full sm:w-3/4 sm:max-w-md overflow-y-auto">
+                      <DocumentPreview content={documentContent} documentName={documentName} />
+                    </SheetContent>
+                  </Sheet>
+                  <Button onClick={handleSave} className="bg-brand-purple hover:bg-brand-dark-purple">
+                    <Save size={16} className="mr-2" />
+                    Save Changes
+                  </Button>
+                </div>
               </CardFooter>
             )}
           </Card>
@@ -526,6 +725,24 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
             </Card>
           </div>
         )}
+
+        {/* Add Users Dialog */}
+        <AddUsersDialog 
+          isOpen={showAddUsers} 
+          onClose={() => setShowAddUsers(false)} 
+        />
+
+        {/* Digital Signature Dialog */}
+        <DigitalSignature
+          documentId={documentId || 'new-document'}
+          documentName={documentName}
+          isOpen={showDigitalSignature}
+          onClose={() => setShowDigitalSignature(false)}
+          onSignatureComplete={(signature) => {
+            console.log('Signature completed:', signature);
+            // Handle signature completion
+          }}
+        />
       </div>
     </Layout>
   );
