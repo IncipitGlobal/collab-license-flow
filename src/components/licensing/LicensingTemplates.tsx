@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { 
   Card, 
@@ -33,7 +32,7 @@ const LicensingTemplates = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
 
-  // Enhanced template data with actual content
+  // Enhanced template data with comprehensive content
   const templates = [
     {
       id: 'TMPL-001',
@@ -46,27 +45,102 @@ const LicensingTemplates = () => {
       tags: ['brand', 'licensing', 'IP'],
       content: `BRAND LICENSING AGREEMENT
 
-This Brand Licensing Agreement ("Agreement") is entered into as of [DATE], between [LICENSOR NAME], a [STATE] corporation ("Licensor"), and [LICENSEE NAME], a [STATE] corporation ("Licensee").
+This Brand Licensing Agreement ("Agreement") is entered into as of _____________, 20__, between [LICENSOR NAME], a [STATE] corporation ("Licensor"), and [LICENSEE NAME], a [STATE] corporation ("Licensee").
 
-WHEREAS, Licensor owns and controls certain trademarks, trade names, and brand assets;
-WHEREAS, Licensee desires to use such brand assets for commercial purposes;
+RECITALS
 
-NOW, THEREFORE, the parties agree as follows:
+WHEREAS, Licensor owns and controls certain trademarks, trade names, logos, and brand assets described herein;
+WHEREAS, Licensee desires to use such brand assets for commercial purposes under the terms set forth herein;
+WHEREAS, both parties wish to establish the terms and conditions governing such use;
 
-1. GRANT OF RIGHTS
-Licensor grants Licensee a non-exclusive license to use the Licensed Marks in connection with the manufacture, marketing, and sale of Licensed Products.
+NOW, THEREFORE, in consideration of the mutual covenants contained herein, the parties agree as follows:
 
-2. TERRITORY
-The territory for this license shall be [TERRITORY].
+ARTICLE 1 - GRANT OF RIGHTS
+1.1 License Grant. Licensor hereby grants to Licensee a non-exclusive license to use the Licensed Marks in connection with the manufacture, marketing, distribution, and sale of Licensed Products within the Territory.
 
-3. TERM
-This Agreement shall commence on [START DATE] and continue for [TERM LENGTH].
+1.2 Licensed Marks. The licensed trademarks include: [LIST SPECIFIC MARKS]
 
-4. ROYALTIES
-Licensee shall pay Licensor a royalty of [PERCENTAGE]% of Net Sales.
+1.3 Licensed Products. The products covered under this license include: [DETAILED PRODUCT DESCRIPTION]
 
-5. QUALITY CONTROL
-All Licensed Products must meet Licensor's quality standards.`
+ARTICLE 2 - TERRITORY AND TERM
+2.1 Territory. The territorial scope of this license shall be limited to [SPECIFY TERRITORY/COUNTRIES].
+
+2.2 Term. This Agreement shall commence on [START DATE] and continue for a period of [TERM LENGTH] years, unless earlier terminated in accordance with the provisions hereof.
+
+2.3 Renewal. This Agreement may be renewed for additional terms upon mutual written consent of the parties.
+
+ARTICLE 3 - ROYALTIES AND PAYMENTS
+3.1 Royalty Rate. Licensee shall pay Licensor a royalty equal to [PERCENTAGE]% of Net Sales of Licensed Products.
+
+3.2 Minimum Royalty. Licensee guarantees a minimum annual royalty of $[AMOUNT] beginning in the second year of this Agreement.
+
+3.3 Payment Terms. Royalty payments shall be made quarterly within thirty (30) days after the end of each calendar quarter.
+
+3.4 Records and Audit. Licensee shall maintain complete records of all sales and shall permit Licensor to audit such records upon reasonable notice.
+
+ARTICLE 4 - QUALITY CONTROL
+4.1 Quality Standards. All Licensed Products must meet or exceed Licensor's quality standards and specifications.
+
+4.2 Approval Process. Licensee shall submit samples of all Licensed Products to Licensor for approval prior to manufacture or distribution.
+
+4.3 Inspection Rights. Licensor reserves the right to inspect Licensee's facilities and quality control procedures.
+
+ARTICLE 5 - MARKETING AND PROMOTION
+5.1 Marketing Obligations. Licensee agrees to use commercially reasonable efforts to market and promote the Licensed Products.
+
+5.2 Advertising Approval. All advertising and promotional materials must be approved by Licensor in advance.
+
+5.3 Cooperative Marketing. Parties may engage in joint marketing activities as mutually agreed.
+
+ARTICLE 6 - INTELLECTUAL PROPERTY
+6.1 Ownership. Licensor retains all right, title, and interest in the Licensed Marks.
+
+6.2 Improvements. Any improvements to Licensed Marks developed by Licensee shall belong to Licensor.
+
+6.3 Protection. Both parties shall cooperate in protecting the Licensed Marks from infringement.
+
+ARTICLE 7 - REPRESENTATIONS AND WARRANTIES
+7.1 Licensor Representations. Licensor represents that it has the right to grant the licenses herein.
+
+7.2 Licensee Representations. Licensee represents that it has the capacity and authority to enter into this Agreement.
+
+ARTICLE 8 - INDEMNIFICATION
+8.1 Mutual Indemnification. Each party shall indemnify the other against claims arising from breach of this Agreement.
+
+ARTICLE 9 - TERMINATION
+9.1 Termination for Cause. Either party may terminate this Agreement for material breach upon thirty (30) days written notice.
+
+9.2 Effect of Termination. Upon termination, Licensee shall cease all use of Licensed Marks and destroy all materials containing such marks.
+
+ARTICLE 10 - GENERAL PROVISIONS
+10.1 Governing Law. This Agreement shall be governed by the laws of [STATE/JURISDICTION].
+
+10.2 Entire Agreement. This Agreement constitutes the entire agreement between the parties.
+
+10.3 Amendment. This Agreement may only be amended in writing signed by both parties.
+
+10.4 Severability. If any provision is deemed invalid, the remainder shall remain in effect.
+
+SIGNATURES
+
+IN WITNESS WHEREOF, the parties have executed this Agreement as of the date first written above.
+
+LICENSOR:                           LICENSEE:
+
+[LICENSOR NAME]                     [LICENSEE NAME]
+
+
+By: _________________________      By: _________________________
+Name: [NAME]                        Name: [NAME]
+Title: [TITLE]                      Title: [TITLE]
+Date: _______________________      Date: _______________________
+
+
+WITNESS:                            WITNESS:
+
+_____________________________      _____________________________
+Print Name: [NAME]                  Print Name: [NAME]
+Date: _______________________      Date: _______________________`
     },
     {
       id: 'TMPL-002',
@@ -79,19 +153,112 @@ All Licensed Products must meet Licensor's quality standards.`
       tags: ['digital', 'content', 'distribution'],
       content: `DIGITAL CONTENT DISTRIBUTION AGREEMENT
 
-This Digital Content Distribution Agreement is entered into between [CONTENT OWNER] ("Owner") and [DISTRIBUTOR] ("Distributor").
+This Digital Content Distribution Agreement ("Agreement") is entered into as of _____________, 20__, between [CONTENT OWNER NAME], a [STATE] corporation ("Owner"), and [DISTRIBUTOR NAME], a [STATE] corporation ("Distributor").
 
-1. CONTENT LICENSE
-Owner grants Distributor the right to distribute the Content across digital platforms.
+RECITALS
 
-2. DISTRIBUTION CHANNELS
-Content may be distributed through: streaming platforms, download stores, and mobile applications.
+WHEREAS, Owner owns and controls certain digital content as described herein;
+WHEREAS, Distributor operates digital distribution platforms and has expertise in content distribution;
+WHEREAS, Owner desires to distribute its content through Distributor's network;
 
-3. REVENUE SHARING
-Net revenues shall be split [PERCENTAGE]% to Owner and [PERCENTAGE]% to Distributor.
+NOW, THEREFORE, the parties agree as follows:
 
-4. REPORTING
-Distributor shall provide monthly reports of sales and usage metrics.`
+ARTICLE 1 - CONTENT LICENSE
+1.1 License Grant. Owner grants Distributor the non-exclusive right to distribute the Content across digital platforms including streaming services, download stores, and mobile applications.
+
+1.2 Content Description. The licensed content includes: [DETAILED CONTENT DESCRIPTION]
+
+1.3 Content Delivery. Owner shall deliver content in the following formats: [TECHNICAL SPECIFICATIONS]
+
+ARTICLE 2 - DISTRIBUTION CHANNELS
+2.1 Authorized Platforms. Content may be distributed through:
+- Music streaming platforms (Spotify, Apple Music, Amazon Music, etc.)
+- Digital download stores (iTunes, Amazon Digital, etc.)
+- Mobile applications and games
+- Social media platforms
+- Video streaming services
+- Podcasting platforms
+
+2.2 Geographic Distribution. Distribution rights extend to [SPECIFY TERRITORIES]
+
+2.3 New Platforms. Distributor may add new distribution channels with Owner's written consent.
+
+ARTICLE 3 - REVENUE SHARING
+3.1 Revenue Split. Net revenues shall be distributed as follows:
+- Owner: [PERCENTAGE]%
+- Distributor: [PERCENTAGE]%
+
+3.2 Deductions. Platform fees, taxes, and transaction costs shall be deducted before revenue split.
+
+3.3 Currency Conversion. All revenues shall be converted to USD at prevailing exchange rates.
+
+ARTICLE 4 - REPORTING AND PAYMENTS
+4.1 Monthly Reports. Distributor shall provide detailed monthly reports including:
+- Usage metrics and analytics by platform
+- Revenue breakdowns by territory and platform
+- Geographic performance data
+- Demographic information where available
+
+4.2 Payment Schedule. Payments shall be made monthly within 45 days of month-end.
+
+4.3 Minimum Threshold. Payments require minimum balance of $50.
+
+ARTICLE 5 - MARKETING AND PROMOTION
+5.1 Marketing Collaboration. Both parties will collaborate on marketing efforts to maximize distribution success.
+
+5.2 Promotional Materials. Distributor may use Owner's promotional materials for marketing purposes.
+
+5.3 Marketing Budget. Parties may agree to shared marketing expenditures.
+
+ARTICLE 6 - CONTENT PROTECTION
+6.1 DRM and Security. Distributor shall implement appropriate digital rights management and security measures.
+
+6.2 Anti-Piracy. Distributor will take reasonable steps to prevent unauthorized distribution.
+
+6.3 Takedown Procedures. Distributor shall assist with takedown notices for unauthorized use.
+
+ARTICLE 7 - TERM AND TERMINATION
+7.1 Initial Term. This Agreement shall remain in effect for [NUMBER] years from the effective date.
+
+7.2 Renewal. Agreement may be renewed by mutual written consent.
+
+7.3 Termination Rights. Either party may terminate with 90 days written notice.
+
+ARTICLE 8 - WARRANTIES AND REPRESENTATIONS
+8.1 Owner Warranties. Owner warrants it has all rights necessary to grant the licenses herein.
+
+8.2 Content Compliance. Owner warrants content complies with applicable laws and platform guidelines.
+
+ARTICLE 9 - INDEMNIFICATION
+9.1 Owner Indemnification. Owner shall indemnify Distributor against claims related to content ownership.
+
+9.2 Distributor Indemnification. Distributor shall indemnify Owner against claims related to distribution practices.
+
+ARTICLE 10 - GENERAL PROVISIONS
+10.1 Governing Law. This Agreement shall be governed by [STATE/JURISDICTION] law.
+
+10.2 Dispute Resolution. Disputes shall be resolved through binding arbitration.
+
+SIGNATURES
+
+IN WITNESS WHEREOF, the parties have executed this Agreement.
+
+CONTENT OWNER:                      DISTRIBUTOR:
+
+[OWNER NAME]                        [DISTRIBUTOR NAME]
+
+
+By: _________________________      By: _________________________
+Name: [NAME]                        Name: [NAME]
+Title: [TITLE]                      Title: [TITLE]
+Date: _______________________      Date: _______________________
+
+
+WITNESS:                            WITNESS:
+
+_____________________________      _____________________________
+Print Name: [NAME]                  Print Name: [NAME]
+Date: _______________________      Date: _______________________`
     },
     {
       id: 'TMPL-003',
@@ -116,7 +283,21 @@ All products must meet specified quality and safety standards.
 Licensee pays [PERCENTAGE]% royalty on wholesale price of all Licensed Products.
 
 4. MINIMUM GUARANTEES
-Licensee guarantees minimum annual royalty of $[AMOUNT].`
+Licensee guarantees minimum annual royalty of $[AMOUNT].
+
+SIGNATURES
+
+IN WITNESS WHEREOF, the parties have executed this Agreement.
+
+LICENSOR:                           LICENSEE:
+
+[LICENSOR NAME]                     [LICENSEE NAME]
+
+
+By: _________________________      By: _________________________
+Name: [NAME]                        Name: [NAME]
+Title: [TITLE]                      Title: [TITLE]
+Date: _______________________      Date: _______________________`
     },
     {
       id: 'TMPL-004',
@@ -141,7 +322,21 @@ Licensee must achieve minimum performance metrics to maintain exclusivity.
 Initial term of [YEARS] with automatic renewal options.
 
 4. STRATEGIC PARTNERSHIP
-Parties will collaborate on marketing and business development initiatives.`
+Parties will collaborate on marketing and business development initiatives.
+
+SIGNATURES
+
+IN WITNESS WHEREOF, the parties have executed this Agreement.
+
+LICENSOR:                           LICENSEE:
+
+[LICENSOR NAME]                     [LICENSEE NAME]
+
+
+By: _________________________      By: _________________________
+Name: [NAME]                        Name: [NAME]
+Title: [TITLE]                      Title: [TITLE]
+Date: _______________________      Date: _______________________`
     },
     {
       id: 'TMPL-005',
@@ -166,7 +361,21 @@ All trademark usage must comply with brand guidelines and quality standards.
 Licensor reserves the right to inspect and approve all uses of the trademarks.
 
 4. PROTECTION
-Both parties will cooperate in protecting the trademarks from infringement.`
+Both parties will cooperate in protecting the trademarks from infringement.
+
+SIGNATURES
+
+IN WITNESS WHEREOF, the parties have executed this Agreement.
+
+LICENSOR:                           LICENSEE:
+
+[LICENSOR NAME]                     [LICENSEE NAME]
+
+
+By: _________________________      By: _________________________
+Name: [NAME]                        Name: [NAME]
+Title: [TITLE]                      Title: [TITLE]
+Date: _______________________      Date: _______________________`
     },
     {
       id: 'TMPL-006',
@@ -191,7 +400,21 @@ Distributor may adapt content for local markets subject to approval.
 All payments in USD, with local tax obligations as specified.
 
 4. COMPLIANCE
-Must comply with local laws and regulations in each territory.`
+Must comply with local laws and regulations in each territory.
+
+SIGNATURES
+
+IN WITNESS WHEREOF, the parties have executed this Agreement.
+
+LICENSOR:                           LICENSEE:
+
+[LICENSOR NAME]                     [LICENSEE NAME]
+
+
+By: _________________________      By: _________________________
+Name: [NAME]                        Name: [NAME]
+Title: [TITLE]                      Title: [TITLE]
+Date: _______________________      Date: _______________________`
     },
     {
       id: 'TMPL-007',
@@ -219,7 +442,21 @@ No reverse engineering, copying, or distribution without permission.
 Licensor will provide updates and support as specified in Schedule A.
 
 5. WARRANTY DISCLAIMER
-Software provided "as is" without warranties.`
+Software provided "as is" without warranties.
+
+SIGNATURES
+
+IN WITNESS WHEREOF, the parties have executed this Agreement.
+
+LICENSOR:                           LICENSEE:
+
+[LICENSOR NAME]                     [LICENSEE NAME]
+
+
+By: _________________________      By: _________________________
+Name: [NAME]                        Name: [NAME]
+Title: [TITLE]                      Title: [TITLE]
+Date: _______________________      Date: _______________________`
     },
     {
       id: 'TMPL-008',
@@ -246,7 +483,21 @@ Mechanical royalties: [RATE]
 Sync fees: [AMOUNT]
 
 4. COLLECTION SOCIETIES
-Parties acknowledge relevant performing rights organizations.`
+Parties acknowledge relevant performing rights organizations.
+
+SIGNATURES
+
+IN WITNESS WHEREOF, the parties have executed this Agreement.
+
+LICENSOR:                           LICENSEE:
+
+[LICENSOR NAME]                     [LICENSEE NAME]
+
+
+By: _________________________      By: _________________________
+Name: [NAME]                        Name: [NAME]
+Title: [TITLE]                      Title: [TITLE]
+Date: _______________________      Date: _______________________`
     },
     {
       id: 'TMPL-009',
@@ -274,9 +525,22 @@ Marketing costs and activities to be shared equally.
 Joint venture profits split [PERCENTAGE]% / [PERCENTAGE]%.
 
 5. IP OWNERSHIP
-Each party retains ownership of their respective intellectual property.`
+Each party retains ownership of their respective intellectual property.
+
+SIGNATURES
+
+IN WITNESS WHEREOF, the parties have executed this Agreement.
+
+LICENSOR:                           LICENSEE:
+
+[LICENSOR NAME]                     [LICENSEE NAME]
+
+
+By: _________________________      By: _________________________
+Name: [NAME]                        Name: [NAME]
+Title: [TITLE]                      Title: [TITLE]
+Date: _______________________      Date: _______________________`
     },
-    // New templates for Copyright
     {
       id: 'TMPL-010',
       name: 'Copyright Assignment Agreement',
@@ -288,22 +552,83 @@ Each party retains ownership of their respective intellectual property.`
       tags: ['copyright', 'assignment', 'transfer'],
       content: `COPYRIGHT ASSIGNMENT AGREEMENT
 
-This Copyright Assignment Agreement transfers ownership of copyrighted works.
+This Copyright Assignment Agreement ("Agreement") is entered into as of _____________, 20__, between [CREATOR NAME], an individual ("Creator"), and [ASSIGNEE NAME], a [STATE] corporation ("Assignee").
 
-1. ASSIGNMENT OF RIGHTS
-Creator assigns all copyright interest in the Work to Assignee.
+RECITALS
 
-2. WORK DESCRIPTION
-The copyrighted work includes: [DETAILED DESCRIPTION].
+WHEREAS, Creator has created certain original works of authorship as described herein;
+WHEREAS, Assignee desires to acquire all right, title, and interest in such works;
+WHEREAS, Creator is willing to assign all copyright interest in consideration of the payment described herein;
 
-3. CONSIDERATION
-In consideration of $[AMOUNT], Creator transfers all rights.
+NOW, THEREFORE, the parties agree as follows:
 
-4. WARRANTIES
-Creator warrants they are the sole owner and have the right to assign.
+ARTICLE 1 - ASSIGNMENT OF RIGHTS
+1.1 Complete Assignment. Creator hereby assigns, transfers, and conveys to Assignee all right, title, and interest in and to the Work, including all copyrights and related rights.
 
-5. MORAL RIGHTS
-Creator waives moral rights to the extent permitted by law.`
+1.2 Work Description. The copyrighted work includes:
+- Title: [WORK TITLE]
+- Description: [DETAILED DESCRIPTION]
+- Medium: [MEDIUM/FORMAT]
+- Creation Date: [DATE]
+
+1.3 Scope of Rights. The assignment includes all rights of reproduction, distribution, public display, public performance, and the right to create derivative works.
+
+ARTICLE 2 - CONSIDERATION
+2.1 Payment. In consideration for this assignment, Assignee shall pay Creator the sum of $[AMOUNT].
+
+2.2 Payment Terms. Payment shall be made [PAYMENT SCHEDULE].
+
+2.3 Additional Consideration. [ANY ADDITIONAL BENEFITS OR ROYALTIES]
+
+ARTICLE 3 - WARRANTIES AND REPRESENTATIONS
+3.1 Creator Warranties. Creator represents and warrants that:
+- Creator is the sole author and owner of the Work
+- The Work is original and does not infringe any third-party rights
+- Creator has the full right and authority to make this assignment
+- No other assignments or licenses have been granted
+
+3.2 Title Guarantee. Creator guarantees good and marketable title to the Work.
+
+ARTICLE 4 - MORAL RIGHTS
+4.1 Waiver. To the extent permitted by law, Creator waives all moral rights in the Work.
+
+4.2 Attribution. [SPECIFY ANY ATTRIBUTION REQUIREMENTS]
+
+ARTICLE 5 - FURTHER ASSURANCES
+5.1 Additional Documents. Creator agrees to execute any additional documents necessary to perfect Assignee's rights.
+
+5.2 Cooperation. Creator shall cooperate in any legal proceedings to protect the Work.
+
+ARTICLE 6 - INDEMNIFICATION
+6.1 Creator Indemnification. Creator shall indemnify Assignee against any claims challenging Creator's ownership of the Work.
+
+ARTICLE 7 - GENERAL PROVISIONS
+7.1 Governing Law. This Agreement shall be governed by [STATE/JURISDICTION] law.
+
+7.2 Entire Agreement. This Agreement constitutes the entire agreement between the parties.
+
+7.3 Binding Effect. This Agreement shall be binding upon heirs, successors, and assigns.
+
+SIGNATURES
+
+IN WITNESS WHEREOF, the parties have executed this Agreement.
+
+CREATOR:                            ASSIGNEE:
+
+[CREATOR NAME]                      [ASSIGNEE NAME]
+
+
+_____________________________      By: _________________________
+Creator Signature                   Name: [NAME]
+Date: _______________________      Title: [TITLE]
+                                   Date: _______________________
+
+
+WITNESS:                            WITNESS:
+
+_____________________________      _____________________________
+Print Name: [NAME]                  Print Name: [NAME]
+Date: _______________________      Date: _______________________`
     },
     {
       id: 'TMPL-011',
@@ -331,7 +656,21 @@ Company shall own all copyright in the work from creation.
 Payment of $[AMOUNT] upon completion and delivery.
 
 5. CONTRACTOR WARRANTIES
-Contractor warrants work is original and does not infringe third-party rights.`
+Contractor warrants work is original and does not infringe third-party rights.
+
+SIGNATURES
+
+IN WITNESS WHEREOF, the parties have executed this Agreement.
+
+COMPANY:                            CONTRACTOR:
+
+[COMPANY NAME]                     [CONTRACTOR NAME]
+
+
+By: _________________________      By: _________________________
+Name: [NAME]                        Name: [NAME]
+Title: [TITLE]                      Title: [TITLE]
+Date: _______________________      Date: _______________________`
     },
     {
       id: 'TMPL-012',
@@ -359,9 +698,22 @@ No commercial use or distribution outside educational context.
 Proper attribution required for all uses.
 
 5. TERM
-License valid for academic year [YEAR] with renewal options.`
+License valid for academic year [YEAR] with renewal options.
+
+SIGNATURES
+
+IN WITNESS WHEREOF, the parties have executed this Agreement.
+
+LICENSOR:                           LICENSEE:
+
+[LICENSOR NAME]                     [LICENSEE NAME]
+
+
+By: _________________________      By: _________________________
+Name: [NAME]                        Name: [NAME]
+Title: [TITLE]                      Title: [TITLE]
+Date: _______________________      Date: _______________________`
     },
-    // New templates for Co-Branding
     {
       id: 'TMPL-013',
       name: 'Joint Marketing Agreement',
@@ -388,7 +740,21 @@ All marketing materials will feature both brands prominently.
 Marketing expenses split [PERCENTAGE]% / [PERCENTAGE]%.
 
 5. PERFORMANCE METRICS
-Success measured by agreed KPIs including reach, engagement, and conversions.`
+Success measured by agreed KPIs including reach, engagement, and conversions.
+
+SIGNATURES
+
+IN WITNESS WHEREOF, the parties have executed this Agreement.
+
+PARTY A:                            PARTY B:
+
+[PARTY A NAME]                      [PARTY B NAME]
+
+
+By: _________________________      By: _________________________
+Name: [NAME]                        Name: [NAME]
+Title: [TITLE]                      Title: [TITLE]
+Date: _______________________      Date: _______________________`
     },
     {
       id: 'TMPL-014',
@@ -416,7 +782,21 @@ Jointly developed IP owned equally; existing IP remains with respective owners.
 Joint launch and marketing strategy with shared distribution channels.
 
 5. REVENUE SHARING
-Product revenues split according to contribution percentages.`
+Product revenues split according to contribution percentages.
+
+SIGNATURES
+
+IN WITNESS WHEREOF, the parties have executed this Agreement.
+
+PARTY A:                            PARTY B:
+
+[PARTY A NAME]                      [PARTY B NAME]
+
+
+By: _________________________      By: _________________________
+Name: [NAME]                        Name: [NAME]
+Title: [TITLE]                      Title: [TITLE]
+Date: _______________________      Date: _______________________`
     },
     {
       id: 'TMPL-015',
@@ -444,9 +824,22 @@ Exchange of marketing materials and product information.
 Track referrals and conversions from cross-promotional activities.
 
 5. EXCLUSIVITY
-Non-exclusive arrangement allowing similar partnerships with competitors.`
+Non-exclusive arrangement allowing similar partnerships with competitors.
+
+SIGNATURES
+
+IN WITNESS WHEREOF, the parties have executed this Agreement.
+
+PARTY A:                            PARTY B:
+
+[PARTY A NAME]                      [PARTY B NAME]
+
+
+By: _________________________      By: _________________________
+Name: [NAME]                        Name: [NAME]
+Title: [TITLE]                      Title: [TITLE]
+Date: _______________________      Date: _______________________`
     },
-    // New templates for Services
     {
       id: 'TMPL-016',
       name: 'Professional Services Agreement',
@@ -477,7 +870,21 @@ Work product ownership and licensing arrangements.
 Mutual non-disclosure of confidential information.
 
 6. PERFORMANCE STANDARDS
-Quality metrics and service level agreements.`
+Quality metrics and service level agreements.
+
+SIGNATURES
+
+IN WITNESS WHEREOF, the parties have executed this Agreement.
+
+SERVICE PROVIDER:                  CLIENT:
+
+[SERVICE PROVIDER NAME]           [CLIENT NAME]
+
+
+By: _________________________      By: _________________________
+Name: [NAME]                        Name: [NAME]
+Title: [TITLE]                      Title: [TITLE]
+Date: _______________________      Date: _______________________`
     },
     {
       id: 'TMPL-017',
@@ -508,7 +915,21 @@ Support response times specified in SLA
 Customer retains ownership of all data entered into the system.
 
 5. SECURITY AND PRIVACY
-Data protection measures and compliance with privacy laws.`
+Data protection measures and compliance with privacy laws.
+
+SIGNATURES
+
+IN WITNESS WHEREOF, the parties have executed this Agreement.
+
+PROVIDER:                            CLIENT:
+
+[PROVIDER NAME]                     [CLIENT NAME]
+
+
+By: _________________________      By: _________________________
+Name: [NAME]                        Name: [NAME]
+Title: [TITLE]                      Title: [TITLE]
+Date: _______________________      Date: _______________________`
     },
     {
       id: 'TMPL-018',
@@ -539,7 +960,21 @@ Annual maintenance fee: [PERCENTAGE]% of license cost
 Additional support: $[HOURLY RATE] per hour
 
 5. SOFTWARE UPDATES
-Regular updates and patches included in maintenance fee.`
+Regular updates and patches included in maintenance fee.
+
+SIGNATURES
+
+IN WITNESS WHEREOF, the parties have executed this Agreement.
+
+PROVIDER:                            CLIENT:
+
+[PROVIDER NAME]                     [CLIENT NAME]
+
+
+By: _________________________      By: _________________________
+Name: [NAME]                        Name: [NAME]
+Title: [TITLE]                      Title: [TITLE]
+Date: _______________________      Date: _______________________`
     }
   ];
 
