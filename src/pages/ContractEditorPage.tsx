@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import Layout from '@/components/Layout';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -29,6 +28,7 @@ import {
 } from 'lucide-react';
 import { useNavigate, useSearchParams, useLocation } from 'react-router-dom';
 import { useToast } from '@/hooks/use-toast';
+import { ContractActions } from '@/components/contracts/ContractActions';
 
 interface ContractClause {
   id: string;
@@ -139,24 +139,25 @@ const ContractEditorPage = () => {
     });
   };
 
-  const handleShareReview = () => {
+  const handleShareReview = (shareData: any) => {
+    console.log('Sharing with:', shareData);
     toast({
-      title: "Shared for Review",
-      description: "Contract has been shared with team members for review and feedback."
+      title: "Contract Shared",
+      description: `Contract has been shared with ${shareData.emails.length} recipient(s) for ${shareData.permissions} access.`
     });
   };
 
   const handleGenerateSummary = () => {
     toast({
       title: "Summary Generated",
-      description: "AI-powered contract summary has been generated and added to your documents."
+      description: "AI-powered contract summary has been generated and is ready for download."
     });
   };
 
   const handleVersionHistory = () => {
     toast({
       title: "Version History",
-      description: "Opening version history panel with all contract revisions..."
+      description: "Opening version history with all contract revisions and changes..."
     });
   };
 
@@ -451,45 +452,14 @@ const ContractEditorPage = () => {
               </CardContent>
             </Card>
 
-            <Card>
-              <CardHeader>
-                <CardTitle>Contract Actions</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-2">
-                <Button 
-                  variant="outline" 
-                  className="w-full justify-start"
-                  onClick={handleExportPDF}
-                >
-                  <Download className="mr-2 h-4 w-4" />
-                  Export as PDF
-                </Button>
-                <Button 
-                  variant="outline" 
-                  className="w-full justify-start"
-                  onClick={handleShareReview}
-                >
-                  <Share className="mr-2 h-4 w-4" />
-                  Share for Review
-                </Button>
-                <Button 
-                  variant="outline" 
-                  className="w-full justify-start"
-                  onClick={handleGenerateSummary}
-                >
-                  <FileText className="mr-2 h-4 w-4" />
-                  Generate Summary
-                </Button>
-                <Button 
-                  variant="outline" 
-                  className="w-full justify-start"
-                  onClick={handleVersionHistory}
-                >
-                  <Clock className="mr-2 h-4 w-4" />
-                  Version History
-                </Button>
-              </CardContent>
-            </Card>
+            <ContractActions
+              contractTitle={contractData.title}
+              contractContent={contractData.description}
+              onExportPDF={handleExportPDF}
+              onShareForReview={handleShareReview}
+              onGenerateSummary={handleGenerateSummary}
+              onVersionHistory={handleVersionHistory}
+            />
           </div>
         </div>
       </div>
