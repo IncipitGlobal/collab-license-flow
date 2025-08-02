@@ -1079,11 +1079,6 @@ Phase 3: Implementation Support ([duration])
   }
 ];
 
-// Export the getTemplateById function separately to avoid conflicts
-export function getTemplateById(id: string): Template | null {
-  return templates.find(template => template.id === id) || null;
-}
-
 interface AgreementTemplatesProps {
   showUseButtons?: boolean;
   showPreviewButtons?: boolean;
