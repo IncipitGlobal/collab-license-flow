@@ -1079,6 +1079,11 @@ Phase 3: Implementation Support ([duration])
   }
 ];
 
+// Export the getTemplateById function
+export const getTemplateById = (templateId: string): Template | undefined => {
+  return templates.find(template => template.id === templateId);
+};
+
 interface AgreementTemplatesProps {
   showUseButtons?: boolean;
   showPreviewButtons?: boolean;
