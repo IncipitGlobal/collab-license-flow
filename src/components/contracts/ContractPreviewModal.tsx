@@ -95,8 +95,8 @@ export const ContractPreviewModal: React.FC<ContractPreviewModalProps> = ({
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-4xl max-h-[80vh] overflow-hidden">
-        <DialogHeader className="pb-4">
+      <DialogContent className="max-w-4xl max-h-[85vh] flex flex-col">
+        <DialogHeader className="pb-4 border-b">
           <div className="flex items-start justify-between">
             <div className="flex items-center gap-3">
               <div className="bg-blue-100 p-3 rounded-lg">
@@ -122,7 +122,7 @@ export const ContractPreviewModal: React.FC<ContractPreviewModalProps> = ({
           </div>
         </DialogHeader>
 
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-4 flex-1 min-h-0">
           <div className="flex items-center justify-between text-sm text-gray-500 bg-gray-50 p-3 rounded-lg">
             <div className="flex items-center gap-4">
               <div className="flex items-center gap-1">
@@ -136,39 +136,41 @@ export const ContractPreviewModal: React.FC<ContractPreviewModalProps> = ({
             </div>
           </div>
 
-          <ScrollArea className="h-[400px] border rounded-lg p-4 bg-white">
-            <div className="prose max-w-none">
-              <pre className="whitespace-pre-wrap font-mono text-sm leading-relaxed text-gray-800">
-                {template.content}
-              </pre>
+          <ScrollArea className="flex-1 border rounded-lg bg-white">
+            <div className="p-6">
+              <div className="prose max-w-none">
+                <pre className="whitespace-pre-wrap font-mono text-sm leading-relaxed text-gray-800">
+                  {template.content}
+                </pre>
+              </div>
             </div>
           </ScrollArea>
+        </div>
 
-          <div className="flex gap-2 justify-end pt-4 border-t">
-            <Button
-              variant="outline"
-              onClick={handleCopyTemplate}
-              className="gap-2"
-            >
-              <Copy size={16} />
-              Copy Template
-            </Button>
-            <Button
-              variant="outline"
-              onClick={handleDownloadTemplate}
-              className="gap-2"
-            >
-              <Download size={16} />
-              Download
-            </Button>
-            <Button
-              onClick={handleUseTemplate}
-              className="bg-brand-purple hover:bg-brand-dark-purple gap-2"
-            >
-              <FileText size={16} />
-              Use Template
-            </Button>
-          </div>
+        <div className="flex gap-3 justify-end pt-4 border-t bg-gray-50 -mx-6 -mb-6 px-6 py-4">
+          <Button
+            variant="outline"
+            onClick={handleCopyTemplate}
+            className="gap-2"
+          >
+            <Copy size={16} />
+            Copy Template
+          </Button>
+          <Button
+            variant="outline"
+            onClick={handleDownloadTemplate}
+            className="gap-2"
+          >
+            <Download size={16} />
+            Download
+          </Button>
+          <Button
+            onClick={handleUseTemplate}
+            className="bg-brand-purple hover:bg-brand-dark-purple gap-2"
+          >
+            <FileText size={16} />
+            Use Template
+          </Button>
         </div>
       </DialogContent>
     </Dialog>

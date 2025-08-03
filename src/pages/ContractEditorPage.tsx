@@ -88,9 +88,17 @@ const ContractEditorPage = () => {
       const templateData = location.state as { title: string; content: string };
       setContractData(prev => ({
         ...prev,
-        title: templateData.title,
-        description: templateData.content
+        title: templateData.title || prev.title,
+        description: templateData.content || prev.description
       }));
+      
+      // Show success message when template is loaded
+      if (templateData.content) {
+        toast({
+          title: "Template Loaded",
+          description: "Contract template has been successfully applied to the editor.",
+        });
+      }
     } else if (isEditing) {
       // Load existing contract data
       setContractData({
@@ -119,7 +127,7 @@ const ContractEditorPage = () => {
         }
       ]);
     }
-  }, [location.state, isEditing]);
+  }, [location.state, isEditing, toast]);
 
   const handleSave = () => {
     toast({
@@ -238,9 +246,9 @@ const ContractEditorPage = () => {
             </p>
           </div>
           <div className="flex gap-2">
-            <Button variant="outline" onClick={() => navigate('/contracts/repository')}>
+            <Button variant="outline" onClick={() => navigate('/contracts/templates')}>
               <History className="mr-2 h-4 w-4" />
-              Back to Repository
+              Back to Templates
             </Button>
             <Button variant="outline" onClick={handlePreview}>
               <Eye className="mr-2 h-4 w-4" />
@@ -300,8 +308,8 @@ const ContractEditorPage = () => {
                         value={contractData.description}
                         onChange={(e) => setContractData({...contractData, description: e.target.value})}
                         placeholder="Describe the purpose and scope of this contract"
-                        rows={8}
-                        className="min-h-[200px]"
+                        rows={12}
+                        className="min-h-[300px] font-mono text-sm"
                       />
                     </div>
                   </CardContent>
