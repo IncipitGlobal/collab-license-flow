@@ -214,19 +214,38 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
   };
 
   const handleShare = () => {
-    const shareableLink = `${window.location.origin}/agreements/editor?id=${documentId}&view=readonly`;
+    const shareableLink = `${window.location.origin}/agreements/editor?id=${documentId || 'shared'}&view=readonly`;
     
-    navigator.clipboard.writeText(shareableLink).then(() => {
-      toast({
-        title: "Shareable link copied",
-        description: "The document link has been copied to your clipboard.",
+    // Create a share dialog with multiple options
+    const shareOptions = {
+      title: 'Share Agreement Document',
+      text: `Check out this agreement: ${documentName}`,
+      url: shareableLink
+    };
+
+    // Try native web share API first
+    if (navigator.share && /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
+      navigator.share(shareOptions).catch(() => {
+        // Fallback to clipboard
+        fallbackShare();
       });
-    }).catch(() => {
-      toast({
-        title: "Share link ready",
-        description: `Share this link: ${shareableLink}`,
+    } else {
+      fallbackShare();
+    }
+
+    function fallbackShare() {
+      navigator.clipboard.writeText(shareableLink).then(() => {
+        toast({
+          title: "Shareable link copied",
+          description: "The document link has been copied to your clipboard. You can now share it via email, messaging, or social media.",
+        });
+      }).catch(() => {
+        toast({
+          title: "Share link ready",
+          description: `Share this link: ${shareableLink}`,
+        });
       });
-    });
+    }
   };
 
   const handlePreview = () => {
