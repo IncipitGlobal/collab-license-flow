@@ -10,7 +10,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Badge } from '@/components/ui/badge';
-import { FileText, X, Download, Copy } from 'lucide-react';
+import { FileText, Download, Copy } from 'lucide-react';
 
 interface Template {
   id: string;
@@ -28,9 +28,9 @@ interface TemplatePreviewModalProps {
   template: Template | null;
   isOpen: boolean;
   onClose: () => void;
-  onUseTemplate: (templateId: string) => void;
-  onCopyTemplate: (template: Template) => void;
-  onDownloadTemplate: (template: Template) => void;
+  onUseTemplate: (template: Template) => void;
+  onCopy: (template: Template) => void;
+  onDownload: (template: Template) => void;
 }
 
 export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
@@ -38,22 +38,22 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
   isOpen,
   onClose,
   onUseTemplate,
-  onCopyTemplate,
-  onDownloadTemplate,
+  onCopy,
+  onDownload,
 }) => {
   if (!template) return null;
 
   const handleUseTemplate = () => {
-    onUseTemplate(template.id);
+    onUseTemplate(template);
     onClose();
   };
 
   const handleCopyTemplate = () => {
-    onCopyTemplate(template);
+    onCopy(template);
   };
 
   const handleDownloadTemplate = () => {
-    onDownloadTemplate(template);
+    onDownload(template);
   };
 
   return (
