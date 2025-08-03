@@ -95,8 +95,8 @@ export const ContractPreviewModal: React.FC<ContractPreviewModalProps> = ({
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-4xl max-h-[85vh] flex flex-col">
-        <DialogHeader className="pb-4 border-b">
+      <DialogContent className="max-w-4xl h-[85vh] flex flex-col p-0">
+        <DialogHeader className="p-6 pb-4 border-b flex-shrink-0">
           <div className="flex items-start justify-between">
             <div className="flex items-center gap-3">
               <div className="bg-blue-100 p-3 rounded-lg">
@@ -122,8 +122,8 @@ export const ContractPreviewModal: React.FC<ContractPreviewModalProps> = ({
           </div>
         </DialogHeader>
 
-        <div className="flex flex-col gap-4 flex-1 min-h-0">
-          <div className="flex items-center justify-between text-sm text-gray-500 bg-gray-50 p-3 rounded-lg">
+        <div className="flex flex-col flex-1 min-h-0 p-6 pt-4">
+          <div className="flex items-center justify-between text-sm text-gray-500 bg-gray-50 p-3 rounded-lg mb-4 flex-shrink-0">
             <div className="flex items-center gap-4">
               <div className="flex items-center gap-1">
                 <Clock size={14} />
@@ -147,7 +147,7 @@ export const ContractPreviewModal: React.FC<ContractPreviewModalProps> = ({
           </ScrollArea>
         </div>
 
-        <div className="flex gap-3 justify-end pt-4 border-t bg-gray-50 -mx-6 -mb-6 px-6 py-4">
+        <div className="flex gap-3 justify-end p-6 pt-4 border-t bg-gray-50 flex-shrink-0">
           <Button
             variant="outline"
             onClick={handleCopyTemplate}
