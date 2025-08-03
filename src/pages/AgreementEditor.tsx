@@ -26,11 +26,13 @@ import {
   FileSymlink,
   ArrowLeft,
   Eye,
+  Plus,
+  UserPlus,
 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Badge } from '@/components/ui/badge';
-import { ClauseLibrary } from '@/components/agreements/ClauseLibrary';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { CollaborativeEditor } from '@/components/agreements/CollaborativeEditor';
 import { useToast } from '@/hooks/use-toast';
 import { AIAssistant } from '@/components/agreements/AIAssistant';
@@ -38,7 +40,9 @@ import { getTemplateById } from '@/components/agreements/AgreementTemplates';
 import { VersionHistory } from '@/components/agreements/VersionHistory';
 import { ReviewPanel } from '@/components/agreements/ReviewPanel';
 import { DocumentPreview } from '@/components/agreements/DocumentPreview';
+import { UserManagementDialog } from '@/components/agreements/UserManagementDialog';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 
 const AgreementEditor = () => {
   const location = useLocation();
@@ -52,8 +56,17 @@ const AgreementEditor = () => {
   const [activeTab, setActiveTab] = useState('editor');
   const [showAI, setShowAI] = useState(false);
   const [showPreview, setShowPreview] = useState(false);
+  const [showUserManagement, setShowUserManagement] = useState(false);
+  const [showFullPreview, setShowFullPreview] = useState(false);
   const { toast } = useToast();
   const [documentContent, setDocumentContent] = useState('');
+
+  // Mock collaborators data
+  const [collaborators] = useState([
+    { id: '1', name: 'John Smith', avatar: '/placeholder.svg', status: 'active' },
+    { id: '2', name: 'Sarah Johnson', avatar: '/placeholder.svg', status: 'active' },
+    { id: '3', name: 'Mike Davis', avatar: '/placeholder.svg', status: 'offline' }
+  ]);
 
   // Get content from template or use default
   const getInitialContent = () => {
@@ -101,7 +114,6 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
         setDocumentName(template.name);
         setDocumentContent(template.content);
         
-        // Show toast for template selection
         toast({
           title: "Template Applied",
           description: `${template.name} has been loaded in the editor`,
@@ -111,7 +123,6 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
     }
     
     if (documentId) {
-      // In a real app, you would fetch the document details here
       setDocumentName(documentId === 'agr-001' 
         ? 'Sports Brand Licensing' 
         : documentId === 'agr-002'
@@ -129,18 +140,10 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
                     : `Untitled ${documentType === 'contract' ? 'Contract' : 'Agreement'}`);
     }
     
-    // Initialize document content if not set by template
     if (documentContent === '') {
       setDocumentContent(getInitialContent());
     }
   }, [documentId, documentType, templateId]);
-
-  const handleInsertClause = (clause: string) => {
-    toast({
-      title: "Clause inserted",
-      description: "The selected clause has been inserted into the document.",
-    });
-  };
 
   const handleSave = () => {
     toast({
@@ -148,7 +151,6 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
       description: "All changes have been saved successfully.",
     });
     
-    // For new documents, redirect to the repository after saving
     if (!documentId) {
       setTimeout(() => {
         navigate(documentType === 'contract' ? '/contracts/repository' : '/agreements/repository');
@@ -178,9 +180,7 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
     setDocumentContent(newContent);
   };
 
-  // New handler functions for the enhanced buttons
   const handleExport = () => {
-    // Create a simple text export of the document
     const exportContent = `${documentName}\n\nLast edited: ${new Date().toLocaleString()}\n\n${documentContent}`;
     const blob = new Blob([exportContent], { type: 'text/plain' });
     const url = URL.createObjectURL(blob);
@@ -199,7 +199,6 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
   };
 
   const handleDuplicate = () => {
-    // Navigate to a new document with the same content
     const newDocumentId = `agr-${Math.random().toString(36).substr(2, 9)}`;
     navigate(`/agreements/editor?id=${newDocumentId}&template=duplicate`, {
       state: { 
@@ -215,10 +214,8 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
   };
 
   const handleShare = () => {
-    // Create a shareable link (mock implementation)
     const shareableLink = `${window.location.origin}/agreements/editor?id=${documentId}&view=readonly`;
     
-    // Copy to clipboard
     navigator.clipboard.writeText(shareableLink).then(() => {
       toast({
         title: "Shareable link copied",
@@ -233,12 +230,11 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
   };
 
   const handlePreview = () => {
-    setShowPreview(!showPreview);
-    
-    toast({
-      title: showPreview ? "Preview closed" : "Preview opened",
-      description: showPreview ? "Returning to editor mode" : "Document preview is now active",
-    });
+    setShowFullPreview(!showFullPreview);
+  };
+
+  const handleManageUsers = () => {
+    setShowUserManagement(true);
   };
 
   return (
@@ -267,42 +263,75 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
                 <p className="text-sm text-gray-500">Last edited 10 minutes ago</p>
               </div>
             </div>
-            <div className="flex gap-2 flex-wrap">
-              <Button
-                variant="outline"
-                size="sm"
-                className="gap-1"
-                onClick={handleBrowseTemplates}
-              >
-                <FileSymlink size={16} className="mr-1" />
-                <span className="hidden sm:inline">Templates</span>
-              </Button>
-              <Button
-                variant="outline"
-                size="sm"
-                className="gap-1"
-                onClick={toggleAIAssistant}
-              >
-                <Sparkles size={16} className={showAI ? "text-brand-purple" : ""} />
-                AI Assistant
-                {showAI && <Badge variant="secondary" className="h-5 ml-1">Active</Badge>}
-              </Button>
-              <Button 
-                variant="outline" 
-                size="sm"
-                onClick={handleExport}
-              >
-                <Download size={16} className="mr-2" />
-                Export
-              </Button>
-              <Button 
-                size="sm"
-                className="bg-brand-purple hover:bg-brand-dark-purple" 
-                onClick={handleSave}
-              >
-                <Save size={16} className="mr-2" />
-                Save
-              </Button>
+
+            {/* Collaborators and Actions */}
+            <div className="flex items-center gap-3">
+              {/* Collaborator Avatars */}
+              <div className="flex items-center">
+                <div className="flex -space-x-2">
+                  {collaborators.slice(0, 3).map((collaborator, index) => (
+                    <div key={collaborator.id} className="relative">
+                      <Avatar className="w-8 h-8 border-2 border-white">
+                        <AvatarImage src={collaborator.avatar} />
+                        <AvatarFallback className="text-xs">
+                          {collaborator.name.split(' ').map(n => n[0]).join('')}
+                        </AvatarFallback>
+                      </Avatar>
+                      {collaborator.status === 'active' && (
+                        <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-green-500 rounded-full border-2 border-white" />
+                      )}
+                    </div>
+                  ))}
+                </div>
+                
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="ml-2 gap-1 h-8 w-8 p-0"
+                  onClick={handleManageUsers}
+                >
+                  <Plus size={16} />
+                </Button>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex gap-2 flex-wrap">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="gap-1"
+                  onClick={handleBrowseTemplates}
+                >
+                  <FileSymlink size={16} className="mr-1" />
+                  <span className="hidden sm:inline">Templates</span>
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="gap-1"
+                  onClick={toggleAIAssistant}
+                >
+                  <Sparkles size={16} className={showAI ? "text-brand-purple" : ""} />
+                  AI Assistant
+                  {showAI && <Badge variant="secondary" className="h-5 ml-1">Active</Badge>}
+                </Button>
+                <Button 
+                  variant="outline" 
+                  size="sm"
+                  onClick={handleExport}
+                >
+                  <Download size={16} className="mr-2" />
+                  Export
+                </Button>
+                <Button 
+                  size="sm"
+                  className="bg-brand-purple hover:bg-brand-dark-purple" 
+                  onClick={handleSave}
+                >
+                  <Save size={16} className="mr-2" />
+                  Save
+                </Button>
+              </div>
             </div>
           </div>
         </div>
@@ -356,7 +385,7 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
                   <Button 
                     variant="ghost" 
                     size="sm" 
-                    className={`gap-1 h-8 ${showPreview ? 'bg-brand-purple/10 text-brand-purple' : ''}`}
+                    className={`gap-1 h-8 ${showFullPreview ? 'bg-brand-purple/10 text-brand-purple' : ''}`}
                     onClick={handlePreview}
                   >
                     <Eye size={14} />
@@ -364,34 +393,6 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
                   </Button>
                 </div>
               </div>
-
-              {/* Show preview overlay when preview mode is active */}
-              {showPreview && (
-                <div className="absolute inset-0 z-10 bg-white border-2 border-brand-purple rounded-lg m-4 overflow-hidden">
-                  <div className="flex justify-between items-center p-4 border-b bg-gray-50">
-                    <h3 className="text-lg font-semibold">Document Preview</h3>
-                    <Button 
-                      variant="outline" 
-                      size="sm"
-                      onClick={handlePreview}
-                    >
-                      <ArrowLeft size={16} className="mr-2" />
-                      Back to Editor
-                    </Button>
-                  </div>
-                  <ScrollArea className="h-[600px] p-6">
-                    <div className="prose max-w-none">
-                      <h1 className="text-2xl font-bold mb-4">{documentName}</h1>
-                      <div className="text-sm text-gray-500 mb-6">
-                        Generated on {new Date().toLocaleDateString()}
-                      </div>
-                      <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed">
-                        {documentContent}
-                      </pre>
-                    </div>
-                  </ScrollArea>
-                </div>
-              )}
 
               <TabsContent value="editor" className="mt-0 px-0 pt-0 pb-0">
                 <div className="grid grid-cols-1 gap-0 lg:gap-4">
@@ -485,7 +486,7 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
               </TabsContent>
             </Tabs>
             
-            {activeTab === "editor" && !showPreview && (
+            {activeTab === "editor" && (
               <CardFooter className="justify-end gap-2 py-3 border-t">
                 <Sheet>
                   <SheetTrigger asChild>
@@ -507,7 +508,7 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
           </Card>
         </div>
 
-        {/* Display AI Assistant if active */}
+        {/* AI Assistant */}
         {showAI && (
           <div className="mt-4">
             <Card>
@@ -526,6 +527,64 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
             </Card>
           </div>
         )}
+
+        {/* Full Preview Modal */}
+        <Dialog open={showFullPreview} onOpenChange={setShowFullPreview}>
+          <DialogContent className="max-w-4xl max-h-[90vh] overflow-hidden">
+            <DialogHeader>
+              <DialogTitle className="flex items-center gap-2">
+                <FileText size={20} />
+                Document Preview - {documentName}
+              </DialogTitle>
+            </DialogHeader>
+            <ScrollArea className="h-[70vh] border rounded-lg">
+              <div className="p-6 bg-white">
+                <div className="prose max-w-none">
+                  <div className="text-center mb-8">
+                    <h1 className="text-2xl font-bold mb-2">{documentName}</h1>
+                    <p className="text-gray-600">Generated on {new Date().toLocaleDateString()}</p>
+                  </div>
+                  <div className="whitespace-pre-wrap font-mono text-sm leading-relaxed">
+                    {documentContent}
+                  </div>
+                  
+                  {/* Digital Signature Section */}
+                  <div className="mt-12 pt-8 border-t-2 border-gray-300">
+                    <h2 className="text-xl font-bold mb-6">Digital Signatures</h2>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                      <div className="border-2 border-dashed border-gray-300 p-6 rounded-lg text-center">
+                        <p className="font-medium text-gray-700 mb-2">Party A Signature</p>
+                        <div className="h-20 bg-gray-50 rounded border mb-3 flex items-center justify-center text-gray-400">
+                          Awaiting Signature
+                        </div>
+                        <p className="text-sm text-gray-500">Date: _______________</p>
+                      </div>
+                      <div className="border-2 border-dashed border-gray-300 p-6 rounded-lg text-center">
+                        <p className="font-medium text-gray-700 mb-2">Party B Signature</p>
+                        <div className="h-20 bg-gray-50 rounded border mb-3 flex items-center justify-center text-gray-400">
+                          Awaiting Signature
+                        </div>
+                        <p className="text-sm text-gray-500">Date: _______________</p>
+                      </div>
+                    </div>
+                    <div className="mt-6 text-center">
+                      <Button className="bg-brand-purple hover:bg-brand-dark-purple">
+                        Request Signatures
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </ScrollArea>
+          </DialogContent>
+        </Dialog>
+
+        {/* User Management Dialog */}
+        <UserManagementDialog
+          isOpen={showUserManagement}
+          onClose={() => setShowUserManagement(false)}
+          documentName={documentName}
+        />
       </div>
     </Layout>
   );
