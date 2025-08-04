@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import Layout from '@/components/Layout';
@@ -116,9 +117,9 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
   useEffect(() => {
     if (templateContent) {
       // Clean URL after loading content
-      const newUrl = new URL(window.location);
+      const newUrl = new URL(window.location.href);
       newUrl.searchParams.delete('content');
-      window.history.replaceState({}, '', newUrl);
+      window.history.replaceState({}, '', newUrl.toString());
       
       setDocumentContent(decodeURIComponent(templateContent));
       
