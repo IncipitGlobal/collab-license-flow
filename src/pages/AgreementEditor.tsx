@@ -2,685 +2,349 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import Layout from '@/components/Layout';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  CardFooter,
-  CardDescription,
-} from '@/components/ui/card';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Textarea } from '@/components/ui/textarea';
+import { Input } from '@/components/ui/input';
+import { Badge } from '@/components/ui/badge';
+import { Separator } from '@/components/ui/separator';
+import { useToast } from '@/hooks/use-toast';
 import { 
-  FileText, 
   Save, 
   Download, 
+  FileText, 
+  Share, 
   Users, 
-  History, 
-  CheckSquare, 
-  Settings,
-  FileSearch,
-  Copy,
-  Sparkles,
-  Wand,
-  FileSymlink,
-  ArrowLeft,
+  Clock,
   Eye,
-  Plus,
-  UserPlus,
+  Settings,
+  History,
+  Share2
 } from 'lucide-react';
-import { Input } from '@/components/ui/input';
-import { ScrollArea } from '@/components/ui/scroll-area';
-import { Badge } from '@/components/ui/badge';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { CollaborativeEditor } from '@/components/agreements/CollaborativeEditor';
-import { useToast } from '@/hooks/use-toast';
-import { AIAssistant } from '@/components/agreements/AIAssistant';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from '@/components/ui/dialog';
 import { getTemplateById } from '@/components/agreements/AgreementTemplates';
-import { VersionHistory } from '@/components/agreements/VersionHistory';
-import { ReviewPanel } from '@/components/agreements/ReviewPanel';
-import { DocumentPreview } from '@/components/agreements/DocumentPreview';
-import { UserManagementDialog } from '@/components/agreements/UserManagementDialog';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 
 const AgreementEditor = () => {
   const location = useLocation();
   const navigate = useNavigate();
-  const { id } = useParams();
-  const queryParams = new URLSearchParams(location.search);
-  const documentId = id || queryParams.get('id');
-  const documentType = queryParams.get('type') || 'agreement';
-  const templateId = queryParams.get('template');
-  const templateContent = queryParams.get('content');
-  const [documentName, setDocumentName] = useState(documentType === 'contract' ? 'New Contract' : 'New Agreement');
-  const [activeTab, setActiveTab] = useState('editor');
-  const [showAI, setShowAI] = useState(false);
-  const [showPreview, setShowPreview] = useState(false);
-  const [showUserManagement, setShowUserManagement] = useState(false);
-  const [showFullPreview, setShowFullPreview] = useState(false);
   const { toast } = useToast();
+  const [documentTitle, setDocumentTitle] = useState('Untitled Agreement');
   const [documentContent, setDocumentContent] = useState('');
+  const [isShareModalOpen, setIsShareModalOpen] = useState(false);
+  const [shareMethod, setShareMethod] = useState<'link' | 'email' | 'download' | null>(null);
 
-  // Mock collaborators data
-  const [collaborators] = useState([
-    { id: '1', name: 'John Smith', avatar: '/placeholder.svg', status: 'active' },
-    { id: '2', name: 'Sarah Johnson', avatar: '/placeholder.svg', status: 'active' },
-    { id: '3', name: 'Mike Davis', avatar: '/placeholder.svg', status: 'offline' }
-  ]);
+  // Extract template parameters from URL
+  const urlParams = new URLSearchParams(location.search);
+  const templateId = urlParams.get('templateId');
+  const templateName = urlParams.get('templateName');
 
-  // Get content from template, URL param, or use default
-  const getInitialContent = () => {
-    // First check for template content in URL params
-    if (templateContent) {
-      return decodeURIComponent(templateContent);
-    }
-    
-    if (templateId) {
-      const template = getTemplateById(templateId);
-      if (template) {
-        return template.content;
-      }
-    }
-    
-    if (documentId) {
-      return `${documentType.toUpperCase()} DOCUMENT
-
-THIS ${documentType.toUpperCase()} is made and entered into as of June 15, 2025, by and between ABC Corp. ("First Party"), and XYZ Inc. ("Second Party").
-
-WHEREAS, First Party is the owner of certain intellectual property described as: Brand assets and related materials;
-
-WHEREAS, Second Party desires to use such intellectual property for the purpose of: commercial distribution;
-
-NOW, THEREFORE, in consideration of the mutual covenants and agreements set forth herein, the parties agree as follows:
-
-1. GRANT OF RIGHTS
-
-1.1 Grant. Subject to the terms and conditions of this Agreement, First Party hereby grants to Second Party a non-exclusive license to use the Licensed Content for the purpose set forth above.
-
-1.2 Territory. The territory for this license shall be worldwide.
-
-1.3 Term. The term of this Agreement shall be for 2 years and 0 months, commencing on July 1, 2025.
-
-2. PAYMENTS
-
-2.1 Fee Structure. Second Party shall pay First Party according to the following schedule: $50,000, payable as follows: $25,000 upon execution and $25,000 within 90 days.
-
-2.2 "Net Receipts" shall mean all amounts actually received by Second Party from the exploitation of the Licensed Content, less any applicable taxes, distribution fees, and third-party payment processing fees.`;
-    }
-    
-    return '';
-  };
-
-  // Set document name based on template or ID
   useEffect(() => {
-    if (templateContent) {
-      // Clean URL after loading content
-      const newUrl = new URL(window.location.href);
-      newUrl.searchParams.delete('content');
-      window.history.replaceState({}, '', newUrl.toString());
-      
-      setDocumentContent(decodeURIComponent(templateContent));
-      
-      toast({
-        title: "Template Applied",
-        description: "Template content has been loaded in the editor",
-      });
-      return;
-    }
-    
     if (templateId) {
       const template = getTemplateById(templateId);
       if (template) {
-        setDocumentName(template.name);
+        setDocumentTitle(decodeURIComponent(templateName || template.name));
         setDocumentContent(template.content);
         
+        // Clean URL after loading content
+        const newUrl = new URL(window.location.href);
+        newUrl.searchParams.delete('templateId');
+        newUrl.searchParams.delete('templateName');
+        window.history.replaceState({}, '', newUrl.toString());
+        
         toast({
-          title: "Template Applied",
-          description: `${template.name} has been loaded in the editor`,
+          title: "Template Loaded",
+          description: `${template.name} has been loaded successfully`,
         });
-        return;
       }
     }
-    
-    if (documentId) {
-      setDocumentName(documentId === 'agr-001' 
-        ? 'Sports Brand Licensing' 
-        : documentId === 'agr-002'
-          ? 'Character Licensing for Toys'
-          : documentId === 'agr-003'
-            ? 'Music Distribution Rights'
-            : documentId === 'cont-001'
-              ? 'Service Agreement'
-              : documentId === 'cont-002'
-                ? 'Supply Chain Contract'
-                : documentId === 'cont-003'
-                  ? 'Non-Disclosure Agreement'
-                  : documentId === 'cont-004'
-                    ? 'Employment Contract'
-                    : `Untitled ${documentType === 'contract' ? 'Contract' : 'Agreement'}`);
-    }
-    
-    if (documentContent === '') {
-      setDocumentContent(getInitialContent());
-    }
-  }, [documentId, documentType, templateId, templateContent]);
+  }, [templateId, templateName, toast]);
 
-  const handleSave = () => {
+  const handleSaveDocument = () => {
+    // Simulate save functionality
     toast({
-      title: `${documentType === 'contract' ? 'Contract' : 'Agreement'} saved`,
-      description: "All changes have been saved successfully.",
+      title: "Document Saved",
+      description: "Your agreement has been saved successfully",
     });
-    
-    if (!documentId) {
-      setTimeout(() => {
-        navigate(documentType === 'contract' ? '/contracts/repository' : '/agreements/repository');
-      }, 1500);
-    }
   };
 
-  const toggleAIAssistant = () => {
-    setShowAI(!showAI);
-    if (!showAI) {
-      toast({
-        title: "AI Assistant activated",
-        description: "The assistant is analyzing your document...",
-      });
-    }
-  };
-  
-  const handleBrowseTemplates = () => {
-    navigate('/agreements/templates');
-  };
-  
-  const handleBackToRepository = () => {
-    navigate(documentType === 'contract' ? '/contracts/repository' : '/agreements/repository');
-  };
-  
-  const handleContentChange = (newContent: string) => {
-    setDocumentContent(newContent);
-  };
-
-  const handleExport = () => {
-    const exportContent = `${documentName}\n\nLast edited: ${new Date().toLocaleString()}\n\n${documentContent}`;
-    const blob = new Blob([exportContent], { type: 'text/plain' });
+  const handleDownloadDocument = () => {
+    const blob = new Blob([documentContent], { type: 'text/plain' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `${documentName.replace(/\s+/g, '_')}.txt`;
+    a.download = `${documentTitle.replace(/\s+/g, '_')}.txt`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
     
     toast({
-      title: "Document exported",
-      description: "Your document has been exported successfully.",
+      title: "Document Downloaded",
+      description: "Your agreement has been downloaded successfully",
     });
   };
 
-  const handleDuplicate = () => {
-    const newDocumentId = `agr-${Math.random().toString(36).substr(2, 9)}`;
-    navigate(`/agreements/editor?id=${newDocumentId}&template=duplicate`, {
-      state: { 
-        duplicatedContent: documentContent,
-        originalName: documentName 
-      }
-    });
-    
-    toast({
-      title: "Document duplicated",
-      description: `A copy of "${documentName}" has been created.`,
-    });
+  const handleShareDocument = () => {
+    setIsShareModalOpen(true);
   };
 
-  const handleShare = () => {
-    const shareableLink = `${window.location.origin}/agreements/editor?id=${documentId || 'shared'}&view=readonly`;
+  const executeShare = async (method: 'link' | 'email' | 'download') => {
+    setShareMethod(method);
     
-    // Enhanced share functionality with multiple options
-    const shareData = {
-      title: `Agreement Document: ${documentName}`,
-      text: `I'd like to share this agreement document with you: "${documentName}". Please review and provide your feedback.`,
-      url: shareableLink
-    };
-
-    // Try native web share API first (mobile devices)
-    if (navigator.share && 'ontouchstart' in window) {
-      navigator.share(shareData)
-        .then(() => {
-          toast({
-            title: "Document shared successfully",
-            description: "The share dialog has been opened with your document link",
-          });
-        })
-        .catch((error) => {
-          if (error.name !== 'AbortError') {
-            fallbackShare();
-          }
-        });
-    } else {
-      fallbackShare();
-    }
-
-    function fallbackShare() {
-      // Try clipboard API
-      if (navigator.clipboard && window.isSecureContext) {
-        const shareText = `${shareData.text}\n\nDocument Link: ${shareableLink}`;
-        
-        navigator.clipboard.writeText(shareText)
-          .then(() => {
-            toast({
-              title: "Shareable content copied!",
-              description: "The document details and link have been copied to your clipboard. You can now paste and share via email, messaging apps, or social media.",
+    switch (method) {
+      case 'link':
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: documentTitle,
+              text: 'Check out this agreement document',
+              url: window.location.href,
             });
-          })
-          .catch(() => {
-            manualShare();
+            toast({
+              title: "Shared Successfully",
+              description: "Document link has been shared",
+            });
+          } catch (error) {
+            // Fallback to clipboard
+            await navigator.clipboard.writeText(window.location.href);
+            toast({
+              title: "Link Copied",
+              description: "Document link has been copied to clipboard",
+            });
+          }
+        } else {
+          await navigator.clipboard.writeText(window.location.href);
+          toast({
+            title: "Link Copied",
+            description: "Document link has been copied to clipboard",
           });
-      } else {
-        manualShare();
-      }
-    }
-
-    function manualShare() {
-      // Fallback: show modal with share options
-      const shareModal = document.createElement('div');
-      shareModal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
-      shareModal.innerHTML = `
-        <div class="bg-white p-6 rounded-lg max-w-md mx-4">
-          <h3 class="text-lg font-semibold mb-4">Share Document</h3>
-          <p class="text-sm text-gray-600 mb-4">Copy this link to share your document:</p>
-          <div class="flex gap-2 mb-4">
-            <input type="text" value="${shareableLink}" class="flex-1 p-2 border rounded text-sm" readonly>
-            <button onclick="
-              this.closest('input').select();
-              document.execCommand('copy');
-              this.textContent='Copied!';
-              setTimeout(() => this.textContent='Copy', 2000);
-            " class="px-3 py-1 bg-purple-600 text-white rounded text-sm">Copy</button>
-          </div>
-          <div class="flex justify-end">
-            <button onclick="this.closest('.fixed').remove()" class="px-4 py-2 bg-gray-300 rounded text-sm">Close</button>
-          </div>
-        </div>
-      `;
-      
-      document.body.appendChild(shareModal);
-      
-      // Remove modal when clicking outside
-      shareModal.addEventListener('click', (e) => {
-        if (e.target === shareModal) {
-          shareModal.remove();
         }
-      });
-      
-      toast({
-        title: "Share dialog opened",
-        description: "Copy the link to share your document with others",
-      });
+        break;
+        
+      case 'email':
+        const emailSubject = encodeURIComponent(`Agreement Document: ${documentTitle}`);
+        const emailBody = encodeURIComponent(`Please review the following agreement document:\n\n${documentContent.substring(0, 500)}...`);
+        window.open(`mailto:?subject=${emailSubject}&body=${emailBody}`);
+        toast({
+          title: "Email Client Opened",
+          description: "Your email client has been opened with the document content",
+        });
+        break;
+        
+      case 'download':
+        handleDownloadDocument();
+        break;
     }
-  };
-
-  const handlePreview = () => {
-    setShowFullPreview(!showFullPreview);
-  };
-
-  const handleManageUsers = () => {
-    setShowUserManagement(true);
+    
+    setIsShareModalOpen(false);
+    setShareMethod(null);
   };
 
   return (
     <Layout>
-      <div className="w-full transition-all duration-300">
-        <div className="flex flex-col gap-2 mb-4">
-          <div className="flex items-center gap-2">
-            <Button 
-              variant="ghost" 
-              size="sm" 
-              className="gap-2 text-gray-500"
-              onClick={handleBackToRepository}
-            >
-              <ArrowLeft size={16} />
-              <span>Back to {documentType === 'contract' ? 'Contracts' : 'Agreements'}</span>
+      <div className="max-w-7xl mx-auto p-6 space-y-6">
+        {/* Header */}
+        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div>
+            <h1 className="text-3xl font-bold text-gray-900">Agreement Editor</h1>
+            <p className="text-gray-600 mt-1">Create and edit your legal agreements</p>
+          </div>
+          <div className="flex items-center gap-3">
+            <Button variant="outline" size="sm">
+              <History className="w-4 h-4 mr-2" />
+              Version History
+            </Button>
+            <Button variant="outline" size="sm">
+              <Settings className="w-4 h-4 mr-2" />
+              Settings
+            </Button>
+            <Button variant="outline" size="sm">
+              <Eye className="w-4 h-4 mr-2" />
+              Preview
             </Button>
           </div>
-          
-          <div className="flex justify-between items-center flex-wrap gap-3">
-            <div className="flex items-center gap-2">
-              <div className="p-2 bg-brand-purple/10 rounded-md">
-                <FileText size={24} className="text-brand-purple" />
-              </div>
-              <div>
-                <h1 className="text-2xl font-bold">{documentName}</h1>
-                <p className="text-sm text-gray-500">Last edited 10 minutes ago</p>
-              </div>
-            </div>
-
-            {/* Collaborators and Actions */}
-            <div className="flex items-center gap-3">
-              {/* Collaborator Avatars */}
-              <div className="flex items-center">
-                <div className="flex -space-x-2">
-                  {collaborators.slice(0, 3).map((collaborator, index) => (
-                    <div key={collaborator.id} className="relative">
-                      <Avatar className="w-8 h-8 border-2 border-white">
-                        <AvatarImage src={collaborator.avatar} />
-                        <AvatarFallback className="text-xs">
-                          {collaborator.name.split(' ').map(n => n[0]).join('')}
-                        </AvatarFallback>
-                      </Avatar>
-                      {collaborator.status === 'active' && (
-                        <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-green-500 rounded-full border-2 border-white" />
-                      )}
-                    </div>
-                  ))}
-                </div>
-                
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="ml-2 gap-1 h-8 w-8 p-0"
-                  onClick={handleManageUsers}
-                >
-                  <Plus size={16} />
-                </Button>
-              </div>
-
-              {/* Action Buttons */}
-              <div className="flex gap-2 flex-wrap">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="gap-1"
-                  onClick={handleBrowseTemplates}
-                >
-                  <FileSymlink size={16} className="mr-1" />
-                  <span className="hidden sm:inline">Templates</span>
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="gap-1"
-                  onClick={toggleAIAssistant}
-                >
-                  <Sparkles size={16} className={showAI ? "text-brand-purple" : ""} />
-                  AI Assistant
-                  {showAI && <Badge variant="secondary" className="h-5 ml-1">Active</Badge>}
-                </Button>
-                <Button 
-                  variant="outline" 
-                  size="sm"
-                  onClick={handleExport}
-                >
-                  <Download size={16} className="mr-2" />
-                  Export
-                </Button>
-                <Button 
-                  size="sm"
-                  className="bg-brand-purple hover:bg-brand-dark-purple" 
-                  onClick={handleSave}
-                >
-                  <Save size={16} className="mr-2" />
-                  Save
-                </Button>
-              </div>
-            </div>
-          </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 w-full">
-          <Card className="shadow-sm w-full">
-            <Tabs 
-              value={activeTab}
-              onValueChange={setActiveTab}
-              className="w-full"
-            >
-              <div className="flex justify-between items-center px-4 pt-2 flex-wrap gap-2">
-                <TabsList className="grid grid-cols-2 sm:grid-cols-4">
-                  <TabsTrigger value="editor" className="gap-2">
-                    <FileText size={14} />
-                    <span className="hidden sm:inline">Editor</span>
-                  </TabsTrigger>
-                  <TabsTrigger value="review" className="gap-2">
-                    <CheckSquare size={14} />
-                    <span className="hidden sm:inline">Review</span>
-                  </TabsTrigger>
-                  <TabsTrigger value="history" className="gap-2">
-                    <History size={14} />
-                    <span className="hidden sm:inline">Version History</span>
-                  </TabsTrigger>
-                  <TabsTrigger value="settings" className="gap-2">
-                    <Settings size={14} />
-                    <span className="hidden sm:inline">Settings</span>
-                  </TabsTrigger>
-                </TabsList>
-
-                <div className="flex items-center gap-2">
-                  <Button 
-                    variant="ghost" 
-                    size="sm" 
-                    className="gap-1 h-8"
-                    onClick={handleDuplicate}
-                  >
-                    <Copy size={14} />
-                    <span className="hidden sm:inline">Duplicate</span>
-                  </Button>
-                  <Button 
-                    variant="ghost" 
-                    size="sm" 
-                    className="gap-1 h-8 relative group"
-                    onClick={handleShare}
-                  >
-                    <Users size={14} />
-                    <span className="hidden sm:inline">Share</span>
-                    <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-1 bg-gray-800 text-white text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
-                      Share via link, email, or social media
-                    </div>
-                  </Button>
-                  <Button 
-                    variant="ghost" 
-                    size="sm" 
-                    className={`gap-1 h-8 ${showFullPreview ? 'bg-brand-purple/10 text-brand-purple' : ''}`}
-                    onClick={handlePreview}
-                  >
-                    <Eye size={14} />
-                    <span className="hidden sm:inline">Preview</span>
-                  </Button>
-                </div>
-              </div>
-
-              <TabsContent value="editor" className="mt-0 px-0 pt-0 pb-0">
-                <div className="grid grid-cols-1 gap-0 lg:gap-4">
-                  <div className="w-full">
-                    <CollaborativeEditor 
-                      initialContent={documentContent}
-                      documentId={documentId || undefined}
-                      documentName={documentName}
-                      onContentChange={handleContentChange}
-                    />
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+          {/* Main Editor */}
+          <div className="lg:col-span-3 space-y-6">
+            <Card>
+              <CardHeader>
+                <div className="flex items-center justify-between">
+                  <CardTitle className="flex items-center gap-2">
+                    <FileText className="w-5 h-5" />
+                    Document Editor
+                  </CardTitle>
+                  <div className="flex items-center gap-2">
+                    <Badge variant="outline" className="text-xs">
+                      <Clock className="w-3 h-3 mr-1" />
+                      Auto-saved 2 min ago
+                    </Badge>
                   </div>
                 </div>
-              </TabsContent>
-
-              <TabsContent value="review">
-                <Card className="border-0 shadow-none">
-                  <CardHeader>
-                    <CardTitle>Document Review</CardTitle>
-                    <CardDescription>Review and annotate the document with comments and suggestions</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <ReviewPanel documentContent={documentContent} documentId={documentId} />
-                  </CardContent>
-                </Card>
-              </TabsContent>
-
-              <TabsContent value="history">
-                <Card className="border-0 shadow-none">
-                  <CardHeader>
-                    <CardTitle>Version History</CardTitle>
-                    <CardDescription>View and compare previous versions of this document</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <VersionHistory />
-                  </CardContent>
-                </Card>
-              </TabsContent>
-
-              <TabsContent value="settings">
-                <Card className="border-0 shadow-none">
-                  <CardHeader>
-                    <CardTitle>Document Settings</CardTitle>
-                    <CardDescription>Manage document properties and configuration</CardDescription>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    <div>
-                      <label className="text-sm font-medium">Document Name</label>
-                      <Input 
-                        value={documentName}
-                        onChange={(e) => setDocumentName(e.target.value)}
-                      />
-                    </div>
-                    
-                    <div>
-                      <label className="text-sm font-medium">Document Type</label>
-                      <div className="flex mt-1 space-x-2">
-                        <Button 
-                          variant={documentType === 'agreement' ? "default" : "outline"} 
-                          size="sm"
-                          className={documentType === 'agreement' ? "bg-brand-purple hover:bg-brand-dark-purple" : ""}
-                          onClick={() => navigate('/agreements/editor')}
-                        >
-                          Agreement
-                        </Button>
-                        <Button 
-                          variant={documentType === 'contract' ? "default" : "outline"}
-                          size="sm"
-                          className={documentType === 'contract' ? "bg-brand-purple hover:bg-brand-dark-purple" : ""}
-                          onClick={() => navigate('/contracts/editor?type=contract')}
-                        >
-                          Contract
-                        </Button>
-                      </div>
-                    </div>
-                    
-                    <div>
-                      <label className="text-sm font-medium">Privacy Settings</label>
-                      <div className="flex items-center mt-1 space-x-2">
-                        <input type="radio" id="private" name="privacy" defaultChecked />
-                        <label htmlFor="private" className="text-sm">Private</label>
-                        <input type="radio" id="shared" name="privacy" className="ml-4" />
-                        <label htmlFor="shared" className="text-sm">Shared with team</label>
-                      </div>
-                    </div>
-                    
-                    <Button className="mt-2 bg-brand-purple hover:bg-brand-dark-purple">
-                      Save Settings
-                    </Button>
-                  </CardContent>
-                </Card>
-              </TabsContent>
-            </Tabs>
-            
-            {activeTab === "editor" && (
-              <CardFooter className="justify-end gap-2 py-3 border-t">
-                <Sheet>
-                  <SheetTrigger asChild>
-                    <Button variant="outline">
-                      <Eye size={16} className="mr-2" />
-                      Quick Preview
-                    </Button>
-                  </SheetTrigger>
-                  <SheetContent side="right" className="w-full sm:w-3/4 sm:max-w-md overflow-y-auto">
-                    <DocumentPreview content={documentContent} documentName={documentName} />
-                  </SheetContent>
-                </Sheet>
-                <Button onClick={handleSave} className="bg-brand-purple hover:bg-brand-dark-purple">
-                  <Save size={16} className="mr-2" />
-                  Save Changes
-                </Button>
-              </CardFooter>
-            )}
-          </Card>
-        </div>
-
-        {/* AI Assistant */}
-        {showAI && (
-          <div className="mt-4">
-            <Card>
-              <CardHeader className="pb-3">
-                <CardTitle className="text-lg flex items-center gap-2">
-                  <Sparkles size={18} className="text-brand-purple" />
-                  AI Assistant
-                </CardTitle>
-                <CardDescription>
-                  Get recommendations and improvements for your document
-                </CardDescription>
               </CardHeader>
-              <CardContent>
-                <AIAssistant documentType={documentType} />
+              <CardContent className="space-y-4">
+                <div>
+                  <label className="text-sm font-medium text-gray-700 mb-2 block">
+                    Document Title
+                  </label>
+                  <Input
+                    value={documentTitle}
+                    onChange={(e) => setDocumentTitle(e.target.value)}
+                    placeholder="Enter document title..."
+                    className="text-lg font-semibold"
+                  />
+                </div>
+                
+                <Separator />
+                
+                <div>
+                  <label className="text-sm font-medium text-gray-700 mb-2 block">
+                    Document Content
+                  </label>
+                  <Textarea
+                    value={documentContent}
+                    onChange={(e) => setDocumentContent(e.target.value)}
+                    placeholder="Start typing your agreement content or use a template..."
+                    className="min-h-[500px] font-mono text-sm leading-relaxed"
+                  />
+                </div>
+                
+                <div className="flex items-center justify-between pt-4">
+                  <div className="flex items-center gap-2">
+                    <Button onClick={handleSaveDocument}>
+                      <Save className="w-4 h-4 mr-2" />
+                      Save Document
+                    </Button>
+                    <Button variant="outline" onClick={handleDownloadDocument}>
+                      <Download className="w-4 h-4 mr-2" />
+                      Download
+                    </Button>
+                  </div>
+                  
+                  <Button variant="outline" onClick={handleShareDocument}>
+                    <Share2 className="w-4 h-4 mr-2" />
+                    Share
+                  </Button>
+                </div>
               </CardContent>
             </Card>
           </div>
-        )}
 
-        {/* Full Preview Modal */}
-        <Dialog open={showFullPreview} onOpenChange={setShowFullPreview}>
-          <DialogContent className="max-w-4xl max-h-[90vh] overflow-hidden">
+          {/* Sidebar */}
+          <div className="space-y-6">
+            {/* Document Info */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">Document Info</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <div className="flex items-center justify-between text-sm">
+                  <span className="text-gray-600">Status:</span>
+                  <Badge variant="outline" className="bg-green-50 text-green-700">Draft</Badge>
+                </div>
+                <div className="flex items-center justify-between text-sm">
+                  <span className="text-gray-600">Words:</span>
+                  <span className="font-medium">{documentContent.split(' ').filter(word => word.length > 0).length}</span>
+                </div>
+                <div className="flex items-center justify-between text-sm">
+                  <span className="text-gray-600">Characters:</span>
+                  <span className="font-medium">{documentContent.length}</span>
+                </div>
+                <div className="flex items-center justify-between text-sm">
+                  <span className="text-gray-600">Created:</span>
+                  <span className="font-medium">Today</span>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Quick Actions */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">Quick Actions</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-2">
+                <Button variant="outline" className="w-full justify-start" size="sm">
+                  <Users className="w-4 h-4 mr-2" />
+                  Add Collaborator
+                </Button>
+                <Button variant="outline" className="w-full justify-start" size="sm">
+                  <FileText className="w-4 h-4 mr-2" />
+                  Insert Clause
+                </Button>
+                <Button variant="outline" className="w-full justify-start" size="sm" onClick={() => navigate('/agreements/templates')}>
+                  <FileText className="w-4 h-4 mr-2" />
+                  Browse Templates
+                </Button>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+
+        {/* Share Modal */}
+        <Dialog open={isShareModalOpen} onOpenChange={setIsShareModalOpen}>
+          <DialogContent className="max-w-md">
             <DialogHeader>
               <DialogTitle className="flex items-center gap-2">
-                <FileText size={20} />
-                Document Preview - {documentName}
+                <Share2 className="w-5 h-5" />
+                Share Document
               </DialogTitle>
+              <DialogDescription>
+                Choose how you'd like to share "{documentTitle}"
+              </DialogDescription>
             </DialogHeader>
-            <ScrollArea className="h-[70vh] border rounded-lg">
-              <div className="p-6 bg-white">
-                <div className="prose max-w-none">
-                  <div className="text-center mb-8">
-                    <h1 className="text-2xl font-bold mb-2">{documentName}</h1>
-                    <p className="text-gray-600">Generated on {new Date().toLocaleDateString()}</p>
-                  </div>
-                  <div className="whitespace-pre-wrap font-mono text-sm leading-relaxed">
-                    {documentContent}
-                  </div>
-                  
-                  {/* Digital Signature Section */}
-                  <div className="mt-12 pt-8 border-t-2 border-gray-300">
-                    <h2 className="text-xl font-bold mb-6">Digital Signatures</h2>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                      <div className="border-2 border-dashed border-gray-300 p-6 rounded-lg text-center">
-                        <p className="font-medium text-gray-700 mb-2">Party A Signature</p>
-                        <div className="h-20 bg-gray-50 rounded border mb-3 flex items-center justify-center text-gray-400">
-                          Awaiting Signature
-                        </div>
-                        <p className="text-sm text-gray-500">Date: _______________</p>
-                      </div>
-                      <div className="border-2 border-dashed border-gray-300 p-6 rounded-lg text-center">
-                        <p className="font-medium text-gray-700 mb-2">Party B Signature</p>
-                        <div className="h-20 bg-gray-50 rounded border mb-3 flex items-center justify-center text-gray-400">
-                          Awaiting Signature
-                        </div>
-                        <p className="text-sm text-gray-500">Date: _______________</p>
-                      </div>
-                    </div>
-                    <div className="mt-6 text-center">
-                      <Button className="bg-brand-purple hover:bg-brand-dark-purple">
-                        Request Signatures
-                      </Button>
-                    </div>
-                  </div>
+            
+            <div className="space-y-4 pt-4">
+              <Button 
+                variant="outline" 
+                className="w-full justify-start gap-3 h-12"
+                onClick={() => executeShare('link')}
+              >
+                <div className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
+                  <Share className="w-4 h-4 text-blue-600" />
                 </div>
-              </div>
-            </ScrollArea>
+                <div className="text-left">
+                  <div className="font-medium">Copy Link</div>
+                  <div className="text-sm text-gray-500">Share via URL</div>
+                </div>
+              </Button>
+              
+              <Button 
+                variant="outline" 
+                className="w-full justify-start gap-3 h-12"
+                onClick={() => executeShare('email')}
+              >
+                <div className="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center">
+                  <Users className="w-4 h-4 text-green-600" />
+                </div>
+                <div className="text-left">
+                  <div className="font-medium">Send via Email</div>
+                  <div className="text-sm text-gray-500">Open email client</div>
+                </div>
+              </Button>
+              
+              <Button 
+                variant="outline" 
+                className="w-full justify-start gap-3 h-12"
+                onClick={() => executeShare('download')}
+              >
+                <div className="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center">
+                  <Download className="w-4 h-4 text-purple-600" />
+                </div>
+                <div className="text-left">
+                  <div className="font-medium">Download & Share</div>
+                  <div className="text-sm text-gray-500">Download as file</div>
+                </div>
+              </Button>
+            </div>
           </DialogContent>
         </Dialog>
-
-        {/* User Management Dialog */}
-        <UserManagementDialog
-          isOpen={showUserManagement}
-          onClose={() => setShowUserManagement(false)}
-          documentName={documentName}
-        />
       </div>
     </Layout>
   );

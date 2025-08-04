@@ -38,9 +38,8 @@ const LicensingTemplates = () => {
   };
 
   const handleUseTemplate = (template: any) => {
-    // Navigate to editor with template content in URL params
-    const encodedContent = encodeURIComponent(template.content);
-    navigate(`/agreements/editor?template=${template.id}&content=${encodedContent}`);
+    // Navigate to editor with template content properly encoded
+    navigate(`/agreements/editor?templateId=${template.id}&templateName=${encodeURIComponent(template.name)}`);
     toast({
       title: "Template Applied",
       description: `${template.name} has been loaded in the editor`,
@@ -91,7 +90,7 @@ const LicensingTemplates = () => {
         </div>
 
         {/* Statistics Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
           <Card>
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
@@ -141,6 +140,20 @@ const LicensingTemplates = () => {
                 </div>
                 <div className="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center">
                   <FileText className="h-4 w-4 text-purple-600" />
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardContent className="p-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm font-medium text-gray-600">Trademarks</p>
+                  <p className="text-2xl font-bold text-orange-600">{categoryStats.trademarks || 0}</p>
+                </div>
+                <div className="w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center">
+                  <FileText className="h-4 w-4 text-orange-600" />
                 </div>
               </div>
             </CardContent>
