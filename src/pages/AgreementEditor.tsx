@@ -52,6 +52,7 @@ const AgreementEditor = () => {
   const documentId = id || queryParams.get('id');
   const documentType = queryParams.get('type') || 'agreement';
   const templateId = queryParams.get('template');
+  const templateContent = queryParams.get('content');
   const [documentName, setDocumentName] = useState(documentType === 'contract' ? 'New Contract' : 'New Agreement');
   const [activeTab, setActiveTab] = useState('editor');
   const [showAI, setShowAI] = useState(false);
@@ -68,8 +69,13 @@ const AgreementEditor = () => {
     { id: '3', name: 'Mike Davis', avatar: '/placeholder.svg', status: 'offline' }
   ]);
 
-  // Get content from template or use default
+  // Get content from template, URL param, or use default
   const getInitialContent = () => {
+    // First check for template content in URL params
+    if (templateContent) {
+      return decodeURIComponent(templateContent);
+    }
+    
     if (templateId) {
       const template = getTemplateById(templateId);
       if (template) {
@@ -108,6 +114,21 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
 
   // Set document name based on template or ID
   useEffect(() => {
+    if (templateContent) {
+      // Clean URL after loading content
+      const newUrl = new URL(window.location);
+      newUrl.searchParams.delete('content');
+      window.history.replaceState({}, '', newUrl);
+      
+      setDocumentContent(decodeURIComponent(templateContent));
+      
+      toast({
+        title: "Template Applied",
+        description: "Template content has been loaded in the editor",
+      });
+      return;
+    }
+    
     if (templateId) {
       const template = getTemplateById(templateId);
       if (template) {
@@ -143,7 +164,7 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
     if (documentContent === '') {
       setDocumentContent(getInitialContent());
     }
-  }, [documentId, documentType, templateId]);
+  }, [documentId, documentType, templateId, templateContent]);
 
   const handleSave = () => {
     toast({
@@ -216,34 +237,86 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
   const handleShare = () => {
     const shareableLink = `${window.location.origin}/agreements/editor?id=${documentId || 'shared'}&view=readonly`;
     
-    // Create a share dialog with multiple options
-    const shareOptions = {
-      title: 'Share Agreement Document',
-      text: `Check out this agreement: ${documentName}`,
+    // Enhanced share functionality with multiple options
+    const shareData = {
+      title: `Agreement Document: ${documentName}`,
+      text: `I'd like to share this agreement document with you: "${documentName}". Please review and provide your feedback.`,
       url: shareableLink
     };
 
-    // Try native web share API first
-    if (navigator.share && /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
-      navigator.share(shareOptions).catch(() => {
-        // Fallback to clipboard
-        fallbackShare();
-      });
+    // Try native web share API first (mobile devices)
+    if (navigator.share && 'ontouchstart' in window) {
+      navigator.share(shareData)
+        .then(() => {
+          toast({
+            title: "Document shared successfully",
+            description: "The share dialog has been opened with your document link",
+          });
+        })
+        .catch((error) => {
+          if (error.name !== 'AbortError') {
+            fallbackShare();
+          }
+        });
     } else {
       fallbackShare();
     }
 
     function fallbackShare() {
-      navigator.clipboard.writeText(shareableLink).then(() => {
-        toast({
-          title: "Shareable link copied",
-          description: "The document link has been copied to your clipboard. You can now share it via email, messaging, or social media.",
-        });
-      }).catch(() => {
-        toast({
-          title: "Share link ready",
-          description: `Share this link: ${shareableLink}`,
-        });
+      // Try clipboard API
+      if (navigator.clipboard && window.isSecureContext) {
+        const shareText = `${shareData.text}\n\nDocument Link: ${shareableLink}`;
+        
+        navigator.clipboard.writeText(shareText)
+          .then(() => {
+            toast({
+              title: "Shareable content copied!",
+              description: "The document details and link have been copied to your clipboard. You can now paste and share via email, messaging apps, or social media.",
+            });
+          })
+          .catch(() => {
+            manualShare();
+          });
+      } else {
+        manualShare();
+      }
+    }
+
+    function manualShare() {
+      // Fallback: show modal with share options
+      const shareModal = document.createElement('div');
+      shareModal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+      shareModal.innerHTML = `
+        <div class="bg-white p-6 rounded-lg max-w-md mx-4">
+          <h3 class="text-lg font-semibold mb-4">Share Document</h3>
+          <p class="text-sm text-gray-600 mb-4">Copy this link to share your document:</p>
+          <div class="flex gap-2 mb-4">
+            <input type="text" value="${shareableLink}" class="flex-1 p-2 border rounded text-sm" readonly>
+            <button onclick="
+              this.closest('input').select();
+              document.execCommand('copy');
+              this.textContent='Copied!';
+              setTimeout(() => this.textContent='Copy', 2000);
+            " class="px-3 py-1 bg-purple-600 text-white rounded text-sm">Copy</button>
+          </div>
+          <div class="flex justify-end">
+            <button onclick="this.closest('.fixed').remove()" class="px-4 py-2 bg-gray-300 rounded text-sm">Close</button>
+          </div>
+        </div>
+      `;
+      
+      document.body.appendChild(shareModal);
+      
+      // Remove modal when clicking outside
+      shareModal.addEventListener('click', (e) => {
+        if (e.target === shareModal) {
+          shareModal.remove();
+        }
+      });
+      
+      toast({
+        title: "Share dialog opened",
+        description: "Copy the link to share your document with others",
       });
     }
   };
@@ -395,11 +468,14 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
                   <Button 
                     variant="ghost" 
                     size="sm" 
-                    className="gap-1 h-8"
+                    className="gap-1 h-8 relative group"
                     onClick={handleShare}
                   >
                     <Users size={14} />
                     <span className="hidden sm:inline">Share</span>
+                    <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-1 bg-gray-800 text-white text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+                      Share via link, email, or social media
+                    </div>
                   </Button>
                   <Button 
                     variant="ghost" 
