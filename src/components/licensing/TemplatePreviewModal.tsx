@@ -12,7 +12,8 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { 
   Copy, 
   Download, 
-  FileText,
+  FileText, 
+  X,
   Clock,
   Users
 } from 'lucide-react';
@@ -39,22 +40,22 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-5xl max-h-[90vh] flex flex-col p-0">
+      <DialogContent className="max-w-4xl max-h-[90vh] flex flex-col p-0">
         {/* Header */}
         <DialogHeader className="p-6 pb-4 border-b">
           <div className="flex items-start justify-between">
-            <div className="flex items-center gap-4 flex-1">
-              <div className="p-3 bg-blue-100 rounded-lg flex-shrink-0">
-                <FileText size={28} className="text-blue-600" />
+            <div className="flex items-center gap-3 flex-1">
+              <div className="p-3 bg-blue-100 rounded-lg">
+                <FileText size={24} className="text-blue-600" />
               </div>
               <div className="flex-1">
-                <DialogTitle className="text-2xl font-semibold text-gray-900 mb-2">
+                <DialogTitle className="text-xl font-semibold text-gray-900 mb-2">
                   {template.name}
                 </DialogTitle>
                 <p className="text-sm text-gray-600 mb-3">
                   {template.description}
                 </p>
-                <div className="flex items-center gap-4 text-xs text-gray-500 mb-3">
+                <div className="flex items-center gap-3 text-xs text-gray-500">
                   <div className="flex items-center gap-1">
                     <Clock size={12} />
                     Last updated: {template.lastUpdated}
@@ -64,27 +65,36 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
                     Used {template.usageCount} times
                   </div>
                 </div>
-                {/* Tags */}
-                <div className="flex flex-wrap gap-2">
-                  <Badge className={`text-xs px-2 py-1 ${getCategoryColor(template.category)}`}>
-                    {template.category}
-                  </Badge>
-                  {template.tags.map((tag: string) => (
-                    <Badge key={tag} variant="outline" className="text-xs">
-                      {tag}
-                    </Badge>
-                  ))}
-                </div>
               </div>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={onClose}
+                className="h-8 w-8 p-0"
+              >
+                <X size={16} />
+              </Button>
             </div>
+          </div>
+          
+          {/* Tags */}
+          <div className="flex flex-wrap gap-2 mt-3">
+            <Badge className={`text-xs px-2 py-1 ${getCategoryColor(template.category)}`}>
+              {template.category}
+            </Badge>
+            {template.tags.map((tag: string) => (
+              <Badge key={tag} variant="outline" className="text-xs">
+                {tag}
+              </Badge>
+            ))}
           </div>
         </DialogHeader>
 
         {/* Content */}
         <div className="flex-1 overflow-hidden">
-          <ScrollArea className="h-[50vh] p-6">
+          <ScrollArea className="h-[60vh] p-6">
             <div className="prose max-w-none">
-              <div className="whitespace-pre-wrap font-mono text-sm leading-relaxed text-gray-800 bg-gray-50 p-4 rounded-lg">
+              <div className="whitespace-pre-wrap font-mono text-sm leading-relaxed text-gray-800">
                 {template.content}
               </div>
             </div>
@@ -92,19 +102,19 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
         </div>
 
         {/* Footer with improved button layout */}
-        <div className="border-t bg-gray-50 p-6">
+        <div className="border-t bg-gray-50 p-4">
           <div className="flex items-center justify-between gap-4">
             <div className="text-sm text-gray-600">
               Ready to use this template for your agreement?
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2">
               <Button
                 variant="outline"
                 size="sm"
                 onClick={() => onCopyTemplate(template)}
                 className="gap-2 hover:bg-gray-100"
               >
-                <Copy size={16} />
+                <Copy size={14} />
                 Copy Template
               </Button>
               <Button
@@ -113,7 +123,7 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
                 onClick={() => onDownloadTemplate(template)}
                 className="gap-2 hover:bg-gray-100"
               >
-                <Download size={16} />
+                <Download size={14} />
                 Download
               </Button>
               <Button
@@ -121,9 +131,9 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
                   onUseTemplate(template);
                   onClose();
                 }}
-                className="bg-brand-purple hover:bg-brand-dark-purple gap-2 px-8"
+                className="bg-brand-purple hover:bg-brand-dark-purple gap-2 px-6"
               >
-                <FileText size={16} />
+                <FileText size={14} />
                 Use Template
               </Button>
             </div>
