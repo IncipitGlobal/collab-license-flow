@@ -5,7 +5,7 @@ export interface Template {
   id: string;
   name: string;
   description: string;
-  category: 'licensing' | 'copyrights' | 'co-branding' | 'trademarks';
+  category: 'licensing' | 'copyrights' | 'co-branding' | 'trademarks' | 'service';
   tags: string[];
   content: string;
   lastUpdated: string;
@@ -569,6 +569,110 @@ This Trademark Assignment Agreement transfers trademark ownership from [ASSIGNOR
 This Assignment completely transfers trademark ownership and all associated rights.`,
     lastUpdated: 'April 22, 2025',
     usageCount: 18
+  },
+
+  // Service Templates
+  {
+    id: 'serv-001',
+    name: 'Professional Services Agreement',
+    description: 'Comprehensive agreement for professional consulting and service delivery',
+    category: 'service',
+    tags: ['services', 'consulting', 'professional', 'agreement'],
+    content: `PROFESSIONAL SERVICES AGREEMENT
+
+This Professional Services Agreement is between [SERVICE PROVIDER NAME] ("Provider") and [CLIENT NAME] ("Client") for professional services.
+
+1. SERVICES DESCRIPTION
+1.1 Scope of Work. Provider will perform the following services: [DETAILED SERVICE DESCRIPTION].
+1.2 Deliverables. The services include these deliverables: [LIST DELIVERABLES].
+1.3 Performance Standards. Services will be performed according to: [QUALITY STANDARDS].
+
+2. TERM AND SCHEDULE
+2.1 Service Period. Services commence on [START DATE] and end on [END DATE].
+2.2 Milestones. Key project milestones: [MILESTONE SCHEDULE].
+2.3 Time Allocation. Provider will dedicate [HOURS/PERCENTAGE] to this project.
+
+3. COMPENSATION
+3.1 Service Fees. Total fee for services: $[AMOUNT].
+3.2 Payment Schedule. Payment terms: [PAYMENT SCHEDULE].
+3.3 Expenses. Client will reimburse reasonable expenses: [EXPENSE POLICY].
+3.4 Late Payment. Late payments subject to [LATE FEE] penalty.
+
+4. RESPONSIBILITIES
+4.1 Provider Obligations. Provider responsible for: [PROVIDER DUTIES].
+4.2 Client Obligations. Client responsible for: [CLIENT DUTIES].
+4.3 Cooperation. Both parties will cooperate to ensure project success.
+
+5. INTELLECTUAL PROPERTY
+5.1 Work Product. All work product created belongs to: [OWNERSHIP TERMS].
+5.2 Pre-existing IP. Each party retains rights to pre-existing intellectual property.
+5.3 License Grants. [ANY NECESSARY LICENSE GRANTS].
+
+6. CONFIDENTIALITY
+6.1 Confidential Information. Both parties will protect confidential information.
+6.2 Non-Disclosure. Confidential information may not be disclosed to third parties.
+6.3 Duration. Confidentiality obligations survive for [TIME PERIOD].
+
+7. WARRANTIES AND LIABILITY
+7.1 Service Warranty. Provider warrants services will be performed professionally.
+7.2 Limitation of Liability. Liability limited to fees paid under this Agreement.
+7.3 Indemnification. [INDEMNIFICATION PROVISIONS].
+
+This Agreement establishes professional service relationship and delivery expectations.`,
+    lastUpdated: 'April 20, 2025',
+    usageCount: 35
+  },
+  {
+    id: 'serv-002',
+    name: 'Service Level Agreement (SLA)',
+    description: 'Detailed service level commitments and performance metrics',
+    category: 'service',
+    tags: ['SLA', 'service level', 'performance', 'metrics'],
+    content: `SERVICE LEVEL AGREEMENT
+
+This Service Level Agreement defines service standards between [SERVICE PROVIDER] ("Provider") and [CLIENT] ("Client").
+
+1. SERVICE OVERVIEW
+1.1 Service Description. Provider will deliver: [SERVICE DESCRIPTION].
+1.2 Service Scope. Services include: [SCOPE DETAILS].
+1.3 Service Hours. Services available: [OPERATING HOURS].
+
+2. PERFORMANCE METRICS
+2.1 Availability. Service availability target: [PERCENTAGE]% uptime.
+2.2 Response Time. Initial response within: [TIME PERIOD].
+2.3 Resolution Time. Issue resolution within: [TIME PERIOD].
+2.4 Quality Standards. Service quality measured by: [QUALITY METRICS].
+
+3. SERVICE LEVELS
+3.1 Critical Issues. Response: [TIME], Resolution: [TIME].
+3.2 High Priority. Response: [TIME], Resolution: [TIME].
+3.3 Medium Priority. Response: [TIME], Resolution: [TIME].
+3.4 Low Priority. Response: [TIME], Resolution: [TIME].
+
+4. MONITORING AND REPORTING
+4.1 Performance Monitoring. Continuous monitoring of service metrics.
+4.2 Monthly Reports. Detailed performance reports provided monthly.
+4.3 Service Reviews. Quarterly service review meetings.
+
+5. SERVICE CREDITS
+5.1 Availability Credits. Credits for availability below [PERCENTAGE]%.
+5.2 Response Time Credits. Credits for response time failures.
+5.3 Credit Calculation. Credits calculated as: [CALCULATION METHOD].
+5.4 Credit Limits. Maximum credits: [LIMIT] per month.
+
+6. ESCALATION PROCEDURES
+6.1 Level 1 Support. Initial support contact: [CONTACT INFO].
+6.2 Level 2 Escalation. Technical escalation: [ESCALATION PROCESS].
+6.3 Management Escalation. Executive escalation: [MANAGEMENT CONTACT].
+
+7. CHANGE MANAGEMENT
+7.1 Service Changes. Changes require [NOTICE PERIOD] advance notice.
+7.2 Emergency Changes. Emergency change procedures: [PROCESS].
+7.3 Client Approval. Significant changes require client approval.
+
+This SLA ensures measurable service delivery and performance accountability.`,
+    lastUpdated: 'April 18, 2025',
+    usageCount: 27
   }
 ];
 
@@ -582,6 +686,8 @@ export const getCategoryColor = (category: string) => {
       return 'bg-purple-100 text-purple-800 border-purple-200';
     case 'trademarks':
       return 'bg-orange-100 text-orange-800 border-orange-200';
+    case 'service':
+      return 'bg-red-100 text-red-800 border-red-200';
     default:
       return 'bg-gray-100 text-gray-800 border-gray-200';
   }

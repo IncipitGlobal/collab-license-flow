@@ -66,15 +66,15 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
                   </div>
                 </div>
               </div>
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={onClose}
-                className="h-8 w-8 p-0"
-              >
-                <X size={16} />
-              </Button>
             </div>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={onClose}
+              className="h-8 w-8 p-0 ml-2"
+            >
+              <X size={16} />
+            </Button>
           </div>
           
           {/* Tags */}

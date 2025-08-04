@@ -41,6 +41,8 @@ import ProjectAIAssistant from '@/components/projects/ProjectAIAssistant';
 import AddTaskDialog from '@/components/projects/AddTaskDialog';
 import GenerateProposalDialog from '@/components/projects/GenerateProposalDialog';
 import CreateInvoiceDialog from '@/components/projects/CreateInvoiceDialog';
+import { InviteMemberModal } from '@/components/projects/InviteMemberModal';
+import { QuickActionsModal } from '@/components/projects/QuickActionsModal';
 
 const ProjectDetails = () => {
   const { id } = useParams<{id: string}>();
@@ -48,6 +50,9 @@ const ProjectDetails = () => {
   const [addTaskDialogOpen, setAddTaskDialogOpen] = useState(false);
   const [generateProposalDialogOpen, setGenerateProposalDialogOpen] = useState(false);
   const [createInvoiceDialogOpen, setCreateInvoiceDialogOpen] = useState(false);
+  const [inviteMemberModalOpen, setInviteMemberModalOpen] = useState(false);
+  const [quickActionModalOpen, setQuickActionModalOpen] = useState(false);
+  const [selectedQuickAction, setSelectedQuickAction] = useState<'agreement' | 'message' | 'email' | 'upload' | 'reminder' | null>(null);
   
   // Mock project data (in a real app, you would fetch this based on the id)
   const project = {
@@ -98,10 +103,7 @@ const ProjectDetails = () => {
   ];
   
   const handleInviteTeam = () => {
-    toast({
-      title: "Invitation Sent",
-      description: "Team members have been invited to the project."
-    });
+    setInviteMemberModalOpen(true);
   };
   
   const handleOpenFile = (item: FileTreeItem) => {
@@ -135,42 +137,10 @@ const ProjectDetails = () => {
     setCreateInvoiceDialogOpen(true);
   };
 
-  // New handlers for the quick action buttons
-  const handleCreateAgreement = () => {
-    toast({
-      title: "Create Agreement",
-      description: "Redirecting to Agreement Editor."
-    });
-    window.location.href = '/agreements/editor';
-  };
-
-  const handleSendMessage = () => {
-    toast({
-      title: "Message",
-      description: "Opening message composer."
-    });
-    setActiveTab('chat');
-  };
-
-  const handleSendEmail = () => {
-    toast({
-      title: "Email",
-      description: "Opening email composer."
-    });
-  };
-
-  const handleUploadDocument = () => {
-    toast({
-      title: "Upload Document",
-      description: "File upload dialog opened."
-    });
-  };
-
-  const handleSetReminder = () => {
-    toast({
-      title: "Reminder",
-      description: "Set a reminder for this project."
-    });
+  // Quick action handlers
+  const handleQuickAction = (action: 'agreement' | 'message' | 'email' | 'upload' | 'reminder') => {
+    setSelectedQuickAction(action);
+    setQuickActionModalOpen(true);
   };
 
   return (
@@ -321,19 +291,39 @@ const ProjectDetails = () => {
                   </CardHeader>
                   <CardContent>
                     <div className="space-y-2">
-                      <Button variant="outline" className="w-full justify-start">
+                      <Button 
+                        variant="outline" 
+                        className="w-full justify-start hover:bg-gray-50"
+                        onClick={() => handleQuickAction('agreement')}
+                      >
                         <FileText size={16} className="mr-2" /> Create Agreement
                       </Button>
-                      <Button variant="outline" className="w-full justify-start">
+                      <Button 
+                        variant="outline" 
+                        className="w-full justify-start hover:bg-gray-50"
+                        onClick={() => handleQuickAction('message')}
+                      >
                         <MessageSquare size={16} className="mr-2" /> Send Message
                       </Button>
-                      <Button variant="outline" className="w-full justify-start">
+                      <Button 
+                        variant="outline" 
+                        className="w-full justify-start hover:bg-gray-50"
+                        onClick={() => handleQuickAction('email')}
+                      >
                         <Mail size={16} className="mr-2" /> Send Email
                       </Button>
-                      <Button variant="outline" className="w-full justify-start">
+                      <Button 
+                        variant="outline" 
+                        className="w-full justify-start hover:bg-gray-50"
+                        onClick={() => handleQuickAction('upload')}
+                      >
                         <File size={16} className="mr-2" /> Upload Document
                       </Button>
-                      <Button variant="outline" className="w-full justify-start">
+                      <Button 
+                        variant="outline" 
+                        className="w-full justify-start hover:bg-gray-50"
+                        onClick={() => handleQuickAction('reminder')}
+                      >
                         <BellRing size={16} className="mr-2" /> Set Reminder
                       </Button>
                     </div>
@@ -460,6 +450,22 @@ const ProjectDetails = () => {
         open={createInvoiceDialogOpen}
         onOpenChange={setCreateInvoiceDialogOpen}
         projectId={Number(id)}
+      />
+
+      <InviteMemberModal
+        isOpen={inviteMemberModalOpen}
+        onClose={() => setInviteMemberModalOpen(false)}
+        projectTitle={project.title}
+      />
+
+      <QuickActionsModal
+        isOpen={quickActionModalOpen}
+        onClose={() => {
+          setQuickActionModalOpen(false);
+          setSelectedQuickAction(null);
+        }}
+        action={selectedQuickAction}
+        projectTitle={project.title}
       />
     </Layout>
   );
