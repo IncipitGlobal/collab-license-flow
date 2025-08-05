@@ -38,9 +38,8 @@ const LicensingTemplates = () => {
   };
 
   const handleUseTemplate = (template: any) => {
-    // Navigate to editor with template content as URL parameter
-    const encodedContent = encodeURIComponent(template.content);
-    navigate(`/agreements/editor?content=${encodedContent}&templateId=${template.id}`);
+    // Navigate to editor with template ID to load content properly
+    navigate(`/agreements/editor?templateId=${template.id}`);
     toast({
       title: "Template Applied",
       description: `${template.name} has been loaded in the editor`,

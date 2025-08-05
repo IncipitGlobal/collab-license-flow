@@ -8,6 +8,8 @@ import { ProjectTypeSelector } from '@/components/projects/ProjectTypeSelector';
 import { WorkflowAutomations } from '@/components/projects/WorkflowAutomations';
 import { Button } from '@/components/ui/button';
 import { Plus, Search, Filter, Grid3X3, List, Zap, Brain } from 'lucide-react';
+import AIProjectCreator from '@/components/projects/AIProjectCreator';
+import { Dialog, DialogContent } from '@/components/ui/dialog';
 import MenuTabs from '@/components/dashboard/MenuTabs';
 import { useToast } from '@/hooks/use-toast';
 import { Card } from '@/components/ui/card';
@@ -21,6 +23,7 @@ const Projects = () => {
   const [createDialogOpen, setCreateDialogOpen] = useState(false);
   const [viewMode, setViewMode] = useState<'grid' | 'kanban'>('grid');
   const [showTypeSelector, setShowTypeSelector] = useState(false);
+  const [showAICreator, setShowAICreator] = useState(false);
   const navigate = useNavigate();
   const { toast } = useToast();
   
@@ -68,11 +71,19 @@ const Projects = () => {
   ];
   
   const handleCreateProject = (data: any) => {
+    // Generate a new project ID
+    const newProjectId = projects.length + 1;
+    
     console.log('New project data:', data);
     toast({
       title: "Project Created",
       description: `${data.title} has been created successfully.`,
     });
+    
+    // Navigate to the new project details page
+    setTimeout(() => {
+      navigate(`/project-details/${newProjectId}`);
+    }, 1500);
   };
 
   const handleOpenProject = (projectId: number) => {
@@ -197,7 +208,21 @@ const Projects = () => {
           )}
         </TabsContent>
 
-        <TabsContent value="templates">
+        <TabsContent value="templates" className="space-y-6">
+          <div className="flex justify-between items-center">
+            <div>
+              <h2 className="text-xl font-semibold">Smart Project Templates</h2>
+              <p className="text-gray-600">Choose a template or let AI create a custom project for you</p>
+            </div>
+            <Button
+              onClick={() => setShowAICreator(true)}
+              className="bg-brand-purple hover:bg-brand-dark-purple gap-2"
+            >
+              <Brain size={18} />
+              AI Project Creator
+            </Button>
+          </div>
+          
           <ProjectTypeSelector 
             onSelectType={(type) => {
               console.log('Selected project type:', type);
@@ -220,6 +245,21 @@ const Projects = () => {
         onOpenChange={setCreateDialogOpen}
         onSubmit={handleCreateProject}
       />
+
+      {/* AI Project Creator Dialog */}
+      <Dialog open={showAICreator} onOpenChange={setShowAICreator}>
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+          <AIProjectCreator 
+            onProjectCreated={(projectData) => {
+              setShowAICreator(false);
+              toast({
+                title: "AI Project Created!",
+                description: `${projectData.title} has been intelligently generated and configured.`,
+              });
+            }}
+          />
+        </DialogContent>
+      </Dialog>
     </Layout>
   );
 };
