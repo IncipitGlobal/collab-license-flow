@@ -4,8 +4,10 @@ import Layout from '@/components/Layout';
 import KanbanBoard from '@/components/projects/KanbanBoard';
 import CreateProjectDialog from '@/components/projects/CreateProjectDialog';
 import ProjectCard from '@/components/projects/ProjectCard';
+import { ProjectTypeSelector } from '@/components/projects/ProjectTypeSelector';
+import { WorkflowAutomations } from '@/components/projects/WorkflowAutomations';
 import { Button } from '@/components/ui/button';
-import { Plus, Search, Filter, Grid3X3, List } from 'lucide-react';
+import { Plus, Search, Filter, Grid3X3, List, Zap, Brain } from 'lucide-react';
 import MenuTabs from '@/components/dashboard/MenuTabs';
 import { useToast } from '@/hooks/use-toast';
 import { Card } from '@/components/ui/card';
@@ -15,10 +17,10 @@ import { Badge } from '@/components/ui/badge';
 import { useNavigate } from 'react-router-dom';
 
 const Projects = () => {
-  const tabs = ['All Projects', 'My Projects', 'Archived'];
-  const [activeTab, setActiveTab] = useState(tabs[0]);
+  const [activeTab, setActiveTab] = useState('projects');
   const [createDialogOpen, setCreateDialogOpen] = useState(false);
   const [viewMode, setViewMode] = useState<'grid' | 'kanban'>('grid');
+  const [showTypeSelector, setShowTypeSelector] = useState(false);
   const navigate = useNavigate();
   const { toast } = useToast();
   
@@ -81,74 +83,137 @@ const Projects = () => {
   return (
     <Layout>
       <div className="flex justify-between items-center mb-6">
-        <h1 className="text-2xl font-bold">Projects</h1>
-        <Button 
-          className="bg-brand-purple hover:bg-brand-dark-purple text-white"
-          onClick={() => setCreateDialogOpen(true)}
-        >
-          <Plus size={18} className="mr-2" />
-          New Project
-        </Button>
-      </div>
-      
-      <div className="flex flex-col space-y-6">
-        <div className="flex justify-between items-center flex-wrap gap-4">
-          <Tabs defaultValue="all" className="w-full max-w-md">
-            <TabsList className="bg-gray-100 p-1 rounded-md">
-              <TabsTrigger value="all" className="data-[state=active]:bg-white">All Projects</TabsTrigger>
-              <TabsTrigger value="my" className="data-[state=active]:bg-white">My Projects</TabsTrigger>
-              <TabsTrigger value="archived" className="data-[state=active]:bg-white">Archived</TabsTrigger>
-            </TabsList>
-          </Tabs>
-          
-          <div className="flex gap-3">
-            <div className="relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={16} />
-              <Input
-                type="text"
-                placeholder="Search projects..."
-                className="pl-9 pr-4 py-2 w-64"
-              />
-            </div>
-            
-            <Button variant="outline" className="flex items-center gap-2">
-              <Filter size={16} />
-              Filter
-            </Button>
-            
-            <div className="border rounded-md flex">
-              <Button 
-                variant={viewMode === 'grid' ? 'default' : 'ghost'} 
-                size="icon"
-                onClick={() => setViewMode('grid')}
-                className={viewMode === 'grid' ? 'bg-brand-purple text-white' : ''}
-              >
-                <Grid3X3 size={16} />
-              </Button>
-              <Button 
-                variant={viewMode === 'kanban' ? 'default' : 'ghost'} 
-                size="icon"
-                onClick={() => setViewMode('kanban')}
-                className={viewMode === 'kanban' ? 'bg-brand-purple text-white' : ''}
-              >
-                <List size={16} />
-              </Button>
-            </div>
-          </div>
+        <div>
+          <h1 className="text-2xl font-bold">Project Management Hub</h1>
+          <p className="text-gray-600">Manage projects with smart templates and workflow automations</p>
         </div>
-        
-        {viewMode === 'grid' ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {projects.map((project) => (
-              <div key={project.id}>
-                <ProjectCard project={project} onClick={() => handleOpenProject(project.id)} />
-              </div>
-            ))}
-          </div>
-        ) : (
-          <KanbanBoard />
-        )}
+        <div className="flex gap-2">
+          <Button 
+            variant="outline"
+            onClick={() => setShowTypeSelector(!showTypeSelector)}
+            className="gap-2"
+          >
+            <Brain size={18} />
+            Smart Templates
+          </Button>
+          <Button 
+            className="bg-brand-purple hover:bg-brand-dark-purple text-white"
+            onClick={() => setCreateDialogOpen(true)}
+          >
+            <Plus size={18} className="mr-2" />
+            New Project
+          </Button>
+        </div>
       </div>
+
+      <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
+        <TabsList className="grid w-full grid-cols-3">
+          <TabsTrigger value="projects" className="gap-2">
+            <Grid3X3 size={16} />
+            Projects
+          </TabsTrigger>
+          <TabsTrigger value="templates" className="gap-2">
+            <Brain size={16} />
+            Smart Templates
+          </TabsTrigger>
+          <TabsTrigger value="automations" className="gap-2">
+            <Zap size={16} />
+            Automations
+          </TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="projects" className="space-y-6">
+          {showTypeSelector && (
+            <Card className="p-6">
+              <ProjectTypeSelector 
+                onSelectType={(type) => {
+                  console.log('Selected project type:', type);
+                  setShowTypeSelector(false);
+                  setCreateDialogOpen(true);
+                  toast({
+                    title: "Project Type Selected",
+                    description: `${type.name} template will be applied to your new project`,
+                  });
+                }}
+              />
+            </Card>
+          )}
+
+          <div className="flex justify-between items-center flex-wrap gap-4">
+            <Tabs defaultValue="all" className="w-full max-w-md">
+              <TabsList className="bg-gray-100 p-1 rounded-md">
+                <TabsTrigger value="all" className="data-[state=active]:bg-white">All Projects</TabsTrigger>
+                <TabsTrigger value="my" className="data-[state=active]:bg-white">My Projects</TabsTrigger>
+                <TabsTrigger value="archived" className="data-[state=active]:bg-white">Archived</TabsTrigger>
+              </TabsList>
+            </Tabs>
+            
+            <div className="flex gap-3">
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={16} />
+                <Input
+                  type="text"
+                  placeholder="Search projects..."
+                  className="pl-9 pr-4 py-2 w-64"
+                />
+              </div>
+              
+              <Button variant="outline" className="flex items-center gap-2">
+                <Filter size={16} />
+                Filter
+              </Button>
+              
+              <div className="border rounded-md flex">
+                <Button 
+                  variant={viewMode === 'grid' ? 'default' : 'ghost'} 
+                  size="icon"
+                  onClick={() => setViewMode('grid')}
+                  className={viewMode === 'grid' ? 'bg-brand-purple text-white' : ''}
+                >
+                  <Grid3X3 size={16} />
+                </Button>
+                <Button 
+                  variant={viewMode === 'kanban' ? 'default' : 'ghost'} 
+                  size="icon"
+                  onClick={() => setViewMode('kanban')}
+                  className={viewMode === 'kanban' ? 'bg-brand-purple text-white' : ''}
+                >
+                  <List size={16} />
+                </Button>
+              </div>
+            </div>
+          </div>
+          
+          {viewMode === 'grid' ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {projects.map((project) => (
+                <div key={project.id}>
+                  <ProjectCard project={project} onClick={() => handleOpenProject(project.id)} />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <KanbanBoard />
+          )}
+        </TabsContent>
+
+        <TabsContent value="templates">
+          <ProjectTypeSelector 
+            onSelectType={(type) => {
+              console.log('Selected project type:', type);
+              setCreateDialogOpen(true);
+              toast({
+                title: "Project Type Selected",
+                description: `${type.name} template is ready to be applied`,
+              });
+            }}
+          />
+        </TabsContent>
+
+        <TabsContent value="automations">
+          <WorkflowAutomations />
+        </TabsContent>
+      </Tabs>
       
       <CreateProjectDialog 
         open={createDialogOpen} 
