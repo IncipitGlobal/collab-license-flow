@@ -29,6 +29,7 @@ import {
 import { useNavigate, useSearchParams, useLocation } from 'react-router-dom';
 import { useToast } from '@/hooks/use-toast';
 import { ContractActions } from '@/components/contracts/ContractActions';
+import DigitalSignaturePanel from '@/components/contracts/DigitalSignaturePanel';
 
 interface ContractClause {
   id: string;
@@ -215,6 +216,12 @@ const ContractEditorPage = () => {
       contact: ''
     };
     setParties([...parties, newParty]);
+    
+    // Update contract description to include the new party
+    setContractData(prev => ({
+      ...prev,
+      description: prev.description + `\n\nPARTY ${parties.length + 1}: [${newParty.type.toUpperCase()}] - ${newParty.name || '[Name to be entered]'} (${newParty.contact || '[Contact to be entered]'})`
+    }));
   };
 
   const addClause = () => {
@@ -225,12 +232,30 @@ const ContractEditorPage = () => {
       type: 'custom'
     };
     setClauses([...clauses, newClause]);
+    
+    // Update contract description to include the new clause
+    setContractData(prev => ({
+      ...prev,
+      description: prev.description + `\n\n${clauses.length + 1}. [NEW CLAUSE TITLE]\n\n[Clause content to be entered]\n`
+    }));
   };
 
   const updateClause = (id: string, field: string, value: string) => {
     setClauses(clauses.map(clause => 
       clause.id === id ? { ...clause, [field]: value } : clause
     ));
+    
+    // Update contract description when clause content changes
+    const clause = clauses.find(c => c.id === id);
+    if (clause && field === 'content') {
+      setContractData(prev => ({
+        ...prev,
+        description: prev.description.replace(
+          `[Clause content to be entered]`,
+          value || '[Clause content to be entered]'
+        )
+      }));
+    }
   };
 
   return (
@@ -265,10 +290,11 @@ const ContractEditorPage = () => {
           {/* Main Editor */}
           <div className="lg:col-span-2 space-y-6">
             <Tabs defaultValue="details" className="w-full">
-              <TabsList className="grid w-full grid-cols-3">
+              <TabsList className="grid w-full grid-cols-4">
                 <TabsTrigger value="details">Contract Details</TabsTrigger>
                 <TabsTrigger value="parties">Parties</TabsTrigger>
                 <TabsTrigger value="clauses">Clauses</TabsTrigger>
+                <TabsTrigger value="signatures">Signatures</TabsTrigger>
               </TabsList>
 
               <TabsContent value="details" className="space-y-4">
@@ -426,6 +452,19 @@ const ContractEditorPage = () => {
                     ))}
                   </CardContent>
                 </Card>
+              </TabsContent>
+
+              <TabsContent value="signatures" className="space-y-4">
+                <DigitalSignaturePanel 
+                  contractTitle={contractData.title}
+                  onSignatureComplete={(signatureData) => {
+                    console.log('Signature completed:', signatureData);
+                    toast({
+                      title: "Contract Signed",
+                      description: "Your signature has been successfully applied to the contract.",
+                    });
+                  }}
+                />
               </TabsContent>
             </Tabs>
           </div>
