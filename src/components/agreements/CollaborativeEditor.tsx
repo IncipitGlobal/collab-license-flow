@@ -87,6 +87,13 @@ export const CollaborativeEditor: React.FC<EditorProps> = ({
     setComments(sampleComments);
   }, []);
   
+  // Sync when initialContent changes
+  useEffect(() => {
+    if (initialContent !== undefined && initialContent !== content) {
+      setContent(initialContent);
+    }
+  }, [initialContent]);
+  
   // Update content and notify parent
   const handleContentChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     const newContent = e.target.value;

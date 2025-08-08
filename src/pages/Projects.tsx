@@ -5,6 +5,7 @@ import KanbanBoard from '@/components/projects/KanbanBoard';
 import CreateProjectDialog from '@/components/projects/CreateProjectDialog';
 import ProjectCard from '@/components/projects/ProjectCard';
 import { ProjectTypeSelector } from '@/components/projects/ProjectTypeSelector';
+import type { ProjectType } from '@/components/projects/ProjectTypeSelector';
 import { WorkflowAutomations } from '@/components/projects/WorkflowAutomations';
 import { Button } from '@/components/ui/button';
 import { Plus, Search, Filter, Grid3X3, List, Zap, Brain } from 'lucide-react';
@@ -17,6 +18,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { useNavigate } from 'react-router-dom';
+import SmartTemplateFormModal from '@/components/projects/SmartTemplateFormModal';
 
 const Projects = () => {
   const [activeTab, setActiveTab] = useState('projects');
@@ -24,6 +26,8 @@ const Projects = () => {
   const [viewMode, setViewMode] = useState<'grid' | 'kanban'>('grid');
   const [showTypeSelector, setShowTypeSelector] = useState(false);
   const [showAICreator, setShowAICreator] = useState(false);
+  const [selectedType, setSelectedType] = useState<ProjectType | null>(null);
+  const [smartFormOpen, setSmartFormOpen] = useState(false);
   const navigate = useNavigate();
   const { toast } = useToast();
   
@@ -138,13 +142,9 @@ const Projects = () => {
             <Card className="p-6">
               <ProjectTypeSelector 
                 onSelectType={(type) => {
-                  console.log('Selected project type:', type);
+                  setSelectedType(type);
+                  setSmartFormOpen(true);
                   setShowTypeSelector(false);
-                  setCreateDialogOpen(true);
-                  toast({
-                    title: "Project Type Selected",
-                    description: `${type.name} template will be applied to your new project`,
-                  });
                 }}
               />
             </Card>
@@ -225,12 +225,8 @@ const Projects = () => {
           
           <ProjectTypeSelector 
             onSelectType={(type) => {
-              console.log('Selected project type:', type);
-              setCreateDialogOpen(true);
-              toast({
-                title: "Project Type Selected",
-                description: `${type.name} template is ready to be applied`,
-              });
+              setSelectedType(type);
+              setSmartFormOpen(true);
             }}
           />
         </TabsContent>

@@ -95,7 +95,7 @@ const AIProjectCreator = ({ onProjectCreated }: AIProjectCreatorProps) => {
 
     // Navigate to the new project
     setTimeout(() => {
-      navigate(`/project-details/${generatedProject.id}`);
+      navigate(`/project-details/${generatedProject.id}`, { state: { project: generatedProject } });
     }, 1500);
   };
 

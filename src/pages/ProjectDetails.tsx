@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useLocation, useParams } from 'react-router-dom';
 import Layout from '@/components/Layout';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -54,8 +54,11 @@ const ProjectDetails = () => {
   const [quickActionModalOpen, setQuickActionModalOpen] = useState(false);
   const [selectedQuickAction, setSelectedQuickAction] = useState<'agreement' | 'message' | 'email' | 'upload' | 'reminder' | null>(null);
   
-  // Mock project data (in a real app, you would fetch this based on the id)
-  const project = {
+  const location = useLocation();
+  const routedProject = (location.state as any)?.project;
+  
+  // Fallback project if none provided via navigation state
+  const project = routedProject ?? {
     id: Number(id),
     title: "Incipit Licensing Program",
     description: "Global merchandise licensing program with retail distribution and e-commerce channels. This project involves multiple stakeholders across different regions and requires careful coordination of licensing agreements, legal compliance, and distribution logistics.",
