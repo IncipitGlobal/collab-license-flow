@@ -74,7 +74,12 @@ const AgreementEditor = () => {
   const getInitialContent = () => {
     // First check for template content in URL params
     if (templateContent) {
-      return decodeURIComponent(templateContent);
+      try {
+        return decodeURIComponent(templateContent);
+      } catch (error) {
+        console.warn('Failed to decode template content:', error);
+        return '';
+      }
     }
     
     if (templateId) {
@@ -116,17 +121,26 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
   // Set document name based on template or ID
   useEffect(() => {
     if (templateContent) {
-      // Clean URL after loading content
-      const newUrl = new URL(window.location.href);
-      newUrl.searchParams.delete('content');
-      window.history.replaceState({}, '', newUrl.toString());
+      try {
+        // Clean URL after loading content
+        const newUrl = new URL(window.location.href);
+        newUrl.searchParams.delete('content');
+        window.history.replaceState({}, '', newUrl.toString());
+        
+        setDocumentContent(decodeURIComponent(templateContent));
       
-      setDocumentContent(decodeURIComponent(templateContent));
-      
-      toast({
-        title: "Template Applied",
-        description: "Template content has been loaded in the editor",
-      });
+        toast({
+          title: "Template Applied",
+          description: "Template content has been loaded in the editor",
+        });
+      } catch (error) {
+        console.warn('Failed to decode template content:', error);
+        toast({
+          title: "Template Error",
+          description: "Could not load template content, using default",
+          variant: "destructive",
+        });
+      }
       return;
     }
     
