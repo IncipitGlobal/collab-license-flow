@@ -5,7 +5,12 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { Badge } from '@/components/ui/badge';
 import { BarChart } from '@/components/ui/bar-chart';
 import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell } from '@/components/ui/table';
-import { Coins, FileText, Percent, Receipt, Calendar } from 'lucide-react';
+import { Coins, FileText, Percent, Receipt, Calendar, Settings, Eye, Plus } from 'lucide-react';
+import AdjustBudgetDialog from './AdjustBudgetDialog';
+import ViewInvoiceDialog from './ViewInvoiceDialog';
+import CreateInvoiceDialog from './CreateInvoiceDialog';
+import CustomizeCalculationsDialog from './CustomizeCalculationsDialog';
+import ExportRoyaltyReportDialog from './ExportRoyaltyReportDialog';
 
 interface ProjectFinanceProps {
   projectId: number;
@@ -13,6 +18,14 @@ interface ProjectFinanceProps {
 
 const ProjectFinance: React.FC<ProjectFinanceProps> = ({ projectId }) => {
   const [activeTab, setActiveTab] = useState('budget');
+  
+  // Dialog states
+  const [adjustBudgetOpen, setAdjustBudgetOpen] = useState(false);
+  const [viewInvoiceOpen, setViewInvoiceOpen] = useState(false);
+  const [createInvoiceOpen, setCreateInvoiceOpen] = useState(false);
+  const [customizeCalculationsOpen, setCustomizeCalculationsOpen] = useState(false);
+  const [exportRoyaltyReportOpen, setExportRoyaltyReportOpen] = useState(false);
+  const [selectedInvoice, setSelectedInvoice] = useState<any>(null);
   
   // Mock budget data
   const budgetData = [
@@ -23,12 +36,67 @@ const ProjectFinance: React.FC<ProjectFinanceProps> = ({ projectId }) => {
     { category: 'Distribution', planned: 20000, actual: 15000 },
   ];
 
-  // Mock invoice data
+  // Mock invoice data with enhanced details
   const invoices = [
-    { id: 'INV-001', title: 'Legal Services', amount: 5000, status: 'paid', date: '2025-01-30' },
-    { id: 'INV-002', title: 'Contract Review', amount: 2500, status: 'paid', date: '2025-02-15' },
-    { id: 'INV-003', title: 'Marketing Campaign', amount: 8000, status: 'pending', date: '2025-03-10' },
-    { id: 'INV-004', title: 'Design Work', amount: 3500, status: 'pending', date: '2025-04-05' },
+    { 
+      id: 'INV-001', 
+      title: 'Legal Services', 
+      amount: 5000, 
+      status: 'paid' as const, 
+      date: '2025-01-30',
+      dueDate: '2025-02-15',
+      clientName: 'Acme Legal Partners',
+      clientEmail: 'billing@acmelegal.com',
+      clientAddress: '123 Legal Street, Law City, LC 12345',
+      items: [
+        { description: 'Contract drafting and review', quantity: 1, rate: 3000, amount: 3000 },
+        { description: 'Legal consultation hours', quantity: 10, rate: 200, amount: 2000 }
+      ]
+    },
+    { 
+      id: 'INV-002', 
+      title: 'Contract Review', 
+      amount: 2500, 
+      status: 'paid' as const, 
+      date: '2025-02-15',
+      dueDate: '2025-03-01',
+      clientName: 'Business Solutions Inc',
+      clientEmail: 'accounts@businesssolutions.com',
+      clientAddress: '456 Business Ave, Commerce City, CC 67890',
+      items: [
+        { description: 'Contract review and analysis', quantity: 1, rate: 2500, amount: 2500 }
+      ]
+    },
+    { 
+      id: 'INV-003', 
+      title: 'Marketing Campaign', 
+      amount: 8000, 
+      status: 'pending' as const, 
+      date: '2025-03-10',
+      dueDate: '2025-03-25',
+      clientName: 'Marketing Masters LLC',
+      clientEmail: 'finance@marketingmasters.com',
+      clientAddress: '789 Marketing Blvd, Brand City, BC 13579',
+      items: [
+        { description: 'Campaign strategy and planning', quantity: 1, rate: 4000, amount: 4000 },
+        { description: 'Creative design services', quantity: 1, rate: 4000, amount: 4000 }
+      ]
+    },
+    { 
+      id: 'INV-004', 
+      title: 'Design Work', 
+      amount: 3500, 
+      status: 'overdue' as const, 
+      date: '2025-04-05',
+      dueDate: '2025-04-20',
+      clientName: 'Creative Studio Pro',
+      clientEmail: 'billing@creativestudiopro.com',
+      clientAddress: '321 Design Lane, Art City, AC 24680',
+      items: [
+        { description: 'Logo design and branding', quantity: 1, rate: 2000, amount: 2000 },
+        { description: 'Marketing materials design', quantity: 1, rate: 1500, amount: 1500 }
+      ]
+    },
   ];
 
   // Mock payment milestones
@@ -54,14 +122,9 @@ const ProjectFinance: React.FC<ProjectFinanceProps> = ({ projectId }) => {
     { tier: 'Tier 4 (10001+ units)', rate: '18%', revenue: '$600,000', royalty: '$108,000' },
   ];
 
-  const generateProposal = () => {
-    // In a real app, this would generate a PDF
-    alert('Generating proposal PDF...');
-  };
-
-  const calculateRoyalties = () => {
-    // In a real app, this would open a modal with more detailed calculations
-    alert('Opening detailed royalty calculator...');
+  const handleViewInvoice = (invoice: any) => {
+    setSelectedInvoice(invoice);
+    setViewInvoiceOpen(true);
   };
 
   return (
@@ -72,11 +135,11 @@ const ProjectFinance: React.FC<ProjectFinanceProps> = ({ projectId }) => {
           <p className="text-muted-foreground">Track budget, invoices, and financial milestones</p>
         </div>
         <div className="flex gap-2">
-          <Button variant="outline" onClick={generateProposal}>
+          <Button variant="outline" onClick={() => {}}>
             <FileText size={16} className="mr-2" />
             Generate Proposal
           </Button>
-          <Button className="bg-brand-purple hover:bg-brand-dark-purple">
+          <Button onClick={() => setCreateInvoiceOpen(true)} className="bg-primary hover:bg-primary/90">
             <Coins size={16} className="mr-2" />
             Create Invoice
           </Button>
@@ -84,11 +147,11 @@ const ProjectFinance: React.FC<ProjectFinanceProps> = ({ projectId }) => {
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-        <TabsList className="bg-gray-100 p-1 mb-4 rounded-md">
+        <TabsList className="bg-muted p-1 mb-4 rounded-md">
           <TabsTrigger value="budget">Budget</TabsTrigger>
           <TabsTrigger value="invoices">Invoices</TabsTrigger>
           <TabsTrigger value="milestones">Payment Milestones</TabsTrigger>
-          <TabsTrigger value="royalty">Royalty Simulator</TabsTrigger>
+          <TabsTrigger value="calculations">Customize Calculations</TabsTrigger>
         </TabsList>
         
         <TabsContent value="budget" className="mt-0">
@@ -139,7 +202,11 @@ const ProjectFinance: React.FC<ProjectFinanceProps> = ({ projectId }) => {
                     <Badge variant="outline" className="bg-green-100 text-green-800 border-green-200">35%</Badge>
                   </div>
                   
-                  <Button className="w-full bg-brand-purple hover:bg-brand-dark-purple">
+                  <Button 
+                    className="w-full bg-primary hover:bg-primary/90"
+                    onClick={() => setAdjustBudgetOpen(true)}
+                  >
+                    <Settings size={16} className="mr-2" />
                     Adjust Budget
                   </Button>
                 </div>
@@ -155,8 +222,8 @@ const ProjectFinance: React.FC<ProjectFinanceProps> = ({ projectId }) => {
                 <CardTitle>Invoice Tracking</CardTitle>
                 <CardDescription>Monitor payment status</CardDescription>
               </div>
-              <Button>
-                <Receipt size={16} className="mr-2" />
+              <Button onClick={() => setCreateInvoiceOpen(true)}>
+                <Plus size={16} className="mr-2" />
                 New Invoice
               </Button>
             </CardHeader>
@@ -180,12 +247,23 @@ const ProjectFinance: React.FC<ProjectFinanceProps> = ({ projectId }) => {
                       <TableCell>{new Date(invoice.date).toLocaleDateString()}</TableCell>
                       <TableCell>${invoice.amount.toLocaleString()}</TableCell>
                       <TableCell>
-                        <Badge className={invoice.status === 'paid' ? "bg-green-100 text-green-800" : "bg-amber-100 text-amber-800"}>
-                          {invoice.status === 'paid' ? 'Paid' : 'Pending'}
+                        <Badge className={
+                          invoice.status === 'paid' ? "bg-green-100 text-green-800 border-green-200" : 
+                          invoice.status === 'overdue' ? "bg-red-100 text-red-800 border-red-200" :
+                          "bg-yellow-100 text-yellow-800 border-yellow-200"
+                        }>
+                          {invoice.status.charAt(0).toUpperCase() + invoice.status.slice(1)}
                         </Badge>
                       </TableCell>
                       <TableCell>
-                        <Button variant="outline" size="sm">View</Button>
+                        <Button 
+                          variant="outline" 
+                          size="sm"
+                          onClick={() => handleViewInvoice(invoice)}
+                        >
+                          <Eye size={14} className="mr-1" />
+                          View
+                        </Button>
                       </TableCell>
                     </TableRow>
                   ))}
@@ -225,21 +303,35 @@ const ProjectFinance: React.FC<ProjectFinanceProps> = ({ projectId }) => {
           </Card>
         </TabsContent>
         
-        <TabsContent value="royalty" className="mt-0">
+        <TabsContent value="calculations" className="mt-0">
           <Card>
             <CardHeader className="flex flex-row items-center justify-between">
               <div>
-                <CardTitle>Royalty Simulator</CardTitle>
-                <CardDescription>Estimate earnings based on different sales scenarios</CardDescription>
+                <CardTitle>Royalty Calculations & Reports</CardTitle>
+                <CardDescription>Configure calculation rules and generate detailed reports</CardDescription>
               </div>
-              <Button onClick={calculateRoyalties}>
-                <Percent size={16} className="mr-2" />
-                Customize Calculations
-              </Button>
+              <div className="flex gap-2">
+                <Button 
+                  variant="outline"
+                  onClick={() => setCustomizeCalculationsOpen(true)}
+                >
+                  <Settings size={16} className="mr-2" />
+                  Customize Calculations
+                </Button>
+                <Button 
+                  onClick={() => setExportRoyaltyReportOpen(true)}
+                  className="bg-primary hover:bg-primary/90"
+                >
+                  <FileText size={16} className="mr-2" />
+                  Export Royalty Report
+                </Button>
+              </div>
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {/* Current Royalty Structure */}
                 <div>
+                  <h3 className="font-medium mb-4">Current Royalty Structure</h3>
                   <Table>
                     <TableHeader>
                       <TableRow>
@@ -252,39 +344,70 @@ const ProjectFinance: React.FC<ProjectFinanceProps> = ({ projectId }) => {
                     <TableBody>
                       {royaltySimulations.map((sim, i) => (
                         <TableRow key={i}>
-                          <TableCell>{sim.tier}</TableCell>
-                          <TableCell>{sim.rate}</TableCell>
+                          <TableCell className="text-sm">{sim.tier}</TableCell>
+                          <TableCell className="font-medium">{sim.rate}</TableCell>
                           <TableCell>{sim.revenue}</TableCell>
-                          <TableCell className="font-medium">{sim.royalty}</TableCell>
+                          <TableCell className="font-medium text-primary">{sim.royalty}</TableCell>
                         </TableRow>
                       ))}
                     </TableBody>
                   </Table>
                 </div>
                 
-                <div className="bg-gray-50 p-4 rounded-md">
-                  <h3 className="font-medium mb-3">Total Projection</h3>
-                  <div className="space-y-3">
-                    <div className="flex justify-between">
-                      <span className="text-gray-500">Total Units:</span>
-                      <span className="font-medium">25,000</span>
+                {/* Financial Summary */}
+                <div className="space-y-4">
+                  <div className="bg-muted p-4 rounded-lg">
+                    <h3 className="font-medium mb-3">Financial Summary</h3>
+                    <div className="space-y-3">
+                      <div className="flex justify-between">
+                        <span className="text-muted-foreground">Total Units Projected:</span>
+                        <span className="font-medium">25,000</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-muted-foreground">Gross Revenue:</span>
+                        <span className="font-medium">$1,600,000</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-muted-foreground">Total Royalties:</span>
+                        <span className="font-bold text-primary">$241,000</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-muted-foreground">Effective Rate:</span>
+                        <span className="font-medium">15.06%</span>
+                      </div>
                     </div>
-                    <div className="flex justify-between">
-                      <span className="text-gray-500">Total Revenue:</span>
-                      <span className="font-medium">$1,600,000</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-gray-500">Total Royalties:</span>
-                      <span className="font-bold text-brand-purple">$241,000</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-gray-500">Effective Rate:</span>
-                      <span className="font-medium">15.06%</span>
-                    </div>
-                    <div className="pt-3 border-t">
-                      <Button className="w-full bg-brand-purple hover:bg-brand-dark-purple">
-                        Export Royalty Report
+                  </div>
+
+                  <div className="bg-blue-50 p-4 rounded-lg">
+                    <h4 className="font-medium mb-2 text-blue-800">Quick Actions</h4>
+                    <div className="space-y-2">
+                      <Button 
+                        variant="outline" 
+                        size="sm" 
+                        className="w-full justify-start"
+                        onClick={() => setCustomizeCalculationsOpen(true)}
+                      >
+                        <Settings size={14} className="mr-2" />
+                        Modify Rate Structure
                       </Button>
+                      <Button 
+                        variant="outline" 
+                        size="sm" 
+                        className="w-full justify-start"
+                        onClick={() => setExportRoyaltyReportOpen(true)}
+                      >
+                        <FileText size={14} className="mr-2" />
+                        Generate Detailed Report
+                      </Button>
+                    </div>
+                  </div>
+
+                  <div className="bg-green-50 p-4 rounded-lg">
+                    <h4 className="font-medium mb-2 text-green-800">Performance Insights</h4>
+                    <div className="text-sm text-green-700 space-y-1">
+                      <p>• Tier 3+ generates 65% of total royalties</p>
+                      <p>• Current structure optimizes for volume growth</p>
+                      <p>• Estimated annual growth: 12%</p>
                     </div>
                   </div>
                 </div>
@@ -293,6 +416,37 @@ const ProjectFinance: React.FC<ProjectFinanceProps> = ({ projectId }) => {
           </Card>
         </TabsContent>
       </Tabs>
+
+      {/* Dialogs */}
+      <AdjustBudgetDialog
+        open={adjustBudgetOpen}
+        onOpenChange={setAdjustBudgetOpen}
+        projectId={projectId}
+      />
+      
+      <ViewInvoiceDialog
+        open={viewInvoiceOpen}
+        onOpenChange={setViewInvoiceOpen}
+        invoice={selectedInvoice}
+      />
+      
+      <CreateInvoiceDialog
+        open={createInvoiceOpen}
+        onOpenChange={setCreateInvoiceOpen}
+        projectId={projectId}
+      />
+      
+      <CustomizeCalculationsDialog
+        open={customizeCalculationsOpen}
+        onOpenChange={setCustomizeCalculationsOpen}
+        projectId={projectId}
+      />
+      
+      <ExportRoyaltyReportDialog
+        open={exportRoyaltyReportOpen}
+        onOpenChange={setExportRoyaltyReportOpen}
+        projectId={projectId}
+      />
     </div>
   );
 };
