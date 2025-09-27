@@ -28,10 +28,7 @@ const Projects = () => {
   const [showAICreator, setShowAICreator] = useState(false);
   const [selectedType, setSelectedType] = useState<ProjectType | null>(null);
   const [smartFormOpen, setSmartFormOpen] = useState(false);
-  const navigate = useNavigate();
-  const { toast } = useToast();
-  
-  const projects = [
+  const [projects, setProjects] = useState([
     {
       id: 1,
       title: "Incipit Licensing Program",
@@ -72,13 +69,57 @@ const Projects = () => {
       tags: ["Digital", "Media"],
       status: "Planning"
     }
-  ];
+  ]);
+  
+  const navigate = useNavigate();
+  const { toast } = useToast();
+
+  // Load projects from localStorage on component mount
+  React.useEffect(() => {
+    const storedProjects = JSON.parse(localStorage.getItem('projects') || '[]');
+    if (storedProjects.length > 0) {
+      setProjects(prevProjects => [...prevProjects, ...storedProjects]);
+    }
+  }, []);
+  
+  // Listen for storage changes (when AI creates a project)
+  React.useEffect(() => {
+    const handleStorageChange = () => {
+      const storedProjects = JSON.parse(localStorage.getItem('projects') || '[]');
+      setProjects(prevProjects => {
+        const existingIds = prevProjects.map(p => p.id);
+        const newProjects = storedProjects.filter((p: any) => !existingIds.includes(p.id));
+        return [...prevProjects, ...newProjects];
+      });
+    };
+
+    window.addEventListener('storage', handleStorageChange);
+    
+    // Check for changes every second (for same-tab updates)
+    const interval = setInterval(handleStorageChange, 1000);
+    
+    return () => {
+      window.removeEventListener('storage', handleStorageChange);
+      clearInterval(interval);
+    };
+  }, []);
   
   const handleCreateProject = (data: any) => {
     // Generate a new project ID
-    const newProjectId = projects.length + 1;
+    const newProjectId = Date.now();
+    const newProject = {
+      ...data,
+      id: newProjectId,
+      progress: 0,
+      team: data.team || ["PM", "Lead"],
+      status: "Planning",
+      tags: data.tags || [data.type || "General"]
+    };
     
-    console.log('New project data:', data);
+    // Add to projects list
+    setProjects(prevProjects => [...prevProjects, newProject]);
+    
+    console.log('New project data:', newProject);
     toast({
       title: "Project Created",
       description: `${data.title} has been created successfully.`,
@@ -86,7 +127,7 @@ const Projects = () => {
     
     // Navigate to the new project details page
     setTimeout(() => {
-      navigate(`/project-details/${newProjectId}`);
+      navigate(`/project-details/${newProjectId}`, { state: { project: newProject } });
     }, 1500);
   };
 
@@ -247,15 +288,25 @@ const Projects = () => {
         <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
           <AIProjectCreator 
             onProjectCreated={(projectData) => {
+              // Add the AI-generated project to the list
+              setProjects(prevProjects => [...prevProjects, projectData]);
               setShowAICreator(false);
               toast({
-                title: "AI Project Created!",
-                description: `${projectData.title} has been intelligently generated and configured.`,
+                title: "AI Project Created & Published!",
+                description: `${projectData.title} has been intelligently generated and added to your projects.`,
               });
             }}
           />
         </DialogContent>
       </Dialog>
+
+      {/* Smart Template Form Modal */}
+      <SmartTemplateFormModal
+        open={smartFormOpen}
+        onOpenChange={setSmartFormOpen}
+        type={selectedType}
+        onSubmit={handleCreateProject}
+      />
     </Layout>
   );
 };

@@ -64,7 +64,7 @@ const AIProjectCreator = ({ onProjectCreated }: AIProjectCreatorProps) => {
     await new Promise(resolve => setTimeout(resolve, 3000));
     
     const generatedProject = {
-      id: Math.floor(Math.random() * 1000) + 100,
+      id: Date.now(), // Use timestamp for unique ID
       title: `AI-Generated ${formData.projectType} Project`,
       description: formData.description || `Intelligent ${formData.projectType.toLowerCase()} project designed for ${formData.industry} industry`,
       type: formData.projectType,
@@ -76,6 +76,7 @@ const AIProjectCreator = ({ onProjectCreated }: AIProjectCreatorProps) => {
       team: ["AI", "Lead", "Dev"],
       tags: [formData.industry, formData.projectType, "AI-Generated"],
       status: "Planning",
+      dueDate: "2025-12-31", // Add due date for compatibility
       milestones: generateMilestones(),
       tasks: generateTasks(),
       aiInsights: generateAIInsights(),
@@ -84,19 +85,24 @@ const AIProjectCreator = ({ onProjectCreated }: AIProjectCreatorProps) => {
 
     setIsProcessing(false);
     
+    // Store the project in localStorage for persistence
+    const existingProjects = JSON.parse(localStorage.getItem('projects') || '[]');
+    const updatedProjects = [...existingProjects, generatedProject];
+    localStorage.setItem('projects', JSON.stringify(updatedProjects));
+    
     toast({
-      title: "AI Project Created! 🎉",
-      description: `Your ${formData.projectType} project has been intelligently designed and is ready to start.`,
+      title: "AI Project Created & Published! 🎉",
+      description: `Your ${formData.projectType} project has been intelligently designed and published to your project list.`,
     });
 
     if (onProjectCreated) {
       onProjectCreated(generatedProject);
     }
 
-    // Navigate to the new project
+    // Navigate to the new project with a shorter delay
     setTimeout(() => {
       navigate(`/project-details/${generatedProject.id}`, { state: { project: generatedProject } });
-    }, 1500);
+    }, 800);
   };
 
   const generateMilestones = () => {
@@ -118,6 +124,30 @@ const AIProjectCreator = ({ onProjectCreated }: AIProjectCreatorProps) => {
         { name: 'Legal Framework & Contracts', dueDate: '2025-10-15', progress: 0 },
         { name: 'Partner Negotiation', dueDate: '2025-11-01', progress: 0 },
         { name: 'Deal Finalization', dueDate: '2025-11-30', progress: 0 }
+      ],
+      'Museum Exhibition': [
+        { name: 'Concept Development', dueDate: '2025-09-30', progress: 0 },
+        { name: 'Artifact Acquisition', dueDate: '2025-11-15', progress: 0 },
+        { name: 'Exhibition Design', dueDate: '2025-12-20', progress: 0 },
+        { name: 'Public Opening', dueDate: '2026-01-15', progress: 0 }
+      ],
+      'Tourism Experience': [
+        { name: 'Market Research', dueDate: '2025-10-01', progress: 0 },
+        { name: 'Experience Design', dueDate: '2025-11-15', progress: 0 },
+        { name: 'Partner Network', dueDate: '2025-12-01', progress: 0 },
+        { name: 'Launch Campaign', dueDate: '2026-01-01', progress: 0 }
+      ],
+      'Art Installation': [
+        { name: 'Concept Development', dueDate: '2025-10-15', progress: 0 },
+        { name: 'Site Selection', dueDate: '2025-11-01', progress: 0 },
+        { name: 'Artist Collaboration', dueDate: '2025-12-15', progress: 0 },
+        { name: 'Public Installation', dueDate: '2026-01-30', progress: 0 }
+      ],
+      'Book Publishing': [
+        { name: 'Manuscript Review', dueDate: '2025-10-01', progress: 0 },
+        { name: 'Editorial Process', dueDate: '2025-11-30', progress: 0 },
+        { name: 'Design & Layout', dueDate: '2025-12-31', progress: 0 },
+        { name: 'Distribution Launch', dueDate: '2026-02-15', progress: 0 }
       ]
     };
     
@@ -191,6 +221,34 @@ const AIProjectCreator = ({ onProjectCreated }: AIProjectCreatorProps) => {
                       <div className="text-sm text-gray-500">IP licensing and partnership agreements</div>
                     </Label>
                   </div>
+                  <div className="flex items-center space-x-2 p-3 border rounded-lg hover:bg-gray-50">
+                    <RadioGroupItem value="Museum Exhibition" id="museum" />
+                    <Label htmlFor="museum" className="flex-1 cursor-pointer">
+                      <div className="font-medium">Museum Exhibition</div>
+                      <div className="text-sm text-gray-500">Cultural exhibitions and educational programs</div>
+                    </Label>
+                  </div>
+                  <div className="flex items-center space-x-2 p-3 border rounded-lg hover:bg-gray-50">
+                    <RadioGroupItem value="Tourism Experience" id="tourism" />
+                    <Label htmlFor="tourism" className="flex-1 cursor-pointer">
+                      <div className="font-medium">Tourism Experience</div>
+                      <div className="text-sm text-gray-500">Travel experiences and destination management</div>
+                    </Label>
+                  </div>
+                  <div className="flex items-center space-x-2 p-3 border rounded-lg hover:bg-gray-50">
+                    <RadioGroupItem value="Art Installation" id="art" />
+                    <Label htmlFor="art" className="flex-1 cursor-pointer">
+                      <div className="font-medium">Art Installation</div>
+                      <div className="text-sm text-gray-500">Public art projects and creative installations</div>
+                    </Label>
+                  </div>
+                  <div className="flex items-center space-x-2 p-3 border rounded-lg hover:bg-gray-50">
+                    <RadioGroupItem value="Book Publishing" id="publishing" />
+                    <Label htmlFor="publishing" className="flex-1 cursor-pointer">
+                      <div className="font-medium">Book Publishing</div>
+                      <div className="text-sm text-gray-500">Editorial and publishing workflows</div>
+                    </Label>
+                  </div>
                 </RadioGroup>
               </div>
 
@@ -209,6 +267,10 @@ const AIProjectCreator = ({ onProjectCreated }: AIProjectCreatorProps) => {
                     <SelectItem value="healthcare">Healthcare</SelectItem>
                     <SelectItem value="retail">Retail & E-commerce</SelectItem>
                     <SelectItem value="sports">Sports & Fitness</SelectItem>
+                    <SelectItem value="museum">Museum & Cultural</SelectItem>
+                    <SelectItem value="tourism">Tourism & Travel</SelectItem>
+                    <SelectItem value="arts">Arts & Creative</SelectItem>
+                    <SelectItem value="publishing">Publishing & Media</SelectItem>
                   </SelectContent>
                 </Select>
               </div>

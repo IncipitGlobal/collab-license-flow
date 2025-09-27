@@ -9,7 +9,15 @@ import {
   Music, 
   Gamepad2,
   Shirt,
-  Camera
+  Camera,
+  Building2,
+  Map,
+  Palette,
+  BookOpen,
+  Users,
+  Mountain,
+  Brush,
+  Newspaper
 } from 'lucide-react';
 
 interface ProjectType {
@@ -173,6 +181,154 @@ const projectTypes: ProjectType[] = [
     ],
     roles: ['Campaign Manager', 'Creative Director', 'Media Planner', 'Performance Analyst'],
     documents: ['Campaign Brief', 'Media Plan', 'Creative Assets', 'Performance Report']
+  },
+  // Museum & Cultural Projects
+  {
+    id: 'museum-exhibition',
+    name: 'Museum Exhibition',
+    description: 'Curate and manage immersive museum exhibitions',
+    icon: <Building2 className="h-6 w-6" />,
+    category: 'Museum',
+    color: 'bg-amber-100 text-amber-800 border-amber-200',
+    milestones: [
+      'Concept Development',
+      'Artifact Acquisition',
+      'Exhibition Design',
+      'Installation Setup',
+      'Public Opening',
+      'Educational Programs'
+    ],
+    roles: ['Curator', 'Exhibition Designer', 'Collections Manager', 'Education Coordinator'],
+    documents: ['Exhibition Proposal', 'Loan Agreements', 'Installation Guide', 'Educational Materials']
+  },
+  {
+    id: 'cultural-partnership',
+    name: 'Cultural Partnership',
+    description: 'Cross-cultural collaborations and international exchanges',
+    icon: <Users className="h-6 w-6" />,
+    category: 'Museum',
+    color: 'bg-amber-100 text-amber-800 border-amber-200',
+    milestones: [
+      'Partner Identification',
+      'Cultural Research',
+      'Program Development',
+      'Exchange Planning',
+      'Implementation',
+      'Impact Assessment'
+    ],
+    roles: ['Cultural Director', 'International Relations', 'Program Manager', 'Community Liaison'],
+    documents: ['Partnership Agreement', 'Cultural Guidelines', 'Exchange Program', 'Impact Report']
+  },
+  // Tourism Projects
+  {
+    id: 'tourism-experience',
+    name: 'Tourism Experience',
+    description: 'Design and launch unique travel experiences',
+    icon: <Map className="h-6 w-6" />,
+    category: 'Tourism',
+    color: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+    milestones: [
+      'Market Research',
+      'Experience Design',
+      'Partner Network',
+      'Marketing Launch',
+      'Guest Experience',
+      'Feedback Integration'
+    ],
+    roles: ['Tourism Manager', 'Experience Designer', 'Local Guide', 'Marketing Specialist'],
+    documents: ['Experience Package', 'Partner Agreements', 'Safety Protocols', 'Marketing Materials']
+  },
+  {
+    id: 'eco-tourism',
+    name: 'Eco-Tourism Initiative',
+    description: 'Sustainable tourism projects with environmental focus',
+    icon: <Mountain className="h-6 w-6" />,
+    category: 'Tourism',
+    color: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+    milestones: [
+      'Environmental Assessment',
+      'Sustainability Planning',
+      'Community Engagement',
+      'Infrastructure Development',
+      'Program Launch',
+      'Impact Monitoring'
+    ],
+    roles: ['Sustainability Manager', 'Environmental Scientist', 'Community Coordinator', 'Tour Operator'],
+    documents: ['Environmental Impact Study', 'Sustainability Plan', 'Community Agreement', 'Monitoring Reports']
+  },
+  // Arts Projects
+  {
+    id: 'art-installation',
+    name: 'Art Installation',
+    description: 'Public art projects and interactive installations',
+    icon: <Palette className="h-6 w-6" />,
+    category: 'Arts',
+    color: 'bg-violet-100 text-violet-800 border-violet-200',
+    milestones: [
+      'Concept Development',
+      'Site Selection',
+      'Artist Collaboration',
+      'Installation Planning',
+      'Public Installation',
+      'Community Engagement'
+    ],
+    roles: ['Art Director', 'Installation Artist', 'Technical Coordinator', 'Community Liaison'],
+    documents: ['Art Proposal', 'Site Agreement', 'Technical Specifications', 'Installation Manual']
+  },
+  {
+    id: 'artist-residency',
+    name: 'Artist Residency',
+    description: 'Artist development programs and creative residencies',
+    icon: <Brush className="h-6 w-6" />,
+    category: 'Arts',
+    color: 'bg-violet-100 text-violet-800 border-violet-200',
+    milestones: [
+      'Artist Selection',
+      'Residency Setup',
+      'Creative Development',
+      'Community Workshops',
+      'Final Exhibition',
+      'Documentation & Archive'
+    ],
+    roles: ['Residency Director', 'Mentor Artist', 'Workshop Coordinator', 'Documentation Specialist'],
+    documents: ['Residency Agreement', 'Artist Portfolio', 'Workshop Plans', 'Exhibition Catalog']
+  },
+  // Publishing Projects
+  {
+    id: 'book-publishing',
+    name: 'Book Publishing',
+    description: 'End-to-end book publishing and distribution',
+    icon: <BookOpen className="h-6 w-6" />,
+    category: 'Publishing',
+    color: 'bg-cyan-100 text-cyan-800 border-cyan-200',
+    milestones: [
+      'Manuscript Review',
+      'Editorial Process',
+      'Design & Layout',
+      'Print Production',
+      'Marketing Campaign',
+      'Distribution Launch'
+    ],
+    roles: ['Publishing Editor', 'Book Designer', 'Marketing Manager', 'Distribution Coordinator'],
+    documents: ['Publishing Contract', 'Style Guide', 'Marketing Plan', 'Distribution Agreement']
+  },
+  {
+    id: 'digital-magazine',
+    name: 'Digital Magazine',
+    description: 'Digital publication creation and content strategy',
+    icon: <Newspaper className="h-6 w-6" />,
+    category: 'Publishing',
+    color: 'bg-cyan-100 text-cyan-800 border-cyan-200',
+    milestones: [
+      'Content Strategy',
+      'Editorial Calendar',
+      'Content Creation',
+      'Platform Development',
+      'Launch Campaign',
+      'Subscriber Growth'
+    ],
+    roles: ['Editorial Director', 'Content Creator', 'Digital Designer', 'Growth Manager'],
+    documents: ['Editorial Guidelines', 'Content Calendar', 'Design System', 'Analytics Report']
   }
 ];
 
@@ -189,7 +345,7 @@ export const ProjectTypeSelector: React.FC<ProjectTypeSelectorProps> = ({
         </p>
       </div>
       
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
         {projectTypes.map((type) => (
           <Card
             key={type.id}
