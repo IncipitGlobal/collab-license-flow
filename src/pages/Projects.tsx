@@ -116,8 +116,12 @@ const Projects = () => {
       tags: data.tags || [data.type || "General"]
     };
     
-    // Add to projects list
+    // Add to projects list (state)
     setProjects(prevProjects => [...prevProjects, newProject]);
+
+    // Persist to localStorage so it appears across sessions and in ProjectDetails lookups
+    const existing = JSON.parse(localStorage.getItem('projects') || '[]');
+    localStorage.setItem('projects', JSON.stringify([...existing, newProject]));
     
     console.log('New project data:', newProject);
     toast({
@@ -128,12 +132,12 @@ const Projects = () => {
     // Navigate to the new project details page
     setTimeout(() => {
       navigate(`/project-details/${newProjectId}`, { state: { project: newProject } });
-    }, 1500);
+    }, 800);
   };
 
-  const handleOpenProject = (projectId: number) => {
-    // Navigate to the project details page
-    navigate(`/project-details/${projectId}`);
+  const handleOpenProject = (project: any) => {
+    // Navigate to the project details page with state to avoid fallback
+    navigate(`/project-details/${project.id}`, { state: { project } });
   };
   
   return (
@@ -240,7 +244,7 @@ const Projects = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {projects.map((project) => (
                 <div key={project.id}>
-                  <ProjectCard project={project} onClick={() => handleOpenProject(project.id)} />
+                  <ProjectCard project={project} onClick={() => handleOpenProject(project)} />
                 </div>
               ))}
             </div>

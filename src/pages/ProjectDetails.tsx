@@ -57,8 +57,18 @@ const ProjectDetails = () => {
   const location = useLocation();
   const routedProject = (location.state as any)?.project;
   
-  // Fallback project if none provided via navigation state
-  const project = routedProject ?? {
+  // Try to recover the project from localStorage when opened via direct navigation
+  const storedProjects = React.useMemo(() => {
+    try {
+      return JSON.parse(localStorage.getItem('projects') || '[]');
+    } catch {
+      return [];
+    }
+  }, []);
+  const projectFromStorage = storedProjects.find((p: any) => p.id === Number(id));
+  
+  // Fallback project if none provided via navigation state or storage
+  const project = routedProject ?? projectFromStorage ?? {
     id: Number(id),
     title: "Incipit Licensing Program",
     description: "Global merchandise licensing program with retail distribution and e-commerce channels. This project involves multiple stakeholders across different regions and requires careful coordination of licensing agreements, legal compliance, and distribution logistics.",
@@ -73,6 +83,23 @@ const ProjectDetails = () => {
     tags: ["Merchandise", "Global", "Retail"],
     status: "In Progress"
   };
+  
+  // Normalize team to a consistent object shape
+  const normalizedTeam = React.useMemo(() => {
+    const t = (project as any).team ?? [];
+    return t.map((m: any, idx: number) => {
+      if (typeof m === 'string') {
+        const initials = (m || '').slice(0, 2).toUpperCase();
+        return { id: idx + 1, name: m, role: 'Team Member', avatar: initials };
+      }
+      return {
+        id: m.id ?? idx + 1,
+        name: m.name ?? 'Member',
+        role: m.role ?? 'Team Member',
+        avatar: m.avatar ?? ((m.name || 'TM').slice(0, 2).toUpperCase())
+      };
+    });
+  }, [project]);
   
   // Mock files structure
   const files: FileTreeItem[] = [
@@ -192,7 +219,7 @@ const ProjectDetails = () => {
             <CardContent className="p-4 flex flex-col items-center justify-center">
               <Users className="text-brand-purple mb-1" size={20} />
               <p className="text-xs text-gray-500">Team</p>
-              <p className="font-medium">{project.team.length} Members</p>
+              <p className="font-medium">{normalizedTeam.length} Members</p>
             </CardContent>
           </Card>
           <Card>
@@ -243,17 +270,20 @@ const ProjectDetails = () => {
                   </CardHeader>
                   <CardContent>
                     <div className="space-y-4">
-                      {[1, 2, 3].map((i) => (
-                        <div key={i} className="flex gap-3 pb-4 border-b border-gray-100">
-                          <Avatar className="w-8 h-8">
-                            <AvatarFallback>{project.team[i % 3].avatar}</AvatarFallback>
-                          </Avatar>
-                          <div>
-                            <p className="text-sm"><span className="font-medium">{project.team[i % 3].name}</span> updated the <span className="text-brand-purple">Distribution Agreement</span></p>
-                            <p className="text-xs text-gray-500">{i} hour{i > 1 ? 's' : ''} ago</p>
+                      {[1, 2, 3].map((i) => {
+                        const member = normalizedTeam.length > 0 ? normalizedTeam[(i - 1) % normalizedTeam.length] : { name: 'Team Member', avatar: 'TM' };
+                        return (
+                          <div key={i} className="flex gap-3 pb-4 border-b border-gray-100">
+                            <Avatar className="w-8 h-8">
+                              <AvatarFallback>{member.avatar}</AvatarFallback>
+                            </Avatar>
+                            <div>
+                              <p className="text-sm"><span className="font-medium">{member.name}</span> updated the <span className="text-brand-purple">Distribution Agreement</span></p>
+                              <p className="text-xs text-gray-500">{i} hour{i > 1 ? 's' : ''} ago</p>
+                            </div>
                           </div>
-                        </div>
-                      ))}
+                        );
+                      })}
                     </div>
                   </CardContent>
                 </Card>
@@ -267,7 +297,7 @@ const ProjectDetails = () => {
                   </CardHeader>
                   <CardContent>
                     <div className="space-y-3">
-                      {project.team.map((member) => (
+                      {normalizedTeam.map((member) => (
                         <div key={member.id} className="flex items-center gap-2 p-2 rounded-md hover:bg-gray-50">
                           <Avatar>
                             <AvatarFallback className="bg-brand-light-purple text-brand-dark-purple">
@@ -337,7 +367,7 @@ const ProjectDetails = () => {
           </TabsContent>
           
           <TabsContent value="team" className="mt-0">
-            <ProjectTeam team={project.team} onInvite={handleInviteTeam} />
+            <ProjectTeam team={normalizedTeam} onInvite={handleInviteTeam} />
           </TabsContent>
           
           <TabsContent value="documents" className="mt-0">
@@ -426,7 +456,7 @@ const ProjectDetails = () => {
           </TabsContent>
           
           <TabsContent value="chat" className="mt-0">
-            <ProjectChat projectId={project.id} team={project.team} />
+            <ProjectChat projectId={project.id} team={normalizedTeam} />
           </TabsContent>
           
           <TabsContent value="ai-assistant" className="mt-0">
@@ -439,7 +469,7 @@ const ProjectDetails = () => {
       <AddTaskDialog 
         open={addTaskDialogOpen}
         onOpenChange={setAddTaskDialogOpen}
-        projectTeam={project.team}
+        projectTeam={normalizedTeam}
         onSubmit={handleAddTask}
       />
       
