@@ -52,11 +52,17 @@ import AIAssistant from '@/components/royalfin/AIAssistant';
 import { useToast } from '@/hooks/use-toast';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
 import InsightDialog from '@/components/royalfin/InsightDialog';
+import { CalendarModal } from '@/components/royalfin/CalendarModal';
+import { ReportGeneratorModal } from '@/components/royalfin/ReportGeneratorModal';
+import { QuickActionsModals } from '@/components/royalfin/QuickActionsModals';
 
 const RoyalFinDashboard = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
   const [activeInsight, setActiveInsight] = useState<string | null>(null);
+  const [showCalendar, setShowCalendar] = useState(false);
+  const [showReportGenerator, setShowReportGenerator] = useState(false);
+  const [activeQuickAction, setActiveQuickAction] = useState<string | null>(null);
   
   const financialStats = [
     {
@@ -192,14 +198,11 @@ const RoyalFinDashboard = () => {
   };
 
   const handleGenerateReport = () => {
-    navigate('/royalfin/reports/generate');
+    setShowReportGenerator(true);
   };
 
   const handleViewCalendar = () => {
-    toast({
-      title: "Calendar View",
-      description: "Opening payment calendar...",
-    });
+    setShowCalendar(true);
   };
   
   const handleTransactionClick = (txnId: string) => {
@@ -400,7 +403,7 @@ const RoyalFinDashboard = () => {
             <CardContent className="space-y-2">
               <Button 
                 className="w-full justify-start" 
-                onClick={() => navigate('/royalfin/payments/new')}
+                onClick={() => setActiveQuickAction('payment')}
               >
                 <CreditCard className="mr-2 h-4 w-4" />
                 Process New Payment
@@ -408,7 +411,7 @@ const RoyalFinDashboard = () => {
               <Button 
                 className="w-full justify-start" 
                 variant="outline" 
-                onClick={() => navigate('/royalfin/reports/generate')}
+                onClick={() => setActiveQuickAction('statement')}
               >
                 <FileText className="mr-2 h-4 w-4" />
                 Generate Statement
@@ -416,7 +419,7 @@ const RoyalFinDashboard = () => {
               <Button 
                 className="w-full justify-start" 
                 variant="outline" 
-                onClick={() => navigate('/royalfin/revenue/record')}
+                onClick={() => setActiveQuickAction('revenue')}
               >
                 <DollarSign className="mr-2 h-4 w-4" />
                 Record Revenue
@@ -424,7 +427,7 @@ const RoyalFinDashboard = () => {
               <Button 
                 className="w-full justify-start" 
                 variant="outline" 
-                onClick={() => navigate('/royalfin/analytics')}
+                onClick={() => setActiveQuickAction('analytics')}
               >
                 <BarChart className="mr-2 h-4 w-4" />
                 View Analytics

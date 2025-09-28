@@ -42,6 +42,7 @@ import {
   Calendar
 } from 'lucide-react';
 import { toast } from 'sonner';
+import { InteractiveSandboxModal } from '@/components/ipx/InteractiveSandboxModal';
 
 const IPYieldHubIPX = () => {
   const [selectedCard, setSelectedCard] = useState<string | null>(null);
@@ -49,6 +50,8 @@ const IPYieldHubIPX = () => {
   const [showDemoModal, setShowDemoModal] = useState<string | null>(null);
   const [showSettingsModal, setShowSettingsModal] = useState(false);
   const [showOpportunityModal, setShowOpportunityModal] = useState<string | null>(null);
+  const [showSandbox, setShowSandbox] = useState(false);
+  const [sandboxScenario, setSandboxScenario] = useState('bull');
 
   const assetValuationFeatures = [
     { icon: Brain, title: 'AI-Powered Analysis', description: 'Advanced machine learning algorithms analyze market data' },
@@ -110,6 +113,18 @@ const IPYieldHubIPX = () => {
   const handleOpportunityInquire = (title: string) => {
     setShowOpportunityModal(title);
     toast.success('Opening opportunity details...');
+  };
+
+  const handleRunAIAnalysis = () => {
+    setSandboxScenario('bull');
+    setShowSandbox(true);
+    toast.success('Launching AI Analysis in Interactive Sandbox...');
+  };
+
+  const handleLaunchSandbox = (scenario: string = 'bull') => {
+    setSandboxScenario(scenario);
+    setShowSandbox(true);
+    toast.success(`Launching ${scenario} market scenario in sandbox...`);
   };
 
   const renderFeatureCard = (type: 'valuation' | 'analytics' | 'insights') => {
@@ -320,6 +335,115 @@ const IPYieldHubIPX = () => {
             {renderFeatureCard('insights')}
           </div>
         </div>
+
+        {/* AI Analysis Section */}
+        <Card className="bg-gradient-to-br from-purple-50 to-blue-50 border-purple-200">
+          <CardHeader>
+            <div className="flex items-center justify-between">
+              <div>
+                <CardTitle className="flex items-center gap-2">
+                  <Brain className="w-5 h-5 text-purple-600" />
+                  AI-Powered Analysis
+                </CardTitle>
+                <CardDescription>Advanced market analysis and predictive modeling</CardDescription>
+              </div>
+              <Button onClick={handleRunAIAnalysis} className="bg-purple-600 hover:bg-purple-700">
+                <Zap className="w-4 h-4 mr-2" />
+                Run AI Analysis
+              </Button>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="text-center p-4 bg-white/70 rounded-lg">
+                <Activity className="w-8 h-8 mx-auto mb-2 text-purple-600" />
+                <div className="text-lg font-bold">Real-time</div>
+                <div className="text-sm text-muted-foreground">Market Monitoring</div>
+              </div>
+              <div className="text-center p-4 bg-white/70 rounded-lg">
+                <Target className="w-8 h-8 mx-auto mb-2 text-blue-600" />
+                <div className="text-lg font-bold">94.2%</div>
+                <div className="text-sm text-muted-foreground">Prediction Accuracy</div>
+              </div>
+              <div className="text-center p-4 bg-white/70 rounded-lg">
+                <TrendingUp className="w-8 h-8 mx-auto mb-2 text-green-600" />
+                <div className="text-lg font-bold">2,847</div>
+                <div className="text-sm text-muted-foreground">Assets Analyzed</div>
+              </div>
+              <div className="text-center p-4 bg-white/70 rounded-lg">
+                <Globe className="w-8 h-8 mx-auto mb-2 text-orange-600" />
+                <div className="text-lg font-bold">156</div>
+                <div className="text-sm text-muted-foreground">Global Markets</div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Interactive Sandbox */}
+        <Card>
+          <CardHeader>
+            <div className="flex items-center justify-between">
+              <div>
+                <CardTitle className="flex items-center gap-2">
+                  <Settings className="w-5 h-5" />
+                  Interactive Sandbox
+                </CardTitle>
+                <CardDescription>Simulate market scenarios and test investment strategies</CardDescription>
+              </div>
+              <Button variant="outline" onClick={() => handleLaunchSandbox()}>
+                <Play className="w-4 h-4 mr-2" />
+                Launch Sandbox Environment
+              </Button>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+              <Card className="cursor-pointer hover:shadow-md transition-all" onClick={() => handleLaunchSandbox('bull')}>
+                <CardContent className="pt-4 text-center">
+                  <TrendingUp className="w-8 h-8 mx-auto mb-2 text-green-600" />
+                  <h4 className="font-semibold text-green-700">Bull Market Scenario</h4>
+                  <p className="text-sm text-muted-foreground mt-1">Optimistic market conditions</p>
+                  <Button size="sm" variant="outline" className="mt-3 w-full">
+                    Simulate
+                  </Button>
+                </CardContent>
+              </Card>
+
+              <Card className="cursor-pointer hover:shadow-md transition-all" onClick={() => handleLaunchSandbox('bear')}>
+                <CardContent className="pt-4 text-center">
+                  <TrendingDown className="w-8 h-8 mx-auto mb-2 text-red-600" />
+                  <h4 className="font-semibold text-red-700">Bear Market Scenario</h4>
+                  <p className="text-sm text-muted-foreground mt-1">Conservative market conditions</p>
+                  <Button size="sm" variant="outline" className="mt-3 w-full">
+                    Simulate
+                  </Button>
+                </CardContent>
+              </Card>
+
+              <Card className="cursor-pointer hover:shadow-md transition-all" onClick={() => handleLaunchSandbox('competitive')}>
+                <CardContent className="pt-4 text-center">
+                  <Target className="w-8 h-8 mx-auto mb-2 text-blue-600" />
+                  <h4 className="font-semibold text-blue-700">Competitive Analysis</h4>
+                  <p className="text-sm text-muted-foreground mt-1">Benchmark against competitors</p>
+                  <Button size="sm" variant="outline" className="mt-3 w-full">
+                    Analyze
+                  </Button>
+                </CardContent>
+              </Card>
+
+              <Card className="cursor-pointer hover:shadow-md transition-all" onClick={() => handleLaunchSandbox('revenue')}>
+                <CardContent className="pt-4 text-center">
+                  <DollarSign className="w-8 h-8 mx-auto mb-2 text-purple-600" />
+                  <h4 className="font-semibold text-purple-700">Revenue Projections</h4>
+                  <p className="text-sm text-muted-foreground mt-1">Forecast revenue potential</p>
+                  <Button size="sm" variant="outline" className="mt-3 w-full">
+                    Project
+                  </Button>
+                </CardContent>
+              </Card>
+            </div>
+          </CardContent>
+        </Card>
 
         {/* Current Opportunities */}
         <Card>
