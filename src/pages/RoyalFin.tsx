@@ -269,7 +269,13 @@ const RoyalFin = () => {
                     key={index} 
                     variant="outline" 
                     className="justify-start"
-                    onClick={() => navigate(link.path)}
+                    onClick={() => {
+                      toast({
+                        title: "Navigating",
+                        description: `Opening ${link.title}...`
+                      });
+                      navigate(link.path);
+                    }}
                   >
                     {link.icon}
                     <span className="ml-2">{link.title}</span>

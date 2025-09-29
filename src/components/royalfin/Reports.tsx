@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, { useState } from 'react';
 import {
   Card,
   CardContent,
@@ -24,6 +24,13 @@ import {
   Sliders
 } from "lucide-react";
 import { useToast } from '@/hooks/use-toast';
+import {
+  FilterModal,
+  DateRangeModal,
+  NewCustomReportModal,
+  ScheduleReportModal,
+  ShareReportModal
+} from './RoyalFinModals';
 
 // Mock data for report templates
 const reportTemplates = [
@@ -116,6 +123,12 @@ const scheduledReports = [
 
 const Reports = () => {
   const { toast } = useToast();
+  const [showFilterModal, setShowFilterModal] = useState(false);
+  const [showDateRangeModal, setShowDateRangeModal] = useState(false);
+  const [showNewReportModal, setShowNewReportModal] = useState(false);
+  const [showScheduleModal, setShowScheduleModal] = useState(false);
+  const [showShareModal, setShowShareModal] = useState(false);
+  const [selectedReportName, setSelectedReportName] = useState('');
   
   const handleGenerateReport = (templateId: string, templateName: string) => {
     toast({
@@ -124,11 +137,14 @@ const Reports = () => {
     });
   };
   
-  const handleScheduleReport = (templateId: string) => {
-    toast({
-      title: "Schedule Report",
-      description: "Report scheduling form opened."
-    });
+  const handleScheduleReport = (templateId: string, templateName?: string) => {
+    setSelectedReportName(templateName || '');
+    setShowScheduleModal(true);
+  };
+  
+  const handleShareReport = (reportId: string, reportName: string) => {
+    setSelectedReportName(reportName);
+    setShowShareModal(true);
   };
   
   const handleDownloadReport = (reportId: string, reportName: string) => {
@@ -136,6 +152,11 @@ const Reports = () => {
       title: "Downloading Report",
       description: `${reportName} is being downloaded.`
     });
+  };
+  
+  const handleNewScheduledReport = () => {
+    setSelectedReportName('');
+    setShowScheduleModal(true);
   };
   
   return (
@@ -149,15 +170,15 @@ const Reports = () => {
           />
         </div>
         <div className="flex gap-2">
-          <Button variant="outline">
+          <Button variant="outline" onClick={() => setShowFilterModal(true)}>
             <Filter className="mr-2 h-4 w-4" />
             Filter
           </Button>
-          <Button variant="outline">
+          <Button variant="outline" onClick={() => setShowDateRangeModal(true)}>
             <Calendar className="mr-2 h-4 w-4" />
             Date Range
           </Button>
-          <Button className="bg-brand-purple hover:bg-brand-dark-purple">
+          <Button className="bg-brand-purple hover:bg-brand-dark-purple" onClick={() => setShowNewReportModal(true)}>
             <BarChart3 className="mr-2 h-4 w-4" />
             New Custom Report
           </Button>
@@ -193,7 +214,7 @@ const Reports = () => {
                   <Button 
                     variant="outline" 
                     size="sm"
-                    onClick={() => handleScheduleReport(template.id)}
+                    onClick={() => handleScheduleReport(template.id, template.name)}
                   >
                     <Clock className="mr-2 h-4 w-4" />
                     Schedule
@@ -237,7 +258,7 @@ const Reports = () => {
                   <Button 
                     variant="outline" 
                     size="sm"
-                    onClick={() => handleScheduleReport(report.id)}
+                    onClick={() => handleShareReport(report.id, report.name)}
                   >
                     <Mail className="mr-2 h-4 w-4" />
                     Share
@@ -288,7 +309,7 @@ const Reports = () => {
               </div>
             </CardContent>
             <CardFooter className="border-t pt-4">
-              <Button className="ml-auto bg-brand-purple hover:bg-brand-dark-purple">
+              <Button className="ml-auto bg-brand-purple hover:bg-brand-dark-purple" onClick={handleNewScheduledReport}>
                 <Calendar className="mr-2 h-4 w-4" />
                 Schedule New Report
               </Button>
@@ -296,6 +317,21 @@ const Reports = () => {
           </Card>
         </TabsContent>
       </Tabs>
+      
+      {/* Modals */}
+      <FilterModal open={showFilterModal} onOpenChange={setShowFilterModal} />
+      <DateRangeModal open={showDateRangeModal} onOpenChange={setShowDateRangeModal} />
+      <NewCustomReportModal open={showNewReportModal} onOpenChange={setShowNewReportModal} />
+      <ScheduleReportModal 
+        open={showScheduleModal} 
+        onOpenChange={setShowScheduleModal} 
+        reportName={selectedReportName}
+      />
+      <ShareReportModal 
+        open={showShareModal} 
+        onOpenChange={setShowShareModal} 
+        reportName={selectedReportName}
+      />
     </div>
   );
 };

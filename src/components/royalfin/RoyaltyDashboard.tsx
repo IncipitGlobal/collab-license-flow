@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, { useState } from 'react';
 import {
   Card,
   CardContent,
@@ -23,8 +23,11 @@ import {
   ArrowDown, 
   FileText, 
   BarChart3, 
-  Calendar
+  Calendar,
+  Eye
 } from "lucide-react";
+import { CalendarModal } from './CalendarModal';
+import { NewAgreementModal, StatementViewModal } from './RoyalFinModals';
 
 // Mock data for royalty agreements
 const royaltyAgreements = [
@@ -96,6 +99,16 @@ const paymentSchedule = [
 ];
 
 const RoyaltyDashboard = () => {
+  const [showCalendar, setShowCalendar] = useState(false);
+  const [showNewAgreement, setShowNewAgreement] = useState(false);
+  const [showStatementView, setShowStatementView] = useState(false);
+  const [selectedStatement, setSelectedStatement] = useState('');
+
+  const handleViewStatement = (statementName: string) => {
+    setSelectedStatement(statementName);
+    setShowStatementView(true);
+  };
+
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -170,7 +183,7 @@ const RoyaltyDashboard = () => {
             <CardHeader className="pb-3">
               <div className="flex justify-between">
                 <CardTitle>Active Royalty Agreements</CardTitle>
-                <Button size="sm" className="bg-brand-purple hover:bg-brand-dark-purple">
+                <Button size="sm" className="bg-brand-purple hover:bg-brand-dark-purple" onClick={() => setShowNewAgreement(true)}>
                   <FileText className="mr-2 h-4 w-4" />
                   New Agreement
                 </Button>
@@ -226,7 +239,7 @@ const RoyaltyDashboard = () => {
             <CardHeader className="pb-3">
               <div className="flex justify-between">
                 <CardTitle>Upcoming Payments</CardTitle>
-                <Button size="sm" variant="outline">
+                <Button size="sm" variant="outline" onClick={() => setShowCalendar(true)}>
                   <Calendar className="mr-2 h-4 w-4" />
                   Payment Calendar
                 </Button>
@@ -286,7 +299,8 @@ const RoyaltyDashboard = () => {
                     <div className="font-medium">Q2 2025 Sports Apparel</div>
                     <div className="text-sm text-gray-500">Generated May 1, 2025</div>
                   </div>
-                  <Button variant="outline" size="sm">
+                  <Button variant="outline" size="sm" onClick={() => handleViewStatement("Q2 2025 Sports Apparel")}>
+                    <Eye className="mr-2 h-4 w-4" />
                     View
                   </Button>
                 </div>
@@ -296,7 +310,8 @@ const RoyaltyDashboard = () => {
                     <div className="font-medium">Q2 2025 Digital Content</div>
                     <div className="text-sm text-gray-500">Generated May 1, 2025</div>
                   </div>
-                  <Button variant="outline" size="sm">
+                  <Button variant="outline" size="sm" onClick={() => handleViewStatement("Q2 2025 Digital Content")}>
+                    <Eye className="mr-2 h-4 w-4" />
                     View
                   </Button>
                 </div>
@@ -306,7 +321,8 @@ const RoyaltyDashboard = () => {
                     <div className="font-medium">Q2 2025 Character Merchandise</div>
                     <div className="text-sm text-gray-500">Generated May 1, 2025</div>
                   </div>
-                  <Button variant="outline" size="sm">
+                  <Button variant="outline" size="sm" onClick={() => handleViewStatement("Q2 2025 Character Merchandise")}>
+                    <Eye className="mr-2 h-4 w-4" />
                     View
                   </Button>
                 </div>
@@ -315,6 +331,15 @@ const RoyaltyDashboard = () => {
           </Card>
         </TabsContent>
       </Tabs>
+      
+      {/* Modals */}
+      <CalendarModal open={showCalendar} onOpenChange={setShowCalendar} />
+      <NewAgreementModal open={showNewAgreement} onOpenChange={setShowNewAgreement} />
+      <StatementViewModal 
+        open={showStatementView} 
+        onOpenChange={setShowStatementView} 
+        statementName={selectedStatement}
+      />
     </div>
   );
 };
