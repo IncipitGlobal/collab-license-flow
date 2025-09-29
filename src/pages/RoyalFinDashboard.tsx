@@ -505,6 +505,24 @@ const RoyalFinDashboard = () => {
         isOpen={activeInsight !== null}
         onClose={closeInsightDialog}
       />
+      
+      {/* Calendar Modal */}
+      <CalendarModal 
+        open={showCalendar}
+        onOpenChange={setShowCalendar}
+      />
+      
+      {/* Report Generator Modal */}
+      <ReportGeneratorModal 
+        open={showReportGenerator}
+        onOpenChange={setShowReportGenerator}
+      />
+      
+      {/* Quick Actions Modals */}
+      <QuickActionsModals 
+        activeModal={activeQuickAction}
+        onClose={() => setActiveQuickAction(null)}
+      />
     </Layout>
   );
 };

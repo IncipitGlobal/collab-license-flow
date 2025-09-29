@@ -1231,6 +1231,13 @@ const IPYieldHubIPX = () => {
           </div>
         )}
       </div>
+      
+      {/* Interactive Sandbox Modal */}
+      <InteractiveSandboxModal 
+        open={showSandbox}
+        onOpenChange={setShowSandbox}
+        initialScenario={sandboxScenario}
+      />
     </Layout>
   );
 };

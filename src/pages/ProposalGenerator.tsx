@@ -795,3 +795,4 @@ const ProposalGeneratorPage = () => {
 };
 
 export default ProposalGeneratorPage;
+export { ProposalGeneratorPage as ProposalGenerator };
