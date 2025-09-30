@@ -42,6 +42,14 @@ import {
   DollarSign
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import {
+  PaymentScheduleModal,
+  ProcessPaymentModal,
+  PaymentFilterModal,
+  PaymentDateRangeModal,
+  PaymentViewModal,
+  PaymentActionsMenu
+} from '@/components/royalfin/PaymentModals';
 
 interface Payment {
   id: string;
@@ -56,6 +64,14 @@ interface Payment {
 const RoyalFinPayments = () => {
   const [activeTab, setActiveTab] = useState('incoming');
   const { toast } = useToast();
+  
+  // Modal states
+  const [showScheduleModal, setShowScheduleModal] = useState(false);
+  const [showProcessModal, setShowProcessModal] = useState(false);
+  const [showFilterModal, setShowFilterModal] = useState(false);
+  const [showDateRangeModal, setShowDateRangeModal] = useState(false);
+  const [showViewModal, setShowViewModal] = useState(false);
+  const [selectedPayment, setSelectedPayment] = useState<Payment | null>(null);
   
   // Mock data for payments
   const incomingPayments: Payment[] = [
@@ -175,17 +191,34 @@ const RoyalFinPayments = () => {
     }
   ];
   
+  const handleViewPayment = (payment: Payment) => {
+    setSelectedPayment(payment);
+    setShowViewModal(true);
+  };
+
   const handleProcessPayment = (paymentId: string) => {
-    toast({
-      title: "Payment Processing",
-      description: `Processing payment ${paymentId}. You will be redirected to the payment form.`
-    });
+    setShowProcessModal(true);
   };
   
   const handleDownloadReceipt = (paymentId: string) => {
     toast({
       title: "Downloading Receipt",
       description: `Receipt for payment ${paymentId} is being downloaded.`
+    });
+  };
+
+  const handleEditPayment = (paymentId: string) => {
+    toast({
+      title: "Edit Payment",
+      description: `Opening payment editor for ${paymentId}`
+    });
+  };
+
+  const handleCancelPayment = (paymentId: string) => {
+    toast({
+      title: "Cancel Payment",
+      description: `Payment ${paymentId} has been cancelled`,
+      variant: "destructive"
     });
   };
   
@@ -214,11 +247,11 @@ const RoyalFinPayments = () => {
           <p className="text-gray-500">Manage incoming and outgoing payments</p>
         </div>
         <div className="flex gap-2">
-          <Button variant="outline">
+          <Button variant="outline" onClick={() => setShowScheduleModal(true)}>
             <Calendar className="mr-2 h-4 w-4" />
             Payment Schedule
           </Button>
-          <Button className="bg-brand-purple hover:bg-brand-dark-purple">
+          <Button className="bg-brand-purple hover:bg-brand-dark-purple" onClick={() => setShowProcessModal(true)}>
             <CreditCard className="mr-2 h-4 w-4" />
             Process Payment
           </Button>
@@ -284,11 +317,11 @@ const RoyalFinPayments = () => {
               />
             </div>
             <div className="flex gap-2">
-              <Button variant="outline">
+              <Button variant="outline" onClick={() => setShowFilterModal(true)}>
                 <Filter className="mr-2 h-4 w-4" />
                 Filter
               </Button>
-              <Button variant="outline">
+              <Button variant="outline" onClick={() => setShowDateRangeModal(true)}>
                 <Calendar className="mr-2 h-4 w-4" />
                 Date Range
               </Button>
@@ -338,13 +371,18 @@ const RoyalFinPayments = () => {
                           <Button 
                             variant="ghost" 
                             size="icon"
-                            onClick={() => handleProcessPayment(payment.id)}
+                            onClick={() => handleViewPayment(payment)}
                           >
                             <Eye className="h-4 w-4" />
                           </Button>
-                          <Button variant="ghost" size="icon">
-                            <MoreHorizontal className="h-4 w-4" />
-                          </Button>
+                          <PaymentActionsMenu
+                            paymentId={payment.id}
+                            paymentStatus={payment.status}
+                            onView={() => handleViewPayment(payment)}
+                            onEdit={() => handleEditPayment(payment.id)}
+                            onProcess={() => handleProcessPayment(payment.id)}
+                            onCancel={() => handleCancelPayment(payment.id)}
+                          />
                         </div>
                       </TableCell>
                     </TableRow>
@@ -389,13 +427,18 @@ const RoyalFinPayments = () => {
                           <Button 
                             variant="ghost" 
                             size="icon"
-                            onClick={() => handleProcessPayment(payment.id)}
+                            onClick={() => handleViewPayment(payment)}
                           >
-                            <DollarSign className="h-4 w-4" />
+                            <Eye className="h-4 w-4" />
                           </Button>
-                          <Button variant="ghost" size="icon">
-                            <MoreHorizontal className="h-4 w-4" />
-                          </Button>
+                          <PaymentActionsMenu
+                            paymentId={payment.id}
+                            paymentStatus={payment.status}
+                            onView={() => handleViewPayment(payment)}
+                            onEdit={() => handleEditPayment(payment.id)}
+                            onProcess={() => handleProcessPayment(payment.id)}
+                            onCancel={() => handleCancelPayment(payment.id)}
+                          />
                         </div>
                       </TableCell>
                     </TableRow>
@@ -440,12 +483,16 @@ const RoyalFinPayments = () => {
                           <Button 
                             variant="ghost" 
                             size="icon"
+                            onClick={() => handleViewPayment(payment)}
+                          >
+                            <Eye className="h-4 w-4" />
+                          </Button>
+                          <Button 
+                            variant="ghost" 
+                            size="icon"
                             onClick={() => handleDownloadReceipt(payment.id)}
                           >
                             <Download className="h-4 w-4" />
-                          </Button>
-                          <Button variant="ghost" size="icon">
-                            <Eye className="h-4 w-4" />
                           </Button>
                         </div>
                       </TableCell>
@@ -457,6 +504,17 @@ const RoyalFinPayments = () => {
           </Card>
         </TabsContent>
       </Tabs>
+
+      {/* Modals */}
+      <PaymentScheduleModal open={showScheduleModal} onOpenChange={setShowScheduleModal} />
+      <ProcessPaymentModal open={showProcessModal} onOpenChange={setShowProcessModal} />
+      <PaymentFilterModal open={showFilterModal} onOpenChange={setShowFilterModal} />
+      <PaymentDateRangeModal open={showDateRangeModal} onOpenChange={setShowDateRangeModal} />
+      <PaymentViewModal 
+        open={showViewModal} 
+        onOpenChange={setShowViewModal}
+        payment={selectedPayment}
+      />
     </Layout>
   );
 };
