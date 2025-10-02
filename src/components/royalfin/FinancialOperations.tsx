@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, { useState } from 'react';
 import {
   Card,
   CardContent,
@@ -27,6 +27,7 @@ import {
   ArrowDown,
 } from "lucide-react";
 import { useToast } from '@/hooks/use-toast';
+import { GenerateInvoiceModal, ProcessPaymentModal, GenerateForecastModal } from './FinancialModals';
 
 // Mock data for invoices
 const invoices = [
@@ -106,13 +107,9 @@ const financialMetrics = [
 
 const FinancialOperations = () => {
   const { toast } = useToast();
-  
-  const handleGenerateInvoice = () => {
-    toast({
-      title: "Invoice Generator",
-      description: "New invoice creation form opened."
-    });
-  };
+  const [showInvoiceModal, setShowInvoiceModal] = useState(false);
+  const [showPaymentModal, setShowPaymentModal] = useState(false);
+  const [showForecastModal, setShowForecastModal] = useState(false);
   
   const getStatusBadge = (status: string) => {
     switch (status) {
@@ -172,7 +169,7 @@ const FinancialOperations = () => {
             <CardHeader className="pb-3">
               <div className="flex justify-between">
                 <CardTitle>Invoices</CardTitle>
-                <Button size="sm" className="bg-brand-purple hover:bg-brand-dark-purple" onClick={handleGenerateInvoice}>
+                <Button size="sm" className="bg-brand-purple hover:bg-brand-dark-purple" onClick={() => setShowInvoiceModal(true)}>
                   <FileText className="mr-2 h-4 w-4" />
                   Generate Invoice
                 </Button>
@@ -225,7 +222,7 @@ const FinancialOperations = () => {
             <CardHeader className="pb-3">
               <div className="flex justify-between items-center">
                 <CardTitle>Accounts Payable</CardTitle>
-                <Button size="sm" variant="outline">
+                <Button size="sm" variant="outline" onClick={() => setShowPaymentModal(true)}>
                   <DollarSign className="mr-2 h-4 w-4" />
                   Process Payment
                 </Button>
@@ -278,7 +275,7 @@ const FinancialOperations = () => {
                 <p className="mt-4 text-gray-500">
                   Interactive financial forecast chart will be displayed here
                 </p>
-                <Button className="mt-4 bg-brand-purple hover:bg-brand-dark-purple">
+                <Button className="mt-4 bg-brand-purple hover:bg-brand-dark-purple" onClick={() => setShowForecastModal(true)}>
                   <BarChart3 className="mr-2 h-4 w-4" />
                   Generate Forecast
                 </Button>
@@ -287,6 +284,11 @@ const FinancialOperations = () => {
           </Card>
         </TabsContent>
       </Tabs>
+
+      {/* Modals */}
+      <GenerateInvoiceModal open={showInvoiceModal} onOpenChange={setShowInvoiceModal} />
+      <ProcessPaymentModal open={showPaymentModal} onOpenChange={setShowPaymentModal} />
+      <GenerateForecastModal open={showForecastModal} onOpenChange={setShowForecastModal} />
     </div>
   );
 };

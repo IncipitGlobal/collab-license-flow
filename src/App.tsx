@@ -28,6 +28,11 @@ import RoyaltySmartBuilder from '@/pages/RoyaltySmartBuilder';
 import RoyaltyStatementGenerator from '@/pages/RoyaltyStatementGenerator';
 import RoyalFinReportGenerator from '@/pages/RoyalFinReportGenerator';
 import RoyalFinReportPreview from '@/pages/RoyalFinReportPreview';
+import RoyalFinSmartAgreement from '@/pages/RoyalFinSmartAgreement';
+import RoyalFinStatements from '@/pages/RoyalFinStatements';
+import RevenueReports from '@/pages/RevenueReports';
+import PaymentSchedulePage from '@/pages/PaymentSchedulePage';
+import RoyaltyStructures from '@/pages/RoyaltyStructures';
 import IPYieldHubIPX from '@/pages/IPYieldHubIPX';
 import IPYieldHubMarketplace from '@/pages/IPYieldHubMarketplace';
 import IPYieldHubPrism from '@/pages/IPYieldHubPrism';
@@ -68,6 +73,11 @@ function App() {
         <Route path="/royalty/statement-generator" element={<RoyaltyStatementGenerator />} />
         <Route path="/royalty/report-generator" element={<RoyalFinReportGenerator />} />
         <Route path="/royalty/report-preview" element={<RoyalFinReportPreview />} />
+        <Route path="/royalfin/smart-agreement" element={<RoyalFinSmartAgreement />} />
+        <Route path="/royalfin/statements/generate" element={<RoyalFinStatements />} />
+        <Route path="/royalfin/reports/revenue" element={<RevenueReports />} />
+        <Route path="/royalfin/payments/schedule" element={<PaymentSchedulePage />} />
+        <Route path="/royalfin/royalty/structures" element={<RoyaltyStructures />} />
         <Route path="/ipyieldhub/ipx" element={<IPYieldHubIPX />} />
         <Route path="/ipyieldhub/marketplace" element={<IPYieldHubMarketplace />} />
         <Route path="/ipyieldhub/prism" element={<IPYieldHubPrism />} />

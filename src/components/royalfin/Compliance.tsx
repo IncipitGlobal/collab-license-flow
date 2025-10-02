@@ -1,5 +1,6 @@
 
-import React from 'react';
+import React, { useState } from 'react';
+import { UploadDocumentModal, ViewCalendarModal, ViewFullReportModal } from './ComplianceModals';
 import {
   Card,
   CardContent,
@@ -33,6 +34,9 @@ import { useNavigate } from "react-router-dom";
 
 const Compliance = () => {
   const navigate = useNavigate();
+  const [showUploadModal, setShowUploadModal] = useState(false);
+  const [showCalendarModal, setShowCalendarModal] = useState(false);
+  const [showReportModal, setShowReportModal] = useState(false);
 
   // Mock data for compliance documents
   const documents = [
@@ -188,7 +192,7 @@ const Compliance = () => {
             <CardHeader className="pb-3">
               <div className="flex justify-between items-center">
                 <CardTitle>Document Repository</CardTitle>
-                <Button size="sm" className="bg-brand-purple hover:bg-brand-dark-purple">
+                <Button size="sm" className="bg-brand-purple hover:bg-brand-dark-purple" onClick={() => setShowUploadModal(true)}>
                   <FileText className="mr-2 h-4 w-4" />
                   Upload Document
                 </Button>
@@ -240,7 +244,7 @@ const Compliance = () => {
             <CardHeader className="pb-3">
               <div className="flex justify-between items-center">
                 <CardTitle>Compliance Tasks</CardTitle>
-                <Button size="sm" variant="outline">
+                <Button size="sm" variant="outline" onClick={() => setShowCalendarModal(true)}>
                   <Calendar className="mr-2 h-4 w-4" />
                   View Calendar
                 </Button>
@@ -311,7 +315,7 @@ const Compliance = () => {
                   </div>
                   <p className="text-gray-500 mt-1 text-sm">Completed on April 15, 2025 by External Auditor</p>
                   <p className="mt-2">All royalty calculations verified with no discrepancies found. Payment schedule adheres to contract terms.</p>
-                  <Button variant="outline" size="sm" className="mt-3">View Full Report</Button>
+                  <Button variant="outline" size="sm" className="mt-3" onClick={() => setShowReportModal(true)}>View Full Report</Button>
                 </div>
                 
                 <div className="border-l-4 border-green-500 pl-4 pb-6">
@@ -322,7 +326,7 @@ const Compliance = () => {
                   </div>
                   <p className="text-gray-500 mt-1 text-sm">Completed on January 20, 2025 by Compliance Team</p>
                   <p className="mt-2">Annual review confirmed compliance with all regulatory requirements. Minor recommendations made for process improvements.</p>
-                  <Button variant="outline" size="sm" className="mt-3">View Full Report</Button>
+                  <Button variant="outline" size="sm" className="mt-3" onClick={() => setShowReportModal(true)}>View Full Report</Button>
                 </div>
                 
                 <div className="border-l-4 border-amber-500 pl-4">
@@ -333,13 +337,18 @@ const Compliance = () => {
                   </div>
                   <p className="text-gray-500 mt-1 text-sm">Completed on December 10, 2024 by Legal Team</p>
                   <p className="mt-2">Audit found minor inconsistencies in contract implementation. Recommendations provided for alignment.</p>
-                  <Button variant="outline" size="sm" className="mt-3">View Full Report</Button>
+                  <Button variant="outline" size="sm" className="mt-3" onClick={() => setShowReportModal(true)}>View Full Report</Button>
                 </div>
               </div>
             </CardContent>
           </Card>
         </TabsContent>
       </Tabs>
+
+      {/* Modals */}
+      <UploadDocumentModal open={showUploadModal} onOpenChange={setShowUploadModal} />
+      <ViewCalendarModal open={showCalendarModal} onOpenChange={setShowCalendarModal} />
+      <ViewFullReportModal open={showReportModal} onOpenChange={setShowReportModal} />
       
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <Card>

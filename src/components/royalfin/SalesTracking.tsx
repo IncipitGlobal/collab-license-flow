@@ -1,5 +1,6 @@
 
-import React from 'react';
+import React, { useState } from 'react';
+import { ImportSalesDataModal } from './FinancialModals';
 import {
   Card,
   CardContent,
@@ -135,13 +136,7 @@ const productCategories = [
 
 const SalesTracking = () => {
   const { toast } = useToast();
-  
-  const handleImportData = () => {
-    toast({
-      title: "Data Import",
-      description: "Sales data import initiated. Please select a file."
-    });
-  };
+  const [showImportModal, setShowImportModal] = useState(false);
   
   return (
     <div className="space-y-6">
@@ -212,11 +207,13 @@ const SalesTracking = () => {
       </div>
 
       <div className="flex justify-end">
-        <Button className="bg-brand-purple hover:bg-brand-dark-purple" onClick={handleImportData}>
+        <Button className="bg-brand-purple hover:bg-brand-dark-purple" onClick={() => setShowImportModal(true)}>
           <Upload className="mr-2 h-4 w-4" />
           Import Sales Data
         </Button>
       </div>
+
+      <ImportSalesDataModal open={showImportModal} onOpenChange={setShowImportModal} />
 
       <Tabs defaultValue="channels">
         <TabsList>
