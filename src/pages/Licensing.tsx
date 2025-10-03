@@ -12,6 +12,7 @@ import LicensingOverview from '@/components/licensing/LicensingOverview';
 import LicensingTemplates from '@/components/licensing/LicensingTemplates';
 import LicensingRepository from '@/components/licensing/LicensingRepository';
 import LicensingAIAssistant from '@/components/licensing/LicensingAIAssistant';
+import { LicensingActionsMenu } from '@/components/licensing/LicensingActionsMenu';
 
 const Licensing = () => {
   const tabs = ['Agreements', 'Contracts', 'Templates', 'Repository', 'AI Assistant'];
@@ -336,13 +337,19 @@ const Licensing = () => {
                     <TableCell>{agreement.created}</TableCell>
                     <TableCell>{agreement.expires}</TableCell>
                     <TableCell>
-                      <div className="flex gap-2">
-                        <button className="p-1 text-gray-500 hover:text-gray-700">
+                      <div className="flex gap-2 items-center">
+                        <button 
+                          className="p-1 text-gray-500 hover:text-gray-700"
+                          onClick={() => {
+                            toast({
+                              title: "Downloading",
+                              description: `${agreement.title} is being downloaded...`
+                            });
+                          }}
+                        >
                           <Download size={16} />
                         </button>
-                        <button className="p-1 text-gray-500 hover:text-gray-700">
-                          <MoreHorizontal size={16} />
-                        </button>
+                        <LicensingActionsMenu item={agreement} type="agreement" />
                       </div>
                     </TableCell>
                   </TableRow>)}
@@ -382,13 +389,19 @@ const Licensing = () => {
                     <TableCell>{contract.created}</TableCell>
                     <TableCell>{contract.expires}</TableCell>
                     <TableCell>
-                      <div className="flex gap-2">
-                        <button className="p-1 text-gray-500 hover:text-gray-700">
+                      <div className="flex gap-2 items-center">
+                        <button 
+                          className="p-1 text-gray-500 hover:text-gray-700"
+                          onClick={() => {
+                            toast({
+                              title: "Downloading",
+                              description: `${contract.title} is being downloaded...`
+                            });
+                          }}
+                        >
                           <Download size={16} />
                         </button>
-                        <button className="p-1 text-gray-500 hover:text-gray-700">
-                          <MoreHorizontal size={16} />
-                        </button>
+                        <LicensingActionsMenu item={contract} type="contract" />
                       </div>
                     </TableCell>
                   </TableRow>)}

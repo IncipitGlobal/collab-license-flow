@@ -1,13 +1,18 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Layout from '@/components/Layout';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, Plus, TrendingUp, Percent, DollarSign } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
+import { CreateStructureModal, ViewDetailsModal, EditStructureModal } from '@/components/royalfin/RoyaltyStructureModals';
 
 const RoyaltyStructures = () => {
   const navigate = useNavigate();
+  const [showCreateModal, setShowCreateModal] = useState(false);
+  const [showDetailsModal, setShowDetailsModal] = useState(false);
+  const [showEditModal, setShowEditModal] = useState(false);
+  const [selectedStructure, setSelectedStructure] = useState<any>(null);
 
   const structures = [
     {
@@ -88,7 +93,7 @@ const RoyaltyStructures = () => {
             <h1 className="text-2xl font-bold">Royalty Structures</h1>
             <p className="text-gray-500">Manage and configure royalty calculation structures</p>
           </div>
-          <Button className="bg-brand-purple hover:bg-brand-dark-purple">
+          <Button className="bg-brand-purple hover:bg-brand-dark-purple" onClick={() => setShowCreateModal(true)}>
             <Plus size={18} className="mr-2" />
             Create New Structure
           </Button>
@@ -166,10 +171,25 @@ const RoyaltyStructures = () => {
                 </div>
               </CardContent>
               <CardFooter className="border-t pt-4 flex gap-2">
-                <Button variant="outline" size="sm" className="flex-1">
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  className="flex-1"
+                  onClick={() => {
+                    setSelectedStructure(structure);
+                    setShowDetailsModal(true);
+                  }}
+                >
                   View Details
                 </Button>
-                <Button size="sm" className="flex-1">
+                <Button 
+                  size="sm" 
+                  className="flex-1"
+                  onClick={() => {
+                    setSelectedStructure(structure);
+                    setShowEditModal(true);
+                  }}
+                >
                   Edit
                 </Button>
               </CardFooter>
@@ -177,6 +197,19 @@ const RoyaltyStructures = () => {
           ))}
         </div>
       </div>
+
+      {/* Modals */}
+      <CreateStructureModal open={showCreateModal} onOpenChange={setShowCreateModal} />
+      <ViewDetailsModal 
+        open={showDetailsModal} 
+        onOpenChange={setShowDetailsModal}
+        structure={selectedStructure}
+      />
+      <EditStructureModal 
+        open={showEditModal} 
+        onOpenChange={setShowEditModal}
+        structure={selectedStructure}
+      />
     </Layout>
   );
 };

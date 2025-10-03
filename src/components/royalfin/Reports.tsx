@@ -221,7 +221,7 @@ const Reports = () => {
                   </Button>
                   <Button 
                     size="sm"
-                    className="bg-brand-purple hover:bg-brand-dark-purple"
+                    className="bg-brand-purple hover:bg-brand-dark-purple text-white"
                     onClick={() => handleGenerateReport(template.id, template.name)}
                   >
                     <BarChart3 className="mr-2 h-4 w-4" />
@@ -265,7 +265,7 @@ const Reports = () => {
                   </Button>
                   <Button 
                     size="sm"
-                    className="bg-brand-purple hover:bg-brand-dark-purple"
+                    className="bg-brand-purple hover:bg-brand-dark-purple text-white"
                     onClick={() => handleDownloadReport(report.id, report.name)}
                   >
                     <Download className="mr-2 h-4 w-4" />

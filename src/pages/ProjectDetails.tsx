@@ -43,6 +43,8 @@ import GenerateProposalDialog from '@/components/projects/GenerateProposalDialog
 import CreateInvoiceDialog from '@/components/projects/CreateInvoiceDialog';
 import { InviteMemberModal } from '@/components/projects/InviteMemberModal';
 import { QuickActionsModal } from '@/components/projects/QuickActionsModal';
+import { TeamMemberActions } from '@/components/projects/TeamMemberActions';
+import { ServiceProviderCard } from '@/components/projects/ServiceProviderCard';
 
 const ProjectDetails = () => {
   const { id } = useParams<{id: string}>();
@@ -298,16 +300,19 @@ const ProjectDetails = () => {
                   <CardContent>
                     <div className="space-y-3">
                       {normalizedTeam.map((member) => (
-                        <div key={member.id} className="flex items-center gap-2 p-2 rounded-md hover:bg-gray-50">
-                          <Avatar>
-                            <AvatarFallback className="bg-brand-light-purple text-brand-dark-purple">
-                              {member.avatar}
-                            </AvatarFallback>
-                          </Avatar>
-                          <div>
-                            <p className="font-medium text-sm">{member.name}</p>
-                            <p className="text-xs text-gray-500">{member.role}</p>
+                        <div key={member.id} className="flex items-center justify-between gap-2 p-2 rounded-md hover:bg-gray-50">
+                          <div className="flex items-center gap-2">
+                            <Avatar>
+                              <AvatarFallback className="bg-brand-light-purple text-brand-dark-purple">
+                                {member.avatar}
+                              </AvatarFallback>
+                            </Avatar>
+                            <div>
+                              <p className="font-medium text-sm">{member.name}</p>
+                              <p className="text-xs text-gray-500">{member.role}</p>
+                            </div>
                           </div>
+                          <TeamMemberActions member={member} />
                         </div>
                       ))}
                     </div>
@@ -316,6 +321,8 @@ const ProjectDetails = () => {
                     </Button>
                   </CardContent>
                 </Card>
+
+                <ServiceProviderCard />
                 
                 <Card>
                   <CardHeader>
@@ -385,7 +392,15 @@ const ProjectDetails = () => {
                       initialExpanded={["agreements"]}
                       className="max-h-[500px] overflow-auto"
                     />
-                    <Button className="w-full mt-4">
+                    <Button 
+                      className="w-full mt-4"
+                      onClick={() => {
+                        toast({
+                          title: "Upload File",
+                          description: "File upload dialog opened"
+                        });
+                      }}
+                    >
                       <Plus size={16} className="mr-2" /> Upload File
                     </Button>
                   </CardContent>
@@ -404,7 +419,16 @@ const ProjectDetails = () => {
                         { name: "Distribution Agreement.pdf", type: "Agreement", date: "1 week ago", user: "AR" },
                         { name: "Brand Guidelines.pdf", type: "Asset", date: "2 weeks ago", user: "MK" }
                       ].map((doc, i) => (
-                        <div key={i} className="flex justify-between items-center p-3 rounded-md bg-gray-50 hover:bg-gray-100 cursor-pointer">
+                        <div 
+                          key={i} 
+                          className="flex justify-between items-center p-3 rounded-md bg-gray-50 hover:bg-gray-100 cursor-pointer"
+                          onClick={() => {
+                            toast({
+                              title: "Opening Document",
+                              description: `Opening ${doc.name}...`
+                            });
+                          }}
+                        >
                           <div className="flex items-center gap-3">
                             <FileText className="text-brand-purple" size={20} />
                             <div>
