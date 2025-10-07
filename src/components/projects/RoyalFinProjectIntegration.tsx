@@ -144,7 +144,7 @@ const RoyalFinProjectIntegration = ({ projectId }: RoyalFinProjectIntegrationPro
                   <Button 
                     variant="ghost" 
                     size="sm"
-                    onClick={() => navigate(`/royalfin/details/agreement/${agreement.id}`)}
+                    onClick={() => navigate(`/royalfin/details/${agreement.id}`)}
                   >
                     View
                     <ChevronRight className="ml-1 h-4 w-4" />
@@ -154,7 +154,7 @@ const RoyalFinProjectIntegration = ({ projectId }: RoyalFinProjectIntegrationPro
               <Button 
                 variant="outline" 
                 className="w-full mt-2"
-                onClick={() => navigate('/royalfin/agreements')}
+                onClick={() => navigate('/agreements')}
               >
                 <Link className="mr-2 h-4 w-4" />
                 Link New Agreement
@@ -170,7 +170,7 @@ const RoyalFinProjectIntegration = ({ projectId }: RoyalFinProjectIntegrationPro
           <CardContent className="space-y-2">
             <Button 
               className="w-full justify-start"
-              onClick={() => navigate('/royalfin/payments/new')}
+              onClick={() => navigate('/royalfin/payments')}
             >
               <DollarSign className="mr-2 h-4 w-4" />
               Process Payment
@@ -194,7 +194,7 @@ const RoyalFinProjectIntegration = ({ projectId }: RoyalFinProjectIntegrationPro
             <Button 
               variant="outline" 
               className="w-full justify-start"
-              onClick={() => navigate('/royalfin/forecast')}
+              onClick={() => navigate('/royalfin/analytics')}
             >
               <TrendingUp className="mr-2 h-4 w-4" />
               View Forecast

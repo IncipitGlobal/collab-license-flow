@@ -304,7 +304,7 @@ const Licensing = () => {
           <CardHeader className="pb-3">
             <div className="flex justify-between items-center">
               <CardTitle>Recent Agreements</CardTitle>
-              <Button variant="outline" size="sm" onClick={() => navigate('/royalfin/royalty')}>
+              <Button variant="outline" size="sm" onClick={() => navigate('/royalfin/royalty/structures')}>
                 <BookOpen size={16} className="mr-2" />
                 Manage Royalties
               </Button>

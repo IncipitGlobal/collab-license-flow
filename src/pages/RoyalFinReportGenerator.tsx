@@ -119,7 +119,7 @@ const RoyalFinReportGenerator = () => {
       });
       
       // Navigate to report preview
-      navigate('/royalfin/reports/preview');
+      navigate('/royalty/report-preview');
     }, 1500);
   };
 

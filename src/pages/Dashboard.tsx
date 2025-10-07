@@ -200,7 +200,7 @@ const Dashboard = () => {
                             <FileText size={18} className="mr-2" />
                             Create Agreement
                           </Button>
-                          <Button variant="outline" className="w-full justify-start" onClick={() => navigate('/royalfin/royalty/new')}>
+                          <Button variant="outline" className="w-full justify-start" onClick={() => navigate('/royalfin/smart-agreement')}>
                             <BookOpen size={18} className="mr-2" />
                             New Royalty Agreement
                           </Button>

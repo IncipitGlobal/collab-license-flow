@@ -463,7 +463,7 @@ const RoyalFinDashboard = () => {
             <CardHeader>
               <div className="flex justify-between items-center">
                 <CardTitle>Recent Transactions</CardTitle>
-                <Button variant="ghost" size="sm" className="gap-1 h-8" onClick={() => navigate('/royalfin/transactions')}>
+                <Button variant="ghost" size="sm" className="gap-1 h-8" onClick={() => navigate('/royalfin/payments')}>
                   View All
                   <ChevronRight className="h-4 w-4" />
                 </Button>

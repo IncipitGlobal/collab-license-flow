@@ -624,7 +624,7 @@ const RoyalFinInsight = () => {
           </div>
           
           <div className="border rounded-lg p-4 hover:bg-gray-50 transition cursor-pointer"
-               onClick={() => navigate('/royalfin/reports')}>
+               onClick={() => navigate('/royalty/report-generator')}>
             <div className="flex justify-between items-start">
               <div>
                 <h3 className="font-medium">Generate Report</h3>
@@ -638,7 +638,7 @@ const RoyalFinInsight = () => {
           
           {insight.type === 'deadline' && (
             <div className="border rounded-lg p-4 hover:bg-gray-50 transition cursor-pointer"
-                 onClick={() => navigate('/royalfin/agreements')}>
+                 onClick={() => navigate('/agreements')}>
               <div className="flex justify-between items-start">
                 <div>
                   <h3 className="font-medium">Agreement Template Library</h3>
