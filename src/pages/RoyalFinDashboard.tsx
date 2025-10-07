@@ -324,12 +324,62 @@ const RoyalFinDashboard = () => {
                 Comparison of total revenue and royalty payments over time
               </CardDescription>
             </CardHeader>
-            <CardContent className="h-80 flex items-center justify-center">
-              <div className="text-center">
-                <BarChart3 className="mx-auto h-16 w-16 text-gray-300" />
-                <p className="mt-4 text-gray-500">
-                  Interactive revenue and royalty chart will be displayed here
-                </p>
+            <CardContent className="h-80">
+              <div className="space-y-4">
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="p-4 bg-blue-50 rounded-lg">
+                    <p className="text-sm text-gray-600 mb-1">Total Revenue</p>
+                    <p className="text-2xl font-bold text-blue-600">$2.45M</p>
+                    <p className="text-xs text-green-600 mt-1">↑ 8.7% vs last year</p>
+                  </div>
+                  <div className="p-4 bg-purple-50 rounded-lg">
+                    <p className="text-sm text-gray-600 mb-1">Total Royalties</p>
+                    <p className="text-2xl font-bold text-purple-600">$742K</p>
+                    <p className="text-xs text-green-600 mt-1">↑ 12.4% vs last year</p>
+                  </div>
+                </div>
+                
+                {/* Simple bar chart visualization */}
+                <div className="space-y-3 mt-6">
+                  {[
+                    { month: 'Jan', revenue: 85, royalty: 25 },
+                    { month: 'Feb', revenue: 72, royalty: 22 },
+                    { month: 'Mar', revenue: 90, royalty: 28 },
+                    { month: 'Apr', revenue: 78, royalty: 24 },
+                    { month: 'May', revenue: 95, royalty: 30 },
+                    { month: 'Jun', revenue: 88, royalty: 27 }
+                  ].map((data) => (
+                    <div key={data.month} className="space-y-1">
+                      <div className="flex justify-between text-xs text-gray-600">
+                        <span>{data.month}</span>
+                        <span>Revenue: ${data.revenue}K | Royalty: ${data.royalty}K</span>
+                      </div>
+                      <div className="flex gap-1 h-6">
+                        <div 
+                          className="bg-blue-500 rounded transition-all hover:bg-blue-600" 
+                          style={{ width: `${data.revenue}%` }}
+                          title={`Revenue: $${data.revenue}K`}
+                        />
+                        <div 
+                          className="bg-purple-500 rounded transition-all hover:bg-purple-600" 
+                          style={{ width: `${data.royalty}%` }}
+                          title={`Royalty: $${data.royalty}K`}
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                
+                <div className="flex justify-center gap-4 text-xs mt-4">
+                  <div className="flex items-center gap-2">
+                    <div className="w-3 h-3 bg-blue-500 rounded" />
+                    <span>Revenue</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <div className="w-3 h-3 bg-purple-500 rounded" />
+                    <span>Royalties</span>
+                  </div>
+                </div>
               </div>
             </CardContent>
           </Card>
@@ -448,12 +498,34 @@ const RoyalFinDashboard = () => {
               <CardTitle>Royalty Distribution</CardTitle>
               <CardDescription>By agreement type</CardDescription>
             </CardHeader>
-            <CardContent className="h-60 flex items-center justify-center">
-              <div className="text-center">
-                <PieChart className="mx-auto h-16 w-16 text-gray-300" />
-                <p className="mt-2 text-gray-500">
-                  Distribution chart will be displayed here
-                </p>
+            <CardContent>
+              <div className="space-y-4">
+                {[
+                  { type: 'Licensing', amount: 285000, percentage: 38, color: 'bg-blue-500' },
+                  { type: 'Publishing', amount: 225000, percentage: 30, color: 'bg-purple-500' },
+                  { type: 'Merchandising', amount: 150000, percentage: 20, color: 'bg-green-500' },
+                  { type: 'Digital Rights', amount: 82580, percentage: 12, color: 'bg-yellow-500' }
+                ].map((item) => (
+                  <div key={item.type} className="space-y-2">
+                    <div className="flex justify-between text-sm">
+                      <span className="font-medium">{item.type}</span>
+                      <span className="text-gray-600">${(item.amount / 1000).toFixed(0)}K ({item.percentage}%)</span>
+                    </div>
+                    <div className="h-3 bg-gray-100 rounded-full overflow-hidden">
+                      <div 
+                        className={`h-full ${item.color} transition-all duration-500 hover:opacity-80`}
+                        style={{ width: `${item.percentage}%` }}
+                      />
+                    </div>
+                  </div>
+                ))}
+                
+                <div className="pt-4 border-t">
+                  <div className="flex justify-between font-semibold">
+                    <span>Total Royalties</span>
+                    <span className="text-brand-purple">$742,580</span>
+                  </div>
+                </div>
               </div>
             </CardContent>
           </Card>

@@ -37,6 +37,7 @@ import IPYieldHubIPX from '@/pages/IPYieldHubIPX';
 import IPYieldHubMarketplace from '@/pages/IPYieldHubMarketplace';
 import IPYieldHubPrism from '@/pages/IPYieldHubPrism';
 import ProposalGenerator from '@/pages/ProposalGenerator';
+import ReportsGenerator from '@/pages/ReportsGenerator';
 import InvoiceGenerator from '@/pages/InvoiceGenerator';
 import KnowledgeBase from '@/pages/KnowledgeBase';
 import Profile from '@/pages/Profile';
@@ -83,6 +84,7 @@ function App() {
         <Route path="/ipyieldhub/prism" element={<IPYieldHubPrism />} />
         <Route path="/proposals" element={<ProposalGenerator />} />
         <Route path="/invoices" element={<InvoiceGenerator />} />
+        <Route path="/reports/generate" element={<ReportsGenerator />} />
         <Route path="/knowledge-base" element={<KnowledgeBase />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="*" element={<NotFound />} />

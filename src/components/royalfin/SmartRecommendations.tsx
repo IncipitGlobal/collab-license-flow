@@ -12,6 +12,15 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Separator } from "@/components/ui/separator";
+import {
   ArrowUpRight,
   BarChart3,
   FileText,
@@ -42,6 +51,9 @@ interface Recommendation {
 
 const SmartRecommendations = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [showDetailsModal, setShowDetailsModal] = useState(false);
+  const [showApplyModal, setShowApplyModal] = useState(false);
+  const [selectedRecommendation, setSelectedRecommendation] = useState<Recommendation | null>(null);
   const { toast } = useToast();
   
   // Mock recommendations data
@@ -121,11 +133,22 @@ const SmartRecommendations = () => {
     ? recommendations 
     : recommendations.filter(rec => rec.category === selectedCategory);
   
-  const handleApplyRecommendation = (recId: string) => {
+  const handleApplyRecommendation = (recommendation: Recommendation) => {
+    setSelectedRecommendation(recommendation);
+    setShowApplyModal(true);
+  };
+
+  const handleConfirmApply = () => {
     toast({
       title: "Recommendation applied",
-      description: "Implementation workflow has been initiated.",
+      description: `Implementation workflow for "${selectedRecommendation?.title}" has been initiated.`,
     });
+    setShowApplyModal(false);
+  };
+
+  const handleViewDetails = (recommendation: Recommendation) => {
+    setSelectedRecommendation(recommendation);
+    setShowDetailsModal(true);
   };
   
   const getCategoryIcon = (category: string) => {
@@ -275,13 +298,13 @@ const SmartRecommendations = () => {
               <Button 
                 variant="outline" 
                 className="mr-2"
-                onClick={() => {}}
+                onClick={() => handleViewDetails(recommendation)}
               >
                 View Details
               </Button>
               <Button 
                 className="bg-brand-purple hover:bg-brand-dark-purple"
-                onClick={() => handleApplyRecommendation(recommendation.id)}
+                onClick={() => handleApplyRecommendation(recommendation)}
               >
                 Apply Recommendation
               </Button>
@@ -299,6 +322,162 @@ const SmartRecommendations = () => {
           </p>
         </div>
       )}
+
+      {/* View Details Modal */}
+      <Dialog open={showDetailsModal} onOpenChange={setShowDetailsModal}>
+        <DialogContent className="sm:max-w-[600px]">
+          <DialogHeader>
+            <DialogTitle>{selectedRecommendation?.title}</DialogTitle>
+            <DialogDescription>
+              Detailed analysis and implementation guidance
+            </DialogDescription>
+          </DialogHeader>
+          
+          {selectedRecommendation && (
+            <div className="space-y-4">
+              <div>
+                <h4 className="font-semibold text-sm mb-2">Description</h4>
+                <p className="text-gray-600">{selectedRecommendation.description}</p>
+              </div>
+
+              <Separator />
+
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <h4 className="font-semibold text-sm mb-1">Category</h4>
+                  <Badge>{selectedRecommendation.category.charAt(0).toUpperCase() + selectedRecommendation.category.slice(1)}</Badge>
+                </div>
+                <div>
+                  <h4 className="font-semibold text-sm mb-1">Priority</h4>
+                  <Badge className={getPriorityColor(selectedRecommendation.priority)}>
+                    {selectedRecommendation.priority.charAt(0).toUpperCase() + selectedRecommendation.priority.slice(1)}
+                  </Badge>
+                </div>
+              </div>
+
+              <Separator />
+
+              <div>
+                <h4 className="font-semibold text-sm mb-2">Expected Impact</h4>
+                <div className="p-3 bg-green-50 rounded-lg">
+                  <p className="text-sm">
+                    <span className="text-gray-600">{selectedRecommendation.impact.text}:</span>{' '}
+                    <span className="font-bold text-green-600">{selectedRecommendation.impact.value}</span>
+                  </p>
+                </div>
+              </div>
+
+              {selectedRecommendation.agreements && (
+                <>
+                  <Separator />
+                  <div>
+                    <h4 className="font-semibold text-sm mb-2">Affected Agreements</h4>
+                    <ul className="list-disc list-inside text-sm text-gray-600 space-y-1">
+                      {selectedRecommendation.agreements.map((agreement, idx) => (
+                        <li key={idx}>{agreement}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </>
+              )}
+
+              {selectedRecommendation.timeToImplement && (
+                <>
+                  <Separator />
+                  <div>
+                    <h4 className="font-semibold text-sm mb-2">Implementation Timeline</h4>
+                    <p className="text-gray-600">{selectedRecommendation.timeToImplement}</p>
+                  </div>
+                </>
+              )}
+
+              <Separator />
+
+              <div className="bg-blue-50 p-4 rounded-lg">
+                <h4 className="font-semibold text-sm mb-2 flex items-center">
+                  <Lightbulb className="h-4 w-4 mr-2 text-blue-600" />
+                  Next Steps
+                </h4>
+                <ol className="list-decimal list-inside text-sm text-gray-600 space-y-1">
+                  <li>Review the recommendation with stakeholders</li>
+                  <li>Assess potential impact on current agreements</li>
+                  <li>Initiate implementation workflow</li>
+                  <li>Monitor progress and measure results</li>
+                </ol>
+              </div>
+            </div>
+          )}
+          
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setShowDetailsModal(false)}>
+              Close
+            </Button>
+            <Button
+              className="bg-brand-purple hover:bg-brand-dark-purple"
+              onClick={() => {
+                setShowDetailsModal(false);
+                if (selectedRecommendation) {
+                  handleApplyRecommendation(selectedRecommendation);
+                }
+              }}
+            >
+              Apply Recommendation
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Apply Recommendation Modal */}
+      <Dialog open={showApplyModal} onOpenChange={setShowApplyModal}>
+        <DialogContent className="sm:max-w-[500px]">
+          <DialogHeader>
+            <DialogTitle>Apply Recommendation</DialogTitle>
+            <DialogDescription>
+              Confirm implementation of this recommendation
+            </DialogDescription>
+          </DialogHeader>
+          
+          {selectedRecommendation && (
+            <div className="space-y-4">
+              <div className="p-4 bg-gray-50 rounded-lg">
+                <h4 className="font-semibold mb-2">{selectedRecommendation.title}</h4>
+                <p className="text-sm text-gray-600">{selectedRecommendation.description}</p>
+              </div>
+
+              <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                <div className="flex items-start gap-2">
+                  <CheckCircle className="h-5 w-5 text-green-600 mt-0.5" />
+                  <div>
+                    <p className="font-semibold text-green-900">Expected Impact</p>
+                    <p className="text-sm text-green-700">
+                      {selectedRecommendation.impact.text}: <strong>{selectedRecommendation.impact.value}</strong>
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                <p className="text-sm text-blue-900">
+                  <strong>Note:</strong> Applying this recommendation will create an implementation workflow and notify relevant stakeholders. You can monitor progress from your dashboard.
+                </p>
+              </div>
+            </div>
+          )}
+          
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setShowApplyModal(false)}>
+              Cancel
+            </Button>
+            <Button
+              className="bg-brand-purple hover:bg-brand-dark-purple"
+              onClick={handleConfirmApply}
+            >
+              <CheckCircle className="mr-2 h-4 w-4" />
+              Confirm & Apply
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };
