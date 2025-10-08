@@ -17,6 +17,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import {
   DollarSign,
   BarChart3,
@@ -110,6 +111,8 @@ const FinancialOperations = () => {
   const [showInvoiceModal, setShowInvoiceModal] = useState(false);
   const [showPaymentModal, setShowPaymentModal] = useState(false);
   const [showForecastModal, setShowForecastModal] = useState(false);
+  const [selectedPayable, setSelectedPayable] = useState<{ vendor: string; amount: string } | null>(null);
+  const [forecastData, setForecastData] = useState<{ month: string; revenue: number; expenses: number }[] | null>(null);
   
   const getStatusBadge = (status: string) => {
     switch (status) {
@@ -199,16 +202,22 @@ const FinancialOperations = () => {
                       <TableCell>{invoice.date}</TableCell>
                       <TableCell>{invoice.dueDate}</TableCell>
                       <TableCell>{getStatusBadge(invoice.status)}</TableCell>
-                      <TableCell className="text-right">
-                        <div className="flex justify-end gap-2">
-                          <Button variant="ghost" size="icon">
-                            <Download className="h-4 w-4" />
-                          </Button>
-                          <Button variant="ghost" size="icon">
-                            <MoreHorizontal className="h-4 w-4" />
-                          </Button>
-                        </div>
-                      </TableCell>
+        <TableCell className="text-right">
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" size="icon">
+                <MoreHorizontal className="h-4 w-4" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem onClick={() => toast({ title: 'View Invoice', description: `Viewing ${invoice.id}` })}>View</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => toast({ title: 'Send Invoice', description: `Sending ${invoice.id} to client` })}>Send</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => toast({ title: 'Download', description: `${invoice.id} is downloading` })}>Download</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => toast({ title: 'Record Payment', description: `Recording payment for ${invoice.id}` })}>Record Payment</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => toast({ title: 'Void Invoice', description: `${invoice.id} has been voided` })}>Void</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
@@ -219,15 +228,15 @@ const FinancialOperations = () => {
         
         <TabsContent value="payables" className="pt-4">
           <Card>
-            <CardHeader className="pb-3">
-              <div className="flex justify-between items-center">
-                <CardTitle>Accounts Payable</CardTitle>
-                <Button size="sm" variant="outline" onClick={() => setShowPaymentModal(true)}>
-                  <DollarSign className="mr-2 h-4 w-4" />
-                  Process Payment
-                </Button>
-              </div>
-            </CardHeader>
+<CardHeader className="pb-3">
+  <div className="flex justify-between items-center">
+    <CardTitle>Accounts Payable</CardTitle>
+    <Button size="sm" variant="outline" onClick={() => { setSelectedPayable(null); setShowPaymentModal(true); }}>
+      <DollarSign className="mr-2 h-4 w-4" />
+      Process Payment
+    </Button>
+  </div>
+</CardHeader>
             <CardContent>
               <Table>
                 <TableHeader>
@@ -250,9 +259,9 @@ const FinancialOperations = () => {
                       <TableCell>{ap.currency}</TableCell>
                       <TableCell>{ap.dueDate}</TableCell>
                       <TableCell>{getStatusBadge(ap.status)}</TableCell>
-                      <TableCell className="text-right">
-                        <Button variant="ghost" size="sm">Pay Now</Button>
-                      </TableCell>
+        <TableCell className="text-right">
+          <Button variant="ghost" size="sm" onClick={() => { setSelectedPayable({ vendor: ap.vendor, amount: ap.amount }); setShowPaymentModal(true); }}>Pay Now</Button>
+        </TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
@@ -269,26 +278,43 @@ const FinancialOperations = () => {
                 Projected revenue and expenses for the next 12 months
               </CardDescription>
             </CardHeader>
-            <CardContent className="h-[400px] flex items-center justify-center">
-              <div className="text-center">
-                <BarChart3 className="mx-auto h-16 w-16 text-gray-300" />
-                <p className="mt-4 text-gray-500">
-                  Interactive financial forecast chart will be displayed here
-                </p>
-                <Button className="mt-4 bg-brand-purple hover:bg-brand-dark-purple" onClick={() => setShowForecastModal(true)}>
-                  <BarChart3 className="mr-2 h-4 w-4" />
-                  Generate Forecast
-                </Button>
-              </div>
-            </CardContent>
+<CardContent className="h-[400px]">
+  {forecastData ? (
+    <div className="space-y-3">
+      {forecastData.map((d) => (
+        <div key={d.month} className="space-y-1">
+          <div className="flex justify-between text-xs text-gray-600">
+            <span>{d.month}</span>
+            <span>Rev: ${d.revenue}K • Exp: ${d.expenses}K</span>
+          </div>
+          <div className="flex gap-1 h-4">
+            <div className="bg-blue-500 rounded" style={{ width: `${d.revenue}%` }} />
+            <div className="bg-rose-500 rounded" style={{ width: `${d.expenses}%` }} />
+          </div>
+        </div>
+      ))}
+    </div>
+  ) : (
+    <div className="h-full flex items-center justify-center">
+      <div className="text-center">
+        <BarChart3 className="mx-auto h-16 w-16 text-gray-300" />
+        <p className="mt-4 text-gray-500">Interactive financial forecast chart will be displayed here</p>
+        <Button className="mt-4 bg-brand-purple hover:bg-brand-dark-purple" onClick={() => setShowForecastModal(true)}>
+          <BarChart3 className="mr-2 h-4 w-4" />
+          Generate Forecast
+        </Button>
+      </div>
+    </div>
+  )}
+</CardContent>
           </Card>
         </TabsContent>
       </Tabs>
 
       {/* Modals */}
-      <GenerateInvoiceModal open={showInvoiceModal} onOpenChange={setShowInvoiceModal} />
-      <ProcessPaymentModal open={showPaymentModal} onOpenChange={setShowPaymentModal} />
-      <GenerateForecastModal open={showForecastModal} onOpenChange={setShowForecastModal} />
+<GenerateInvoiceModal open={showInvoiceModal} onOpenChange={setShowInvoiceModal} />
+<ProcessPaymentModal open={showPaymentModal} onOpenChange={setShowPaymentModal} vendor={selectedPayable?.vendor} amount={selectedPayable?.amount} />
+<GenerateForecastModal open={showForecastModal} onOpenChange={setShowForecastModal} onGenerated={(data)=> setForecastData(data)} />
     </div>
   );
 };

@@ -60,6 +60,9 @@ const LicensingBuilder = () => {
   const [generatedContent, setGeneratedContent] = useState<string | null>(null);
   const [showAI, setShowAI] = useState(false);
   
+  // Avoid dynamic Tailwind classes being purged in production
+  const mainColSpanClass = showAI ? 'xl:col-span-8' : (generatedContent ? 'xl:col-span-6' : 'xl:col-span-12');
+  
   const [formData, setFormData] = useState({
     agreementName: 'New Licensing Agreement',
     licensorName: '',
@@ -237,7 +240,7 @@ Date:                                                      Date:`;
       </div>
       
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
-        <div className={`xl:col-span-${showAI ? '8' : generatedContent ? '6' : '12'}`}>
+        <div className={mainColSpanClass}>
           <Card className="overflow-hidden">
             <CardHeader className="pb-4">
               <div className="flex items-center justify-between flex-wrap gap-2">

@@ -295,11 +295,11 @@ const RoyalFin = () => {
         </TabsContent>
 
         <TabsContent value="sales" className="py-4">
-          <SalesTracking />
+<SalesTracking />
         </TabsContent>
 
         <TabsContent value="reports" className="py-4">
-          <Reports />
+<Reports />
         </TabsContent>
 
         <TabsContent value="compliance" className="py-4">

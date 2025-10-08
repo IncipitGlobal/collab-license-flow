@@ -207,10 +207,10 @@ const SalesTracking = () => {
       </div>
 
       <div className="flex justify-end">
-        <Button className="bg-brand-purple hover:bg-brand-dark-purple" onClick={() => setShowImportModal(true)}>
-          <Upload className="mr-2 h-4 w-4" />
-          Import Sales Data
-        </Button>
+<Button className="bg-brand-purple hover:bg-brand-dark-purple" onClick={() => setShowImportModal(true)}>
+  <Upload className="mr-2 h-4 w-4" />
+  Import Sales Data
+</Button>
       </div>
 
       <ImportSalesDataModal open={showImportModal} onOpenChange={setShowImportModal} />
@@ -232,12 +232,26 @@ const SalesTracking = () => {
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div className="h-[300px] flex items-center justify-center bg-gray-50 rounded-lg">
-                  <div className="text-center">
-                    <PieChart className="mx-auto h-16 w-16 text-gray-300" />
-                    <p className="mt-2 text-gray-500">Channel Distribution Chart</p>
-                  </div>
-                </div>
+<div className="h-[300px] bg-gray-50 rounded-lg p-4">
+  <div className="text-sm font-medium mb-2">Channel Distribution</div>
+  <div className="space-y-3">
+    {(() => {
+      const values = channelPerformance.map(c => parseInt(c.revenue.replace(/[^0-9]/g, '')));
+      const max = Math.max(...values);
+      return channelPerformance.map((c, i) => (
+        <div key={c.channel}>
+          <div className="flex justify-between text-xs text-gray-600">
+            <span>{c.channel}</span>
+            <span>{c.revenue}</span>
+          </div>
+          <div className="h-3 bg-white rounded border mt-1">
+            <div className="h-3 bg-purple-500 rounded" style={{ width: `${(values[i]/max)*100}%` }} />
+          </div>
+        </div>
+      ));
+    })()}
+  </div>
+</div>
                 
                 <Table>
                   <TableHeader>
@@ -295,12 +309,22 @@ const SalesTracking = () => {
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div className="h-[300px] flex items-center justify-center bg-gray-50 rounded-lg">
-                  <div className="text-center">
-                    <Globe className="mx-auto h-16 w-16 text-gray-300" />
-                    <p className="mt-2 text-gray-500">World Map Visualization</p>
-                  </div>
-                </div>
+<div className="h-[300px] bg-gray-50 rounded-lg p-4">
+  <div className="text-sm font-medium mb-2">Regional Revenue</div>
+  <div className="space-y-3">
+    {geoPerformance.map((r) => (
+      <div key={r.region}>
+        <div className="flex justify-between text-xs text-gray-600">
+          <span>{r.region}</span>
+          <span>{r.revenue}</span>
+        </div>
+        <div className="h-3 bg-white rounded border mt-1">
+          <div className="h-3 bg-blue-500 rounded" style={{ width: r.percentage }} />
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
                 
                 <Table>
                   <TableHeader>
@@ -354,12 +378,26 @@ const SalesTracking = () => {
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div className="h-[300px] flex items-center justify-center bg-gray-50 rounded-lg">
-                  <div className="text-center">
-                    <BarChart className="mx-auto h-16 w-16 text-gray-300" />
-                    <p className="mt-2 text-gray-500">Category Performance Chart</p>
-                  </div>
-                </div>
+<div className="h-[300px] bg-gray-50 rounded-lg p-4">
+  <div className="text-sm font-medium mb-2">Category Performance</div>
+  <div className="space-y-3">
+    {(() => {
+      const values = productCategories.map(c => parseInt(c.revenue.replace(/[^0-9]/g, '')));
+      const max = Math.max(...values);
+      return productCategories.map((c, i) => (
+        <div key={c.category}>
+          <div className="flex justify-between text-xs text-gray-600">
+            <span>{c.category}</span>
+            <span>{c.revenue}</span>
+          </div>
+          <div className="h-3 bg-white rounded border mt-1">
+            <div className="h-3 bg-emerald-500 rounded" style={{ width: `${(values[i]/max)*100}%` }} />
+          </div>
+        </div>
+      ));
+    })()}
+  </div>
+</div>
                 
                 <Table>
                   <TableHeader>

@@ -122,9 +122,11 @@ export const GenerateInvoiceModal = ({ open, onOpenChange }: GenerateInvoiceModa
 interface ProcessPaymentModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  vendor?: string;
+  amount?: string;
 }
 
-export const ProcessPaymentModal = ({ open, onOpenChange }: ProcessPaymentModalProps) => {
+export const ProcessPaymentModal = ({ open, onOpenChange, vendor, amount }: ProcessPaymentModalProps) => {
   const { toast } = useToast();
   const [date, setDate] = useState<Date>();
 
@@ -146,12 +148,18 @@ export const ProcessPaymentModal = ({ open, onOpenChange }: ProcessPaymentModalP
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-4 py-4">
+          {vendor && (
+            <div className="rounded-md bg-muted p-3 text-sm">
+              Processing payment for <span className="font-medium">{vendor}</span>
+              {amount ? <span> — <span className="font-medium">{amount}</span></span> : null}
+            </div>
+          )}
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
               <Label htmlFor="vendor">Vendor</Label>
               <Select>
                 <SelectTrigger id="vendor">
-                  <SelectValue placeholder="Select vendor" />
+                  <SelectValue placeholder={vendor || "Select vendor"} />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="vendor1">Licensor Partners</SelectItem>
@@ -162,7 +170,7 @@ export const ProcessPaymentModal = ({ open, onOpenChange }: ProcessPaymentModalP
             </div>
             <div className="space-y-2">
               <Label htmlFor="payment-amount">Amount</Label>
-              <Input id="payment-amount" type="number" placeholder="0.00" />
+              <Input id="payment-amount" type="number" placeholder="0.00" defaultValue={amount ? amount.replace(/[^0-9.]/g, '') : undefined} />
             </div>
           </div>
 
@@ -226,12 +234,22 @@ export const ProcessPaymentModal = ({ open, onOpenChange }: ProcessPaymentModalP
 interface GenerateForecastModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  onGenerated?: (data: { month: string; revenue: number; expenses: number }[]) => void;
 }
 
-export const GenerateForecastModal = ({ open, onOpenChange }: GenerateForecastModalProps) => {
+export const GenerateForecastModal = ({ open, onOpenChange, onGenerated }: GenerateForecastModalProps) => {
   const { toast } = useToast();
 
   const handleGenerate = () => {
+    const data = [
+      { month: 'Jul', revenue: 92, expenses: 64 },
+      { month: 'Aug', revenue: 96, expenses: 66 },
+      { month: 'Sep', revenue: 101, expenses: 70 },
+      { month: 'Oct', revenue: 108, expenses: 74 },
+      { month: 'Nov', revenue: 112, expenses: 78 },
+      { month: 'Dec', revenue: 118, expenses: 82 },
+    ];
+    onGenerated?.(data);
     toast({
       title: 'Forecast Generated',
       description: 'Your financial forecast has been created successfully.',

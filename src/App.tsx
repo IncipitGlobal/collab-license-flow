@@ -85,6 +85,7 @@ function App() {
         <Route path="/proposals" element={<ProposalGenerator />} />
         <Route path="/invoices" element={<InvoiceGenerator />} />
         <Route path="/reports/generate" element={<ReportsGenerator />} />
+        <Route path="/royalfin/reports/generate" element={<ReportsGenerator />} />
         <Route path="/knowledge-base" element={<KnowledgeBase />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="*" element={<NotFound />} />

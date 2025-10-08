@@ -123,6 +123,7 @@ const scheduledReports = [
 
 const Reports = () => {
   const { toast } = useToast();
+  const navigate = useNavigate();
   const [showFilterModal, setShowFilterModal] = useState(false);
   const [showDateRangeModal, setShowDateRangeModal] = useState(false);
   const [showNewReportModal, setShowNewReportModal] = useState(false);
@@ -130,12 +131,13 @@ const Reports = () => {
   const [showShareModal, setShowShareModal] = useState(false);
   const [selectedReportName, setSelectedReportName] = useState('');
   
-  const handleGenerateReport = (templateId: string, templateName: string) => {
-    toast({
-      title: "Generating Report",
-      description: `${templateName} is being generated. You will be notified when it's ready.`
-    });
-  };
+const handleGenerateReport = (templateId: string, templateName: string) => {
+  toast({
+    title: "Generating Report",
+    description: `${templateName} is being generated. Redirecting to generator...`
+  });
+  navigate('/royalfin/reports/generate');
+};
   
   const handleScheduleReport = (templateId: string, templateName?: string) => {
     setSelectedReportName(templateName || '');
@@ -147,12 +149,19 @@ const Reports = () => {
     setShowShareModal(true);
   };
   
-  const handleDownloadReport = (reportId: string, reportName: string) => {
-    toast({
-      title: "Downloading Report",
-      description: `${reportName} is being downloaded.`
-    });
-  };
+const handleDownloadReport = (reportId: string, reportName: string) => {
+  const content = `Sample content for ${reportName}`;
+  const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${reportName.replace(/\s+/g, '_')}.txt`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+  toast({ title: "Download Started", description: `${reportName} is downloading.` });
+};
   
   const handleNewScheduledReport = () => {
     setSelectedReportName('');
