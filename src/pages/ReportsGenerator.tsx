@@ -49,6 +49,33 @@ const ReportsGenerator = () => {
     }, 2000);
   };
 
+  const handleTemplateSelect = (templateId: string, templateName: string) => {
+    setReportType(templateId);
+    toast({
+      title: "Template Selected",
+      description: `${templateName} template has been selected. Please configure the date range and options.`,
+    });
+  };
+
+  const handleDownloadReport = (reportName: string) => {
+    // Create a mock PDF download
+    const content = `${reportName}\nGenerated on: ${new Date().toLocaleDateString()}\n\nThis is a sample report content.`;
+    const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${reportName.replace(/\s+/g, '_')}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    
+    toast({
+      title: "Download Started",
+      description: `${reportName} is being downloaded.`,
+    });
+  };
+
   return (
     <Layout>
       <div className="mb-6">
@@ -156,14 +183,14 @@ const ReportsGenerator = () => {
                   <Button
                     key={template.id}
                     variant="outline"
-                    className="w-full justify-start h-auto p-3"
-                    onClick={() => setReportType(template.id)}
+                    className="w-full justify-start h-auto p-3 hover:bg-accent transition-colors"
+                    onClick={() => handleTemplateSelect(template.id, template.name)}
                   >
-                    <div className="flex items-start gap-3">
-                      <Icon className="h-5 w-5 mt-0.5 text-brand-purple" />
-                      <div className="text-left">
+                    <div className="flex items-start gap-3 w-full">
+                      <Icon className="h-5 w-5 mt-0.5 text-primary" />
+                      <div className="text-left flex-1">
                         <p className="font-medium text-sm">{template.name}</p>
-                        <p className="text-xs text-gray-500">{template.description}</p>
+                        <p className="text-xs text-muted-foreground">{template.description}</p>
                       </div>
                     </div>
                   </Button>
@@ -182,12 +209,20 @@ const ReportsGenerator = () => {
                 { name: 'Revenue Analysis YTD', date: 'Sep 28, 2025' },
                 { name: 'Compliance Report', date: 'Sep 15, 2025' }
               ].map((report, idx) => (
-                <div key={idx} className="flex items-center justify-between p-2 border rounded-lg hover:bg-gray-50 cursor-pointer">
-                  <div>
-                    <p className="text-sm font-medium">{report.name}</p>
-                    <p className="text-xs text-gray-500">{report.date}</p>
+                <div key={idx} className="flex items-center justify-between p-3 border rounded-lg hover:bg-accent transition-colors group">
+                  <div className="flex items-start gap-3 flex-1">
+                    <FileText className="h-4 w-4 mt-0.5 text-primary" />
+                    <div>
+                      <p className="text-sm font-medium">{report.name}</p>
+                      <p className="text-xs text-muted-foreground">{report.date}</p>
+                    </div>
                   </div>
-                  <Button variant="ghost" size="sm">
+                  <Button 
+                    variant="ghost" 
+                    size="sm"
+                    onClick={() => handleDownloadReport(report.name)}
+                    className="opacity-0 group-hover:opacity-100 transition-opacity"
+                  >
                     <Download className="h-4 w-4" />
                   </Button>
                 </div>

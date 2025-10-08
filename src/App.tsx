@@ -84,6 +84,8 @@ function App() {
         <Route path="/ipyieldhub/prism" element={<IPYieldHubPrism />} />
         <Route path="/proposals" element={<ProposalGenerator />} />
         <Route path="/invoices" element={<InvoiceGenerator />} />
+        <Route path="/royalfin/invoice" element={<InvoiceGenerator />} />
+        <Route path="/royalfin/proposal" element={<ProposalGenerator />} />
         <Route path="/reports/generate" element={<ReportsGenerator />} />
         <Route path="/royalfin/reports/generate" element={<ReportsGenerator />} />
         <Route path="/knowledge-base" element={<KnowledgeBase />} />
