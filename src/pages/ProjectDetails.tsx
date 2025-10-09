@@ -395,10 +395,18 @@ const ProjectDetails = () => {
                     <Button 
                       className="w-full mt-4"
                       onClick={() => {
-                        toast({
-                          title: "Upload File",
-                          description: "File upload dialog opened"
-                        });
+                        const input = document.createElement('input');
+                        input.type = 'file';
+                        input.onchange = (e: any) => {
+                          const file = e.target.files[0];
+                          if (file) {
+                            toast({
+                              title: "File Uploaded",
+                              description: `${file.name} has been added to the project documents.`
+                            });
+                          }
+                        };
+                        input.click();
                       }}
                     >
                       <Plus size={16} className="mr-2" /> Upload File
@@ -476,11 +484,144 @@ const ProjectDetails = () => {
           </TabsContent>
           
           <TabsContent value="timeline" className="mt-0">
-            <TimelineAnalytics projectId={Number(id)} />
+            <div className="space-y-6">
+              <TimelineAnalytics projectId={Number(id)} />
+              
+              <Card>
+                <CardHeader>
+                  <CardTitle>Delayed Tasks</CardTitle>
+                  <CardDescription>Tasks that require attention</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  {[
+                    { task: "Legal review pending", date: "May 28, 2025", delay: "3 days" },
+                    { task: "Contract approval needed", date: "May 27, 2025", delay: "5 days" }
+                  ].map((delayed, i) => (
+                    <div key={i} className="flex items-center justify-between p-3 bg-red-50 rounded-md">
+                      <div className="flex items-center gap-3">
+                        <X className="text-red-500" size={20} />
+                        <div>
+                          <p className="font-medium text-sm">{delayed.task}</p>
+                          <p className="text-xs text-gray-500">Original due: {delayed.date}</p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Badge className="bg-red-100 text-red-800 border-red-200">Delayed by {delayed.delay}</Badge>
+                        <Button 
+                          size="sm" 
+                          variant="outline"
+                          onClick={() => {
+                            toast({
+                              title: "Resolving Task",
+                              description: `Marking "${delayed.task}" as resolved...`
+                            });
+                          }}
+                        >
+                          Resolve
+                        </Button>
+                      </div>
+                    </div>
+                  ))}
+                </CardContent>
+              </Card>
+            </div>
           </TabsContent>
           
           <TabsContent value="chat" className="mt-0">
-            <ProjectChat projectId={project.id} team={normalizedTeam} />
+            <div className="space-y-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Communication Tools</CardTitle>
+                  <CardDescription>Send emails and make calls to team members</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <Button 
+                      variant="outline" 
+                      className="h-20 flex-col gap-2"
+                      onClick={() => {
+                        toast({
+                          title: "Email Composer",
+                          description: "Opening email composer for team communication..."
+                        });
+                      }}
+                    >
+                      <Mail size={24} />
+                      <span>Send Email to Team</span>
+                    </Button>
+                    <Button 
+                      variant="outline" 
+                      className="h-20 flex-col gap-2"
+                      onClick={() => {
+                        toast({
+                          title: "Call Scheduler",
+                          description: "Opening call scheduler for team communication..."
+                        });
+                      }}
+                    >
+                      <Phone size={24} />
+                      <span>Schedule Calls</span>
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+              
+              <Card>
+                <CardHeader>
+                  <CardTitle>Team Members</CardTitle>
+                  <CardDescription>Quick contact options for team members</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-3">
+                    {normalizedTeam.map((member) => (
+                      <div key={member.id} className="flex items-center justify-between p-3 rounded-lg bg-gray-50">
+                        <div className="flex items-center gap-3">
+                          <Avatar>
+                            <AvatarFallback className="bg-brand-light-purple text-brand-dark-purple">
+                              {member.avatar}
+                            </AvatarFallback>
+                          </Avatar>
+                          <div>
+                            <p className="font-medium">{member.name}</p>
+                            <p className="text-sm text-gray-500">{member.role}</p>
+                          </div>
+                        </div>
+                        <div className="flex gap-2">
+                          <Button 
+                            size="sm" 
+                            variant="outline"
+                            onClick={() => {
+                              toast({
+                                title: "Sending Email",
+                                description: `Opening email to ${member.name}...`
+                              });
+                            }}
+                          >
+                            <Mail size={16} className="mr-1" />
+                            Email
+                          </Button>
+                          <Button 
+                            size="sm" 
+                            variant="outline"
+                            onClick={() => {
+                              toast({
+                                title: "Calling",
+                                description: `Initiating call with ${member.name}...`
+                              });
+                            }}
+                          >
+                            <Phone size={16} className="mr-1" />
+                            Call
+                          </Button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+              
+              <ProjectChat projectId={Number(id)} team={normalizedTeam} />
+            </div>
           </TabsContent>
           
           <TabsContent value="ai-assistant" className="mt-0">

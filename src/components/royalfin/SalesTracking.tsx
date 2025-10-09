@@ -422,7 +422,16 @@ const SalesTracking = () => {
               </div>
             </CardContent>
             <CardFooter className="border-t pt-4">
-              <Button variant="outline" className="ml-auto">
+              <Button 
+                variant="outline" 
+                className="ml-auto"
+                onClick={() => {
+                  toast({
+                    title: "Opening Detailed Analysis",
+                    description: "Loading comprehensive analysis of product category performance..."
+                  });
+                }}
+              >
                 <PieChart className="mr-2 h-4 w-4" />
                 Detailed Analysis
               </Button>

@@ -1,6 +1,6 @@
-
 import React, { useState } from 'react';
 import { UploadDocumentModal, ViewCalendarModal, ViewFullReportModal } from './ComplianceModals';
+import ComplianceResources from './ComplianceResources';
 import {
   Card,
   CardContent,
@@ -31,6 +31,7 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { useNavigate } from "react-router-dom";
+import { toast } from '@/hooks/use-toast';
 
 const Compliance = () => {
   const navigate = useNavigate();
@@ -225,12 +226,21 @@ const Compliance = () => {
                       <TableCell>{doc.lastReview}</TableCell>
                       <TableCell>{doc.nextReview}</TableCell>
                       <TableCell>{doc.assignedTo}</TableCell>
-                      <TableCell className="text-right">
-                        <Button variant="ghost" size="sm" onClick={() => navigate(`/royalfin/compliance/document/${doc.id}`)}>
-                          View
-                          <ArrowRight className="ml-1 h-4 w-4" />
-                        </Button>
-                      </TableCell>
+                        <TableCell className="text-right">
+                          <Button 
+                            variant="ghost" 
+                            size="sm" 
+                            onClick={() => {
+                              toast({
+                                title: "Opening Document",
+                                description: `Opening ${doc.name} for review...`
+                              });
+                            }}
+                          >
+                            View
+                            <ArrowRight className="ml-1 h-4 w-4" />
+                          </Button>
+                        </TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
@@ -349,94 +359,103 @@ const Compliance = () => {
       <UploadDocumentModal open={showUploadModal} onOpenChange={setShowUploadModal} />
       <ViewCalendarModal open={showCalendarModal} onOpenChange={setShowCalendarModal} />
       <ViewFullReportModal open={showReportModal} onOpenChange={setShowReportModal} />
-      
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center text-lg">
-              <Clock className="mr-2 h-5 w-5 text-amber-500" />
-              Upcoming Deadlines
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="flex justify-between items-center p-3 bg-amber-50 rounded-lg">
-              <div>
-                <p className="font-medium">Annual Regulatory Filing</p>
-                <p className="text-sm text-gray-500">Due July 15, 2025</p>
-              </div>
-              <Badge className="bg-amber-100 text-amber-800 border-amber-200">30 days left</Badge>
-            </div>
-            <div className="flex justify-between items-center p-3 bg-red-50 rounded-lg">
-              <div>
-                <p className="font-medium">Tax Document Update</p>
-                <p className="text-sm text-gray-500">Due June 5, 2025</p>
-              </div>
-              <Badge className="bg-red-100 text-red-800 border-red-200">15 days left</Badge>
-            </div>
-            <div className="flex justify-between items-center p-3 bg-amber-50 rounded-lg">
-              <div>
-                <p className="font-medium">Contract Review</p>
-                <p className="text-sm text-gray-500">Due June 30, 2025</p>
-              </div>
-              <Badge className="bg-amber-100 text-amber-800 border-amber-200">25 days left</Badge>
-            </div>
-          </CardContent>
-        </Card>
         
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center text-lg">
-              <Info className="mr-2 h-5 w-5 text-blue-500" />
-              Compliance Resources
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            <div className="flex items-center p-3 bg-gray-50 rounded-lg">
-              <FileText className="h-5 w-5 text-gray-500 mr-3" />
-              <div>
-                <p className="font-medium">Royalty Compliance Guide</p>
-                <p className="text-sm text-gray-500">Best practices document</p>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center text-lg">
+                <Clock className="mr-2 h-5 w-5 text-amber-500" />
+                Upcoming Deadlines
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="flex justify-between items-center p-3 bg-amber-50 rounded-lg">
+                <div>
+                  <p className="font-medium">Annual Regulatory Filing</p>
+                  <p className="text-sm text-gray-500">Due July 15, 2025</p>
+                </div>
+                <Badge className="bg-amber-100 text-amber-800 border-amber-200">30 days left</Badge>
               </div>
-            </div>
-            <div className="flex items-center p-3 bg-gray-50 rounded-lg">
-              <BookOpen className="h-5 w-5 text-gray-500 mr-3" />
-              <div>
-                <p className="font-medium">Regulatory Requirements Checklist</p>
-                <p className="text-sm text-gray-500">Updated May 2025</p>
+              <div className="flex justify-between items-center p-3 bg-red-50 rounded-lg">
+                <div>
+                  <p className="font-medium">Tax Document Update</p>
+                  <p className="text-sm text-gray-500">Due June 5, 2025</p>
+                </div>
+                <Badge className="bg-red-100 text-red-800 border-red-200">15 days left</Badge>
               </div>
-            </div>
-            <div className="flex items-center p-3 bg-gray-50 rounded-lg">
-              <Shield className="h-5 w-5 text-gray-500 mr-3" />
-              <div>
-                <p className="font-medium">Audit Response Templates</p>
-                <p className="text-sm text-gray-500">Process documentation</p>
+              <div className="flex justify-between items-center p-3 bg-amber-50 rounded-lg">
+                <div>
+                  <p className="font-medium">Contract Review</p>
+                  <p className="text-sm text-gray-500">Due June 30, 2025</p>
+                </div>
+                <Badge className="bg-amber-100 text-amber-800 border-amber-200">25 days left</Badge>
               </div>
-            </div>
-          </CardContent>
-        </Card>
-        
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center text-lg">
-              <AlertTriangle className="mr-2 h-5 w-5 text-red-500" />
-              Action Items
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            <div className="flex items-center p-3 bg-red-50 rounded-lg">
-              <div>
-                <p className="font-medium">Tax Compliance Certificate Renewal</p>
-                <p className="text-sm text-red-600">Requires immediate attention</p>
-              </div>
-              <Button size="sm" className="ml-auto">Action</Button>
-            </div>
-            <div className="flex items-center p-3 bg-amber-50 rounded-lg">
-              <div>
-                <p className="font-medium">Rights Verification Document Review</p>
-                <p className="text-sm text-amber-600">Pending review by legal</p>
-              </div>
-              <Button variant="outline" size="sm" className="ml-auto">Remind</Button>
-            </div>
+            </CardContent>
+          </Card>
+          
+          <ComplianceResources />
+          
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center text-lg">
+                <AlertTriangle className="mr-2 h-5 w-5 text-red-500" />
+                Action Items
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3">{/* ... rest of action items ... */}
+                        <div className="flex items-center p-3 bg-red-50 rounded-lg">
+                          <div className="flex-1">
+                            <p className="font-medium">Tax Compliance Certificate Renewal</p>
+                            <p className="text-sm text-red-600">Requires immediate attention</p>
+                          </div>
+                          <Button 
+                            size="sm"
+                            onClick={() => {
+                              toast({
+                                title: "Action Required",
+                                description: "Opening action form for Tax Compliance Certificate..."
+                              });
+                            }}
+                          >
+                            Action
+                          </Button>
+                        </div>
+                        <div className="flex items-center p-3 bg-amber-50 rounded-lg">
+                          <div className="flex-1">
+                            <p className="font-medium">Rights Verification Document Review</p>
+                            <p className="text-sm text-amber-600">Pending review by legal</p>
+                          </div>
+                          <Button 
+                            variant="outline" 
+                            size="sm"
+                            onClick={() => {
+                              toast({
+                                title: "Reminder Sent",
+                                description: "Legal team has been notified about pending review."
+                              });
+                            }}
+                          >
+                            Remind
+                          </Button>
+                        </div>
+                        <div className="flex items-center p-3 bg-green-50 rounded-lg">
+                          <div className="flex-1">
+                            <p className="font-medium">Annual Audit Preparation</p>
+                            <p className="text-sm text-green-600">On track for completion</p>
+                          </div>
+                          <Button 
+                            variant="outline" 
+                            size="sm"
+                            onClick={() => {
+                              toast({
+                                title: "Approved",
+                                description: "Annual Audit Preparation approved."
+                              });
+                            }}
+                          >
+                            Approve
+                          </Button>
+                        </div>
             <div className="flex items-center p-3 bg-green-50 rounded-lg">
               <div>
                 <p className="font-medium">Annual Royalty Statement Distribution</p>

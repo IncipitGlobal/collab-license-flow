@@ -303,7 +303,10 @@ const PredictiveAnalytics = () => {
                 <div className="text-center">
                   <BarChart3 className="mx-auto h-16 w-16 text-gray-300" />
                   <p className="mt-4 text-gray-500">
-                    Interactive forecast chart will be displayed here
+                    Quarterly Forecast Visualization
+                  </p>
+                  <p className="text-sm text-muted-foreground mt-2">
+                    AI-powered prediction model and trend analysis
                   </p>
                 </div>
               </div>

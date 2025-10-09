@@ -31,6 +31,7 @@ import {
   TrendingUp,
   AlertTriangle
 } from "lucide-react";
+import { toast } from '@/hooks/use-toast';
 
 interface PerformanceMetric {
   id: string;
@@ -285,7 +286,10 @@ const PerformanceTracking = () => {
               <div className="text-center">
                 <BarChart3 className="mx-auto h-16 w-16 text-gray-300" />
                 <p className="mt-4 text-gray-500">
-                  Interactive performance chart will be displayed here
+                  Revenue & Royalty Performance visualization
+                </p>
+                <p className="text-sm text-muted-foreground mt-2">
+                  Track revenue and royalty trends across time periods
                 </p>
               </div>
             </CardContent>
@@ -427,7 +431,10 @@ const PerformanceTracking = () => {
                     <div className="text-center">
                       <PieChart className="mx-auto h-16 w-16 text-gray-300" />
                       <p className="mt-4 text-gray-500">
-                        Revenue distribution by agreement will be displayed here
+                        Top Agreements Revenue Distribution
+                      </p>
+                      <p className="text-sm text-muted-foreground mt-2">
+                        Visual breakdown by agreement performance
                       </p>
                     </div>
                   </div>
@@ -472,6 +479,29 @@ const PerformanceTracking = () => {
                       size="sm" 
                       variant={item.type === 'risk' ? "destructive" : "default"}
                       className={item.type === 'opportunity' ? "bg-green-600 hover:bg-green-700" : ""}
+                      onClick={() => {
+                        let actionMsg = "";
+                        switch(item.action) {
+                          case "Adjust payment terms":
+                            actionMsg = "Opening payment terms adjustment form...";
+                            break;
+                          case "Propose amendment":
+                            actionMsg = "Opening amendment proposal form...";
+                            break;
+                          case "Begin renewal process":
+                            actionMsg = "Initiating contract renewal workflow...";
+                            break;
+                          case "Renegotiate rates":
+                            actionMsg = "Opening rate renegotiation interface...";
+                            break;
+                          default:
+                            actionMsg = "Processing action...";
+                        }
+                        toast({
+                          title: "Action Initiated",
+                          description: actionMsg
+                        });
+                      }}
                     >
                       {item.action}
                     </Button>

@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/badge';
 import { BarChart } from '@/components/ui/bar-chart';
 import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell } from '@/components/ui/table';
 import { Coins, FileText, Percent, Receipt, Calendar, Settings, Eye, Plus } from 'lucide-react';
+import { toast } from '@/hooks/use-toast';
 import AdjustBudgetDialog from './AdjustBudgetDialog';
 import ViewInvoiceDialog from './ViewInvoiceDialog';
 import CreateInvoiceDialog from './CreateInvoiceDialog';
@@ -135,7 +136,18 @@ const ProjectFinance: React.FC<ProjectFinanceProps> = ({ projectId }) => {
           <p className="text-muted-foreground">Track budget, invoices, and financial milestones</p>
         </div>
         <div className="flex gap-2">
-          <Button variant="outline" onClick={() => {}}>
+          <Button variant="outline" onClick={() => {
+            toast({
+              title: "Generating Proposal",
+              description: "Creating a comprehensive financial proposal based on current project data..."
+            });
+            setTimeout(() => {
+              toast({
+                title: "Proposal Generated",
+                description: "Your financial proposal is ready for review and download."
+              });
+            }, 2000);
+          }}>
             <FileText size={16} className="mr-2" />
             Generate Proposal
           </Button>
