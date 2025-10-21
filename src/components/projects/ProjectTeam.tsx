@@ -40,10 +40,46 @@ const ProjectTeam: React.FC<ProjectTeamProps> = ({ team, onInvite }) => {
     { id: 102, name: "Emma Wilson", role: "Marketing Agency", avatar: "EW", company: "Creative Marketing Co." }
   ];
 
-  const handleSendMessage = (memberId: number) => {
+  const handleSendMessage = (memberId: number, memberName: string) => {
     toast({
       title: "Message Started",
-      description: "Started a new conversation with team member."
+      description: `Started a new conversation with ${memberName}.`
+    });
+  };
+
+  const handleSendEmail = (memberId: number, memberName: string) => {
+    toast({
+      title: "Opening Email",
+      description: `Opening email to ${memberName}...`
+    });
+  };
+
+  const handleViewProfile = (memberId: number, memberName: string) => {
+    toast({
+      title: "View Profile",
+      description: `Opening profile for ${memberName}...`
+    });
+  };
+
+  const handleScheduleMeeting = (memberId: number, memberName: string) => {
+    toast({
+      title: "Schedule Meeting",
+      description: `Opening meeting scheduler for ${memberName}...`
+    });
+  };
+
+  const handleAssignTask = (memberId: number, memberName: string) => {
+    toast({
+      title: "Assign Task",
+      description: `Opening task assignment dialog for ${memberName}...`
+    });
+  };
+
+  const handleRemoveMember = (memberId: number, memberName: string) => {
+    toast({
+      title: "Remove Member",
+      description: `Removing ${memberName} from the project...`,
+      variant: "destructive"
     });
   };
 
@@ -113,10 +149,10 @@ const ProjectTeam: React.FC<ProjectTeamProps> = ({ team, onInvite }) => {
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Button size="icon" variant="ghost" onClick={() => handleSendMessage(member.id)}>
+                  <Button size="icon" variant="ghost" onClick={() => handleSendMessage(member.id, member.name)}>
                     <MessageSquare size={16} />
                   </Button>
-                  <Button size="icon" variant="ghost">
+                  <Button size="icon" variant="ghost" onClick={() => handleSendEmail(member.id, member.name)}>
                     <Mail size={16} />
                   </Button>
                   <DropdownMenu>
@@ -126,10 +162,21 @@ const ProjectTeam: React.FC<ProjectTeamProps> = ({ team, onInvite }) => {
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
-                      <DropdownMenuItem>View Profile</DropdownMenuItem>
-                      <DropdownMenuItem>Schedule Meeting</DropdownMenuItem>
-                      <DropdownMenuItem>Assign Task</DropdownMenuItem>
-                      <DropdownMenuItem className="text-red-500">Remove</DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => handleViewProfile(member.id, member.name)}>
+                        View Profile
+                      </DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => handleScheduleMeeting(member.id, member.name)}>
+                        Schedule Meeting
+                      </DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => handleAssignTask(member.id, member.name)}>
+                        Assign Task
+                      </DropdownMenuItem>
+                      <DropdownMenuItem 
+                        className="text-red-500" 
+                        onClick={() => handleRemoveMember(member.id, member.name)}
+                      >
+                        Remove
+                      </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
                 </div>
@@ -170,10 +217,28 @@ const ProjectTeam: React.FC<ProjectTeamProps> = ({ team, onInvite }) => {
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Button size="icon" variant="ghost">
+                  <Button 
+                    size="icon" 
+                    variant="ghost"
+                    onClick={() => {
+                      toast({
+                        title: "Message Started",
+                        description: `Started a conversation with ${provider.name}.`
+                      });
+                    }}
+                  >
                     <MessageSquare size={16} />
                   </Button>
-                  <Button size="icon" variant="ghost">
+                  <Button 
+                    size="icon" 
+                    variant="ghost"
+                    onClick={() => {
+                      toast({
+                        title: "Calling",
+                        description: `Initiating call with ${provider.name}...`
+                      });
+                    }}
+                  >
                     <Phone size={16} />
                   </Button>
                   <DropdownMenu>
@@ -183,10 +248,42 @@ const ProjectTeam: React.FC<ProjectTeamProps> = ({ team, onInvite }) => {
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
-                      <DropdownMenuItem>View Details</DropdownMenuItem>
-                      <DropdownMenuItem>Schedule Meeting</DropdownMenuItem>
-                      <DropdownMenuItem>Share Documents</DropdownMenuItem>
-                      <DropdownMenuItem className="text-red-500">Remove</DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => {
+                        toast({
+                          title: "View Details",
+                          description: `Opening details for ${provider.name}...`
+                        });
+                      }}>
+                        View Details
+                      </DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => {
+                        toast({
+                          title: "Schedule Meeting",
+                          description: `Opening meeting scheduler for ${provider.name}...`
+                        });
+                      }}>
+                        Schedule Meeting
+                      </DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => {
+                        toast({
+                          title: "Share Documents",
+                          description: `Opening document sharing with ${provider.name}...`
+                        });
+                      }}>
+                        Share Documents
+                      </DropdownMenuItem>
+                      <DropdownMenuItem 
+                        className="text-red-500"
+                        onClick={() => {
+                          toast({
+                            title: "Remove Provider",
+                            description: `Removing ${provider.name} from the project...`,
+                            variant: "destructive"
+                          });
+                        }}
+                      >
+                        Remove
+                      </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
                 </div>
