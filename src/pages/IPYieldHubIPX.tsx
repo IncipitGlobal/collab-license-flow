@@ -798,7 +798,10 @@ const IPYieldHubIPX = () => {
                         </div>
                       </div>
                       <div className="mt-6 pt-4 border-t border-blue-200">
-                        <Button className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white">
+                        <Button 
+                          className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white"
+                          onClick={handleRunAIAnalysis}
+                        >
                           <Brain className="w-4 h-4 mr-2" />
                           Run AI Analysis
                         </Button>

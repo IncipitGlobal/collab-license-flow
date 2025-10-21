@@ -242,7 +242,7 @@ const IPYieldHubMarketplace = () => {
               <Brain className="w-3 h-3 mr-1" />
               AI Powered
             </Badge>
-            <Button onClick={handleListAsset}>
+            <Button onClick={() => setShowListAssetModal(true)}>
               <Plus className="w-4 h-4 mr-2" />
               List Asset
             </Button>
@@ -1034,10 +1034,10 @@ const IPYieldHubMarketplace = () => {
                     Cancel
                   </Button>
                   <Button onClick={() => {
-                    toast.success('Asset listed successfully!');
+                    toast.success('Asset listing request submitted to admin for review');
                     setShowListAssetModal(false);
                   }} className="flex-1">
-                    List Asset
+                    Submit for Review
                   </Button>
                 </div>
               </CardContent>

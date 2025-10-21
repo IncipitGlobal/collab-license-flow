@@ -200,26 +200,42 @@ export const ServiceProviderCard = () => {
                     <p className="text-sm text-gray-500">{provider.service}</p>
                   </div>
                 </div>
-                <div className="flex gap-1">
+                <div className="flex gap-2">
                   <Button
-                    variant="ghost"
+                    variant="outline"
                     size="sm"
                     onClick={() => {
                       setSelectedProvider(provider);
                       setShowMessageModal(true);
                     }}
+                    className="hover:bg-primary/10"
                   >
-                    <MessageSquare className="h-4 w-4" />
+                    <MessageSquare className="h-4 w-4 mr-1" />
+                    <span className="hidden sm:inline">Message</span>
                   </Button>
                   <Button
-                    variant="ghost"
+                    variant="outline"
                     size="sm"
                     onClick={() => {
                       setSelectedProvider(provider);
                       setShowEmailModal(true);
                     }}
+                    className="hover:bg-primary/10"
                   >
-                    <Mail className="h-4 w-4" />
+                    <Mail className="h-4 w-4 mr-1" />
+                    <span className="hidden sm:inline">Email</span>
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => {
+                      setSelectedProvider(provider);
+                      setShowMeetingModal(true);
+                    }}
+                    className="hover:bg-primary/10"
+                  >
+                    <Calendar className="h-4 w-4 mr-1" />
+                    <span className="hidden sm:inline">Call</span>
                   </Button>
                   <Button
                     variant="ghost"
@@ -230,36 +246,6 @@ export const ServiceProviderCard = () => {
                     }}
                   >
                     <Eye className="h-4 w-4" />
-                  </Button>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => {
-                      setSelectedProvider(provider);
-                      setShowMeetingModal(true);
-                    }}
-                  >
-                    <Calendar className="h-4 w-4" />
-                  </Button>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => {
-                      setSelectedProvider(provider);
-                      setShowShareModal(true);
-                    }}
-                  >
-                    <Share2 className="h-4 w-4" />
-                  </Button>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => {
-                      setSelectedProvider(provider);
-                      setShowRemoveModal(true);
-                    }}
-                  >
-                    <Trash2 className="h-4 w-4 text-red-500" />
                   </Button>
                 </div>
               </div>
