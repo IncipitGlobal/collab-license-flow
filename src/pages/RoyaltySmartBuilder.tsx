@@ -275,6 +275,58 @@ export interface AgreementData {
     };
     additionalTerms?: string;
   };
+
+  // Legal Safeguards
+  legalSafeguards?: {
+    termination?: {
+      noticePeriod?: number;
+      terminationForCause?: boolean;
+      terminationWithoutCause?: boolean;
+      postTerminationRights?: string;
+      windDownPeriod?: number;
+    };
+    breach?: {
+      materialBreachDefinition?: string;
+      curePeriod?: number;
+      remedyOptions?: string[];
+      liquidatedDamages?: boolean;
+      damagesAmount?: number;
+    };
+    liability?: {
+      limitationOfLiability?: boolean;
+      liabilityCapType?: string;
+      liabilityCapAmount?: number;
+      indemnificationScope?: string;
+      insuranceRequired?: boolean;
+      insuranceAmount?: number;
+    };
+  };
+
+  // Intellectual Property
+  intellectualProperty?: {
+    ownership?: {
+      ipOwner?: string;
+      derivativeWorks?: string;
+      improvements?: string;
+      licenseeRights?: string[];
+      restrictions?: string;
+    };
+    protection?: {
+      trademarkUsage?: boolean;
+      qualityControl?: boolean;
+      approvalRequired?: boolean;
+      infringementNotice?: number;
+      enforcementCosts?: string;
+      registrationObligations?: string;
+    };
+    confidentiality?: {
+      nda?: boolean;
+      confidentialityPeriod?: number;
+      tradeSecrets?: boolean;
+      returnOfMaterials?: boolean;
+      exceptions?: string[];
+    };
+  };
   
   // Completion tracking
   completedSections: string[];

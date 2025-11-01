@@ -146,6 +146,9 @@ const Sidebar = () => {
           <Link to="/licensing/builder" className={`sidebar-item py-1.5 ${currentPath === '/licensing/tokenization' ? 'text-primary font-medium' : ''}`}>
             Tokenization Builder
           </Link>
+          <Link to="/royalty/smart-builder" className={`sidebar-item py-1.5 ${currentPath === '/royalty/smart-builder' ? 'text-primary font-medium' : ''}`}>
+            Royalty Builder
+          </Link>
         </SidebarAccordion>
 
         {/* RoyalFin - Enhanced with AI Features */}
@@ -179,7 +182,7 @@ const Sidebar = () => {
           <Link to="/royalfin/proposal" className={`sidebar-item py-1.5 ${currentPath === '/royalfin/proposal' ? 'text-primary font-medium' : ''}`}>
             Proposal Generator
           </Link>
-          <Link to="/royalfin/new-agreement" className={`sidebar-item py-1.5 ${currentPath === '/royalfin/new-agreement' ? 'text-primary font-medium' : ''}`}>
+          <Link to="/royalty/smart-builder" className={`sidebar-item py-1.5 ${currentPath === '/royalty/smart-builder' ? 'text-primary font-medium' : ''}`}>
             Royalty Builder
           </Link>
           <Link to="/royalfin/smart-agreement" className={`sidebar-item py-1.5 flex items-center ${currentPath === '/royalfin/smart-agreement' ? 'text-primary font-medium' : ''}`}>

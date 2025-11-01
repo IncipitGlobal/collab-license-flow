@@ -51,13 +51,14 @@ const licensingItems = [
   { title: "Repository", url: "/agreements/repository", icon: Triangle },
   { title: "Builder", url: "/licensing/builder", icon: Building },
   { title: "Smart Agreement", url: "/multitokensla", icon: BookOpen },
+  { title: "Royalty Builder", url: "/royalty/smart-builder", icon: Building },
 ]
 
 const royalFinItems = [
   { title: "Dashboard", url: "/royalfin", icon: Circle },
   { title: "Analytics", url: "/royalfin/analytics", icon: BarChart3 },
   { title: "Payments", url: "/royalfin/payments", icon: CreditCard },
-  { title: "Smart Builder", url: "/royalty/smartbuilder", icon: Building },
+  { title: "Royalty Builder", url: "/royalty/smart-builder", icon: Building },
   { title: "New Agreement", url: "/royalfin/royalty/new", icon: FileText },
 ]
 
