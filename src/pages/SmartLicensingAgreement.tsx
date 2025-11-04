@@ -85,6 +85,16 @@ export interface SLAData {
   paymentMethods?: string[];
   latePenalties?: number;
   
+  // Reporting & Audit
+  reportingFrequency?: 'monthly' | 'quarterly' | 'annual';
+  reportDeadlineDays?: number;
+  auditRightsEnabled?: boolean;
+  
+  // Performance & Compliance
+  qualityStandards?: string;
+  materialBreachDefinition?: string;
+  remediationPeriodDays?: number;
+  
   // Other sections...
   completedSteps: string[];
   validationErrors: Record<string, string[]>;
