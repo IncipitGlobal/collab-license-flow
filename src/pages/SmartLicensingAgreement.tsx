@@ -95,6 +95,46 @@ export interface SLAData {
   materialBreachDefinition?: string;
   remediationPeriodDays?: number;
   
+  // Co-branding Partnership
+  brandUsageRights?: string[];
+  coMarketingEnabled?: boolean;
+  brandGuidelinesUrl?: string;
+  brandApprovalRequired?: boolean;
+  
+  // Legal Safeguards
+  indemnificationScope?: string;
+  liabilityLimit?: number;
+  insuranceRequired?: boolean;
+  insuranceAmount?: number;
+  disputeResolution?: 'arbitration' | 'mediation' | 'litigation';
+  governingLaw?: string;
+  
+  // Royalty Distribution
+  distributionPriorities?: Array<{ partyId: string; priority: number; percentage: number }>;
+  waterfallEnabled?: boolean;
+  minimumDistributionAmount?: number;
+  
+  // Tokenization & Verification
+  agreementHash?: string;
+  blockchainEnabled?: boolean;
+  digitalSignatures?: Array<{ partyId: string; signature?: string; timestamp?: string }>;
+  certificateGenerated?: boolean;
+  
+  // Scenario Simulation
+  simulationResults?: Array<{ scenario: string; revenue: number; risk: number }>;
+  optimizationSuggestions?: string[];
+  
+  // Monitoring Dashboard
+  kpiTargets?: Array<{ metric: string; target: number; current?: number }>;
+  alertThresholds?: Record<string, number>;
+  monitoringEnabled?: boolean;
+  
+  // Amendment & Termination
+  amendmentProcedure?: string;
+  terminationConditions?: string[];
+  noticePeriodDays?: number;
+  postTerminationObligations?: string;
+  
   // Other sections...
   completedSteps: string[];
   validationErrors: Record<string, string[]>;
