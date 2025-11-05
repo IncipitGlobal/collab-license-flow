@@ -1,13 +1,16 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Switch } from '@/components/ui/switch';
-import { BarChart3, Plus, Trash2, Bell, Activity, CheckCircle } from 'lucide-react';
+import { BarChart3, Plus, Trash2, Bell, Activity, CheckCircle, AlertTriangle, XCircle, RefreshCw } from 'lucide-react';
 import { SLAData } from '@/pages/SmartLicensingAgreement';
 import { Progress } from '@/components/ui/progress';
+import { useSLAMonitoring } from '@/hooks/useSLAMonitoring';
+import { supabase } from '@/integrations/supabase/client';
+import { toast } from 'sonner';
 
 interface MonitoringDashboardProps {
   data: SLAData;
@@ -17,15 +20,66 @@ interface MonitoringDashboardProps {
 export const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ data, updateData }) => {
   const [newKPI, setNewKPI] = useState({ metric: '', target: 0 });
   const [newAlert, setNewAlert] = useState({ metric: '', threshold: 0 });
+  const [agreementId, setAgreementId] = useState<string | null>(null);
+  const [notificationsEnabled, setNotificationsEnabled] = useState(true);
 
   const kpis = data.kpiTargets || [];
   const alerts = data.alertThresholds || {};
+
+  const { violations, metrics, conditionStatuses, isLoading, recordMetric, resolveViolation, createCondition } = 
+    useSLAMonitoring(agreementId);
+
+  // Initialize agreement in database when monitoring is enabled
+  useEffect(() => {
+    if (data.monitoringEnabled && !agreementId && data.agreementHash) {
+      initializeAgreement();
+    }
+  }, [data.monitoringEnabled, data.agreementHash]);
+
+  const initializeAgreement = async () => {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return;
+
+    const { data: agreement, error } = await supabase
+      .from('sla_agreements')
+      .insert({
+        user_id: user.id,
+        agreement_data: data as any,
+        status: 'active',
+        agreement_hash: data.agreementHash || null
+      })
+      .select()
+      .single();
+
+    if (agreement && !error) {
+      setAgreementId(agreement.id);
+      
+      // Create initial conditions for KPIs
+      kpis.forEach(kpi => {
+        createCondition('kpi_target', {
+          metric: kpi.metric,
+          target: kpi.target
+        });
+      });
+
+      toast.success('Live monitoring activated');
+    }
+  };
 
   const addKPI = () => {
     if (newKPI.metric && newKPI.target > 0) {
       updateData({
         kpiTargets: [...kpis, { ...newKPI, current: 0 }]
       });
+      
+      // Create monitoring condition
+      if (agreementId) {
+        createCondition('kpi_target', {
+          metric: newKPI.metric,
+          target: newKPI.target
+        });
+      }
+      
       setNewKPI({ metric: '', target: 0 });
     }
   };
@@ -50,12 +104,19 @@ export const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ data, 
     updateData({ alertThresholds: updated });
   };
 
-  const simulateCurrentValues = () => {
+  const simulateCurrentValues = async () => {
     const updated = kpis.map(kpi => ({
       ...kpi,
       current: Math.floor(Math.random() * kpi.target * 1.2)
     }));
     updateData({ kpiTargets: updated });
+
+    // Record metrics in database
+    if (agreementId) {
+      for (const kpi of updated) {
+        await recordMetric(kpi.metric, kpi.current || 0, 'simulated');
+      }
+    }
   };
 
   return (
@@ -89,6 +150,98 @@ export const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ data, 
 
       {data.monitoringEnabled && (
         <>
+          {/* Live Violations Panel */}
+          {violations.length > 0 && (
+            <Card className="border-destructive bg-destructive/5">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-destructive">
+                  <AlertTriangle className="w-5 h-5" />
+                  Active Violations ({violations.length})
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                {violations.map((violation) => (
+                  <Card key={violation.id} className="bg-background">
+                    <CardContent className="pt-4">
+                      <div className="flex items-start justify-between">
+                        <div className="flex-1">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Badge variant={
+                              violation.severity === 'critical' ? 'destructive' :
+                              violation.severity === 'material' ? 'secondary' : 'default'
+                            }>
+                              {violation.severity}
+                            </Badge>
+                            <span className="text-xs text-muted-foreground">
+                              {new Date(violation.detected_at).toLocaleString()}
+                            </span>
+                          </div>
+                          <p className="text-sm font-medium mb-1">{violation.violation_description}</p>
+                          {violation.remediation_deadline && (
+                            <p className="text-xs text-muted-foreground">
+                              Remediation deadline: {new Date(violation.remediation_deadline).toLocaleDateString()}
+                            </p>
+                          )}
+                        </div>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => resolveViolation(violation.id)}
+                        >
+                          Resolve
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </CardContent>
+            </Card>
+          )}
+
+          {/* Notification Settings */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Bell className="w-5 h-5 text-primary" />
+                Live Notifications
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="flex items-center justify-between p-4 border rounded-lg">
+                <div>
+                  <Label className="text-sm font-medium">Real-time Alerts</Label>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    Receive instant notifications for violations and threshold breaches
+                  </p>
+                </div>
+                <Switch
+                  checked={notificationsEnabled}
+                  onCheckedChange={setNotificationsEnabled}
+                />
+              </div>
+              
+              {notificationsEnabled && (
+                <div className="space-y-2 p-3 bg-accent/30 rounded-lg">
+                  <p className="text-xs font-medium">Active notification channels:</p>
+                  <div className="flex flex-wrap gap-2">
+                    <Badge variant="outline">
+                      <CheckCircle className="w-3 h-3 mr-1" />
+                      In-app toasts
+                    </Badge>
+                    <Badge variant="outline">
+                      <CheckCircle className="w-3 h-3 mr-1" />
+                      Real-time updates
+                    </Badge>
+                    <Badge variant="outline">
+                      <CheckCircle className="w-3 h-3 mr-1" />
+                      Live dashboard
+                    </Badge>
+                  </div>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+
           <Card>
             <CardHeader>
               <div className="flex items-center justify-between">
@@ -234,6 +387,53 @@ export const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ data, 
             </CardContent>
           </Card>
 
+          {/* Live Condition Status */}
+          {conditionStatuses.length > 0 && (
+            <Card>
+              <CardHeader>
+                <div className="flex items-center justify-between">
+                  <CardTitle className="flex items-center gap-2">
+                    <Activity className="w-5 h-5 text-blue-600" />
+                    Live Condition Status
+                  </CardTitle>
+                  <Badge variant="outline" className="gap-1">
+                    <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+                    Live
+                  </Badge>
+                </div>
+              </CardHeader>
+              <CardContent className="space-y-2">
+                {conditionStatuses.map((check) => (
+                  <div key={check.id} className="flex items-center justify-between p-3 border rounded-lg">
+                    <div className="flex-1">
+                      <div className="font-medium text-sm">
+                        {check.sla_conditions?.condition_type || 'Condition'}
+                      </div>
+                      <div className="text-xs text-muted-foreground mt-1">
+                        Last checked: {new Date(check.check_time).toLocaleString()}
+                      </div>
+                      {check.actual_value !== null && check.expected_value !== null && (
+                        <div className="text-xs mt-1">
+                          Actual: {check.actual_value} / Expected: {check.expected_value}
+                        </div>
+                      )}
+                    </div>
+                    <Badge variant={
+                      check.status === 'met' ? 'default' :
+                      check.status === 'warning' ? 'secondary' :
+                      check.status === 'not_met' ? 'destructive' : 'outline'
+                    }>
+                      {check.status === 'met' && <CheckCircle className="w-3 h-3 mr-1" />}
+                      {check.status === 'warning' && <AlertTriangle className="w-3 h-3 mr-1" />}
+                      {check.status === 'not_met' && <XCircle className="w-3 h-3 mr-1" />}
+                      {check.status}
+                    </Badge>
+                  </div>
+                ))}
+              </CardContent>
+            </Card>
+          )}
+
           {(kpis.length > 0 || Object.keys(alerts).length > 0) && (
             <Card className="bg-green-50 border-green-200">
               <CardContent className="pt-6">
@@ -243,6 +443,11 @@ export const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ data, 
                     Monitoring dashboard configured ({kpis.length} KPIs, {Object.keys(alerts).length} alerts)
                   </span>
                 </div>
+                {agreementId && (
+                  <p className="text-xs text-green-600 mt-2">
+                    ✓ Live monitoring active • Real-time notifications enabled
+                  </p>
+                )}
               </CardContent>
             </Card>
           )}

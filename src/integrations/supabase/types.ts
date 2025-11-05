@@ -14,7 +14,211 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      agreement_metrics: {
+        Row: {
+          agreement_id: string | null
+          id: string
+          metric_name: string
+          metric_value: number
+          recorded_at: string | null
+          source: string | null
+        }
+        Insert: {
+          agreement_id?: string | null
+          id?: string
+          metric_name: string
+          metric_value: number
+          recorded_at?: string | null
+          source?: string | null
+        }
+        Update: {
+          agreement_id?: string | null
+          id?: string
+          metric_name?: string
+          metric_value?: number
+          recorded_at?: string | null
+          source?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "agreement_metrics_agreement_id_fkey"
+            columns: ["agreement_id"]
+            isOneToOne: false
+            referencedRelation: "sla_agreements"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      condition_checks: {
+        Row: {
+          actual_value: number | null
+          agreement_id: string | null
+          check_time: string | null
+          condition_id: string | null
+          expected_value: number | null
+          id: string
+          metadata: Json | null
+          status: string | null
+        }
+        Insert: {
+          actual_value?: number | null
+          agreement_id?: string | null
+          check_time?: string | null
+          condition_id?: string | null
+          expected_value?: number | null
+          id?: string
+          metadata?: Json | null
+          status?: string | null
+        }
+        Update: {
+          actual_value?: number | null
+          agreement_id?: string | null
+          check_time?: string | null
+          condition_id?: string | null
+          expected_value?: number | null
+          id?: string
+          metadata?: Json | null
+          status?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "condition_checks_agreement_id_fkey"
+            columns: ["agreement_id"]
+            isOneToOne: false
+            referencedRelation: "sla_agreements"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "condition_checks_condition_id_fkey"
+            columns: ["condition_id"]
+            isOneToOne: false
+            referencedRelation: "sla_conditions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sla_agreements: {
+        Row: {
+          agreement_data: Json
+          agreement_hash: string | null
+          created_at: string | null
+          id: string
+          last_checked_at: string | null
+          status: string | null
+          updated_at: string | null
+          user_id: string | null
+        }
+        Insert: {
+          agreement_data: Json
+          agreement_hash?: string | null
+          created_at?: string | null
+          id?: string
+          last_checked_at?: string | null
+          status?: string | null
+          updated_at?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          agreement_data?: Json
+          agreement_hash?: string | null
+          created_at?: string | null
+          id?: string
+          last_checked_at?: string | null
+          status?: string | null
+          updated_at?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      sla_conditions: {
+        Row: {
+          agreement_id: string | null
+          check_frequency: string | null
+          condition_config: Json
+          condition_type: string
+          created_at: string | null
+          id: string
+          is_active: boolean | null
+        }
+        Insert: {
+          agreement_id?: string | null
+          check_frequency?: string | null
+          condition_config: Json
+          condition_type: string
+          created_at?: string | null
+          id?: string
+          is_active?: boolean | null
+        }
+        Update: {
+          agreement_id?: string | null
+          check_frequency?: string | null
+          condition_config?: Json
+          condition_type?: string
+          created_at?: string | null
+          id?: string
+          is_active?: boolean | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sla_conditions_agreement_id_fkey"
+            columns: ["agreement_id"]
+            isOneToOne: false
+            referencedRelation: "sla_agreements"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sla_violations: {
+        Row: {
+          agreement_id: string | null
+          condition_id: string | null
+          detected_at: string | null
+          id: string
+          is_resolved: boolean | null
+          remediation_deadline: string | null
+          resolved_at: string | null
+          severity: string | null
+          violation_description: string
+        }
+        Insert: {
+          agreement_id?: string | null
+          condition_id?: string | null
+          detected_at?: string | null
+          id?: string
+          is_resolved?: boolean | null
+          remediation_deadline?: string | null
+          resolved_at?: string | null
+          severity?: string | null
+          violation_description: string
+        }
+        Update: {
+          agreement_id?: string | null
+          condition_id?: string | null
+          detected_at?: string | null
+          id?: string
+          is_resolved?: boolean | null
+          remediation_deadline?: string | null
+          resolved_at?: string | null
+          severity?: string | null
+          violation_description?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sla_violations_agreement_id_fkey"
+            columns: ["agreement_id"]
+            isOneToOne: false
+            referencedRelation: "sla_agreements"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sla_violations_condition_id_fkey"
+            columns: ["condition_id"]
+            isOneToOne: false
+            referencedRelation: "sla_conditions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never

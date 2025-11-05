@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
@@ -6,8 +6,10 @@ import { Textarea } from '@/components/ui/textarea';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { AlertTriangle, FileEdit, XCircle, Plus, Trash2, CheckCircle } from 'lucide-react';
+import { AlertTriangle, FileEdit, XCircle, Plus, Trash2, CheckCircle, Activity, Shield, RefreshCw } from 'lucide-react';
 import { SLAData } from '@/pages/SmartLicensingAgreement';
+import { useLiveConditionTracking } from '@/hooks/useLiveConditionTracking';
+import { supabase } from '@/integrations/supabase/client';
 
 interface AmendmentTerminationProps {
   data: SLAData;
@@ -25,7 +27,30 @@ const DEFAULT_TERMINATION_CONDITIONS = [
 
 export const AmendmentTermination: React.FC<AmendmentTerminationProps> = ({ data, updateData }) => {
   const [newCondition, setNewCondition] = useState('');
+  const [agreementId, setAgreementId] = useState<string | null>(null);
   const conditions = data.terminationConditions || [];
+
+  const { conditionStatuses, agreementStatus, checkConditionManually, clearCondition } = 
+    useLiveConditionTracking(agreementId, conditions);
+
+  // Get agreement ID if it exists
+  useEffect(() => {
+    if (data.agreementHash) {
+      fetchAgreementId();
+    }
+  }, [data.agreementHash]);
+
+  const fetchAgreementId = async () => {
+    const { data: agreement } = await supabase
+      .from('sla_agreements')
+      .select('id')
+      .eq('agreement_hash', data.agreementHash)
+      .single();
+
+    if (agreement) {
+      setAgreementId(agreement.id);
+    }
+  };
 
   const toggleCondition = (condition: string) => {
     const updated = conditions.includes(condition)
@@ -52,8 +77,50 @@ export const AmendmentTermination: React.FC<AmendmentTerminationProps> = ({ data
     conditions.length > 0 && 
     data.postTerminationObligations;
 
+  const getStatusColor = (status: string) => {
+    switch (status) {
+      case 'active': return 'default';
+      case 'triggered': return 'destructive';
+      case 'cleared': return 'secondary';
+      default: return 'outline';
+    }
+  };
+
   return (
     <div className="space-y-6">
+      {/* Live Agreement Status */}
+      {agreementId && (
+        <Card className={
+          agreementStatus === 'terminated' ? 'border-destructive bg-destructive/5' :
+          agreementStatus === 'breached' ? 'border-orange-500 bg-orange-50' :
+          'border-green-500 bg-green-50'
+        }>
+          <CardContent className="pt-6">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div className={`w-3 h-3 rounded-full ${
+                  agreementStatus === 'active' ? 'bg-green-500 animate-pulse' :
+                  agreementStatus === 'breached' ? 'bg-orange-500' :
+                  'bg-red-500'
+                }`} />
+                <div>
+                  <Label className="text-sm font-medium">Agreement Status</Label>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    Live monitoring of termination conditions
+                  </p>
+                </div>
+              </div>
+              <Badge variant={
+                agreementStatus === 'active' ? 'default' :
+                agreementStatus === 'breached' ? 'secondary' : 'destructive'
+              } className="text-base px-4 py-1">
+                {agreementStatus.toUpperCase()}
+              </Badge>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
@@ -94,10 +161,18 @@ export const AmendmentTermination: React.FC<AmendmentTerminationProps> = ({ data
 
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <XCircle className="w-5 h-5 text-red-600" />
-            Termination Conditions
-          </CardTitle>
+          <div className="flex items-center justify-between">
+            <CardTitle className="flex items-center gap-2">
+              <XCircle className="w-5 h-5 text-red-600" />
+              Termination Conditions
+            </CardTitle>
+            {agreementId && (
+              <Badge variant="outline" className="gap-1">
+                <Activity className="w-3 h-3" />
+                Live Tracking
+              </Badge>
+            )}
+          </div>
         </CardHeader>
         <CardContent className="space-y-4">
           <p className="text-sm text-muted-foreground">
@@ -105,18 +180,70 @@ export const AmendmentTermination: React.FC<AmendmentTerminationProps> = ({ data
           </p>
 
           <div className="space-y-2">
-            {DEFAULT_TERMINATION_CONDITIONS.map(condition => (
-              <div key={condition} className="flex items-center space-x-2 p-3 border rounded-lg hover:bg-accent/50 transition-colors">
-                <Checkbox
-                  id={condition}
-                  checked={conditions.includes(condition)}
-                  onCheckedChange={() => toggleCondition(condition)}
-                />
-                <Label htmlFor={condition} className="text-sm cursor-pointer flex-1">
-                  {condition}
-                </Label>
-              </div>
-            ))}
+            {DEFAULT_TERMINATION_CONDITIONS.map(condition => {
+              const liveStatus = conditionStatuses.find(s => s.condition === condition);
+              
+              return (
+                <Card key={condition} className={`transition-all ${
+                  liveStatus?.status === 'triggered' ? 'border-destructive bg-destructive/5' : ''
+                }`}>
+                  <CardContent className="pt-4">
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="flex items-start space-x-3 flex-1">
+                        <Checkbox
+                          id={condition}
+                          checked={conditions.includes(condition)}
+                          onCheckedChange={() => toggleCondition(condition)}
+                          className="mt-1"
+                        />
+                        <div className="flex-1">
+                          <Label htmlFor={condition} className="text-sm cursor-pointer font-medium">
+                            {condition}
+                          </Label>
+                          {liveStatus && (
+                            <div className="mt-2 space-y-1">
+                              <div className="flex items-center gap-2">
+                                <Badge variant={getStatusColor(liveStatus.status)} className="text-xs">
+                                  {liveStatus.status}
+                                </Badge>
+                                <span className="text-xs text-muted-foreground">
+                                  Last checked: {new Date(liveStatus.lastChecked).toLocaleString()}
+                                </span>
+                              </div>
+                              {liveStatus.details && (
+                                <p className="text-xs text-muted-foreground">{liveStatus.details}</p>
+                              )}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                      
+                      {liveStatus && conditions.includes(condition) && (
+                        <div className="flex gap-2">
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => checkConditionManually(condition)}
+                          >
+                            <RefreshCw className="w-3 h-3 mr-1" />
+                            Check
+                          </Button>
+                          {liveStatus.status === 'triggered' && (
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => clearCondition(condition)}
+                            >
+                              Clear
+                            </Button>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  </CardContent>
+                </Card>
+              );
+            })}
           </div>
 
           <div className="pt-4 border-t">
