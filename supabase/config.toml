@@ -8,3 +8,6 @@ verify_jwt = false
 
 [functions.check-sla-conditions.cron]
 schedule = "0 */6 * * *"
+
+[functions.send-violation-notification]
+verify_jwt = false

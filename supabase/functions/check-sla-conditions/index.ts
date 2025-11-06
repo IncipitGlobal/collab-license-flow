@@ -90,6 +90,22 @@ serve(async (req) => {
 
             if (violationError) {
               console.error('Error creating violation:', violationError);
+            } else {
+              // Send email notification
+              console.log('Sending email notification for violation');
+              try {
+                await sendViolationNotification(
+                  agreement,
+                  checkResult.severity,
+                  checkResult.description,
+                  remediationDeadline.toISOString(),
+                  checkResult.actualValue,
+                  checkResult.expectedValue
+                );
+              } catch (emailError) {
+                console.error('Failed to send email notification:', emailError);
+                // Don't fail the entire process if email fails
+              }
             }
           }
         }
@@ -128,6 +144,60 @@ serve(async (req) => {
     );
   }
 });
+
+// Send violation notification via email
+async function sendViolationNotification(
+  agreement: any,
+  severity: string,
+  violationDescription: string,
+  remediationDeadline: string,
+  actualValue?: number,
+  expectedValue?: number
+) {
+  const agreementData = agreement.agreement_data;
+  
+  // Extract email addresses from agreement parties
+  // Assuming parties have email addresses in the agreement data
+  const parties = agreementData?.parties || [];
+  
+  for (const party of parties) {
+    if (party.email) {
+      try {
+        const response = await fetch(
+          `${Deno.env.get('SUPABASE_URL')}/functions/v1/send-violation-notification`,
+          {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')}`,
+            },
+            body: JSON.stringify({
+              severity,
+              agreementTitle: agreementData.agreementTitle || 'Smart Licensing Agreement',
+              violationDescription,
+              detectedAt: new Date().toISOString(),
+              remediationDeadline,
+              actualValue,
+              expectedValue,
+              recipientEmail: party.email,
+              recipientName: party.legalName || party.role,
+              agreementId: agreement.id,
+            }),
+          }
+        );
+
+        if (!response.ok) {
+          const errorText = await response.text();
+          console.error(`Failed to send email to ${party.email}:`, errorText);
+        } else {
+          console.log(`Notification email sent to ${party.email}`);
+        }
+      } catch (error) {
+        console.error(`Error sending email to ${party.email}:`, error);
+      }
+    }
+  }
+}
 
 // Check specific condition logic
 async function checkCondition(agreement: any, condition: any) {

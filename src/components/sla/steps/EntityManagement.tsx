@@ -22,7 +22,8 @@ export const EntityManagement: React.FC<EntityManagementProps> = ({
     role: 'licensee' as const,
     legalName: '',
     registrationNumber: '',
-    revenueShare: 0
+    revenueShare: 0,
+    email: ''
   });
 
   const addParty = () => {
@@ -50,7 +51,8 @@ export const EntityManagement: React.FC<EntityManagementProps> = ({
       role: 'licensee',
       legalName: '',
       registrationNumber: '',
-      revenueShare: 0
+      revenueShare: 0,
+      email: ''
     });
 
     toast.success("Party added successfully");
@@ -126,6 +128,10 @@ export const EntityManagement: React.FC<EntityManagementProps> = ({
                     <div>
                       <Label className="text-sm">Legal Name</Label>
                       <p className="font-medium">{party.legalName}</p>
+                    </div>
+                    <div>
+                      <Label className="text-sm">Email</Label>
+                      <p className="font-medium text-sm">{party.email || 'Not provided'}</p>
                     </div>
                     <div>
                       <Label className="text-sm">Registration Number</Label>
@@ -230,6 +236,22 @@ export const EntityManagement: React.FC<EntityManagementProps> = ({
                 onChange={(e) => setNewParty(prev => ({ ...prev, legalName: e.target.value }))}
                 placeholder="Enter legal entity name"
               />
+            </div>
+
+            <div>
+              <Label htmlFor="party-email">
+                Email Address
+              </Label>
+              <Input
+                id="party-email"
+                type="email"
+                value={newParty.email}
+                onChange={(e) => setNewParty(prev => ({ ...prev, email: e.target.value }))}
+                placeholder="contact@company.com"
+              />
+              <p className="text-xs text-muted-foreground mt-1">
+                Required for SLA violation notifications
+              </p>
             </div>
 
             <div>

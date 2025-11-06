@@ -54,6 +54,7 @@ export interface SLAData {
     legalName: string;
     registrationNumber: string;
     revenueShare: number;
+    email?: string;
     businessValidated?: boolean;
   }>;
   
