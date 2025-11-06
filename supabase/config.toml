@@ -1,1 +1,10 @@
 project_id = "wrwtwbtkfbxujuybltav"
+
+[functions.ai-scenario-simulation]
+verify_jwt = false
+
+[functions.check-sla-conditions]
+verify_jwt = false
+
+[functions.check-sla-conditions.cron]
+schedule = "0 */6 * * *"

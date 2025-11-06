@@ -7,6 +7,8 @@ import { Badge } from '@/components/ui/badge';
 import { Brain, TrendingUp, TrendingDown, DollarSign, AlertTriangle, Zap } from 'lucide-react';
 import { SLAData } from '@/pages/SmartLicensingAgreement';
 import { Progress } from '@/components/ui/progress';
+import { supabase } from '@/integrations/supabase/client';
+import { toast } from 'sonner';
 
 interface ScenarioSimulationProps {
   data: SLAData;
@@ -18,41 +20,92 @@ export const ScenarioSimulation: React.FC<ScenarioSimulationProps> = ({ data, up
   const [marketGrowth, setMarketGrowth] = useState(15);
   const [simulating, setSimulating] = useState(false);
 
-  const runSimulation = () => {
+  const runSimulation = async () => {
     setSimulating(true);
-    setTimeout(() => {
+    
+    try {
+      console.log('Starting AI scenario simulation...');
+      
+      const { data: responseData, error } = await supabase.functions.invoke('ai-scenario-simulation', {
+        body: {
+          agreementData: data,
+          salesVolume,
+          marketGrowth
+        }
+      });
+
+      if (error) {
+        console.error('Edge function error:', error);
+        throw error;
+      }
+
+      if (responseData.error) {
+        throw new Error(responseData.error);
+      }
+
+      console.log('AI simulation response:', responseData);
+
+      // Transform AI response to match our UI format
+      const results = responseData.scenarios?.map((scenario: any) => ({
+        scenario: scenario.name,
+        revenue: scenario.revenue,
+        risk: scenario.probability,
+        description: scenario.description
+      })) || [];
+
+      const suggestions = responseData.recommendations || [];
+
+      updateData({ 
+        simulationResults: results,
+        optimizationSuggestions: suggestions,
+        riskFactors: responseData.riskFactors || []
+      });
+
+      toast.success('AI analysis completed successfully');
+      
+    } catch (error) {
+      console.error('Simulation error:', error);
+      
+      const errorMessage = error instanceof Error ? error.message : 'Failed to run simulation';
+      
+      if (errorMessage.includes('429')) {
+        toast.error('Rate limit exceeded. Please try again in a moment.');
+      } else if (errorMessage.includes('402')) {
+        toast.error('AI credits exhausted. Please add credits to continue.');
+      } else {
+        toast.error(`Simulation failed: ${errorMessage}`);
+      }
+      
+      // Fallback to basic calculation
       const baseRevenue = salesVolume * (data.royaltyRate || 5) / 100;
       const results = [
         {
           scenario: 'Conservative',
           revenue: baseRevenue * 0.7,
-          risk: 25
+          risk: 25,
+          description: 'Market challenges, slower adoption'
         },
         {
           scenario: 'Expected',
           revenue: baseRevenue,
-          risk: 45
+          risk: 45,
+          description: 'Baseline performance expectations'
         },
         {
           scenario: 'Optimistic',
           revenue: baseRevenue * 1.5,
-          risk: 70
+          risk: 70,
+          description: 'Strong market conditions, high demand'
         }
-      ];
-
-      const suggestions = [
-        `Consider reducing royalty rate by 1% to increase market penetration`,
-        `Add performance bonuses at $${(salesVolume * 1.5).toLocaleString()} sales milestone`,
-        `Territory expansion could increase revenue by 25-40%`,
-        `Minimum guarantee of $${(baseRevenue * 0.3).toLocaleString()} protects licensor downside`
       ];
 
       updateData({ 
         simulationResults: results,
-        optimizationSuggestions: suggestions
+        optimizationSuggestions: ['AI analysis temporarily unavailable. Basic calculations shown.']
       });
+    } finally {
       setSimulating(false);
-    }, 2000);
+    }
   };
 
   const results = data.simulationResults || [];
@@ -132,9 +185,11 @@ export const ScenarioSimulation: React.FC<ScenarioSimulationProps> = ({ data, up
                       <div>
                         <Label className="font-medium">{result.scenario} Scenario</Label>
                         <p className="text-xs text-muted-foreground">
-                          {index === 0 && 'Market challenges, slower adoption'}
-                          {index === 1 && 'Baseline performance expectations'}
-                          {index === 2 && 'Strong market conditions, high demand'}
+                          {result.description || 
+                            (index === 0 && 'Market challenges, slower adoption') ||
+                            (index === 1 && 'Baseline performance expectations') ||
+                            (index === 2 && 'Strong market conditions, high demand')
+                          }
                         </p>
                       </div>
                       <Badge variant={index === 0 ? "secondary" : index === 1 ? "default" : "default"}>

@@ -121,8 +121,9 @@ export interface SLAData {
   certificateGenerated?: boolean;
   
   // Scenario Simulation
-  simulationResults?: Array<{ scenario: string; revenue: number; risk: number }>;
+  simulationResults?: Array<{ scenario: string; revenue: number; risk: number; description?: string }>;
   optimizationSuggestions?: string[];
+  riskFactors?: string[];
   
   // Monitoring Dashboard
   kpiTargets?: Array<{ metric: string; target: number; current?: number }>;
