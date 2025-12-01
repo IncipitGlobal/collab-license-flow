@@ -97,6 +97,108 @@ export type Database = {
           },
         ]
       }
+      notification_history: {
+        Row: {
+          created_at: string
+          delivery_status: string
+          id: string
+          message: string
+          read: boolean
+          read_at: string | null
+          related_agreement_id: string | null
+          related_violation_id: string | null
+          title: string
+          type: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          delivery_status?: string
+          id?: string
+          message: string
+          read?: boolean
+          read_at?: string | null
+          related_agreement_id?: string | null
+          related_violation_id?: string | null
+          title: string
+          type: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          delivery_status?: string
+          id?: string
+          message?: string
+          read?: boolean
+          read_at?: string | null
+          related_agreement_id?: string | null
+          related_violation_id?: string | null
+          title?: string
+          type?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notification_history_related_agreement_id_fkey"
+            columns: ["related_agreement_id"]
+            isOneToOne: false
+            referencedRelation: "sla_agreements"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "notification_history_related_violation_id_fkey"
+            columns: ["related_violation_id"]
+            isOneToOne: false
+            referencedRelation: "sla_violations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      notification_preferences: {
+        Row: {
+          created_at: string
+          critical_violations_enabled: boolean
+          email_enabled: boolean
+          frequency_limit: string
+          id: string
+          material_violations_enabled: boolean
+          minor_violations_enabled: boolean
+          quiet_hours_enabled: boolean
+          quiet_hours_end: string | null
+          quiet_hours_start: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          critical_violations_enabled?: boolean
+          email_enabled?: boolean
+          frequency_limit?: string
+          id?: string
+          material_violations_enabled?: boolean
+          minor_violations_enabled?: boolean
+          quiet_hours_enabled?: boolean
+          quiet_hours_end?: string | null
+          quiet_hours_start?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          critical_violations_enabled?: boolean
+          email_enabled?: boolean
+          frequency_limit?: string
+          id?: string
+          material_violations_enabled?: boolean
+          minor_violations_enabled?: boolean
+          quiet_hours_enabled?: boolean
+          quiet_hours_end?: string | null
+          quiet_hours_start?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       sla_agreements: {
         Row: {
           agreement_data: Json
