@@ -90,18 +90,18 @@ const Dashboard = () => {
   
   return (
     <SidebarProvider>
-      <div className="min-h-screen flex w-full">
+      <div className="flex min-h-screen w-full">
         <AppSidebar />
         
-        <div className="flex-1 flex flex-col">
-          <header className="h-12 flex items-center border-b bg-background">
+        <div className="flex flex-1 flex-col w-full">
+          <header className="h-12 flex items-center border-b bg-background sticky top-0 z-10">
             <SidebarTrigger className="ml-2" />
             <Navbar>
               <div className="flex-1" />
             </Navbar>
           </header>
           
-          <main className="flex-1 overflow-y-auto p-4 md:p-6">
+          <main className="flex-1 p-4 md:p-6 overflow-auto">
             <div className="container mx-auto max-w-7xl">
               <div className="flex justify-between items-center mb-6">
                 <h1 className="text-2xl font-bold">Dashboard</h1>
