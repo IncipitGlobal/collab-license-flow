@@ -7,6 +7,7 @@ import {
   TrendingUp, Zap, Settings, RefreshCw, Target, Link, Globe
 } from 'lucide-react';
 import { toast } from 'sonner';
+import { NotificationCenter } from '@/components/sla/NotificationCenter';
 import { PANDORASteps } from '@/components/pandora/PANDORASteps';
 import { PANDORAAIAssistant } from '@/components/pandora/PANDORAAIAssistant';
 import { PANDORAHeader } from '@/components/pandora/PANDORAHeader';
@@ -198,6 +199,9 @@ const MultiTokenSLAContent = () => {
   return (
     <Layout>
       <div className="container mx-auto py-6">
+        <div className="flex items-center justify-end mb-4">
+          <NotificationCenter />
+        </div>
         <PANDORAHeader
           data={state}
           showAIAssistant={showAIAssistant}

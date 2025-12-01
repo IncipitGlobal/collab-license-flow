@@ -20,6 +20,7 @@ import {
   TrendingUp
 } from 'lucide-react';
 import { toast } from 'sonner';
+import { NotificationCenter } from '@/components/sla/NotificationCenter';
 import { SLASteps } from '@/components/sla/SLASteps';
 import { SLAAIAssistant } from '@/components/sla/SLAAIAssistant';
 import { AgreementInitialisation } from '@/components/sla/steps/AgreementInitialisation';
@@ -284,10 +285,11 @@ const SmartLicensingAgreement = () => {
               Create, negotiate, and monitor complex IP licenses with AI guidance
             </p>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2">
             <Badge variant={slaData.aiRiskScore! <= 3 ? "default" : slaData.aiRiskScore! <= 7 ? "secondary" : "destructive"}>
               Risk Score: {slaData.aiRiskScore}/10
             </Badge>
+            <NotificationCenter />
             <Button
               variant="outline"
               onClick={() => setShowAIAssistant(!showAIAssistant)}

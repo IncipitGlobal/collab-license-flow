@@ -3,8 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Switch } from '@/components/ui/switch';
-import { CheckCircle, FileCheck, Hash, Fingerprint, Download, Share2 } from 'lucide-react';
+import { CheckCircle, FileCheck, Hash, Fingerprint, Download, Share2, Shield } from 'lucide-react';
 import { SLAData } from '@/pages/SmartLicensingAgreement';
 import { toast } from 'sonner';
 
@@ -16,16 +15,37 @@ interface TokenizationVerificationProps {
 export const TokenizationVerification: React.FC<TokenizationVerificationProps> = ({ data, updateData }) => {
   const [generating, setGenerating] = useState(false);
 
-  const generateAgreementHash = () => {
+  const generateAgreementHash = async () => {
     setGenerating(true);
-    setTimeout(() => {
-      const hash = 'SHA256:' + Array.from({ length: 64 }, () => 
-        Math.floor(Math.random() * 16).toString(16)
-      ).join('');
+    
+    try {
+      // Create agreement data string from SLA data
+      const agreementData = JSON.stringify({
+        type: data.agreementType,
+        title: data.agreementTitle,
+        parties: data.parties,
+        royaltyRate: data.royaltyRate,
+        timestamp: new Date().toISOString()
+      });
+
+      // Use Web Crypto API to generate SHA-256 hash
+      const encoder = new TextEncoder();
+      const dataBuffer = encoder.encode(agreementData);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', dataBuffer);
+      
+      // Convert to hex string
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+      const hash = 'SHA256:' + hashHex;
+      
       updateData({ agreementHash: hash });
       setGenerating(false);
-      toast.success('Agreement hash generated successfully');
-    }, 2000);
+      toast.success('Agreement hash generated using Web Crypto API');
+    } catch (error) {
+      console.error('Hash generation failed:', error);
+      toast.error('Failed to generate hash. Please try again.');
+      setGenerating(false);
+    }
   };
 
   const initializeSignatures = () => {
@@ -54,12 +74,22 @@ export const TokenizationVerification: React.FC<TokenizationVerificationProps> =
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Hash className="w-5 h-5 text-blue-600" />
-            Agreement Hash Generation
+            Web Crypto Verification
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
+          <div className="flex items-start gap-3 p-3 bg-blue-50 border border-blue-200 rounded-lg">
+            <Shield className="w-5 h-5 text-blue-600 mt-0.5" />
+            <div className="space-y-1">
+              <p className="text-sm font-medium text-blue-900">Secure Browser-Based Verification</p>
+              <p className="text-xs text-blue-700">
+                Uses the Web Crypto API to generate a cryptographic hash of your agreement directly in your browser. 
+                This ensures data privacy and creates an immutable verification signature.
+              </p>
+            </div>
+          </div>
           <p className="text-sm text-muted-foreground">
-            Create a cryptographic hash of the final agreement to ensure immutability and verify authenticity.
+            Generate a SHA-256 hash of the agreement to ensure immutability and verify authenticity.
           </p>
 
           {!data.agreementHash ? (
@@ -177,40 +207,16 @@ export const TokenizationVerification: React.FC<TokenizationVerificationProps> =
 
       <Card>
         <CardHeader>
-          <CardTitle>Blockchain Recording (Optional)</CardTitle>
+          <CardTitle className="flex items-center gap-2">
+            <Shield className="w-5 h-5 text-purple-600" />
+            Verification Certificate
+          </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="flex items-center justify-between p-4 border rounded-lg">
-            <div>
-              <Label className="text-sm font-medium">Record on Blockchain</Label>
-              <p className="text-xs text-muted-foreground mt-1">
-                Store agreement hash on blockchain for immutable verification
-              </p>
-            </div>
-            <Switch
-              checked={data.blockchainEnabled || false}
-              onCheckedChange={(checked) => updateData({ blockchainEnabled: checked })}
-            />
-          </div>
+          <p className="text-sm text-muted-foreground">
+            Generate a digital certificate proving the integrity and authenticity of the agreement using Web Crypto verification.
+          </p>
 
-          {data.blockchainEnabled && (
-            <Card className="bg-blue-50 border-blue-200">
-              <CardContent className="pt-4 text-sm text-blue-700">
-                <p>
-                  Blockchain recording provides an immutable, timestamped record of your agreement. 
-                  This adds an extra layer of verification and can be useful for legal disputes.
-                </p>
-              </CardContent>
-            </Card>
-          )}
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>Verification Certificate</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
           {!data.certificateGenerated ? (
             <Button
               onClick={generateCertificate}
