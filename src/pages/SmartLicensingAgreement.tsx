@@ -23,6 +23,7 @@ import { toast } from 'sonner';
 import { NotificationCenter } from '@/components/sla/NotificationCenter';
 import { SLASteps } from '@/components/sla/SLASteps';
 import { SLAAIAssistant } from '@/components/sla/SLAAIAssistant';
+import { NotificationPreferences } from '@/components/sla/NotificationPreferences';
 import { AgreementInitialisation } from '@/components/sla/steps/AgreementInitialisation';
 import { EntityManagement } from '@/components/sla/steps/EntityManagement';
 import { IPAssetManagement } from '@/components/sla/steps/IPAssetManagement';

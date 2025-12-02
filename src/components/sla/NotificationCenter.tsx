@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Bell, Check, X, AlertTriangle, Info, CheckCircle } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Bell, Check, X, AlertTriangle, Info, CheckCircle, History, Settings } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   Popover,
@@ -10,6 +10,9 @@ import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Card } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
+import { supabase } from '@/integrations/supabase/client';
+import { toast } from 'sonner';
+import { useNavigate } from 'react-router-dom';
 
 export interface Notification {
   id: string;
@@ -25,6 +28,7 @@ interface NotificationCenterProps {
 }
 
 export const NotificationCenter: React.FC<NotificationCenterProps> = ({ className }) => {
+  const navigate = useNavigate();
   const [notifications, setNotifications] = useState<Notification[]>([
     {
       id: '1',
@@ -51,6 +55,80 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({ classNam
       read: true
     }
   ]);
+
+  // Subscribe to real-time notifications from database
+  useEffect(() => {
+    const channel = supabase
+      .channel('notification-updates')
+      .on(
+        'postgres_changes',
+        {
+          event: 'INSERT',
+          schema: 'public',
+          table: 'notification_history'
+        },
+        (payload) => {
+          const newNotification = payload.new as any;
+          const notification: Notification = {
+            id: newNotification.id,
+            type: newNotification.type,
+            title: newNotification.title,
+            message: newNotification.message,
+            timestamp: new Date(newNotification.created_at),
+            read: newNotification.read
+          };
+          
+          setNotifications(prev => [notification, ...prev]);
+          
+          // Show toast for new violations
+          if (newNotification.type === 'error') {
+            toast.error(newNotification.title, {
+              description: newNotification.message
+            });
+          } else if (newNotification.type === 'warning') {
+            toast.warning(newNotification.title, {
+              description: newNotification.message
+            });
+          }
+        }
+      )
+      .subscribe();
+
+    // Also subscribe to violation updates
+    const violationChannel = supabase
+      .channel('violation-updates')
+      .on(
+        'postgres_changes',
+        {
+          event: 'INSERT',
+          schema: 'public',
+          table: 'sla_violations'
+        },
+        (payload) => {
+          const violation = payload.new as any;
+          const notification: Notification = {
+            id: `violation-${violation.id}`,
+            type: violation.severity === 'critical' ? 'error' : violation.severity === 'material' ? 'warning' : 'info',
+            title: `SLA Violation: ${violation.severity}`,
+            message: violation.violation_description,
+            timestamp: new Date(violation.detected_at),
+            read: false
+          };
+          
+          setNotifications(prev => [notification, ...prev]);
+          
+          toast.error(`New ${violation.severity} violation detected`, {
+            description: violation.violation_description
+          });
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+      supabase.removeChannel(violationChannel);
+    };
+  }, []);
 
   const unreadCount = notifications.filter(n => !n.read).length;
 
@@ -129,6 +207,15 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({ classNam
               Mark all as read
             </Button>
           )}
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => navigate('/notifications/history')}
+            className="h-8 text-xs"
+          >
+            <History className="w-3 h-3 mr-1" />
+            History
+          </Button>
         </div>
         
         <ScrollArea className="h-[400px]">

@@ -43,6 +43,7 @@ import InvoiceGenerator from '@/pages/InvoiceGenerator';
 import KnowledgeBase from '@/pages/KnowledgeBase';
 import Profile from '@/pages/Profile';
 import NotFound from '@/pages/NotFound';
+import NotificationHistory from '@/pages/NotificationHistory';
 
 function App() {
   return (
@@ -63,6 +64,7 @@ function App() {
         <Route path="/licensing/builder" element={<LicensingBuilder />} />
         <Route path="/sla" element={<SmartLicensingAgreement />} />
         <Route path="/sla/multi-token" element={<MultiTokenSLA />} />
+        <Route path="/notifications/history" element={<NotificationHistory />} />
         <Route path="/royalfin" element={<RoyalFin />} />
         <Route path="/royalfin/dashboard" element={<RoyalFinDashboard />} />
         <Route path="/royalfin/new-agreement" element={<RoyalFinNewAgreement />} />

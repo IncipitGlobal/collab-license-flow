@@ -5,12 +5,20 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Switch } from '@/components/ui/switch';
-import { BarChart3, Plus, Trash2, Bell, Activity, CheckCircle, AlertTriangle, XCircle, RefreshCw } from 'lucide-react';
+import { BarChart3, Plus, Trash2, Bell, Activity, CheckCircle, AlertTriangle, XCircle, RefreshCw, PlayCircle, Settings } from 'lucide-react';
 import { SLAData } from '@/pages/SmartLicensingAgreement';
 import { Progress } from '@/components/ui/progress';
 import { useSLAMonitoring } from '@/hooks/useSLAMonitoring';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import { NotificationPreferences } from '@/components/sla/NotificationPreferences';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 
 interface MonitoringDashboardProps {
   data: SLAData;
@@ -22,6 +30,8 @@ export const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ data, 
   const [newAlert, setNewAlert] = useState({ metric: '', threshold: 0 });
   const [agreementId, setAgreementId] = useState<string | null>(null);
   const [notificationsEnabled, setNotificationsEnabled] = useState(true);
+  const [isCheckingConditions, setIsCheckingConditions] = useState(false);
+  const [showPreferences, setShowPreferences] = useState(false);
 
   const kpis = data.kpiTargets || [];
   const alerts = data.alertThresholds || {};
@@ -104,6 +114,28 @@ export const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ data, 
     updateData({ alertThresholds: updated });
   };
 
+  const checkConditionsNow = async () => {
+    setIsCheckingConditions(true);
+    try {
+      const { data: result, error } = await supabase.functions.invoke('check-sla-conditions', {
+        body: { manual: true, agreementId }
+      });
+
+      if (error) {
+        throw error;
+      }
+
+      toast.success('Condition check completed', {
+        description: `Checked ${result?.checked || 0} conditions`
+      });
+    } catch (error) {
+      console.error('Error checking conditions:', error);
+      toast.error('Failed to check conditions');
+    } finally {
+      setIsCheckingConditions(false);
+    }
+  };
+
   const simulateCurrentValues = async () => {
     const updated = kpis.map(kpi => ({
       ...kpi,
@@ -144,6 +176,34 @@ export const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ data, 
               checked={data.monitoringEnabled || false}
               onCheckedChange={(checked) => updateData({ monitoringEnabled: checked })}
             />
+          </div>
+
+          {/* Manual Condition Check Button */}
+          <div className="flex items-center gap-3 p-4 border rounded-lg bg-blue-50 border-blue-200">
+            <div className="flex-1">
+              <Label className="text-sm font-medium text-blue-900">Manual Compliance Check</Label>
+              <p className="text-xs text-blue-700 mt-1">
+                Trigger an immediate SLA compliance check on all active conditions
+              </p>
+            </div>
+            <Button 
+              onClick={checkConditionsNow} 
+              disabled={isCheckingConditions}
+              variant="default"
+              className="gap-2"
+            >
+              {isCheckingConditions ? (
+                <>
+                  <RefreshCw className="w-4 h-4 animate-spin" />
+                  Checking...
+                </>
+              ) : (
+                <>
+                  <PlayCircle className="w-4 h-4" />
+                  Check Now
+                </>
+              )}
+            </Button>
           </div>
         </CardContent>
       </Card>
@@ -201,10 +261,26 @@ export const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ data, 
           {/* Notification Settings */}
           <Card>
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Bell className="w-5 h-5 text-primary" />
-                Live Notifications
-              </CardTitle>
+              <div className="flex items-center justify-between">
+                <CardTitle className="flex items-center gap-2">
+                  <Bell className="w-5 h-5 text-primary" />
+                  Live Notifications
+                </CardTitle>
+                <Dialog open={showPreferences} onOpenChange={setShowPreferences}>
+                  <DialogTrigger asChild>
+                    <Button variant="outline" size="sm" className="gap-2">
+                      <Settings className="w-4 h-4" />
+                      Preferences
+                    </Button>
+                  </DialogTrigger>
+                  <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+                    <DialogHeader>
+                      <DialogTitle>Notification Preferences</DialogTitle>
+                    </DialogHeader>
+                    <NotificationPreferences />
+                  </DialogContent>
+                </Dialog>
+              </div>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="flex items-center justify-between p-4 border rounded-lg">
