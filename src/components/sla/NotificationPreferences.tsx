@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
@@ -17,10 +17,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Input } from '@/components/ui/input';
-
-interface NotificationPreferencesProps {
-  userId?: string;
-}
 
 interface Preferences {
   email_enabled: boolean;
@@ -44,43 +40,52 @@ const defaultPreferences: Preferences = {
   quiet_hours_end: '08:00'
 };
 
-export const NotificationPreferences: React.FC<NotificationPreferencesProps> = ({ userId }) => {
+export const NotificationPreferences: React.FC = () => {
   const [preferences, setPreferences] = useState<Preferences>(defaultPreferences);
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const [hasChanges, setHasChanges] = useState(false);
+  const hasFetched = useRef(false);
+
+  const fetchPreferences = useCallback(async () => {
+    if (hasFetched.current) return;
+    hasFetched.current = true;
+    
+    try {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) {
+        setIsLoading(false);
+        return;
+      }
+
+      const { data, error } = await supabase
+        .from('notification_preferences')
+        .select('*')
+        .eq('user_id', user.id)
+        .maybeSingle();
+
+      if (data && !error) {
+        setPreferences({
+          email_enabled: data.email_enabled,
+          minor_violations_enabled: data.minor_violations_enabled,
+          material_violations_enabled: data.material_violations_enabled,
+          critical_violations_enabled: data.critical_violations_enabled,
+          frequency_limit: data.frequency_limit as Preferences['frequency_limit'],
+          quiet_hours_enabled: data.quiet_hours_enabled,
+          quiet_hours_start: data.quiet_hours_start || '22:00',
+          quiet_hours_end: data.quiet_hours_end || '08:00'
+        });
+      }
+    } catch (error) {
+      console.error('Error fetching preferences:', error);
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
 
   useEffect(() => {
     fetchPreferences();
-  }, [userId]);
-
-  const fetchPreferences = async () => {
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) {
-      setIsLoading(false);
-      return;
-    }
-
-    const { data, error } = await supabase
-      .from('notification_preferences')
-      .select('*')
-      .eq('user_id', user.id)
-      .maybeSingle();
-
-    if (data) {
-      setPreferences({
-        email_enabled: data.email_enabled,
-        minor_violations_enabled: data.minor_violations_enabled,
-        material_violations_enabled: data.material_violations_enabled,
-        critical_violations_enabled: data.critical_violations_enabled,
-        frequency_limit: data.frequency_limit as Preferences['frequency_limit'],
-        quiet_hours_enabled: data.quiet_hours_enabled,
-        quiet_hours_start: data.quiet_hours_start || '22:00',
-        quiet_hours_end: data.quiet_hours_end || '08:00'
-      });
-    }
-    setIsLoading(false);
-  };
+  }, [fetchPreferences]);
 
   const updatePreference = <K extends keyof Preferences>(key: K, value: Preferences[K]) => {
     setPreferences(prev => ({ ...prev, [key]: value }));

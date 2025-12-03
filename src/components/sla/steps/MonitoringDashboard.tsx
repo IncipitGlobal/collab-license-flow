@@ -5,13 +5,15 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Switch } from '@/components/ui/switch';
-import { BarChart3, Plus, Trash2, Bell, Activity, CheckCircle, AlertTriangle, XCircle, RefreshCw, PlayCircle, Settings } from 'lucide-react';
+import { BarChart3, Plus, Trash2, Bell, Activity, CheckCircle, AlertTriangle, XCircle, RefreshCw, PlayCircle, Settings, Webhook } from 'lucide-react';
 import { SLAData } from '@/pages/SmartLicensingAgreement';
 import { Progress } from '@/components/ui/progress';
 import { useSLAMonitoring } from '@/hooks/useSLAMonitoring';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { NotificationPreferences } from '@/components/sla/NotificationPreferences';
+import { WebhookConfiguration } from '@/components/sla/WebhookConfiguration';
+import { ViolationResolution } from '@/components/sla/ViolationResolution';
 import {
   Dialog,
   DialogContent,
@@ -19,6 +21,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 interface MonitoringDashboardProps {
   data: SLAData;
@@ -223,33 +226,39 @@ export const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ data, 
                 {violations.map((violation) => (
                   <Card key={violation.id} className="bg-background">
                     <CardContent className="pt-4">
-                      <div className="flex items-start justify-between">
-                        <div className="flex-1">
-                          <div className="flex items-center gap-2 mb-2">
-                            <Badge variant={
-                              violation.severity === 'critical' ? 'destructive' :
-                              violation.severity === 'material' ? 'secondary' : 'default'
-                            }>
-                              {violation.severity}
-                            </Badge>
-                            <span className="text-xs text-muted-foreground">
-                              {new Date(violation.detected_at).toLocaleString()}
-                            </span>
+                      <div className="flex flex-col gap-4">
+                        <div className="flex items-start justify-between">
+                          <div className="flex-1">
+                            <div className="flex items-center gap-2 mb-2">
+                              <Badge variant={
+                                violation.severity === 'critical' ? 'destructive' :
+                                violation.severity === 'material' ? 'secondary' : 'default'
+                              }>
+                                {violation.severity}
+                              </Badge>
+                              <span className="text-xs text-muted-foreground">
+                                {new Date(violation.detected_at).toLocaleString()}
+                              </span>
+                            </div>
+                            <p className="text-sm font-medium mb-1">{violation.violation_description}</p>
+                            {violation.remediation_deadline && (
+                              <p className="text-xs text-muted-foreground">
+                                Remediation deadline: {new Date(violation.remediation_deadline).toLocaleDateString()}
+                              </p>
+                            )}
                           </div>
-                          <p className="text-sm font-medium mb-1">{violation.violation_description}</p>
-                          {violation.remediation_deadline && (
-                            <p className="text-xs text-muted-foreground">
-                              Remediation deadline: {new Date(violation.remediation_deadline).toLocaleDateString()}
-                            </p>
-                          )}
                         </div>
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          onClick={() => resolveViolation(violation.id)}
-                        >
-                          Resolve
-                        </Button>
+                        <ViolationResolution 
+                          violation={{
+                            id: violation.id,
+                            violation_description: violation.violation_description,
+                            severity: violation.severity || 'minor',
+                            detected_at: violation.detected_at || new Date().toISOString(),
+                            remediation_deadline: violation.remediation_deadline,
+                            is_resolved: violation.is_resolved || false
+                          }}
+                          onResolved={() => resolveViolation(violation.id)}
+                        />
                       </div>
                     </CardContent>
                   </Card>
@@ -273,11 +282,22 @@ export const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ data, 
                       Preferences
                     </Button>
                   </DialogTrigger>
-                  <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+                  <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
                     <DialogHeader>
-                      <DialogTitle>Notification Preferences</DialogTitle>
+                      <DialogTitle>Notification Settings</DialogTitle>
                     </DialogHeader>
-                    <NotificationPreferences />
+                    <Tabs defaultValue="preferences" className="w-full">
+                      <TabsList className="grid w-full grid-cols-2">
+                        <TabsTrigger value="preferences">Preferences</TabsTrigger>
+                        <TabsTrigger value="webhooks">Webhooks</TabsTrigger>
+                      </TabsList>
+                      <TabsContent value="preferences" className="mt-4">
+                        <NotificationPreferences />
+                      </TabsContent>
+                      <TabsContent value="webhooks" className="mt-4">
+                        <WebhookConfiguration />
+                      </TabsContent>
+                    </Tabs>
                   </DialogContent>
                 </Dialog>
               </div>
