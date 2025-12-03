@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
@@ -39,24 +39,33 @@ export const WebhookConfiguration: React.FC = () => {
     webhook_url: '',
     severity_filter: ['critical', 'material']
   });
+  const hasFetched = useRef(false);
 
   const fetchWebhooks = useCallback(async () => {
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) {
+    if (hasFetched.current) return;
+    hasFetched.current = true;
+    
+    try {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) {
+        setIsLoading(false);
+        return;
+      }
+
+      const { data, error } = await supabase
+        .from('webhook_configurations')
+        .select('*')
+        .eq('user_id', user.id)
+        .order('created_at', { ascending: false });
+
+      if (!error && data) {
+        setWebhooks(data as WebhookConfig[]);
+      }
+    } catch (error) {
+      console.error('Error fetching webhooks:', error);
+    } finally {
       setIsLoading(false);
-      return;
     }
-
-    const { data, error } = await supabase
-      .from('webhook_configurations')
-      .select('*')
-      .eq('user_id', user.id)
-      .order('created_at', { ascending: false });
-
-    if (!error && data) {
-      setWebhooks(data as WebhookConfig[]);
-    }
-    setIsLoading(false);
   }, []);
 
   useEffect(() => {
@@ -92,6 +101,7 @@ export const WebhookConfiguration: React.FC = () => {
       toast.success('Webhook added successfully');
       setNewWebhook({ name: '', webhook_type: 'slack', webhook_url: '', severity_filter: ['critical', 'material'] });
       setShowAddForm(false);
+      hasFetched.current = false;
       fetchWebhooks();
     }
   };
