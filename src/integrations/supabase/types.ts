@@ -97,6 +97,62 @@ export type Database = {
           },
         ]
       }
+      notification_delivery: {
+        Row: {
+          attempt_count: number
+          channel: string
+          created_at: string
+          error_message: string | null
+          id: string
+          last_attempt_at: string | null
+          max_attempts: number
+          metadata: Json | null
+          next_retry_at: string | null
+          notification_id: string | null
+          recipient: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          attempt_count?: number
+          channel: string
+          created_at?: string
+          error_message?: string | null
+          id?: string
+          last_attempt_at?: string | null
+          max_attempts?: number
+          metadata?: Json | null
+          next_retry_at?: string | null
+          notification_id?: string | null
+          recipient: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          attempt_count?: number
+          channel?: string
+          created_at?: string
+          error_message?: string | null
+          id?: string
+          last_attempt_at?: string | null
+          max_attempts?: number
+          metadata?: Json | null
+          next_retry_at?: string | null
+          notification_id?: string | null
+          recipient?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notification_delivery_notification_id_fkey"
+            columns: ["notification_id"]
+            isOneToOne: false
+            referencedRelation: "notification_history"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       notification_history: {
         Row: {
           created_at: string
@@ -320,6 +376,101 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      violation_resolutions: {
+        Row: {
+          approval_chain: Json | null
+          created_at: string
+          documentation_url: string | null
+          id: string
+          resolution_notes: string | null
+          resolution_type: string
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: string
+          submitted_at: string
+          submitted_by: string
+          updated_at: string
+          violation_id: string
+        }
+        Insert: {
+          approval_chain?: Json | null
+          created_at?: string
+          documentation_url?: string | null
+          id?: string
+          resolution_notes?: string | null
+          resolution_type: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          submitted_at?: string
+          submitted_by: string
+          updated_at?: string
+          violation_id: string
+        }
+        Update: {
+          approval_chain?: Json | null
+          created_at?: string
+          documentation_url?: string | null
+          id?: string
+          resolution_notes?: string | null
+          resolution_type?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          submitted_at?: string
+          submitted_by?: string
+          updated_at?: string
+          violation_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "violation_resolutions_violation_id_fkey"
+            columns: ["violation_id"]
+            isOneToOne: false
+            referencedRelation: "sla_violations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      webhook_configurations: {
+        Row: {
+          created_at: string
+          headers: Json | null
+          id: string
+          is_active: boolean
+          name: string
+          severity_filter: string[] | null
+          updated_at: string
+          user_id: string
+          webhook_type: string
+          webhook_url: string
+        }
+        Insert: {
+          created_at?: string
+          headers?: Json | null
+          id?: string
+          is_active?: boolean
+          name: string
+          severity_filter?: string[] | null
+          updated_at?: string
+          user_id: string
+          webhook_type: string
+          webhook_url: string
+        }
+        Update: {
+          created_at?: string
+          headers?: Json | null
+          id?: string
+          is_active?: boolean
+          name?: string
+          severity_filter?: string[] | null
+          updated_at?: string
+          user_id?: string
+          webhook_type?: string
+          webhook_url?: string
+        }
+        Relationships: []
       }
     }
     Views: {

@@ -11,3 +11,12 @@ schedule = "0 */6 * * *"
 
 [functions.send-violation-notification]
 verify_jwt = false
+
+[functions.forward-webhook]
+verify_jwt = false
+
+[functions.retry-notifications]
+verify_jwt = false
+
+[functions.retry-notifications.cron]
+schedule = "*/15 * * * *"

@@ -145,7 +145,7 @@ serve(async (req) => {
   }
 });
 
-// Send violation notification via email
+// Send violation notification via email with retry tracking
 async function sendViolationNotification(
   agreement: any,
   severity: string,
@@ -157,11 +157,23 @@ async function sendViolationNotification(
   const agreementData = agreement.agreement_data;
   
   // Extract email addresses from agreement parties
-  // Assuming parties have email addresses in the agreement data
   const parties = agreementData?.parties || [];
   
   for (const party of parties) {
     if (party.email) {
+      const emailPayload = {
+        severity,
+        agreementTitle: agreementData.agreementTitle || 'Smart Licensing Agreement',
+        violationDescription,
+        detectedAt: new Date().toISOString(),
+        remediationDeadline,
+        actualValue,
+        expectedValue,
+        recipientEmail: party.email,
+        recipientName: party.legalName || party.role,
+        agreementId: agreement.id,
+      };
+
       try {
         const response = await fetch(
           `${Deno.env.get('SUPABASE_URL')}/functions/v1/send-violation-notification`,
@@ -171,30 +183,76 @@ async function sendViolationNotification(
               'Content-Type': 'application/json',
               'Authorization': `Bearer ${Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')}`,
             },
-            body: JSON.stringify({
-              severity,
-              agreementTitle: agreementData.agreementTitle || 'Smart Licensing Agreement',
-              violationDescription,
-              detectedAt: new Date().toISOString(),
-              remediationDeadline,
-              actualValue,
-              expectedValue,
-              recipientEmail: party.email,
-              recipientName: party.legalName || party.role,
-              agreementId: agreement.id,
-            }),
+            body: JSON.stringify(emailPayload),
           }
         );
 
+        const deliveryStatus = response.ok ? 'delivered' : 'failed';
+        const errorMessage = response.ok ? null : `HTTP ${response.status}`;
+
+        // Track email delivery
+        await supabase.from('notification_delivery').insert({
+          channel: 'email',
+          recipient: party.email,
+          status: deliveryStatus,
+          attempt_count: 1,
+          last_attempt_at: new Date().toISOString(),
+          next_retry_at: response.ok ? null : new Date(Date.now() + 5 * 60 * 1000).toISOString(),
+          error_message: errorMessage,
+          metadata: { emailPayload }
+        });
+
         if (!response.ok) {
-          const errorText = await response.text();
-          console.error(`Failed to send email to ${party.email}:`, errorText);
+          console.error(`Failed to send email to ${party.email}:`, await response.text());
         } else {
           console.log(`Notification email sent to ${party.email}`);
         }
       } catch (error) {
         console.error(`Error sending email to ${party.email}:`, error);
+        
+        // Track failed delivery for retry
+        await supabase.from('notification_delivery').insert({
+          channel: 'email',
+          recipient: party.email,
+          status: 'failed',
+          attempt_count: 1,
+          last_attempt_at: new Date().toISOString(),
+          next_retry_at: new Date(Date.now() + 5 * 60 * 1000).toISOString(),
+          error_message: error instanceof Error ? error.message : 'Unknown error',
+          metadata: { emailPayload }
+        });
       }
+    }
+  }
+
+  // Forward to webhooks
+  if (agreement.user_id) {
+    try {
+      await fetch(
+        `${Deno.env.get('SUPABASE_URL')}/functions/v1/forward-webhook`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')}`,
+          },
+          body: JSON.stringify({
+            violationId: `violation-${Date.now()}`,
+            severity,
+            agreementTitle: agreementData.agreementTitle || 'Smart Licensing Agreement',
+            violationDescription,
+            detectedAt: new Date().toISOString(),
+            remediationDeadline,
+            actualValue,
+            expectedValue,
+            agreementId: agreement.id,
+            userId: agreement.user_id
+          }),
+        }
+      );
+      console.log('Webhook forwarding triggered');
+    } catch (error) {
+      console.error('Error triggering webhook forward:', error);
     }
   }
 }
