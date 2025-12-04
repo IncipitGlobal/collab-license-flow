@@ -97,6 +97,90 @@ export type Database = {
           },
         ]
       }
+      escalation_history: {
+        Row: {
+          escalated_at: string
+          escalated_to: string
+          escalation_level: number
+          id: string
+          notification_sent: boolean
+          rule_id: string
+          violation_id: string
+        }
+        Insert: {
+          escalated_at?: string
+          escalated_to: string
+          escalation_level: number
+          id?: string
+          notification_sent?: boolean
+          rule_id: string
+          violation_id: string
+        }
+        Update: {
+          escalated_at?: string
+          escalated_to?: string
+          escalation_level?: number
+          id?: string
+          notification_sent?: boolean
+          rule_id?: string
+          violation_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "escalation_history_rule_id_fkey"
+            columns: ["rule_id"]
+            isOneToOne: false
+            referencedRelation: "escalation_rules"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "escalation_history_violation_id_fkey"
+            columns: ["violation_id"]
+            isOneToOne: false
+            referencedRelation: "sla_violations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      escalation_rules: {
+        Row: {
+          created_at: string
+          escalation_email: string
+          escalation_level: number
+          id: string
+          is_active: boolean
+          name: string
+          severity_trigger: string
+          timeout_hours: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          escalation_email: string
+          escalation_level?: number
+          id?: string
+          is_active?: boolean
+          name: string
+          severity_trigger?: string
+          timeout_hours?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          escalation_email?: string
+          escalation_level?: number
+          id?: string
+          is_active?: boolean
+          name?: string
+          severity_trigger?: string
+          timeout_hours?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       notification_delivery: {
         Row: {
           attempt_count: number

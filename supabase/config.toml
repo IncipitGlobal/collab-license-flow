@@ -20,3 +20,9 @@ verify_jwt = false
 
 [functions.retry-notifications.cron]
 schedule = "*/15 * * * *"
+
+[functions.process-escalations]
+verify_jwt = false
+
+[functions.process-escalations.cron]
+schedule = "0 * * * *"
