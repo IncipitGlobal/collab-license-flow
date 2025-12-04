@@ -5,7 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Switch } from '@/components/ui/switch';
-import { BarChart3, Plus, Trash2, Bell, Activity, CheckCircle, AlertTriangle, XCircle, RefreshCw, PlayCircle, Settings, Webhook } from 'lucide-react';
+import { BarChart3, Plus, Trash2, Bell, Activity, CheckCircle, AlertTriangle, XCircle, RefreshCw, PlayCircle, Settings, Webhook, ArrowUpCircle, TrendingUp } from 'lucide-react';
 import { SLAData } from '@/pages/SmartLicensingAgreement';
 import { Progress } from '@/components/ui/progress';
 import { useSLAMonitoring } from '@/hooks/useSLAMonitoring';
@@ -14,6 +14,8 @@ import { toast } from 'sonner';
 import { NotificationPreferences } from '@/components/sla/NotificationPreferences';
 import { WebhookConfiguration } from '@/components/sla/WebhookConfiguration';
 import { ViolationResolution } from '@/components/sla/ViolationResolution';
+import { EscalationWorkflows } from '@/components/sla/EscalationWorkflows';
+import { NotificationStatistics } from '@/components/sla/NotificationStatistics';
 import {
   Dialog,
   DialogContent,
@@ -287,15 +289,23 @@ export const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ data, 
                       <DialogTitle>Notification Settings</DialogTitle>
                     </DialogHeader>
                     <Tabs defaultValue="preferences" className="w-full">
-                      <TabsList className="grid w-full grid-cols-2">
+                      <TabsList className="grid w-full grid-cols-4">
                         <TabsTrigger value="preferences">Preferences</TabsTrigger>
                         <TabsTrigger value="webhooks">Webhooks</TabsTrigger>
+                        <TabsTrigger value="escalation">Escalation</TabsTrigger>
+                        <TabsTrigger value="statistics">Statistics</TabsTrigger>
                       </TabsList>
                       <TabsContent value="preferences" className="mt-4">
                         <NotificationPreferences />
                       </TabsContent>
                       <TabsContent value="webhooks" className="mt-4">
                         <WebhookConfiguration />
+                      </TabsContent>
+                      <TabsContent value="escalation" className="mt-4">
+                        <EscalationWorkflows />
+                      </TabsContent>
+                      <TabsContent value="statistics" className="mt-4">
+                        <NotificationStatistics />
                       </TabsContent>
                     </Tabs>
                   </DialogContent>
