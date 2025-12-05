@@ -26,3 +26,9 @@ verify_jwt = false
 
 [functions.process-escalations.cron]
 schedule = "0 * * * *"
+
+[functions.invite-draft-participant]
+verify_jwt = true
+
+[functions.generate-compliance-report]
+verify_jwt = true

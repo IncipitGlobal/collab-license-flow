@@ -2,7 +2,9 @@
 import React from 'react';
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import { Toaster } from '@/components/ui/toaster';
+import { AuthProvider } from '@/contexts/AuthContext';
 import Index from '@/pages/Index';
+import Auth from '@/pages/Auth';
 import Dashboard from '@/pages/Dashboard';
 import Projects from '@/pages/Projects';
 import ProjectDetails from '@/pages/ProjectDetails';
@@ -47,56 +49,59 @@ import NotificationHistory from '@/pages/NotificationHistory';
 
 function App() {
   return (
-    <Router>
-      <Routes>
-        <Route path="/" element={<Index />} />
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/projects" element={<Projects />} />
-        <Route path="/project-details/:id" element={<ProjectDetails />} />
-        <Route path="/agreements" element={<AgreementRepositoryPage />} />
-        <Route path="/agreements/templates" element={<AgreementTemplates />} />
-        <Route path="/agreements/editor" element={<AgreementEditor />} />
-        <Route path="/agreements/repository" element={<AgreementRepository />} />
-        <Route path="/contracts/templates" element={<ContractTemplates />} />
-        <Route path="/contracts/editor" element={<ContractEditorPage />} />
-        <Route path="/contracts/repository" element={<ContractRepository />} />
-        <Route path="/licensing" element={<Licensing />} />
-        <Route path="/licensing/builder" element={<LicensingBuilder />} />
-        <Route path="/sla" element={<SmartLicensingAgreement />} />
-        <Route path="/sla/multi-token" element={<MultiTokenSLA />} />
-        <Route path="/notifications/history" element={<NotificationHistory />} />
-        <Route path="/royalfin" element={<RoyalFin />} />
-        <Route path="/royalfin/dashboard" element={<RoyalFinDashboard />} />
-        <Route path="/royalfin/new-agreement" element={<RoyalFinNewAgreement />} />
-        <Route path="/royalfin/details/:id" element={<RoyalFinDetails />} />
-        <Route path="/royalfin/analytics" element={<RoyalFinAnalytics />} />
-        <Route path="/royalfin/insights" element={<RoyalFinInsight />} />
-        <Route path="/royalfin/payments" element={<RoyalFinPayments />} />
-        <Route path="/royalfin/payment-process/:id" element={<RoyalFinPaymentProcess />} />
-        <Route path="/royalty/smart-builder" element={<RoyaltySmartBuilder />} />
-        <Route path="/royalty/statement-generator" element={<RoyaltyStatementGenerator />} />
-        <Route path="/royalty/report-generator" element={<RoyalFinReportGenerator />} />
-        <Route path="/royalty/report-preview" element={<RoyalFinReportPreview />} />
-        <Route path="/royalfin/smart-agreement" element={<RoyalFinSmartAgreement />} />
-        <Route path="/royalfin/statements/generate" element={<RoyalFinStatements />} />
-        <Route path="/royalfin/reports/revenue" element={<RevenueReports />} />
-        <Route path="/royalfin/payments/schedule" element={<PaymentSchedulePage />} />
-        <Route path="/royalfin/royalty/structures" element={<RoyaltyStructures />} />
-        <Route path="/ipyieldhub/ipx" element={<IPYieldHubIPX />} />
-        <Route path="/ipyieldhub/marketplace" element={<IPYieldHubMarketplace />} />
-        <Route path="/ipyieldhub/prism" element={<IPYieldHubPrism />} />
-        <Route path="/proposals" element={<ProposalGenerator />} />
-        <Route path="/invoices" element={<InvoiceGenerator />} />
-        <Route path="/royalfin/invoice" element={<InvoiceGenerator />} />
-        <Route path="/royalfin/proposal" element={<ProposalGenerator />} />
-        <Route path="/reports/generate" element={<ReportsGenerator />} />
-        <Route path="/royalfin/reports/generate" element={<ReportsGenerator />} />
-        <Route path="/knowledge-base" element={<KnowledgeBase />} />
-        <Route path="/profile" element={<Profile />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-      <Toaster />
-    </Router>
+    <AuthProvider>
+      <Router>
+        <Routes>
+          <Route path="/" element={<Index />} />
+          <Route path="/auth" element={<Auth />} />
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/project-details/:id" element={<ProjectDetails />} />
+          <Route path="/agreements" element={<AgreementRepositoryPage />} />
+          <Route path="/agreements/templates" element={<AgreementTemplates />} />
+          <Route path="/agreements/editor" element={<AgreementEditor />} />
+          <Route path="/agreements/repository" element={<AgreementRepository />} />
+          <Route path="/contracts/templates" element={<ContractTemplates />} />
+          <Route path="/contracts/editor" element={<ContractEditorPage />} />
+          <Route path="/contracts/repository" element={<ContractRepository />} />
+          <Route path="/licensing" element={<Licensing />} />
+          <Route path="/licensing/builder" element={<LicensingBuilder />} />
+          <Route path="/sla" element={<SmartLicensingAgreement />} />
+          <Route path="/sla/multi-token" element={<MultiTokenSLA />} />
+          <Route path="/notifications/history" element={<NotificationHistory />} />
+          <Route path="/royalfin" element={<RoyalFin />} />
+          <Route path="/royalfin/dashboard" element={<RoyalFinDashboard />} />
+          <Route path="/royalfin/new-agreement" element={<RoyalFinNewAgreement />} />
+          <Route path="/royalfin/details/:id" element={<RoyalFinDetails />} />
+          <Route path="/royalfin/analytics" element={<RoyalFinAnalytics />} />
+          <Route path="/royalfin/insights" element={<RoyalFinInsight />} />
+          <Route path="/royalfin/payments" element={<RoyalFinPayments />} />
+          <Route path="/royalfin/payment-process/:id" element={<RoyalFinPaymentProcess />} />
+          <Route path="/royalty/smart-builder" element={<RoyaltySmartBuilder />} />
+          <Route path="/royalty/statement-generator" element={<RoyaltyStatementGenerator />} />
+          <Route path="/royalty/report-generator" element={<RoyalFinReportGenerator />} />
+          <Route path="/royalty/report-preview" element={<RoyalFinReportPreview />} />
+          <Route path="/royalfin/smart-agreement" element={<RoyalFinSmartAgreement />} />
+          <Route path="/royalfin/statements/generate" element={<RoyalFinStatements />} />
+          <Route path="/royalfin/reports/revenue" element={<RevenueReports />} />
+          <Route path="/royalfin/payments/schedule" element={<PaymentSchedulePage />} />
+          <Route path="/royalfin/royalty/structures" element={<RoyaltyStructures />} />
+          <Route path="/ipyieldhub/ipx" element={<IPYieldHubIPX />} />
+          <Route path="/ipyieldhub/marketplace" element={<IPYieldHubMarketplace />} />
+          <Route path="/ipyieldhub/prism" element={<IPYieldHubPrism />} />
+          <Route path="/proposals" element={<ProposalGenerator />} />
+          <Route path="/invoices" element={<InvoiceGenerator />} />
+          <Route path="/royalfin/invoice" element={<InvoiceGenerator />} />
+          <Route path="/royalfin/proposal" element={<ProposalGenerator />} />
+          <Route path="/reports/generate" element={<ReportsGenerator />} />
+          <Route path="/royalfin/reports/generate" element={<ReportsGenerator />} />
+          <Route path="/knowledge-base" element={<KnowledgeBase />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+        <Toaster />
+      </Router>
+    </AuthProvider>
   );
 }
 
