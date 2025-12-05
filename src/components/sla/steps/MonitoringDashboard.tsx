@@ -5,7 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Switch } from '@/components/ui/switch';
-import { BarChart3, Plus, Trash2, Bell, Activity, CheckCircle, AlertTriangle, XCircle, RefreshCw, PlayCircle, Settings, Webhook, ArrowUpCircle, TrendingUp } from 'lucide-react';
+import { BarChart3, Plus, Trash2, Bell, Activity, CheckCircle, AlertTriangle, XCircle, RefreshCw, PlayCircle, Settings, FileText } from 'lucide-react';
 import { SLAData } from '@/pages/SmartLicensingAgreement';
 import { Progress } from '@/components/ui/progress';
 import { useSLAMonitoring } from '@/hooks/useSLAMonitoring';
@@ -16,6 +16,7 @@ import { WebhookConfiguration } from '@/components/sla/WebhookConfiguration';
 import { ViolationResolution } from '@/components/sla/ViolationResolution';
 import { EscalationWorkflows } from '@/components/sla/EscalationWorkflows';
 import { NotificationStatistics } from '@/components/sla/NotificationStatistics';
+import { SLAReportGenerator } from '@/components/sla/SLAReportGenerator';
 import {
   Dialog,
   DialogContent,

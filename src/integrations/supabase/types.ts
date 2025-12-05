@@ -410,6 +410,224 @@ export type Database = {
           },
         ]
       }
+      sla_draft_comments: {
+        Row: {
+          content: string
+          created_at: string | null
+          draft_id: string
+          field_path: string | null
+          id: string
+          resolved: boolean | null
+          resolved_at: string | null
+          resolved_by: string | null
+          step_number: number
+          user_id: string
+        }
+        Insert: {
+          content: string
+          created_at?: string | null
+          draft_id: string
+          field_path?: string | null
+          id?: string
+          resolved?: boolean | null
+          resolved_at?: string | null
+          resolved_by?: string | null
+          step_number: number
+          user_id: string
+        }
+        Update: {
+          content?: string
+          created_at?: string | null
+          draft_id?: string
+          field_path?: string | null
+          id?: string
+          resolved?: boolean | null
+          resolved_at?: string | null
+          resolved_by?: string | null
+          step_number?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sla_draft_comments_draft_id_fkey"
+            columns: ["draft_id"]
+            isOneToOne: false
+            referencedRelation: "sla_drafts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sla_draft_participants: {
+        Row: {
+          accepted_at: string | null
+          draft_id: string
+          email: string
+          id: string
+          invitation_status: string | null
+          invitation_token: string | null
+          invited_at: string | null
+          invited_by: string
+          party_id: string | null
+          permissions: Json | null
+          role: string
+          user_id: string | null
+        }
+        Insert: {
+          accepted_at?: string | null
+          draft_id: string
+          email: string
+          id?: string
+          invitation_status?: string | null
+          invitation_token?: string | null
+          invited_at?: string | null
+          invited_by: string
+          party_id?: string | null
+          permissions?: Json | null
+          role?: string
+          user_id?: string | null
+        }
+        Update: {
+          accepted_at?: string | null
+          draft_id?: string
+          email?: string
+          id?: string
+          invitation_status?: string | null
+          invitation_token?: string | null
+          invited_at?: string | null
+          invited_by?: string
+          party_id?: string | null
+          permissions?: Json | null
+          role?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sla_draft_participants_draft_id_fkey"
+            columns: ["draft_id"]
+            isOneToOne: false
+            referencedRelation: "sla_drafts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sla_draft_versions: {
+        Row: {
+          change_summary: string | null
+          changed_by: string
+          created_at: string | null
+          draft_data: Json
+          draft_id: string
+          id: string
+          version: number
+        }
+        Insert: {
+          change_summary?: string | null
+          changed_by: string
+          created_at?: string | null
+          draft_data: Json
+          draft_id: string
+          id?: string
+          version: number
+        }
+        Update: {
+          change_summary?: string | null
+          changed_by?: string
+          created_at?: string | null
+          draft_data?: Json
+          draft_id?: string
+          id?: string
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sla_draft_versions_draft_id_fkey"
+            columns: ["draft_id"]
+            isOneToOne: false
+            referencedRelation: "sla_drafts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sla_drafts: {
+        Row: {
+          created_at: string | null
+          draft_data: Json
+          id: string
+          is_template: boolean | null
+          status: string | null
+          title: string
+          updated_at: string | null
+          user_id: string
+          version: number | null
+        }
+        Insert: {
+          created_at?: string | null
+          draft_data?: Json
+          id?: string
+          is_template?: boolean | null
+          status?: string | null
+          title?: string
+          updated_at?: string | null
+          user_id: string
+          version?: number | null
+        }
+        Update: {
+          created_at?: string | null
+          draft_data?: Json
+          id?: string
+          is_template?: boolean | null
+          status?: string | null
+          title?: string
+          updated_at?: string | null
+          user_id?: string
+          version?: number | null
+        }
+        Relationships: []
+      }
+      sla_reports: {
+        Row: {
+          agreement_id: string | null
+          created_at: string | null
+          date_range_end: string
+          date_range_start: string
+          id: string
+          pdf_url: string | null
+          report_data: Json
+          report_type: string
+          user_id: string
+        }
+        Insert: {
+          agreement_id?: string | null
+          created_at?: string | null
+          date_range_end: string
+          date_range_start: string
+          id?: string
+          pdf_url?: string | null
+          report_data?: Json
+          report_type: string
+          user_id: string
+        }
+        Update: {
+          agreement_id?: string | null
+          created_at?: string | null
+          date_range_end?: string
+          date_range_start?: string
+          id?: string
+          pdf_url?: string | null
+          report_data?: Json
+          report_type?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sla_reports_agreement_id_fkey"
+            columns: ["agreement_id"]
+            isOneToOne: false
+            referencedRelation: "sla_agreements"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       sla_violations: {
         Row: {
           agreement_id: string | null
@@ -460,6 +678,27 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      user_roles: {
+        Row: {
+          created_at: string | null
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
       }
       violation_resolutions: {
         Row: {
@@ -561,10 +800,16 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -691,6 +936,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "user"],
+    },
   },
 } as const

@@ -18,6 +18,10 @@ import { usePANDORAValidation } from '@/hooks/usePANDORAValidation';
 import { useAutoSave } from '@/hooks/useAutoSave';
 import { useAIIntegration } from '@/hooks/useAIIntegration';
 import { PANDORAData, Step } from '@/types/pandora';
+import { AuthGuard } from '@/components/auth/AuthGuard';
+import { DraftManager } from '@/components/sla/DraftManager';
+import { PartyInvitation } from '@/components/sla/PartyInvitation';
+import { useDraftPersistence } from '@/hooks/useDraftPersistence';
 
 // Import all step components
 import { AgreementInitialisation } from '@/components/pandora/steps/AgreementInitialisation';
@@ -50,6 +54,7 @@ const MultiTokenSLAContent = () => {
   const { validateStep, isStepValid, calculateRiskScore } = usePANDORAValidation();
   const { loadFromLocalStorage } = useAutoSave();
   const { analyzeWithAI, isAnalyzing } = useAIIntegration();
+  const { currentDraft, saveDraft, autoSave } = useDraftPersistence();
 
   // Load saved data on mount
   useEffect(() => {
@@ -67,6 +72,18 @@ const MultiTokenSLAContent = () => {
       updateData({ aiRiskScore: newRiskScore });
     }
   }, [state, calculateRiskScore, updateData]);
+
+  // Auto-save to database when state changes
+  useEffect(() => {
+    if (state.completedSteps.length > 0) {
+      autoSave(state);
+    }
+  }, [state, autoSave]);
+
+  const handleLoadDraft = (data: PANDORAData) => {
+    updateData(data);
+    toast.success('Draft loaded successfully');
+  };
 
   const steps: Step[] = [
     { id: 1, name: 'Agreement Initialisation', icon: FileText, required: true },
@@ -199,9 +216,15 @@ const MultiTokenSLAContent = () => {
   return (
     <Layout>
       <div className="container mx-auto py-6">
-        <div className="flex items-center justify-end mb-4">
+        {/* Top Bar with Draft Management and Invitations */}
+        <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center gap-3">
+            <DraftManager currentData={state} onLoadDraft={handleLoadDraft} />
+            <PartyInvitation draftId={currentDraft?.id || null} />
+          </div>
           <NotificationCenter />
         </div>
+
         <PANDORAHeader
           data={state}
           showAIAssistant={showAIAssistant}
@@ -259,9 +282,11 @@ const MultiTokenSLAContent = () => {
 
 const MultiTokenSLA = () => {
   return (
-    <PANDORAProvider>
-      <MultiTokenSLAContent />
-    </PANDORAProvider>
+    <AuthGuard>
+      <PANDORAProvider>
+        <MultiTokenSLAContent />
+      </PANDORAProvider>
+    </AuthGuard>
   );
 };
 
