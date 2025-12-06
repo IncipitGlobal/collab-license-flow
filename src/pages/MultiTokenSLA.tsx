@@ -22,6 +22,9 @@ import { AuthGuard } from '@/components/auth/AuthGuard';
 import { DraftManager } from '@/components/sla/DraftManager';
 import { PartyInvitation } from '@/components/sla/PartyInvitation';
 import { useDraftPersistence } from '@/hooks/useDraftPersistence';
+import { CollaborationIndicator } from '@/components/sla/CollaborationIndicator';
+import { StepComments } from '@/components/sla/StepComments';
+import { useRealtimePresence } from '@/hooks/useRealtimePresence';
 
 // Import all step components
 import { AgreementInitialisation } from '@/components/pandora/steps/AgreementInitialisation';
@@ -55,6 +58,7 @@ const MultiTokenSLAContent = () => {
   const { loadFromLocalStorage } = useAutoSave();
   const { analyzeWithAI, isAnalyzing } = useAIIntegration();
   const { currentDraft, saveDraft, autoSave } = useDraftPersistence();
+  const { onlineUsers, updateActiveStep, currentUserId } = useRealtimePresence(currentDraft?.id || null);
 
   // Load saved data on mount
   useEffect(() => {
@@ -79,6 +83,11 @@ const MultiTokenSLAContent = () => {
       autoSave(state);
     }
   }, [state, autoSave]);
+
+  // Update presence when step changes
+  useEffect(() => {
+    updateActiveStep(activeStep);
+  }, [activeStep, updateActiveStep]);
 
   const handleLoadDraft = (data: PANDORAData) => {
     updateData(data);
@@ -216,13 +225,27 @@ const MultiTokenSLAContent = () => {
   return (
     <Layout>
       <div className="container mx-auto py-6">
-        {/* Top Bar with Draft Management and Invitations */}
+        {/* Top Bar with Draft Management, Collaboration & Invitations */}
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-3">
             <DraftManager currentData={state} onLoadDraft={handleLoadDraft} />
             <PartyInvitation draftId={currentDraft?.id || null} />
+            {currentDraft?.id && (
+              <StepComments 
+                draftId={currentDraft.id} 
+                stepNumber={activeStep} 
+                stepName={currentStepData?.name || `Step ${activeStep}`}
+              />
+            )}
           </div>
-          <NotificationCenter />
+          <div className="flex items-center gap-4">
+            <CollaborationIndicator 
+              onlineUsers={onlineUsers} 
+              currentUserId={currentUserId}
+              currentStep={activeStep}
+            />
+            <NotificationCenter />
+          </div>
         </div>
 
         <PANDORAHeader
