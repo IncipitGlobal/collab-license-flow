@@ -25,6 +25,8 @@ import { useDraftPersistence } from '@/hooks/useDraftPersistence';
 import { CollaborationIndicator } from '@/components/sla/CollaborationIndicator';
 import { StepComments } from '@/components/sla/StepComments';
 import { useRealtimePresence } from '@/hooks/useRealtimePresence';
+import { VersionHistoryComparison } from '@/components/sla/VersionHistoryComparison';
+import { FieldLockingProvider } from '@/components/sla/FieldLockingContext';
 
 // Import all step components
 import { AgreementInitialisation } from '@/components/pandora/steps/AgreementInitialisation';
@@ -224,29 +226,37 @@ const MultiTokenSLAContent = () => {
 
   return (
     <Layout>
-      <div className="container mx-auto py-6">
-        {/* Top Bar with Draft Management, Collaboration & Invitations */}
-        <div className="flex items-center justify-between mb-4">
-          <div className="flex items-center gap-3">
-            <DraftManager currentData={state} onLoadDraft={handleLoadDraft} />
-            <PartyInvitation draftId={currentDraft?.id || null} />
-            {currentDraft?.id && (
-              <StepComments 
-                draftId={currentDraft.id} 
-                stepNumber={activeStep} 
-                stepName={currentStepData?.name || `Step ${activeStep}`}
+      <FieldLockingProvider draftId={currentDraft?.id || null}>
+        <div className="container mx-auto py-6">
+          {/* Top Bar with Draft Management, Collaboration & Invitations */}
+          <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center gap-3">
+              <DraftManager currentData={state} onLoadDraft={handleLoadDraft} />
+              {currentDraft?.id && (
+                <VersionHistoryComparison 
+                  draftId={currentDraft.id} 
+                  currentVersion={currentDraft.version} 
+                />
+              )}
+              <PartyInvitation draftId={currentDraft?.id || null} />
+              {currentDraft?.id && (
+                <StepComments 
+                  draftId={currentDraft.id} 
+                  stepNumber={activeStep} 
+                  stepName={currentStepData?.name || `Step ${activeStep}`}
+                  draftTitle={currentDraft.title}
+                />
+              )}
+            </div>
+            <div className="flex items-center gap-4">
+              <CollaborationIndicator 
+                onlineUsers={onlineUsers} 
+                currentUserId={currentUserId}
+                currentStep={activeStep}
               />
-            )}
+              <NotificationCenter />
+            </div>
           </div>
-          <div className="flex items-center gap-4">
-            <CollaborationIndicator 
-              onlineUsers={onlineUsers} 
-              currentUserId={currentUserId}
-              currentStep={activeStep}
-            />
-            <NotificationCenter />
-          </div>
-        </div>
 
         <PANDORAHeader
           data={state}
@@ -299,6 +309,7 @@ const MultiTokenSLAContent = () => {
           )}
         </div>
       </div>
+      </FieldLockingProvider>
     </Layout>
   );
 };
