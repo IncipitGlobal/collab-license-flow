@@ -1,11 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
-import { MessageSquare, Send, Check, X, Loader2 } from 'lucide-react';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { MessageSquare, Send, Check, X, Loader2, AtSign } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { toast } from 'sonner';
@@ -24,10 +25,17 @@ interface Comment {
   created_at: string;
 }
 
+interface Participant {
+  id: string;
+  email: string;
+  role: string;
+}
+
 interface StepCommentsProps {
   draftId: string;
   stepNumber: number;
   stepName: string;
+  draftTitle?: string;
 }
 
 const getInitials = (email: string): string => {
@@ -42,6 +50,7 @@ export const StepComments: React.FC<StepCommentsProps> = ({
   draftId,
   stepNumber,
   stepName,
+  draftTitle = 'SLA Agreement',
 }) => {
   const { user } = useAuth();
   const [comments, setComments] = useState<Comment[]>([]);
@@ -49,6 +58,11 @@ export const StepComments: React.FC<StepCommentsProps> = ({
   const [isLoading, setIsLoading] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
+  const [participants, setParticipants] = useState<Participant[]>([]);
+  const [showMentionPopover, setShowMentionPopover] = useState(false);
+  const [mentionFilter, setMentionFilter] = useState('');
+  const [cursorPosition, setCursorPosition] = useState(0);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   const fetchComments = async () => {
     if (!draftId) return;
@@ -78,11 +92,30 @@ export const StepComments: React.FC<StepCommentsProps> = ({
     }
   };
 
+  // Fetch participants for @mentions
+  const fetchParticipants = useCallback(async () => {
+    if (!draftId) return;
+
+    try {
+      const { data, error } = await supabase
+        .from('sla_draft_participants')
+        .select('id, email, role')
+        .eq('draft_id', draftId)
+        .eq('invitation_status', 'accepted');
+
+      if (error) throw error;
+      setParticipants(data || []);
+    } catch (error) {
+      console.error('Error fetching participants:', error);
+    }
+  }, [draftId]);
+
   useEffect(() => {
     if (isOpen) {
       fetchComments();
+      fetchParticipants();
     }
-  }, [draftId, stepNumber, isOpen]);
+  }, [draftId, stepNumber, isOpen, fetchParticipants]);
 
   // Real-time subscription for comments
   useEffect(() => {
@@ -109,6 +142,119 @@ export const StepComments: React.FC<StepCommentsProps> = ({
     };
   }, [draftId, stepNumber, isOpen]);
 
+  // Parse @mentions from comment text
+  const parseMentions = (text: string): string[] => {
+    const mentionRegex = /@(\S+@\S+\.\S+)/g;
+    const mentions: string[] = [];
+    let match;
+    while ((match = mentionRegex.exec(text)) !== null) {
+      mentions.push(match[1]);
+    }
+    return mentions;
+  };
+
+  // Send mention notifications
+  const sendMentionNotifications = async (commentText: string) => {
+    const mentions = parseMentions(commentText);
+    if (mentions.length === 0 || !user) return;
+
+    const validMentions = mentions.filter((email) =>
+      participants.some((p) => p.email === email)
+    );
+
+    for (const email of validMentions) {
+      try {
+        await supabase.functions.invoke('send-mention-notification', {
+          body: {
+            mentionedEmail: email,
+            mentionerName: user.email,
+            draftTitle: draftTitle,
+            stepName: stepName,
+            commentContent: commentText,
+            draftUrl: window.location.href,
+          },
+        });
+      } catch (error) {
+        console.error('Error sending mention notification:', error);
+      }
+    }
+  };
+
+  // Handle @mention input
+  const handleCommentChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+    const value = e.target.value;
+    const position = e.target.selectionStart;
+    setNewComment(value);
+    setCursorPosition(position);
+
+    // Check if user is typing a mention
+    const textBeforeCursor = value.slice(0, position);
+    const lastAtIndex = textBeforeCursor.lastIndexOf('@');
+
+    if (lastAtIndex !== -1) {
+      const textAfterAt = textBeforeCursor.slice(lastAtIndex + 1);
+      // Show popover if no space after @
+      if (!textAfterAt.includes(' ')) {
+        setMentionFilter(textAfterAt.toLowerCase());
+        setShowMentionPopover(true);
+        return;
+      }
+    }
+    setShowMentionPopover(false);
+  };
+
+  // Insert mention
+  const insertMention = (email: string) => {
+    const textBeforeCursor = newComment.slice(0, cursorPosition);
+    const lastAtIndex = textBeforeCursor.lastIndexOf('@');
+    const textAfterCursor = newComment.slice(cursorPosition);
+
+    const newText = 
+      newComment.slice(0, lastAtIndex) + 
+      `@${email} ` + 
+      textAfterCursor;
+
+    setNewComment(newText);
+    setShowMentionPopover(false);
+
+    // Focus back on textarea
+    setTimeout(() => {
+      textareaRef.current?.focus();
+    }, 0);
+  };
+
+  // Filter participants for mention suggestions
+  const filteredParticipants = participants.filter(
+    (p) =>
+      p.email.toLowerCase().includes(mentionFilter) &&
+      p.email !== user?.email
+  );
+
+  // Render comment content with highlighted mentions
+  const renderCommentContent = (content: string, isResolved: boolean) => {
+    const mentionRegex = /@(\S+@\S+\.\S+)/g;
+    const parts = content.split(mentionRegex);
+
+    return (
+      <p className={`text-sm mt-1 ${isResolved ? 'text-muted-foreground line-through' : ''}`}>
+        {parts.map((part, index) => {
+          if (index % 2 === 1) {
+            // This is a mentioned email
+            return (
+              <span
+                key={index}
+                className="bg-primary/10 text-primary px-1 rounded font-medium"
+              >
+                @{part}
+              </span>
+            );
+          }
+          return part;
+        })}
+      </p>
+    );
+  };
+
   const handleSubmitComment = async () => {
     if (!newComment.trim() || !user || !draftId) return;
 
@@ -124,6 +270,9 @@ export const StepComments: React.FC<StepCommentsProps> = ({
         });
 
       if (error) throw error;
+
+      // Send mention notifications
+      await sendMentionNotifications(newComment.trim());
 
       setNewComment('');
       toast.success('Comment added');
@@ -224,9 +373,7 @@ export const StepComments: React.FC<StepCommentsProps> = ({
                             {formatDistanceToNow(new Date(comment.created_at), { addSuffix: true })}
                           </span>
                         </div>
-                        <p className={`text-sm mt-1 ${comment.resolved ? 'text-muted-foreground line-through' : ''}`}>
-                          {comment.content}
-                        </p>
+                        {renderCommentContent(comment.content, comment.resolved)}
                         {comment.resolved && (
                           <Badge variant="secondary" className="mt-2 text-xs">
                             <Check className="h-3 w-3 mr-1" />
@@ -268,23 +415,73 @@ export const StepComments: React.FC<StepCommentsProps> = ({
 
           {/* New comment input */}
           <div className="border-t pt-4">
-            <div className="flex gap-2">
-              <Textarea
-                placeholder="Add a comment..."
-                value={newComment}
-                onChange={(e) => setNewComment(e.target.value)}
-                className="min-h-[80px] resize-none"
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' && e.metaKey) {
-                    handleSubmitComment();
-                  }
-                }}
-              />
+            <div className="relative">
+              <Popover open={showMentionPopover && filteredParticipants.length > 0}>
+                <PopoverTrigger asChild>
+                  <div className="w-full">
+                    <Textarea
+                      ref={textareaRef}
+                      placeholder="Add a comment... Use @ to mention collaborators"
+                      value={newComment}
+                      onChange={handleCommentChange}
+                      className="min-h-[80px] resize-none"
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' && e.metaKey) {
+                          e.preventDefault();
+                          handleSubmitComment();
+                        }
+                        if (e.key === 'Escape') {
+                          setShowMentionPopover(false);
+                        }
+                      }}
+                    />
+                  </div>
+                </PopoverTrigger>
+                <PopoverContent 
+                  className="w-[250px] p-0" 
+                  align="start"
+                  onOpenAutoFocus={(e) => e.preventDefault()}
+                >
+                  <div className="p-2">
+                    <div className="flex items-center gap-2 px-2 py-1.5 text-xs text-muted-foreground border-b mb-1">
+                      <AtSign className="h-3 w-3" />
+                      <span>Mention a collaborator</span>
+                    </div>
+                    {filteredParticipants.map((p) => (
+                      <button
+                        key={p.id}
+                        onClick={() => insertMention(p.email)}
+                        className="w-full flex items-center gap-2 p-2 text-sm hover:bg-accent rounded-md transition-colors text-left"
+                      >
+                        <Avatar className="h-6 w-6">
+                          <AvatarFallback className="text-xs bg-primary text-primary-foreground">
+                            {getInitials(p.email)}
+                          </AvatarFallback>
+                        </Avatar>
+                        <div className="flex-1 min-w-0">
+                          <p className="truncate font-medium">{p.email}</p>
+                          <p className="text-xs text-muted-foreground capitalize">{p.role}</p>
+                        </div>
+                      </button>
+                    ))}
+                    {filteredParticipants.length === 0 && mentionFilter && (
+                      <p className="text-sm text-muted-foreground p-2">
+                        No collaborators found
+                      </p>
+                    )}
+                  </div>
+                </PopoverContent>
+              </Popover>
             </div>
             <div className="flex justify-between items-center mt-2">
-              <span className="text-xs text-muted-foreground">
-                Press ⌘+Enter to send
-              </span>
+              <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                <span>⌘+Enter to send</span>
+                <span>•</span>
+                <span className="flex items-center gap-1">
+                  <AtSign className="h-3 w-3" />
+                  to mention
+                </span>
+              </div>
               <Button 
                 onClick={handleSubmitComment} 
                 disabled={!newComment.trim() || isSubmitting}

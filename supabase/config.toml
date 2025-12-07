@@ -32,3 +32,6 @@ verify_jwt = true
 
 [functions.generate-compliance-report]
 verify_jwt = true
+
+[functions.send-mention-notification]
+verify_jwt = true
