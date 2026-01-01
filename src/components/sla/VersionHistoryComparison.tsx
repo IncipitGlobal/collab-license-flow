@@ -1,13 +1,25 @@
 import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription } from '@/components/ui/dialog';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Badge } from '@/components/ui/badge';
-import { History, ArrowRight, Plus, Minus, RefreshCw, Loader2 } from 'lucide-react';
+import { History, ArrowRight, Plus, Minus, RefreshCw, Loader2, RotateCcw } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { formatDistanceToNow } from 'date-fns';
 import { PANDORAData } from '@/types/pandora';
+import { toast } from 'sonner';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
 
 interface Version {
   id: string;
@@ -28,6 +40,7 @@ interface DiffResult {
 interface VersionHistoryComparisonProps {
   draftId: string;
   currentVersion: number;
+  onRestoreVersion?: (data: PANDORAData) => void;
 }
 
 const getNestedValue = (obj: any, path: string): any => {
@@ -94,12 +107,14 @@ const formatValue = (value: any): string => {
 export const VersionHistoryComparison: React.FC<VersionHistoryComparisonProps> = ({
   draftId,
   currentVersion,
+  onRestoreVersion,
 }) => {
   const [versions, setVersions] = useState<Version[]>([]);
   const [selectedOldVersion, setSelectedOldVersion] = useState<string>('');
   const [selectedNewVersion, setSelectedNewVersion] = useState<string>('');
   const [diffs, setDiffs] = useState<DiffResult[]>([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [isRestoring, setIsRestoring] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
 
   const fetchVersions = async () => {
@@ -154,9 +169,28 @@ export const VersionHistoryComparison: React.FC<VersionHistoryComparisonProps> =
     }
   }, [selectedOldVersion, selectedNewVersion, versions]);
 
+  const handleRestoreVersion = async (versionId: string) => {
+    const version = versions.find((v) => v.id === versionId);
+    if (!version || !onRestoreVersion) return;
+
+    setIsRestoring(true);
+    try {
+      onRestoreVersion(version.draft_data);
+      toast.success(`Restored to version ${version.version}`);
+      setIsOpen(false);
+    } catch (error) {
+      console.error('Error restoring version:', error);
+      toast.error('Failed to restore version');
+    } finally {
+      setIsRestoring(false);
+    }
+  };
+
   const getVersionLabel = (version: Version) => {
     return `v${version.version} - ${formatDistanceToNow(new Date(version.created_at), { addSuffix: true })}`;
   };
+
+  const selectedVersionForRestore = versions.find((v) => v.id === selectedOldVersion);
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
@@ -172,6 +206,9 @@ export const VersionHistoryComparison: React.FC<VersionHistoryComparisonProps> =
             <History className="h-5 w-5" />
             Version Comparison
           </DialogTitle>
+          <DialogDescription>
+            Compare versions and restore to a previous state
+          </DialogDescription>
         </DialogHeader>
 
         {isLoading ? (
@@ -225,6 +262,44 @@ export const VersionHistoryComparison: React.FC<VersionHistoryComparisonProps> =
                   </SelectContent>
                 </Select>
               </div>
+
+              {/* Restore Button */}
+              {onRestoreVersion && selectedVersionForRestore && (
+                <AlertDialog>
+                  <AlertDialogTrigger asChild>
+                    <Button variant="outline" className="mt-6 gap-2" disabled={isRestoring}>
+                      <RotateCcw className="h-4 w-4" />
+                      Restore v{selectedVersionForRestore.version}
+                    </Button>
+                  </AlertDialogTrigger>
+                  <AlertDialogContent>
+                    <AlertDialogHeader>
+                      <AlertDialogTitle>Restore Version?</AlertDialogTitle>
+                      <AlertDialogDescription>
+                        This will restore the draft to version {selectedVersionForRestore.version} from{' '}
+                        {formatDistanceToNow(new Date(selectedVersionForRestore.created_at), {
+                          addSuffix: true,
+                        })}
+                        . Your current changes will be saved as a new version before restoring.
+                      </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                      <AlertDialogCancel>Cancel</AlertDialogCancel>
+                      <AlertDialogAction
+                        onClick={() => handleRestoreVersion(selectedOldVersion)}
+                        disabled={isRestoring}
+                      >
+                        {isRestoring ? (
+                          <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                        ) : (
+                          <RotateCcw className="h-4 w-4 mr-2" />
+                        )}
+                        Restore
+                      </AlertDialogAction>
+                    </AlertDialogFooter>
+                  </AlertDialogContent>
+                </AlertDialog>
+              )}
             </div>
 
             {/* Diff Display */}

@@ -97,6 +97,54 @@ export type Database = {
           },
         ]
       }
+      draft_approvals: {
+        Row: {
+          approved_at: string | null
+          created_at: string
+          draft_id: string
+          id: string
+          participant_id: string
+          rejection_reason: string | null
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          approved_at?: string | null
+          created_at?: string
+          draft_id: string
+          id?: string
+          participant_id: string
+          rejection_reason?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          approved_at?: string | null
+          created_at?: string
+          draft_id?: string
+          id?: string
+          participant_id?: string
+          rejection_reason?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "draft_approvals_draft_id_fkey"
+            columns: ["draft_id"]
+            isOneToOne: false
+            referencedRelation: "sla_drafts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "draft_approvals_participant_id_fkey"
+            columns: ["participant_id"]
+            isOneToOne: false
+            referencedRelation: "sla_draft_participants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       escalation_history: {
         Row: {
           escalated_at: string
@@ -550,6 +598,8 @@ export type Database = {
       }
       sla_drafts: {
         Row: {
+          approval_required: boolean | null
+          approved_at: string | null
           created_at: string | null
           draft_data: Json
           id: string
@@ -561,6 +611,8 @@ export type Database = {
           version: number | null
         }
         Insert: {
+          approval_required?: boolean | null
+          approved_at?: string | null
           created_at?: string | null
           draft_data?: Json
           id?: string
@@ -572,6 +624,8 @@ export type Database = {
           version?: number | null
         }
         Update: {
+          approval_required?: boolean | null
+          approved_at?: string | null
           created_at?: string | null
           draft_data?: Json
           id?: string

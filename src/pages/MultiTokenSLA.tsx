@@ -27,6 +27,7 @@ import { StepComments } from '@/components/sla/StepComments';
 import { useRealtimePresence } from '@/hooks/useRealtimePresence';
 import { VersionHistoryComparison } from '@/components/sla/VersionHistoryComparison';
 import { FieldLockingProvider } from '@/components/sla/FieldLockingContext';
+import { ApprovalWorkflow } from '@/components/sla/ApprovalWorkflow';
 
 // Import all step components
 import { AgreementInitialisation } from '@/components/pandora/steps/AgreementInitialisation';
@@ -59,7 +60,7 @@ const MultiTokenSLAContent = () => {
   const { validateStep, isStepValid, calculateRiskScore } = usePANDORAValidation();
   const { loadFromLocalStorage } = useAutoSave();
   const { analyzeWithAI, isAnalyzing } = useAIIntegration();
-  const { currentDraft, saveDraft, autoSave } = useDraftPersistence();
+  const { currentDraft, saveDraft, autoSave, fetchDrafts } = useDraftPersistence();
   const { onlineUsers, updateActiveStep, currentUserId } = useRealtimePresence(currentDraft?.id || null);
 
   // Load saved data on mount
@@ -94,6 +95,15 @@ const MultiTokenSLAContent = () => {
   const handleLoadDraft = (data: PANDORAData) => {
     updateData(data);
     toast.success('Draft loaded successfully');
+  };
+
+  const handleRestoreVersion = async (data: PANDORAData) => {
+    // Save current state as new version before restoring
+    await saveDraft(state);
+    // Then update with restored data
+    updateData(data);
+    await saveDraft(data);
+    fetchDrafts();
   };
 
   const steps: Step[] = [
@@ -235,10 +245,12 @@ const MultiTokenSLAContent = () => {
               {currentDraft?.id && (
                 <VersionHistoryComparison 
                   draftId={currentDraft.id} 
-                  currentVersion={currentDraft.version} 
+                  currentVersion={currentDraft.version}
+                  onRestoreVersion={handleRestoreVersion}
                 />
               )}
               <PartyInvitation draftId={currentDraft?.id || null} />
+              <ApprovalWorkflow draftId={currentDraft?.id || null} />
               {currentDraft?.id && (
                 <StepComments 
                   draftId={currentDraft.id} 
