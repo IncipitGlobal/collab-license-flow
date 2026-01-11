@@ -46,6 +46,7 @@ import KnowledgeBase from '@/pages/KnowledgeBase';
 import Profile from '@/pages/Profile';
 import NotFound from '@/pages/NotFound';
 import NotificationHistory from '@/pages/NotificationHistory';
+import ApprovalDashboard from '@/pages/ApprovalDashboard';
 
 function App() {
   return (
@@ -69,6 +70,7 @@ function App() {
           <Route path="/sla" element={<SmartLicensingAgreement />} />
           <Route path="/sla/multi-token" element={<MultiTokenSLA />} />
           <Route path="/notifications/history" element={<NotificationHistory />} />
+          <Route path="/approvals" element={<ApprovalDashboard />} />
           <Route path="/royalfin" element={<RoyalFin />} />
           <Route path="/royalfin/dashboard" element={<RoyalFinDashboard />} />
           <Route path="/royalfin/new-agreement" element={<RoyalFinNewAgreement />} />

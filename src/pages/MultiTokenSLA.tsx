@@ -28,6 +28,7 @@ import { useRealtimePresence } from '@/hooks/useRealtimePresence';
 import { VersionHistoryComparison } from '@/components/sla/VersionHistoryComparison';
 import { FieldLockingProvider } from '@/components/sla/FieldLockingContext';
 import { ApprovalWorkflow } from '@/components/sla/ApprovalWorkflow';
+import { SignatureCollection } from '@/components/sla/SignatureCollection';
 
 // Import all step components
 import { AgreementInitialisation } from '@/components/pandora/steps/AgreementInitialisation';
@@ -55,6 +56,7 @@ import {
 const MultiTokenSLAContent = () => {
   const [activeStep, setActiveStep] = useState(1);
   const [showAIAssistant, setShowAIAssistant] = useState(true);
+  const [isApproved, setIsApproved] = useState(false);
   
   const { state, updateData } = usePANDORA();
   const { validateStep, isStepValid, calculateRiskScore } = usePANDORAValidation();
@@ -62,6 +64,13 @@ const MultiTokenSLAContent = () => {
   const { analyzeWithAI, isAnalyzing } = useAIIntegration();
   const { currentDraft, saveDraft, autoSave, fetchDrafts } = useDraftPersistence();
   const { onlineUsers, updateActiveStep, currentUserId } = useRealtimePresence(currentDraft?.id || null);
+
+  // Check if draft is approved
+  useEffect(() => {
+    if (currentDraft) {
+      setIsApproved(currentDraft.status === 'approved');
+    }
+  }, [currentDraft]);
 
   // Load saved data on mount
   useEffect(() => {
@@ -104,6 +113,11 @@ const MultiTokenSLAContent = () => {
     updateData(data);
     await saveDraft(data);
     fetchDrafts();
+  };
+
+  const handleApprovalComplete = () => {
+    setIsApproved(true);
+    toast.success('Agreement approved! You can now collect signatures.');
   };
 
   const steps: Step[] = [
@@ -250,7 +264,7 @@ const MultiTokenSLAContent = () => {
                 />
               )}
               <PartyInvitation draftId={currentDraft?.id || null} />
-              <ApprovalWorkflow draftId={currentDraft?.id || null} />
+              <ApprovalWorkflow draftId={currentDraft?.id || null} onApprovalComplete={handleApprovalComplete} />
               {currentDraft?.id && (
                 <StepComments 
                   draftId={currentDraft.id} 
@@ -309,7 +323,7 @@ const MultiTokenSLAContent = () => {
 
           {/* AI Assistant Panel */}
           {showAIAssistant && (
-            <div className="col-span-12 lg:col-span-3">
+            <div className="col-span-12 lg:col-span-3 space-y-6">
               <PANDORAAIAssistant 
                 currentStep={activeStep}
                 pandoraData={state}
@@ -317,6 +331,16 @@ const MultiTokenSLAContent = () => {
                   toast.success("AI suggestion applied");
                 }}
               />
+              {/* Signature Collection - Only show when approved */}
+              {currentDraft?.id && (
+                <SignatureCollection 
+                  draftId={currentDraft.id}
+                  isApproved={isApproved}
+                  onSignatureComplete={() => {
+                    toast.success('Signature recorded successfully!');
+                  }}
+                />
+              )}
             </div>
           )}
         </div>
