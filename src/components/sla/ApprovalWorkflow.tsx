@@ -130,6 +130,23 @@ export const ApprovalWorkflow: React.FC<ApprovalWorkflowProps> = ({
         .update({ approval_required: true, status: 'pending_approval' })
         .eq('id', draftId);
 
+      // Send email notifications to all participants
+      for (const participant of participants) {
+        try {
+          await supabase.functions.invoke('send-approval-notification', {
+            body: {
+              draftId,
+              draftTitle: 'Agreement',
+              recipientEmail: participant.email,
+              recipientName: participant.email.split('@')[0],
+              action: 'request'
+            }
+          });
+        } catch (e) {
+          console.log('Notification failed for', participant.email);
+        }
+      }
+
       toast.success('Approval workflow initiated');
       fetchData();
     } catch (error) {
@@ -175,6 +192,25 @@ export const ApprovalWorkflow: React.FC<ApprovalWorkflowProps> = ({
           .from('sla_drafts')
           .update({ status: 'approved', approved_at: new Date().toISOString() })
           .eq('id', draftId);
+        
+        // Notify all parties that agreement is fully approved
+        for (const approval of approvals) {
+          if (approval.participant?.email) {
+            try {
+              await supabase.functions.invoke('send-approval-notification', {
+                body: {
+                  draftId,
+                  draftTitle: 'Agreement',
+                  recipientEmail: approval.participant.email,
+                  recipientName: approval.participant.email.split('@')[0],
+                  action: 'all_approved'
+                }
+              });
+            } catch (e) {
+              console.log('Notification failed');
+            }
+          }
+        }
         
         toast.success('All parties have approved! Agreement is finalized.');
         onApprovalComplete?.();

@@ -145,6 +145,60 @@ export type Database = {
           },
         ]
       }
+      draft_signatures: {
+        Row: {
+          created_at: string
+          draft_id: string
+          id: string
+          ip_address: string | null
+          participant_id: string | null
+          signature_data: string
+          signature_type: string
+          signed_at: string
+          user_agent: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          draft_id: string
+          id?: string
+          ip_address?: string | null
+          participant_id?: string | null
+          signature_data: string
+          signature_type?: string
+          signed_at?: string
+          user_agent?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          draft_id?: string
+          id?: string
+          ip_address?: string | null
+          participant_id?: string | null
+          signature_data?: string
+          signature_type?: string
+          signed_at?: string
+          user_agent?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "draft_signatures_draft_id_fkey"
+            columns: ["draft_id"]
+            isOneToOne: false
+            referencedRelation: "sla_drafts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "draft_signatures_participant_id_fkey"
+            columns: ["participant_id"]
+            isOneToOne: false
+            referencedRelation: "sla_draft_participants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       escalation_history: {
         Row: {
           escalated_at: string
@@ -602,8 +656,10 @@ export type Database = {
           approved_at: string | null
           created_at: string | null
           draft_data: Json
+          finalized_at: string | null
           id: string
           is_template: boolean | null
+          signatures_required: boolean | null
           status: string | null
           title: string
           updated_at: string | null
@@ -615,8 +671,10 @@ export type Database = {
           approved_at?: string | null
           created_at?: string | null
           draft_data?: Json
+          finalized_at?: string | null
           id?: string
           is_template?: boolean | null
+          signatures_required?: boolean | null
           status?: string | null
           title?: string
           updated_at?: string | null
@@ -628,8 +686,10 @@ export type Database = {
           approved_at?: string | null
           created_at?: string | null
           draft_data?: Json
+          finalized_at?: string | null
           id?: string
           is_template?: boolean | null
+          signatures_required?: boolean | null
           status?: string | null
           title?: string
           updated_at?: string | null
