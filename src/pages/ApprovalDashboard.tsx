@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import Layout from '@/components/Layout';
+import MainLayout from '@/components/MainLayout';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -226,7 +226,7 @@ export default function ApprovalDashboard() {
 
   if (!user) {
     return (
-      <Layout>
+      <MainLayout>
         <div className="flex items-center justify-center h-[60vh]">
           <Card className="p-8 text-center">
             <AlertCircle className="h-12 w-12 mx-auto text-yellow-500 mb-4" />
@@ -235,12 +235,12 @@ export default function ApprovalDashboard() {
             <Button onClick={() => navigate('/auth')}>Sign In</Button>
           </Card>
         </div>
-      </Layout>
+      </MainLayout>
     );
   }
 
   return (
-    <Layout>
+    <MainLayout>
       <div className="container mx-auto py-8 px-4">
         <div className="flex items-center justify-between mb-8">
           <div>
@@ -512,6 +512,6 @@ export default function ApprovalDashboard() {
           </DialogContent>
         </Dialog>
       </div>
-    </Layout>
+    </MainLayout>
   );
 }
