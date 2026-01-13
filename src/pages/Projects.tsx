@@ -1,6 +1,5 @@
-
 import React, { useState } from 'react';
-import Layout from '@/components/Layout';
+import MainLayout from '@/components/MainLayout';
 import KanbanBoard from '@/components/projects/KanbanBoard';
 import CreateProjectDialog from '@/components/projects/CreateProjectDialog';
 import ProjectCard from '@/components/projects/ProjectCard';
@@ -11,12 +10,10 @@ import { Button } from '@/components/ui/button';
 import { Plus, Search, Filter, Grid3X3, List, Zap, Brain } from 'lucide-react';
 import AIProjectCreator from '@/components/projects/AIProjectCreator';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
-import MenuTabs from '@/components/dashboard/MenuTabs';
 import { useToast } from '@/hooks/use-toast';
 import { Card } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Input } from '@/components/ui/input';
-import { Badge } from '@/components/ui/badge';
 import { useNavigate } from 'react-router-dom';
 import SmartTemplateFormModal from '@/components/projects/SmartTemplateFormModal';
 
@@ -141,11 +138,11 @@ const Projects = () => {
   };
   
   return (
-    <Layout>
+    <MainLayout>
       <div className="flex justify-between items-center mb-6">
         <div>
           <h1 className="text-2xl font-bold">Project Management Hub</h1>
-          <p className="text-gray-600">Manage projects with smart templates and workflow automations</p>
+          <p className="text-muted-foreground">Manage projects with smart templates and workflow automations</p>
         </div>
         <div className="flex gap-2">
           <Button 
@@ -157,7 +154,6 @@ const Projects = () => {
             Smart Templates
           </Button>
           <Button 
-            className="bg-brand-purple hover:bg-brand-dark-purple text-white"
             onClick={() => setCreateDialogOpen(true)}
           >
             <Plus size={18} className="mr-2" />
@@ -197,16 +193,16 @@ const Projects = () => {
 
           <div className="flex justify-between items-center flex-wrap gap-4">
             <Tabs defaultValue="all" className="w-full max-w-md">
-              <TabsList className="bg-gray-100 p-1 rounded-md">
-                <TabsTrigger value="all" className="data-[state=active]:bg-white">All Projects</TabsTrigger>
-                <TabsTrigger value="my" className="data-[state=active]:bg-white">My Projects</TabsTrigger>
-                <TabsTrigger value="archived" className="data-[state=active]:bg-white">Archived</TabsTrigger>
+              <TabsList className="bg-muted p-1 rounded-md">
+                <TabsTrigger value="all" className="data-[state=active]:bg-background">All Projects</TabsTrigger>
+                <TabsTrigger value="my" className="data-[state=active]:bg-background">My Projects</TabsTrigger>
+                <TabsTrigger value="archived" className="data-[state=active]:bg-background">Archived</TabsTrigger>
               </TabsList>
             </Tabs>
             
             <div className="flex gap-3">
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={16} />
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground" size={16} />
                 <Input
                   type="text"
                   placeholder="Search projects..."
@@ -224,7 +220,6 @@ const Projects = () => {
                   variant={viewMode === 'grid' ? 'default' : 'ghost'} 
                   size="icon"
                   onClick={() => setViewMode('grid')}
-                  className={viewMode === 'grid' ? 'bg-brand-purple text-white' : ''}
                 >
                   <Grid3X3 size={16} />
                 </Button>
@@ -232,7 +227,6 @@ const Projects = () => {
                   variant={viewMode === 'kanban' ? 'default' : 'ghost'} 
                   size="icon"
                   onClick={() => setViewMode('kanban')}
-                  className={viewMode === 'kanban' ? 'bg-brand-purple text-white' : ''}
                 >
                   <List size={16} />
                 </Button>
@@ -257,11 +251,11 @@ const Projects = () => {
           <div className="flex justify-between items-center">
             <div>
               <h2 className="text-xl font-semibold">Smart Project Templates</h2>
-              <p className="text-gray-600">Choose a template or let AI create a custom project for you</p>
+              <p className="text-muted-foreground">Choose a template or let AI create a custom project for you</p>
             </div>
             <Button
               onClick={() => setShowAICreator(true)}
-              className="bg-brand-purple hover:bg-brand-dark-purple gap-2"
+              className="gap-2"
             >
               <Brain size={18} />
               AI Project Creator
@@ -311,7 +305,7 @@ const Projects = () => {
         type={selectedType}
         onSubmit={handleCreateProject}
       />
-    </Layout>
+    </MainLayout>
   );
 };
 

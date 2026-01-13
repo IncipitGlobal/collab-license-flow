@@ -10,6 +10,8 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogD
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
+import { useRealtimeSignatures } from '@/hooks/useRealtimeSignatures';
+import { SignatureCertificate } from './SignatureCertificate';
 import { 
   Pen, 
   Type, 
@@ -18,9 +20,9 @@ import {
   Clock, 
   FileSignature,
   Trash2,
-  Download,
   Shield,
-  AlertCircle
+  AlertCircle,
+  Radio
 } from 'lucide-react';
 import { format } from 'date-fns';
 
@@ -37,9 +39,14 @@ interface SignatureCollectionProps {
   draftId: string | null;
   isApproved: boolean;
   onSignatureComplete?: () => void;
+  draftData?: {
+    title: string;
+    created_at: string;
+    finalized_at?: string;
+  };
 }
 
-export function SignatureCollection({ draftId, isApproved, onSignatureComplete }: SignatureCollectionProps) {
+export function SignatureCollection({ draftId, isApproved, onSignatureComplete, draftData }: SignatureCollectionProps) {
   const { user } = useAuth();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [isDrawing, setIsDrawing] = useState(false);
@@ -93,6 +100,31 @@ export function SignatureCollection({ draftId, isApproved, onSignatureComplete }
   useEffect(() => {
     fetchSignatures();
   }, [fetchSignatures]);
+
+  // Real-time signature updates
+  useRealtimeSignatures({
+    draftId,
+    onInsert: (newSig) => {
+      const participant = participants.find(p => p.user_id === newSig.user_id);
+      const enrichedSig = {
+        ...newSig,
+        email: participant?.email || 'Unknown'
+      };
+      setSignatures(prev => {
+        if (prev.some(s => s.id === newSig.id)) return prev;
+        return [...prev, enrichedSig];
+      });
+      if (newSig.user_id === user?.id) {
+        setHasUserSigned(true);
+      }
+      toast.success('New signature collected!', {
+        icon: <Radio className="h-4 w-4 text-green-500 animate-pulse" />
+      });
+    },
+    onDelete: (sigId) => {
+      setSignatures(prev => prev.filter(s => s.id !== sigId));
+    }
+  });
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -248,6 +280,7 @@ export function SignatureCollection({ draftId, isApproved, onSignatureComplete }
 
   const requiredSigners = participants.length;
   const collectedSignatures = signatures.length;
+  const allSigned = collectedSignatures === requiredSigners && requiredSigners > 0;
 
   if (!isApproved) {
     return (
@@ -263,7 +296,7 @@ export function SignatureCollection({ draftId, isApproved, onSignatureComplete }
   }
 
   return (
-    <>
+    <div className="space-y-4">
       <Card>
         <CardHeader>
           <div className="flex items-center justify-between">
@@ -271,6 +304,10 @@ export function SignatureCollection({ draftId, isApproved, onSignatureComplete }
               <CardTitle className="flex items-center gap-2">
                 <FileSignature className="h-5 w-5" />
                 Digital Signatures
+                <Badge variant="outline" className="ml-2 bg-green-500/10 text-green-600 border-green-500/30">
+                  <Radio className="h-3 w-3 mr-1 animate-pulse" />
+                  Live
+                </Badge>
               </CardTitle>
               <CardDescription>
                 {collectedSignatures}/{requiredSigners} signatures collected
@@ -325,7 +362,7 @@ export function SignatureCollection({ draftId, isApproved, onSignatureComplete }
                     <div className="flex items-center gap-3">
                       {hasSigned ? (
                         <>
-                          <Badge className="bg-green-500/20 text-green-400 border-green-500/30">
+                          <Badge className="bg-green-500/20 text-green-600 border-green-500/30">
                             <CheckCircle2 className="h-3 w-3 mr-1" />
                             Signed
                           </Badge>
@@ -334,7 +371,7 @@ export function SignatureCollection({ draftId, isApproved, onSignatureComplete }
                           </span>
                         </>
                       ) : (
-                        <Badge className="bg-blue-500/20 text-blue-400 border-blue-500/30">
+                        <Badge className="bg-blue-500/20 text-blue-600 border-blue-500/30">
                           <Clock className="h-3 w-3 mr-1" />
                           Pending
                         </Badge>
@@ -347,12 +384,12 @@ export function SignatureCollection({ draftId, isApproved, onSignatureComplete }
           </ScrollArea>
 
           {/* Finalization Status */}
-          {collectedSignatures === requiredSigners && requiredSigners > 0 && (
+          {allSigned && (
             <div className="p-4 bg-green-500/10 border border-green-500/30 rounded-lg">
               <div className="flex items-center gap-3">
-                <Shield className="h-6 w-6 text-green-500" />
+                <Shield className="h-6 w-6 text-green-600" />
                 <div>
-                  <p className="font-medium text-green-400">Agreement Fully Executed</p>
+                  <p className="font-medium text-green-600">Agreement Fully Executed</p>
                   <p className="text-sm text-muted-foreground">
                     All required signatures have been collected. The agreement is now legally binding.
                   </p>
@@ -362,6 +399,19 @@ export function SignatureCollection({ draftId, isApproved, onSignatureComplete }
           )}
         </CardContent>
       </Card>
+
+      {/* Certificate Download */}
+      {allSigned && draftData && draftId && (
+        <SignatureCertificate
+          draft={{
+            id: draftId,
+            title: draftData.title,
+            created_at: draftData.created_at,
+            finalized_at: draftData.finalized_at
+          }}
+          signatures={signatures}
+        />
+      )}
 
       {/* Sign Dialog */}
       <Dialog open={showSignDialog} onOpenChange={setShowSignDialog}>
@@ -469,6 +519,6 @@ export function SignatureCollection({ draftId, isApproved, onSignatureComplete }
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    </>
+    </div>
   );
 }
