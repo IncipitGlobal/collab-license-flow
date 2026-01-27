@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
-import Layout from '@/components/Layout';
+import MainLayout from '@/components/MainLayout';
 import { 
   FileText, Users, Shield, MapPin, Calculator, CreditCard,
   BarChart3, Gavel, Coins, CheckCircle, Brain, AlertTriangle,
@@ -249,7 +249,7 @@ const MultiTokenSLAContent = () => {
   };
 
   return (
-    <Layout>
+    <MainLayout>
       <FieldLockingProvider draftId={currentDraft?.id || null}>
         <div className="container mx-auto py-6">
           {/* Top Bar with Draft Management, Collaboration & Invitations */}
@@ -346,7 +346,7 @@ const MultiTokenSLAContent = () => {
         </div>
       </div>
       </FieldLockingProvider>
-    </Layout>
+    </MainLayout>
   );
 };
 

@@ -1,6 +1,6 @@
 
 import React from 'react';
-import Layout from '@/components/Layout';
+import MainLayout from '@/components/MainLayout';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -20,7 +20,7 @@ const Profile = () => {
   };
 
   return (
-    <Layout>
+    <MainLayout>
       <div className="flex justify-between items-center mb-6">
         <div>
           <h1 className="text-2xl font-bold">My Profile</h1>
@@ -138,7 +138,7 @@ const Profile = () => {
           </Card>
         </TabsContent>
       </Tabs>
-    </Layout>
+    </MainLayout>
   );
 };
 

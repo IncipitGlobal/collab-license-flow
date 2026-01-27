@@ -35,3 +35,9 @@ verify_jwt = true
 
 [functions.send-mention-notification]
 verify_jwt = true
+
+[functions.send-signature-notification]
+verify_jwt = false
+
+[functions.send-approval-notification]
+verify_jwt = false
