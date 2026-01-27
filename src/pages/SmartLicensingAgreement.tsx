@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import Layout from '@/components/Layout';
+import MainLayout from '@/components/MainLayout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
@@ -277,7 +277,7 @@ const SmartLicensingAgreement = () => {
   };
 
   return (
-    <Layout>
+    <MainLayout>
       <div className="container mx-auto py-6">
         <div className="flex justify-between items-center mb-6">
           <div>
@@ -371,7 +371,7 @@ const SmartLicensingAgreement = () => {
           )}
         </div>
       </div>
-    </Layout>
+    </MainLayout>
   );
 };
 

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import Layout from '@/components/Layout';
+import MainLayout from '@/components/MainLayout';
 import MenuTabs from '@/components/dashboard/MenuTabs';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter, CardDescription } from '@/components/ui/card';
@@ -218,7 +218,7 @@ const Licensing = () => {
     });
   };
 
-  return <Layout>
+  return <MainLayout>
       <div className="flex justify-between items-center mb-6">
         <div>
           <h1 className="text-2xl font-bold">Licensing</h1>
@@ -413,7 +413,7 @@ const Licensing = () => {
       {activeTab === 'Templates' && <LicensingTemplates />}
       {activeTab === 'Repository' && <LicensingRepository />}
       {activeTab === 'AI Assistant' && <LicensingAIAssistant />}
-    </Layout>;
+    </MainLayout>;
 };
 
 export default Licensing;

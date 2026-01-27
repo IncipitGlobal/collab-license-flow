@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import Layout from '@/components/Layout';
+import MainLayout from '@/components/MainLayout';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -123,7 +123,7 @@ const NotificationHistory = () => {
   };
 
   return (
-    <Layout>
+    <MainLayout>
       <div className="container mx-auto py-6 max-w-6xl">
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-4">
@@ -312,7 +312,7 @@ const NotificationHistory = () => {
           </CardContent>
         </Card>
       </div>
-    </Layout>
+    </MainLayout>
   );
 };
 

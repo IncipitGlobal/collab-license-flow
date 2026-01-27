@@ -69,7 +69,7 @@ const ipYieldItems = [
 ]
 
 const otherItems = [
-  { title: "Knowledge Base", url: "/knowledge", icon: BookOpen },
+  { title: "Knowledge Base", url: "/knowledge-base", icon: BookOpen },
   { title: "Profile", url: "/profile", icon: User },
 ]
 

@@ -1,6 +1,6 @@
 
 import React from 'react';
-import Layout from '@/components/Layout';
+import MainLayout from '@/components/MainLayout';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -9,7 +9,7 @@ import { BookOpen, Search, FileText, Lightbulb, School, Video } from 'lucide-rea
 
 const KnowledgeBase = () => {
   return (
-    <Layout>
+    <MainLayout>
       <div className="flex justify-between items-center mb-6">
         <div>
           <h1 className="text-2xl font-bold">Knowledge Base</h1>
@@ -119,7 +119,7 @@ const KnowledgeBase = () => {
           </Card>
         </TabsContent>
       </Tabs>
-    </Layout>
+    </MainLayout>
   );
 };
 
