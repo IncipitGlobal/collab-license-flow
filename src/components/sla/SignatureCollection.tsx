@@ -234,6 +234,27 @@ export function SignatureCollection({ draftId, isApproved, onSignatureComplete, 
     return canvas.toDataURL('image/png');
   };
 
+  const sendSignatureNotification = async (action: 'signed' | 'all_signed', recipientEmail: string, recipientName?: string, remainingSigners?: string[]) => {
+    if (!draftId) return;
+    
+    try {
+      await supabase.functions.invoke('send-signature-notification', {
+        body: {
+          draftId,
+          draftTitle: draftData?.title || 'Untitled Agreement',
+          signerEmail: user?.email || '',
+          signerName: user?.email?.split('@')[0] || '',
+          action,
+          recipientEmail,
+          recipientName,
+          remainingSigners
+        }
+      });
+    } catch (error) {
+      console.error('Error sending notification:', error);
+    }
+  };
+
   const handleSign = async () => {
     if (!user || !draftId) return;
 
@@ -259,6 +280,49 @@ export function SignatureCollection({ draftId, isApproved, onSignatureComplete, 
         });
 
       if (error) throw error;
+
+      // Check remaining signers
+      const remainingParticipants = participants.filter(p => 
+        p.user_id !== user.id && !signatures.some(s => s.user_id === p.user_id)
+      );
+      const remainingSignerEmails = remainingParticipants.map(p => p.email);
+      const allWillBeSigned = remainingSignerEmails.length === 0;
+
+      // Get draft owner info
+      const { data: draftInfo } = await supabase
+        .from('sla_drafts')
+        .select('user_id')
+        .eq('id', draftId)
+        .single();
+
+      // Notify draft owner about new signature
+      if (draftInfo?.user_id && draftInfo.user_id !== user.id) {
+        const { data: ownerData } = await supabase.auth.admin?.getUserById?.(draftInfo.user_id) || {};
+        if (ownerData?.user?.email) {
+          await sendSignatureNotification(
+            allWillBeSigned ? 'all_signed' : 'signed',
+            ownerData.user.email,
+            undefined,
+            remainingSignerEmails
+          );
+        }
+      }
+
+      // If all signed, notify all participants
+      if (allWillBeSigned) {
+        for (const p of participants) {
+          if (p.email && p.email !== user.email) {
+            await sendSignatureNotification('all_signed', p.email);
+          }
+        }
+      } else {
+        // Notify remaining signers that their signature is needed
+        for (const p of remainingParticipants) {
+          if (p.email) {
+            await sendSignatureNotification('signed', p.email, undefined, remainingSignerEmails);
+          }
+        }
+      }
 
       toast.success('Agreement signed successfully!');
       setShowSignDialog(false);
