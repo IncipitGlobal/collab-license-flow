@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import Layout from '@/components/Layout';
+import MainLayout from '@/components/MainLayout';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft } from 'lucide-react';
 import RoyaltySmartBuilder from '@/pages/RoyaltySmartBuilder';
@@ -9,7 +9,7 @@ const RoyalFinSmartAgreement = () => {
   const navigate = useNavigate();
 
   return (
-    <Layout>
+    <MainLayout>
       <div className="mb-6">
         <Button
           variant="ghost"
@@ -21,7 +21,7 @@ const RoyalFinSmartAgreement = () => {
         </Button>
       </div>
       <RoyaltySmartBuilder />
-    </Layout>
+    </MainLayout>
   );
 };
 

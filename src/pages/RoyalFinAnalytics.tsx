@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react';
-import Layout from '@/components/Layout';
+import MainLayout from '@/components/MainLayout';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
 import {
@@ -116,7 +116,7 @@ const RoyalFinAnalytics = () => {
   };
 
   return (
-    <Layout>
+    <MainLayout>
       {/* AI Assistant component */}
       <AIAssistant />
       
@@ -324,7 +324,7 @@ const RoyalFinAnalytics = () => {
           </TabsContent>
         </Tabs>
       )}
-    </Layout>
+    </MainLayout>
   );
 };
 

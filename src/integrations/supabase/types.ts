@@ -441,6 +441,63 @@ export type Database = {
         }
         Relationships: []
       }
+      signature_reminders: {
+        Row: {
+          created_at: string
+          draft_id: string
+          id: string
+          is_active: boolean
+          last_reminder_sent_at: string | null
+          max_reminders: number | null
+          next_reminder_at: string | null
+          participant_id: string
+          reminder_interval_hours: number
+          reminders_sent: number | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          draft_id: string
+          id?: string
+          is_active?: boolean
+          last_reminder_sent_at?: string | null
+          max_reminders?: number | null
+          next_reminder_at?: string | null
+          participant_id: string
+          reminder_interval_hours?: number
+          reminders_sent?: number | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          draft_id?: string
+          id?: string
+          is_active?: boolean
+          last_reminder_sent_at?: string | null
+          max_reminders?: number | null
+          next_reminder_at?: string | null
+          participant_id?: string
+          reminder_interval_hours?: number
+          reminders_sent?: number | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "signature_reminders_draft_id_fkey"
+            columns: ["draft_id"]
+            isOneToOne: false
+            referencedRelation: "sla_drafts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "signature_reminders_participant_id_fkey"
+            columns: ["participant_id"]
+            isOneToOne: false
+            referencedRelation: "sla_draft_participants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       sla_agreements: {
         Row: {
           agreement_data: Json

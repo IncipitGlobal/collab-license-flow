@@ -41,3 +41,9 @@ verify_jwt = false
 
 [functions.send-approval-notification]
 verify_jwt = false
+
+[functions.send-signature-reminder]
+verify_jwt = false
+
+[functions.send-signature-reminder.cron]
+schedule = "0 */6 * * *"

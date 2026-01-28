@@ -1,7 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import Layout from '@/components/Layout';
+import MainLayout from '@/components/MainLayout';
 import { 
   Card, 
   CardContent, 
@@ -175,7 +175,7 @@ const RoyalFinDetails = () => {
   };
   
   return (
-    <Layout>
+    <MainLayout>
       {/* AI Assistant component */}
       <AIAssistant />
       
@@ -590,7 +590,7 @@ const RoyalFinDetails = () => {
           </Card>
         </TabsContent>
       </Tabs>
-    </Layout>
+    </MainLayout>
   );
 };
 

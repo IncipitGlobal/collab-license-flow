@@ -1,7 +1,7 @@
 
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import Layout from '@/components/Layout';
+import MainLayout from '@/components/MainLayout';
 import { 
   Card, 
   CardContent, 
@@ -84,7 +84,7 @@ const RoyalFinReportPreview = () => {
   };
   
   return (
-    <Layout>
+    <MainLayout>
       <div className="flex items-center mb-6">
         <Button variant="ghost" onClick={() => navigate('/royalfin')} className="mr-2">
           <ArrowLeft className="h-4 w-4 mr-2" />
@@ -420,7 +420,7 @@ const RoyalFinReportPreview = () => {
           </Card>
         </TabsContent>
       </Tabs>
-    </Layout>
+    </MainLayout>
   );
 };
 

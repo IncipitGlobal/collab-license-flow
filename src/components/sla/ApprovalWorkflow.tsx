@@ -6,11 +6,12 @@ import { Textarea } from '@/components/ui/textarea';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Separator } from '@/components/ui/separator';
-import { CheckCircle, XCircle, Clock, AlertCircle, Users, Loader2, Send, MessageSquare } from 'lucide-react';
+import { CheckCircle, XCircle, Clock, AlertCircle, Users, Loader2, Send, MessageSquare, Radio } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { toast } from 'sonner';
 import { formatDistanceToNow } from 'date-fns';
+import { useRealtimeApprovals } from '@/hooks/useRealtimeApprovals';
 
 interface Participant {
   id: string;
@@ -105,6 +106,43 @@ export const ApprovalWorkflow: React.FC<ApprovalWorkflowProps> = ({
       fetchData();
     }
   }, [isOpen, draftId, fetchData]);
+
+  // Real-time approval updates
+  useRealtimeApprovals({
+    draftId,
+    onInsert: (newApproval) => {
+      const participant = participants.find((p) => p.id === newApproval.participant_id);
+      const mappedApproval: Approval = {
+        ...newApproval,
+        status: newApproval.status as 'pending' | 'approved' | 'rejected' | 'changes_requested',
+        participant
+      };
+      setApprovals((prev) => [...prev, mappedApproval]);
+      toast.info('New approval request created');
+    },
+    onUpdate: (updatedApproval) => {
+      setApprovals((prev) =>
+        prev.map((a): Approval => {
+          if (a.id === updatedApproval.id) {
+            return { 
+              ...a, 
+              ...updatedApproval,
+              status: updatedApproval.status as 'pending' | 'approved' | 'rejected' | 'changes_requested'
+            };
+          }
+          return a;
+        })
+      );
+      if (updatedApproval.status === 'approved') {
+        toast.success('An approval was received!');
+      } else if (updatedApproval.status === 'rejected') {
+        toast.error('An approval was declined');
+      }
+    },
+    onDelete: (approvalId) => {
+      setApprovals((prev) => prev.filter((a) => a.id !== approvalId));
+    }
+  });
 
   const initiateApprovalWorkflow = async () => {
     if (!draftId) return;
