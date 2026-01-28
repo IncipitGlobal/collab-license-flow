@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react';
-import Layout from '@/components/Layout';
+import MainLayout from '@/components/MainLayout';
 import { 
   Card, 
   CardContent, 
@@ -152,7 +152,7 @@ const RoyalFinNewAgreement = () => {
   };
 
   return (
-    <Layout>
+    <MainLayout>
       <div className="container mx-auto py-6">
         <div className="flex items-center justify-between mb-6">
           <div>
@@ -244,7 +244,7 @@ const RoyalFinNewAgreement = () => {
           </Tabs>
         </Card>
       </div>
-    </Layout>
+    </MainLayout>
   );
 };
 

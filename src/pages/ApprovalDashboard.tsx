@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import MainLayout from '@/components/MainLayout';
 import { useAuth } from '@/contexts/AuthContext';
@@ -20,9 +20,11 @@ import {
   AlertCircle,
   ExternalLink,
   RefreshCw,
-  MessageSquare
+  MessageSquare,
+  Radio
 } from 'lucide-react';
 import { format } from 'date-fns';
+import { useRealtimeApprovals } from '@/hooks/useRealtimeApprovals';
 
 interface PendingApproval {
   id: string;
@@ -159,6 +161,48 @@ export default function ApprovalDashboard() {
   useEffect(() => {
     fetchApprovals();
   }, [user]);
+
+  // Real-time updates for all approvals the user is involved in
+  const handleRealtimeUpdate = useCallback((updatedApproval: any) => {
+    // Refresh all approvals when there's an update
+    fetchApprovals();
+    
+    if (updatedApproval.status === 'approved') {
+      toast.success('An approval status was updated!', {
+        description: 'The approval list has been refreshed.',
+        icon: <CheckCircle2 className="h-4 w-4 text-green-500" />
+      });
+    } else if (updatedApproval.status === 'rejected') {
+      toast.error('An approval was declined', {
+        description: 'The approval list has been refreshed.'
+      });
+    }
+  }, []);
+
+  // Subscribe to real-time updates for pending approvals
+  useEffect(() => {
+    if (!user) return;
+
+    const channel = supabase
+      .channel('approval-dashboard-updates')
+      .on(
+        'postgres_changes',
+        {
+          event: '*',
+          schema: 'public',
+          table: 'draft_approvals'
+        },
+        (payload) => {
+          console.log('Real-time approval update:', payload);
+          handleRealtimeUpdate(payload.new);
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [user, handleRealtimeUpdate]);
 
   const handleApprovalAction = async () => {
     if (!actionDialog.approval || !actionDialog.action) return;

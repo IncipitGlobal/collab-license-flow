@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import Layout from '@/components/Layout';
+import MainLayout from '@/components/MainLayout';
 import { 
   Card, 
   CardContent, 
@@ -213,7 +213,7 @@ const RoyalFinDashboard = () => {
   };
   
   return (
-    <Layout>
+    <MainLayout>
       {/* AI Assistant component */}
       <AIAssistant />
       
@@ -595,7 +595,7 @@ const RoyalFinDashboard = () => {
         activeModal={activeQuickAction}
         onClose={() => setActiveQuickAction(null)}
       />
-    </Layout>
+    </MainLayout>
   );
 };
 

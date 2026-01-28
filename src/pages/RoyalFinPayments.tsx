@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react';
-import Layout from '@/components/Layout';
+import MainLayout from '@/components/MainLayout';
 import { 
   Card, 
   CardContent, 
@@ -240,7 +240,7 @@ const RoyalFinPayments = () => {
   };
   
   return (
-    <Layout>
+    <MainLayout>
       <div className="flex justify-between items-center mb-6">
         <div>
           <h1 className="text-2xl font-bold">Payments</h1>
@@ -515,7 +515,7 @@ const RoyalFinPayments = () => {
         onOpenChange={setShowViewModal}
         payment={selectedPayment}
       />
-    </Layout>
+    </MainLayout>
   );
 };
 

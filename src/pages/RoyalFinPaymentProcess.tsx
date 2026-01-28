@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react';
-import Layout from '@/components/Layout';
+import MainLayout from '@/components/MainLayout';
 import { useNavigate } from 'react-router-dom';
 import { 
   Card, 
@@ -133,7 +133,7 @@ const RoyalFinPaymentProcess = () => {
   };
 
   return (
-    <Layout>
+    <MainLayout>
       <div className="flex justify-between items-center mb-6">
         <div className="flex items-center">
           <Button 
@@ -638,7 +638,7 @@ const RoyalFinPaymentProcess = () => {
           </CardContent>
         </Card>
       )}
-    </Layout>
+    </MainLayout>
   );
 };
 

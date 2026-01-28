@@ -1,7 +1,7 @@
 
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import Layout from '@/components/Layout';
+import MainLayout from '@/components/MainLayout';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
@@ -133,7 +133,7 @@ const RoyalFinReportGenerator = () => {
   };
 
   return (
-    <Layout>
+    <MainLayout>
       <div className="flex justify-between items-center mb-6">
         <div>
           <h1 className="text-2xl font-bold">Report Generator</h1>
@@ -261,7 +261,7 @@ const RoyalFinReportGenerator = () => {
           </div>
         </div>
       )}
-    </Layout>
+    </MainLayout>
   );
 };
 
