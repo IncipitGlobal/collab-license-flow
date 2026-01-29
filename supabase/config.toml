@@ -47,3 +47,9 @@ verify_jwt = false
 
 [functions.send-signature-reminder.cron]
 schedule = "0 */6 * * *"
+
+[functions.firecrawl-scrape]
+verify_jwt = true
+
+[functions.knowledge-base-ai]
+verify_jwt = false
