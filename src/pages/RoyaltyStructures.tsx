@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import Layout from '@/components/Layout';
+import MainLayout from '@/components/MainLayout';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, Plus, TrendingUp, Percent, DollarSign } from 'lucide-react';
@@ -78,7 +78,7 @@ const RoyaltyStructures = () => {
   ];
 
   return (
-    <Layout>
+    <MainLayout>
       <div className="space-y-6">
         <div className="flex justify-between items-center">
           <div>
@@ -210,7 +210,7 @@ const RoyaltyStructures = () => {
         onOpenChange={setShowEditModal}
         structure={selectedStructure}
       />
-    </Layout>
+    </MainLayout>
   );
 };
 

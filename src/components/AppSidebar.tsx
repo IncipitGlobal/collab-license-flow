@@ -15,7 +15,12 @@ import {
   BookOpen,
   TrendingUp,
   ChevronRight,
-  User
+  User,
+  CheckCircle,
+  Layers,
+  FileCheck,
+  Receipt,
+  Wrench
 } from "lucide-react"
 import { NavLink, useLocation } from "react-router-dom"
 
@@ -42,6 +47,7 @@ import {
 const items = [
   { title: "Dashboard", url: "/dashboard", icon: Home },
   { title: "Projects", url: "/projects", icon: FolderOpen },
+  { title: "Approvals", url: "/approvals", icon: CheckCircle },
 ]
 
 const licensingItems = [
@@ -50,7 +56,8 @@ const licensingItems = [
   { title: "Templates", url: "/agreements/templates", icon: Square },
   { title: "Repository", url: "/agreements/repository", icon: Triangle },
   { title: "Builder", url: "/licensing/builder", icon: Building },
-  { title: "Smart Agreement", url: "/multitokensla", icon: BookOpen },
+  { title: "Smart Licensing", url: "/sla", icon: Layers },
+  { title: "Smart Multi Licensing", url: "/sla/multi-token", icon: FileCheck },
   { title: "Royalty Builder", url: "/royalty/smart-builder", icon: Building },
 ]
 
@@ -58,6 +65,7 @@ const royalFinItems = [
   { title: "Dashboard", url: "/royalfin", icon: Circle },
   { title: "Analytics", url: "/royalfin/analytics", icon: BarChart3 },
   { title: "Payments", url: "/royalfin/payments", icon: CreditCard },
+  { title: "Royalty Structures", url: "/royalfin/royalty/structures", icon: Layers },
   { title: "Royalty Builder", url: "/royalty/smart-builder", icon: Building },
   { title: "New Agreement", url: "/royalfin/royalty/new", icon: FileText },
 ]
@@ -66,6 +74,13 @@ const ipYieldItems = [
   { title: "Marketplace", url: "/ipyieldhub/marketplace", icon: Circle },
   { title: "IPX", url: "/ipyieldhub/ipx", icon: Square },
   { title: "Prism", url: "/ipyieldhub/prism", icon: Triangle },
+]
+
+const toolsItems = [
+  { title: "Agreement Templates", url: "/agreements/templates", icon: FileText },
+  { title: "Contract Templates", url: "/contracts/templates", icon: FileCheck },
+  { title: "Proposals", url: "/proposals", icon: Receipt },
+  { title: "Invoices", url: "/invoices", icon: CreditCard },
 ]
 
 const otherItems = [
@@ -80,13 +95,18 @@ export function AppSidebar() {
 
   // Initialize state based on current path
   const [licensingOpen, setLicensingOpen] = useState(() => 
-    licensingItems.some(item => currentPath.startsWith(item.url.split('/')[1] ? `/${item.url.split('/')[1]}` : item.url))
+    licensingItems.some(item => currentPath.startsWith(item.url.split('/')[1] ? `/${item.url.split('/')[1]}` : item.url)) ||
+    currentPath.startsWith('/sla') || currentPath.startsWith('/agreements')
   )
   const [royalFinOpen, setRoyalFinOpen] = useState(() => 
     royalFinItems.some(item => currentPath.startsWith('/royalfin'))
   )
   const [ipYieldOpen, setIPYieldOpen] = useState(() => 
     ipYieldItems.some(item => currentPath.startsWith('/ipyieldhub'))
+  )
+  const [toolsOpen, setToolsOpen] = useState(() => 
+    toolsItems.some(item => currentPath === item.url) ||
+    currentPath.startsWith('/proposals') || currentPath.startsWith('/invoices')
   )
 
   const isActive = (path: string) => {
@@ -195,6 +215,34 @@ export function AppSidebar() {
                   <CollapsibleContent>
                     <SidebarMenuSub>
                       {ipYieldItems.map((item) => (
+                        <SidebarMenuSubItem key={item.title}>
+                          <SidebarMenuSubButton asChild>
+                            <NavLink to={item.url} className={getNavCls}>
+                              <item.icon className="mr-2 h-3 w-3" />
+                              <span>{item.title}</span>
+                            </NavLink>
+                          </SidebarMenuSubButton>
+                        </SidebarMenuSubItem>
+                      ))}
+                    </SidebarMenuSub>
+                  </CollapsibleContent>
+                </SidebarMenuItem>
+              </Collapsible>
+
+              <Collapsible open={toolsOpen} onOpenChange={setToolsOpen}>
+                <SidebarMenuItem>
+                  <CollapsibleTrigger asChild>
+                    <SidebarMenuButton>
+                      <Wrench className="mr-2 h-4 w-4" />
+                      {!isCollapsed && <span>Tools</span>}
+                      {!isCollapsed && (
+                        <ChevronRight className={`ml-auto h-4 w-4 transition-transform ${toolsOpen ? 'rotate-90' : ''}`} />
+                      )}
+                    </SidebarMenuButton>
+                  </CollapsibleTrigger>
+                  <CollapsibleContent>
+                    <SidebarMenuSub>
+                      {toolsItems.map((item) => (
                         <SidebarMenuSubItem key={item.title}>
                           <SidebarMenuSubButton asChild>
                             <NavLink to={item.url} className={getNavCls}>

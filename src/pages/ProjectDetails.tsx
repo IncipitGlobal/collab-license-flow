@@ -1,7 +1,7 @@
 
 import React, { useState } from 'react';
 import { useLocation, useParams } from 'react-router-dom';
-import Layout from '@/components/Layout';
+import MainLayout from '@/components/MainLayout';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
@@ -176,7 +176,7 @@ const ProjectDetails = () => {
   };
 
   return (
-    <Layout>
+    <MainLayout>
       <div className="mb-6">
         <div className="flex justify-between items-start mb-4">
           <div>
@@ -665,7 +665,7 @@ const ProjectDetails = () => {
         action={selectedQuickAction}
         projectTitle={project.title}
       />
-    </Layout>
+    </MainLayout>
   );
 };
 

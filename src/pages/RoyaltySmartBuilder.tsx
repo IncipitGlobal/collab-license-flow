@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import Layout from '@/components/Layout';
+import MainLayout from '@/components/MainLayout';
 import { 
   Card, 
   CardContent,
@@ -371,7 +371,7 @@ const RoyaltySmartBuilder = () => {
   };
 
   return (
-    <Layout>
+    <MainLayout>
       <div className="container mx-auto py-6">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
           <div>
@@ -607,7 +607,7 @@ const RoyaltySmartBuilder = () => {
           </div>
         </div>
       </div>
-    </Layout>
+    </MainLayout>
   );
 };
 

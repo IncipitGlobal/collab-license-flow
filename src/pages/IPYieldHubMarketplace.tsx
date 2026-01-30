@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import Layout from '@/components/Layout';
+import MainLayout from '@/components/MainLayout';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -230,7 +230,7 @@ const IPYieldHubMarketplace = () => {
   };
 
   return (
-    <Layout>
+    <MainLayout>
       <div className="space-y-6">
         <div className="flex justify-between items-center">
           <div>
@@ -1207,7 +1207,7 @@ const IPYieldHubMarketplace = () => {
           </div>
         )}
       </div>
-    </Layout>
+    </MainLayout>
   );
 };
 

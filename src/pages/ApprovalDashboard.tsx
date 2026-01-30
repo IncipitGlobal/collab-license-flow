@@ -1,30 +1,33 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { useNavigate } from 'react-router-dom';
 import MainLayout from '@/components/MainLayout';
-import { useAuth } from '@/contexts/AuthContext';
-import { supabase } from '@/integrations/supabase/client';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogDescription } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Textarea } from '@/components/ui/textarea';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { toast } from 'sonner';
 import { 
-  CheckCircle2, 
-  XCircle, 
+  CheckCircle, 
   Clock, 
+  XCircle, 
   FileText, 
-  AlertCircle,
-  ExternalLink,
-  RefreshCw,
+  Eye,
   MessageSquare,
-  Radio
+  Users,
+  AlertCircle,
+  RefreshCw,
+  Wifi,
+  WifiOff,
+  ExternalLink
 } from 'lucide-react';
-import { format } from 'date-fns';
+import { supabase } from '@/integrations/supabase/client';
+import { useToast } from '@/hooks/use-toast';
+import { useNavigate } from 'react-router-dom';
 import { useRealtimeApprovals } from '@/hooks/useRealtimeApprovals';
+import { useAuth } from '@/contexts/AuthContext';
+import { format } from 'date-fns';
 
 interface PendingApproval {
   id: string;
@@ -42,9 +45,11 @@ interface PendingApproval {
 export default function ApprovalDashboard() {
   const { user } = useAuth();
   const navigate = useNavigate();
+  const { toast } = useToast();
   const [pendingApprovals, setPendingApprovals] = useState<PendingApproval[]>([]);
   const [myDraftsApprovals, setMyDraftsApprovals] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [isConnected, setIsConnected] = useState(true);
   const [actionDialog, setActionDialog] = useState<{
     open: boolean;
     action: 'approve' | 'reject' | null;
@@ -152,7 +157,7 @@ export default function ApprovalDashboard() {
       }
     } catch (error) {
       console.error('Error fetching approvals:', error);
-      toast.error('Failed to load approvals');
+      toast({ title: "Error", description: "Failed to load approvals", variant: "destructive" });
     } finally {
       setLoading(false);
     }
@@ -168,14 +173,9 @@ export default function ApprovalDashboard() {
     fetchApprovals();
     
     if (updatedApproval.status === 'approved') {
-      toast.success('An approval status was updated!', {
-        description: 'The approval list has been refreshed.',
-        icon: <CheckCircle2 className="h-4 w-4 text-green-500" />
-      });
+      toast({ title: "Approval Updated", description: "The approval list has been refreshed." });
     } else if (updatedApproval.status === 'rejected') {
-      toast.error('An approval was declined', {
-        description: 'The approval list has been refreshed.'
-      });
+      toast({ title: "Approval Declined", description: "The approval list has been refreshed." });
     }
   }, []);
 
@@ -239,13 +239,13 @@ export default function ApprovalDashboard() {
         console.log('Notification send failed, continuing anyway');
       }
 
-      toast.success(`Draft ${status} successfully`);
+      toast({ title: "Success", description: `Draft ${status} successfully` });
       setActionDialog({ open: false, action: null, approval: null });
       setRejectionReason('');
       fetchApprovals();
     } catch (error) {
       console.error('Error updating approval:', error);
-      toast.error('Failed to update approval');
+      toast({ title: "Error", description: "Failed to update approval", variant: "destructive" });
     } finally {
       setProcessing(false);
     }
@@ -254,7 +254,7 @@ export default function ApprovalDashboard() {
   const getStatusBadge = (status: string) => {
     switch (status) {
       case 'approved':
-        return <Badge className="bg-green-500/20 text-green-400 border-green-500/30"><CheckCircle2 className="h-3 w-3 mr-1" />Approved</Badge>;
+        return <Badge className="bg-green-500/20 text-green-400 border-green-500/30"><CheckCircle className="h-3 w-3 mr-1" />Approved</Badge>;
       case 'rejected':
         return <Badge className="bg-red-500/20 text-red-400 border-red-500/30"><XCircle className="h-3 w-3 mr-1" />Rejected</Badge>;
       case 'changes_requested':
@@ -291,10 +291,16 @@ export default function ApprovalDashboard() {
             <h1 className="text-3xl font-bold">Approval Dashboard</h1>
             <p className="text-muted-foreground mt-1">Manage approval requests for agreements</p>
           </div>
-          <Button variant="outline" onClick={fetchApprovals} disabled={loading}>
-            <RefreshCw className={`h-4 w-4 mr-2 ${loading ? 'animate-spin' : ''}`} />
-            Refresh
-          </Button>
+          <div className="flex items-center gap-3">
+            <Badge variant={isConnected ? "default" : "secondary"} className={isConnected ? "bg-green-500/20 text-green-600 border-green-500/30" : ""}>
+              {isConnected ? <Wifi className="h-3 w-3 mr-1" /> : <WifiOff className="h-3 w-3 mr-1" />}
+              {isConnected ? "Live" : "Offline"}
+            </Badge>
+            <Button variant="outline" onClick={fetchApprovals} disabled={loading}>
+              <RefreshCw className={`h-4 w-4 mr-2 ${loading ? 'animate-spin' : ''}`} />
+              Refresh
+            </Button>
+          </div>
         </div>
 
         <Tabs defaultValue="pending" className="space-y-6">
@@ -325,7 +331,7 @@ export default function ApprovalDashboard() {
               </div>
             ) : pendingApprovals.length === 0 ? (
               <Card className="p-12 text-center">
-                <CheckCircle2 className="h-16 w-16 mx-auto text-green-500/50 mb-4" />
+                <CheckCircle className="h-16 w-16 mx-auto text-green-500/50 mb-4" />
                 <h3 className="text-xl font-semibold mb-2">All Caught Up!</h3>
                 <p className="text-muted-foreground">You have no pending approval requests.</p>
               </Card>
@@ -364,7 +370,7 @@ export default function ApprovalDashboard() {
                           className="flex-1 bg-green-600 hover:bg-green-700"
                           onClick={() => setActionDialog({ open: true, action: 'approve', approval })}
                         >
-                          <CheckCircle2 className="h-4 w-4 mr-1" />
+                          <CheckCircle className="h-4 w-4 mr-1" />
                           Approve
                         </Button>
                         <Button 
@@ -431,7 +437,7 @@ export default function ApprovalDashboard() {
                         <div className="flex items-center gap-2">
                           {draft.approved === draft.total && draft.total > 0 ? (
                             <Badge className="bg-green-500/20 text-green-400 border-green-500/30">
-                              <CheckCircle2 className="h-3 w-3 mr-1" />
+                              <CheckCircle className="h-3 w-3 mr-1" />
                               Fully Approved
                             </Badge>
                           ) : draft.rejected > 0 ? (
@@ -545,7 +551,7 @@ export default function ApprovalDashboard() {
                 ) : (
                   <>
                     {actionDialog.action === 'approve' ? (
-                      <><CheckCircle2 className="h-4 w-4 mr-2" />Confirm Approval</>
+                      <><CheckCircle className="h-4 w-4 mr-2" />Confirm Approval</>
                     ) : (
                       <><XCircle className="h-4 w-4 mr-2" />Confirm Decline</>
                     )}
