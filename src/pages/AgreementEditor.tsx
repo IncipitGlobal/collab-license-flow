@@ -1,7 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import Layout from '@/components/Layout';
+import MainLayout from '@/components/MainLayout';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -264,7 +264,7 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
   };
 
   return (
-    <Layout>
+    <MainLayout>
       <div className="w-full transition-all duration-300">
         <div className="flex flex-col gap-2 mb-4">
           <div className="flex items-center gap-2">
@@ -712,7 +712,7 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
           documentName={documentName}
         />
       </div>
-    </Layout>
+    </MainLayout>
   );
 };
 

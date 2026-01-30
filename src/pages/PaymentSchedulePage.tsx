@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import Layout from '@/components/Layout';
+import MainLayout from '@/components/MainLayout';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, Calendar, DollarSign, Clock } from 'lucide-react';
@@ -59,7 +59,7 @@ const PaymentSchedulePage = () => {
   };
 
   return (
-    <Layout>
+    <MainLayout>
       <div className="space-y-6">
         <div>
           <Button
@@ -152,7 +152,7 @@ const PaymentSchedulePage = () => {
           </CardContent>
         </Card>
       </div>
-    </Layout>
+    </MainLayout>
   );
 };
 

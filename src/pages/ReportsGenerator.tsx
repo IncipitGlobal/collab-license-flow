@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import Layout from '@/components/Layout';
+import MainLayout from '@/components/MainLayout';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -77,7 +77,7 @@ const ReportsGenerator = () => {
   };
 
   return (
-    <Layout>
+    <MainLayout>
       <div className="mb-6">
         <h1 className="text-2xl font-bold mb-2">Report Generator</h1>
         <p className="text-gray-500">Create custom financial and compliance reports</p>
@@ -231,7 +231,7 @@ const ReportsGenerator = () => {
           </Card>
         </div>
       </div>
-    </Layout>
+    </MainLayout>
   );
 };
 

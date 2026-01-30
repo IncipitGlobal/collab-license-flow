@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react';
-import Layout from '@/components/Layout';
+import MainLayout from '@/components/MainLayout';
 import {
   Card,
   CardContent,
@@ -77,7 +77,7 @@ const AgreementRepository = () => {
   };
 
   return (
-    <Layout>
+    <MainLayout>
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-2xl font-bold">Agreement Repository</h1>
         <div className="flex gap-2">
@@ -163,7 +163,7 @@ const AgreementRepository = () => {
           </Tabs>
         </div>
       </div>
-    </Layout>
+    </MainLayout>
   );
 };
 

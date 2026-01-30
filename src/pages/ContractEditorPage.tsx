@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import Layout from '@/components/Layout';
+import MainLayout from '@/components/MainLayout';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -259,7 +259,7 @@ const ContractEditorPage = () => {
   };
 
   return (
-    <Layout>
+    <MainLayout>
       <div className="space-y-6">
         <div className="flex justify-between items-center">
           <div>
@@ -550,7 +550,7 @@ const ContractEditorPage = () => {
           </div>
         </DialogContent>
       </Dialog>
-    </Layout>
+    </MainLayout>
   );
 };
 
