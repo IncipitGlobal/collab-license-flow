@@ -21,7 +21,8 @@ import {
   FileSignature,
   Users,
   BarChart3,
-  Settings
+  Settings,
+  Sparkles
 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
@@ -32,8 +33,18 @@ interface ChatMessage {
   content: string;
 }
 
+interface SearchResult {
+  id: string;
+  title: string;
+  content: string;
+  category: string;
+  relevance: number;
+}
+
 const KnowledgeBase = () => {
   const [searchQuery, setSearchQuery] = useState('');
+  const [searchResults, setSearchResults] = useState<SearchResult[]>([]);
+  const [isSearching, setIsSearching] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [inputValue, setInputValue] = useState('');
@@ -97,6 +108,33 @@ const KnowledgeBase = () => {
     { q: 'How do I track approval status?', a: 'Visit the Approval Dashboard to see all pending and completed approvals with real-time status updates.' }
   ];
 
+  const handleSemanticSearch = async () => {
+    if (!searchQuery.trim()) return;
+    
+    setIsSearching(true);
+    setSearchResults([]);
+
+    try {
+      const { data, error } = await supabase.functions.invoke('knowledge-base-semantic-search', {
+        body: { query: searchQuery, limit: 5 }
+      });
+
+      if (error) throw error;
+
+      if (data.success && data.results) {
+        setSearchResults(data.results);
+        if (data.results.length === 0) {
+          toast.info('No results found. Try different keywords.');
+        }
+      }
+    } catch (error) {
+      console.error('Search error:', error);
+      toast.error('Search failed. Please try again.');
+    } finally {
+      setIsSearching(false);
+    }
+  };
+
   const handleAskAI = async () => {
     if (!inputValue.trim()) return;
     
@@ -142,8 +180,12 @@ const KnowledgeBase = () => {
         </div>
       </div>
       
-      <Tabs defaultValue="ai-assistant" className="w-full">
+      <Tabs defaultValue="search" className="w-full">
         <TabsList className="mb-6">
+          <TabsTrigger value="search" className="flex items-center gap-2">
+            <Search className="h-4 w-4" />
+            Semantic Search
+          </TabsTrigger>
           <TabsTrigger value="ai-assistant" className="flex items-center gap-2">
             <MessageSquare className="h-4 w-4" />
             AI Assistant
@@ -161,6 +203,87 @@ const KnowledgeBase = () => {
             Videos
           </TabsTrigger>
         </TabsList>
+        
+        <TabsContent value="search" className="space-y-6">
+          <Card className="border-primary/20">
+            <CardHeader className="pb-3">
+              <CardTitle className="flex items-center gap-2">
+                <Sparkles className="h-5 w-5 text-primary" />
+                Semantic Search
+              </CardTitle>
+              <CardDescription>
+                Search the knowledge base using natural language queries
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="flex gap-2">
+                <Input
+                  placeholder="Search for topics, features, or how-to guides..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onKeyDown={(e) => e.key === 'Enter' && handleSemanticSearch()}
+                  disabled={isSearching}
+                />
+                <Button onClick={handleSemanticSearch} disabled={isSearching || !searchQuery.trim()}>
+                  {isSearching ? <Loader2 className="h-4 w-4 animate-spin" /> : <Search className="h-4 w-4" />}
+                </Button>
+              </div>
+
+              {/* Quick search suggestions */}
+              {searchResults.length === 0 && !isSearching && (
+                <div className="space-y-3">
+                  <p className="text-sm text-muted-foreground">Try searching for:</p>
+                  <div className="flex flex-wrap gap-2">
+                    {[
+                      'How to create agreements',
+                      'Digital signatures',
+                      'Royalty calculations',
+                      'Approval workflows',
+                      'PANDORA builder'
+                    ].map((q) => (
+                      <Button 
+                        key={q} 
+                        variant="outline" 
+                        size="sm"
+                        onClick={() => { setSearchQuery(q); }}
+                        className="text-xs"
+                      >
+                        {q}
+                      </Button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Search Results */}
+              {searchResults.length > 0 && (
+                <div className="space-y-4 mt-4">
+                  <h3 className="font-medium text-sm text-muted-foreground">
+                    Found {searchResults.length} result{searchResults.length !== 1 ? 's' : ''}
+                  </h3>
+                  {searchResults.map((result) => (
+                    <Card key={result.id} className="hover:shadow-md transition-shadow">
+                      <CardHeader className="pb-2">
+                        <div className="flex items-center justify-between">
+                          <CardTitle className="text-base">{result.title}</CardTitle>
+                          <Badge variant="secondary">{result.category}</Badge>
+                        </div>
+                      </CardHeader>
+                      <CardContent>
+                        <p className="text-sm text-muted-foreground">{result.content}</p>
+                        <div className="flex items-center gap-2 mt-2">
+                          <Badge variant="outline" className="text-xs">
+                            Relevance: {result.relevance}
+                          </Badge>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        </TabsContent>
         
         <TabsContent value="ai-assistant" className="space-y-6">
           <Card className="border-primary/20">

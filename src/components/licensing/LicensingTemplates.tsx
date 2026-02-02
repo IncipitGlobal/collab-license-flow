@@ -38,8 +38,9 @@ const LicensingTemplates = () => {
   };
 
   const handleUseTemplate = (template: any) => {
-    // Navigate to editor with template content encoded in URL
-    navigate(`/agreements/editor?template=${template.id}&content=${encodeURIComponent(template.content)}`);
+    // Navigate to editor with template content encoded as base64 to avoid URI malformed errors
+    const base64Content = btoa(unescape(encodeURIComponent(template.content)));
+    navigate(`/agreements/editor?template=${template.id}&content=${base64Content}`);
     toast({
       title: "Template Applied",
       description: `${template.name} has been loaded in the editor`,

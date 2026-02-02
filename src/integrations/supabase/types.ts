@@ -506,6 +506,7 @@ export type Database = {
           id: string
           last_checked_at: string | null
           status: string | null
+          structure_id: string | null
           updated_at: string | null
           user_id: string | null
         }
@@ -516,6 +517,7 @@ export type Database = {
           id?: string
           last_checked_at?: string | null
           status?: string | null
+          structure_id?: string | null
           updated_at?: string | null
           user_id?: string | null
         }
@@ -526,6 +528,7 @@ export type Database = {
           id?: string
           last_checked_at?: string | null
           status?: string | null
+          structure_id?: string | null
           updated_at?: string | null
           user_id?: string | null
         }
