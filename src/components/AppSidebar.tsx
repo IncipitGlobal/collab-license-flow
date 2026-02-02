@@ -53,8 +53,11 @@ const items = [
 const licensingItems = [
   { title: "Overview", url: "/licensing", icon: Circle },
   { title: "Agreements", url: "/agreements/editor", icon: FileText },
-  { title: "Templates", url: "/agreements/templates", icon: Square },
-  { title: "Repository", url: "/agreements/repository", icon: Triangle },
+  { title: "Agr. Templates", url: "/agreements/templates", icon: Square },
+  { title: "Agr. Repository", url: "/agreements/repository", icon: Triangle },
+  { title: "Contracts", url: "/contracts/editor", icon: FileText },
+  { title: "Con. Templates", url: "/contracts/templates", icon: Square },
+  { title: "Con. Repository", url: "/contracts/repository", icon: Triangle },
   { title: "Builder", url: "/licensing/builder", icon: Building },
   { title: "Smart Licensing", url: "/sla", icon: Layers },
   { title: "Smart Multi Licensing", url: "/sla/multi-token", icon: FileCheck },

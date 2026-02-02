@@ -157,6 +157,7 @@ const SmartLicensingAgreement = () => {
   const [activeStep, setActiveStep] = useState(1);
   const [slaData, setSLAData] = useState<SLAData>(initialSLAData);
   const [showAIAssistant, setShowAIAssistant] = useState(true);
+  const [draftId, setDraftId] = useState<string | undefined>(undefined);
 
   const steps = [
     { id: 1, name: 'Agreement Initialisation', icon: FileText, required: true },
@@ -264,7 +265,7 @@ const SmartLicensingAgreement = () => {
       case 11:
         return <RoyaltyDistribution data={slaData} updateData={updateSLAData} />;
       case 12:
-        return <TokenizationVerification data={slaData} updateData={updateSLAData} />;
+        return <TokenizationVerification data={slaData} updateData={updateSLAData} draftId={draftId} />;
       case 13:
         return <ScenarioSimulation data={slaData} updateData={updateSLAData} />;
       case 14:

@@ -13,6 +13,14 @@ type ScrapeOptions = {
   location?: { country?: string; languages?: string[] };
 };
 
+type SearchOptions = {
+  limit?: number;
+  lang?: string;
+  country?: string;
+  tbs?: string;
+  scrapeOptions?: { formats?: ('markdown' | 'html')[] };
+};
+
 export const firecrawlApi = {
   // Scrape a single URL
   async scrape(url: string, options?: ScrapeOptions): Promise<FirecrawlResponse> {
@@ -25,4 +33,17 @@ export const firecrawlApi = {
     }
     return data;
   },
+
+  // Search the web and optionally scrape results
+  async search(query: string, options?: SearchOptions): Promise<FirecrawlResponse> {
+    const { data, error } = await supabase.functions.invoke('firecrawl-search', {
+      body: { query, options },
+    });
+
+    if (error) {
+      return { success: false, error: error.message };
+    }
+    return data;
+  },
 };
+

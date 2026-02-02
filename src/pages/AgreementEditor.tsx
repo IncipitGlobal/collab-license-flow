@@ -72,10 +72,11 @@ const AgreementEditor = () => {
 
   // Get content from template, URL param, or use default
   const getInitialContent = () => {
-    // First check for template content in URL params
+    // First check for template content in URL params (base64 encoded)
     if (templateContent) {
       try {
-        return decodeURIComponent(templateContent);
+        // Decode base64 content
+        return decodeURIComponent(escape(atob(templateContent)));
       } catch (error) {
         console.warn('Failed to decode template content:', error);
         return '';
@@ -127,7 +128,9 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
         newUrl.searchParams.delete('content');
         window.history.replaceState({}, '', newUrl.toString());
         
-        setDocumentContent(decodeURIComponent(templateContent));
+        // Decode base64 content
+        const decodedContent = decodeURIComponent(escape(atob(templateContent)));
+        setDocumentContent(decodedContent);
       
         toast({
           title: "Template Applied",
