@@ -53,3 +53,9 @@ verify_jwt = true
 
 [functions.knowledge-base-ai]
 verify_jwt = false
+
+[functions.knowledge-base-semantic-search]
+verify_jwt = false
+
+[functions.ai-project-advisor]
+verify_jwt = false
