@@ -166,41 +166,46 @@ export const ServiceProviderCard = () => {
 
   return (
     <>
-      <Card>
-        <CardHeader>
-          <div className="flex justify-between items-center">
+      <Card className="mb-6">
+        <CardHeader className="pb-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <CardTitle>Service Providers</CardTitle>
-              <CardDescription>External partners and vendors</CardDescription>
+              <CardTitle className="text-lg">Service Providers</CardTitle>
+              <CardDescription className="text-sm">External partners and vendors</CardDescription>
             </div>
-            <div className="flex gap-2">
+            <div className="flex gap-2 flex-shrink-0">
               <Button variant="outline" size="sm" onClick={() => setShowBrowseModal(true)}>
                 <Search className="mr-1 h-4 w-4" />
-                Browse Directory
+                <span className="hidden sm:inline">Browse Directory</span>
+                <span className="sm:hidden">Browse</span>
               </Button>
               <Button size="sm" className="bg-brand-purple hover:bg-brand-dark-purple" onClick={() => setShowAddModal(true)}>
                 <Plus className="mr-1 h-4 w-4" />
-                Add Provider
+                <span className="hidden sm:inline">Add Provider</span>
+                <span className="sm:hidden">Add</span>
               </Button>
             </div>
           </div>
         </CardHeader>
-        <CardContent>
-          <div className="space-y-3">
+        <CardContent className="pt-0">
+          <div className="space-y-2">
             {providers.map((provider) => (
-              <div key={provider.id} className="flex items-center justify-between p-3 rounded-lg bg-gray-50 hover:bg-gray-100">
-                <div className="flex items-center gap-3">
-                  <Avatar>
+              <div key={provider.id} className="flex flex-col sm:flex-row sm:items-center gap-3 p-3 rounded-lg border border-gray-100 bg-card hover:bg-muted/50 transition-colors">
+                {/* Provider info */}
+                <div className="flex items-center gap-3 min-w-0 flex-1">
+                  <Avatar className="h-10 w-10 flex-shrink-0">
                     <AvatarFallback className="bg-blue-100 text-blue-700">
                       <Building2 className="h-4 w-4" />
                     </AvatarFallback>
                   </Avatar>
-                  <div>
-                    <p className="font-medium">{provider.name}</p>
-                    <p className="text-sm text-gray-500">{provider.service}</p>
+                  <div className="min-w-0 flex-1">
+                    <p className="font-medium text-sm truncate">{provider.name}</p>
+                    <p className="text-xs text-muted-foreground truncate">{provider.service}</p>
                   </div>
                 </div>
-                <div className="flex gap-2">
+                
+                {/* Action buttons */}
+                <div className="flex items-center gap-1.5 flex-shrink-0 ml-auto sm:ml-0">
                   <Button
                     variant="outline"
                     size="sm"
@@ -208,10 +213,10 @@ export const ServiceProviderCard = () => {
                       setSelectedProvider(provider);
                       setShowMessageModal(true);
                     }}
-                    className="hover:bg-primary/10"
+                    className="h-8 px-2.5 text-xs"
                   >
-                    <MessageSquare className="h-4 w-4 mr-1" />
-                    <span className="hidden sm:inline">Message</span>
+                    <MessageSquare className="h-3.5 w-3.5 mr-1" />
+                    Message
                   </Button>
                   <Button
                     variant="outline"
@@ -220,10 +225,10 @@ export const ServiceProviderCard = () => {
                       setSelectedProvider(provider);
                       setShowEmailModal(true);
                     }}
-                    className="hover:bg-primary/10"
+                    className="h-8 px-2.5 text-xs"
                   >
-                    <Mail className="h-4 w-4 mr-1" />
-                    <span className="hidden sm:inline">Email</span>
+                    <Mail className="h-3.5 w-3.5 mr-1" />
+                    Email
                   </Button>
                   <Button
                     variant="outline"
@@ -232,10 +237,10 @@ export const ServiceProviderCard = () => {
                       setSelectedProvider(provider);
                       setShowMeetingModal(true);
                     }}
-                    className="hover:bg-primary/10"
+                    className="h-8 px-2.5 text-xs"
                   >
-                    <Calendar className="h-4 w-4 mr-1" />
-                    <span className="hidden sm:inline">Call</span>
+                    <Calendar className="h-3.5 w-3.5 mr-1" />
+                    Call
                   </Button>
                   <Button
                     variant="ghost"
@@ -244,12 +249,20 @@ export const ServiceProviderCard = () => {
                       setSelectedProvider(provider);
                       setShowDetailsModal(true);
                     }}
+                    className="h-8 w-8 p-0"
                   >
-                    <Eye className="h-4 w-4" />
+                    <Eye className="h-3.5 w-3.5" />
                   </Button>
                 </div>
               </div>
             ))}
+            
+            {providers.length === 0 && (
+              <div className="text-center py-6 text-muted-foreground">
+                <Building2 className="h-8 w-8 mx-auto mb-2 opacity-50" />
+                <p className="text-sm">No service providers added yet</p>
+              </div>
+            )}
           </div>
         </CardContent>
       </Card>

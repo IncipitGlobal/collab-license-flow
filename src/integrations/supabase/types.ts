@@ -441,6 +441,63 @@ export type Database = {
         }
         Relationships: []
       }
+      royalty_structures: {
+        Row: {
+          base_rate: number
+          conditions: Json | null
+          created_at: string
+          description: string | null
+          id: string
+          is_template: boolean | null
+          metadata: Json | null
+          minimum_guarantee: number | null
+          name: string
+          payment_frequency: string | null
+          status: string | null
+          structure_type: string
+          territories: Json | null
+          tiers: Json | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          base_rate?: number
+          conditions?: Json | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_template?: boolean | null
+          metadata?: Json | null
+          minimum_guarantee?: number | null
+          name: string
+          payment_frequency?: string | null
+          status?: string | null
+          structure_type?: string
+          territories?: Json | null
+          tiers?: Json | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          base_rate?: number
+          conditions?: Json | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_template?: boolean | null
+          metadata?: Json | null
+          minimum_guarantee?: number | null
+          name?: string
+          payment_frequency?: string | null
+          status?: string | null
+          structure_type?: string
+          territories?: Json | null
+          tiers?: Json | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       signature_reminders: {
         Row: {
           created_at: string
@@ -532,7 +589,15 @@ export type Database = {
           updated_at?: string | null
           user_id?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "fk_sla_agreements_structure"
+            columns: ["structure_id"]
+            isOneToOne: false
+            referencedRelation: "royalty_structures"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       sla_conditions: {
         Row: {
