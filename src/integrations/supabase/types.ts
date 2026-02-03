@@ -441,6 +441,110 @@ export type Database = {
         }
         Relationships: []
       }
+      project_analytics: {
+        Row: {
+          analysis_type: string
+          confidence_score: number | null
+          created_at: string
+          id: string
+          insights: Json
+          project_id: string | null
+          recommendations: Json | null
+          user_id: string
+        }
+        Insert: {
+          analysis_type: string
+          confidence_score?: number | null
+          created_at?: string
+          id?: string
+          insights?: Json
+          project_id?: string | null
+          recommendations?: Json | null
+          user_id: string
+        }
+        Update: {
+          analysis_type?: string
+          confidence_score?: number | null
+          created_at?: string
+          id?: string
+          insights?: Json
+          project_id?: string | null
+          recommendations?: Json | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "project_analytics_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      projects: {
+        Row: {
+          ai_recommendations: Json | null
+          budget: Json | null
+          created_at: string
+          description: string | null
+          due_date: string | null
+          id: string
+          linked_agreements: Json | null
+          linked_structures: Json | null
+          metadata: Json | null
+          progress: number | null
+          project_type: string | null
+          start_date: string | null
+          status: string
+          tags: Json | null
+          team: Json | null
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          ai_recommendations?: Json | null
+          budget?: Json | null
+          created_at?: string
+          description?: string | null
+          due_date?: string | null
+          id?: string
+          linked_agreements?: Json | null
+          linked_structures?: Json | null
+          metadata?: Json | null
+          progress?: number | null
+          project_type?: string | null
+          start_date?: string | null
+          status?: string
+          tags?: Json | null
+          team?: Json | null
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          ai_recommendations?: Json | null
+          budget?: Json | null
+          created_at?: string
+          description?: string | null
+          due_date?: string | null
+          id?: string
+          linked_agreements?: Json | null
+          linked_structures?: Json | null
+          metadata?: Json | null
+          progress?: number | null
+          project_type?: string | null
+          start_date?: string | null
+          status?: string
+          tags?: Json | null
+          team?: Json | null
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       royalty_structures: {
         Row: {
           base_rate: number
