@@ -16,7 +16,7 @@ import {
 
 interface ProjectCardProps {
   project: {
-    id: number;
+    id: number | string;
     title: string;
     description: string;
     progress: number;

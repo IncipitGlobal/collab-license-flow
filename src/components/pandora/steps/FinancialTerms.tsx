@@ -15,6 +15,8 @@ import {
 } from 'lucide-react';
 import { PANDORAData } from '@/types/pandora';
 import { toast } from 'sonner';
+import { RoyaltyStructureSelector } from '@/components/sla/RoyaltyStructureSelector';
+import { RoyaltyStructure } from '@/hooks/useRoyaltyStructures';
 
 interface FinancialTermsProps {
   data: PANDORAData;
@@ -27,6 +29,7 @@ export const FinancialTerms: React.FC<FinancialTermsProps> = ({
 }) => {
   const [showAdvancedCalculator, setShowAdvancedCalculator] = useState(false);
   const [forecastResults, setForecastResults] = useState<any>(null);
+  const [linkedStructureId, setLinkedStructureId] = useState<string | null>(null);
 
   const currencies = [
     { code: 'USD', name: 'US Dollar', symbol: '$', rate: 1.0 },
@@ -82,11 +85,25 @@ export const FinancialTerms: React.FC<FinancialTermsProps> = ({
     toast.success("Financial forecast generated");
   };
 
+  const handleApplyStructure = (structure: RoyaltyStructure) => {
+    updateData({
+      royaltyRate: structure.base_rate,
+      minimumGuarantee: structure.minimum_guarantee || 0,
+      royaltyTiers: (structure.tiers as any[]) || []
+    });
+    toast.success(`Applied rates from "${structure.name}"`);
+  };
+
   const selectedCurrency = currencies.find(c => c.code === data.currency) || currencies[0];
 
   return (
     <div className="space-y-6">
-      {/* Basic Royalty Structure */}
+      {/* Royalty Structure Selector */}
+      <RoyaltyStructureSelector
+        selectedStructureId={linkedStructureId || undefined}
+        onSelectStructure={setLinkedStructureId}
+        onApplyToAgreement={handleApplyStructure}
+      />
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">

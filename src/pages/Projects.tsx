@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import MainLayout from '@/components/MainLayout';
 import KanbanBoard from '@/components/projects/KanbanBoard';
 import CreateProjectDialog from '@/components/projects/CreateProjectDialog';
@@ -7,7 +7,7 @@ import { ProjectTypeSelector } from '@/components/projects/ProjectTypeSelector';
 import type { ProjectType } from '@/components/projects/ProjectTypeSelector';
 import { WorkflowAutomations } from '@/components/projects/WorkflowAutomations';
 import { Button } from '@/components/ui/button';
-import { Plus, Search, Filter, Grid3X3, List, Zap, Brain } from 'lucide-react';
+import { Plus, Search, Filter, Grid3X3, List, Zap, Brain, Loader2 } from 'lucide-react';
 import AIProjectCreator from '@/components/projects/AIProjectCreator';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { useToast } from '@/hooks/use-toast';
@@ -16,6 +16,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Input } from '@/components/ui/input';
 import { useNavigate } from 'react-router-dom';
 import SmartTemplateFormModal from '@/components/projects/SmartTemplateFormModal';
+import { useProjects, CreateProjectInput } from '@/hooks/useProjects';
+import { useAuth } from '@/contexts/AuthContext';
 
 const Projects = () => {
   const [activeTab, setActiveTab] = useState('projects');
@@ -25,115 +27,58 @@ const Projects = () => {
   const [showAICreator, setShowAICreator] = useState(false);
   const [selectedType, setSelectedType] = useState<ProjectType | null>(null);
   const [smartFormOpen, setSmartFormOpen] = useState(false);
-  const [projects, setProjects] = useState([
-    {
-      id: 1,
-      title: "Incipit Licensing Program",
-      description: "Global merchandise licensing program with retail distribution and e-commerce channels",
-      progress: 65,
-      team: ["JD", "AR", "MK"],
-      dueDate: "2025-06-30",
-      tags: ["Merchandise", "Global"],
-      status: "In Progress"
-    },
-    {
-      id: 2,
-      title: "Sports Brand Licensing",
-      description: "New athletic apparel line collaboration with international distribution",
-      progress: 42,
-      team: ["JD", "TW"],
-      dueDate: "2025-07-15",
-      tags: ["Sports", "Apparel"],
-      status: "Planning"
-    },
-    {
-      id: 3,
-      title: "Character Merchandise",
-      description: "Toy product line based on animated series characters",
-      progress: 78,
-      team: ["AR", "BL", "MK"],
-      dueDate: "2025-05-22",
-      tags: ["Toys", "Animation"],
-      status: "Review"
-    },
-    {
-      id: 4,
-      title: "Digital Content Licensing",
-      description: "Media distribution rights for streaming platforms",
-      progress: 25,
-      team: ["JD", "TL"],
-      dueDate: "2025-08-10",
-      tags: ["Digital", "Media"],
-      status: "Planning"
-    }
-  ]);
+  const [searchQuery, setSearchQuery] = useState('');
   
+  const { projects, isLoading, createProject } = useProjects();
+  const { user } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
-
-  // Load projects from localStorage on component mount
-  React.useEffect(() => {
-    const storedProjects = JSON.parse(localStorage.getItem('projects') || '[]');
-    if (storedProjects.length > 0) {
-      setProjects(prevProjects => [...prevProjects, ...storedProjects]);
-    }
-  }, []);
   
-  // Listen for storage changes (when AI creates a project)
-  React.useEffect(() => {
-    const handleStorageChange = () => {
-      const storedProjects = JSON.parse(localStorage.getItem('projects') || '[]');
-      setProjects(prevProjects => {
-        const existingIds = prevProjects.map(p => p.id);
-        const newProjects = storedProjects.filter((p: any) => !existingIds.includes(p.id));
-        return [...prevProjects, ...newProjects];
+  // Filter projects based on search
+  const filteredProjects = projects.filter(project => 
+    project.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    project.description?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    (project.tags as string[])?.some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase()))
+  );
+
+  const handleCreateProject = async (data: any) => {
+    if (!user) {
+      toast({
+        title: "Authentication Required",
+        description: "Please sign in to create projects.",
+        variant: "destructive"
       });
-    };
+      return;
+    }
 
-    window.addEventListener('storage', handleStorageChange);
-    
-    // Check for changes every second (for same-tab updates)
-    const interval = setInterval(handleStorageChange, 1000);
-    
-    return () => {
-      window.removeEventListener('storage', handleStorageChange);
-      clearInterval(interval);
-    };
-  }, []);
-  
-  const handleCreateProject = (data: any) => {
-    // Generate a new project ID
-    const newProjectId = Date.now();
-    const newProject = {
-      ...data,
-      id: newProjectId,
+    const projectInput: CreateProjectInput = {
+      title: data.title,
+      description: data.description,
+      status: 'planning',
+      project_type: data.type || 'licensing',
       progress: 0,
-      team: data.team || ["PM", "Lead"],
-      status: "Planning",
-      tags: data.tags || [data.type || "General"]
+      start_date: data.startDate,
+      due_date: data.dueDate,
+      team: data.team || [],
+      tags: data.tags || [data.type || 'General'],
+      budget: data.budget || {},
+      metadata: data.metadata || {}
     };
-    
-    // Add to projects list (state)
-    setProjects(prevProjects => [...prevProjects, newProject]);
 
-    // Persist to localStorage so it appears across sessions and in ProjectDetails lookups
-    const existing = JSON.parse(localStorage.getItem('projects') || '[]');
-    localStorage.setItem('projects', JSON.stringify([...existing, newProject]));
-    
-    console.log('New project data:', newProject);
-    toast({
-      title: "Project Created",
-      description: `${data.title} has been created successfully.`,
-    });
-    
-    // Navigate to the new project details page
-    setTimeout(() => {
-      navigate(`/project-details/${newProjectId}`, { state: { project: newProject } });
-    }, 800);
+    try {
+      const newProject = await createProject.mutateAsync(projectInput);
+      setCreateDialogOpen(false);
+      
+      // Navigate to the new project details page
+      setTimeout(() => {
+        navigate(`/project-details/${newProject.id}`, { state: { project: newProject } });
+      }, 500);
+    } catch (error) {
+      console.error('Failed to create project:', error);
+    }
   };
 
   const handleOpenProject = (project: any) => {
-    // Navigate to the project details page with state to avoid fallback
     navigate(`/project-details/${project.id}`, { state: { project } });
   };
   
@@ -207,10 +152,12 @@ const Projects = () => {
                   type="text"
                   placeholder="Search projects..."
                   className="pl-9 pr-4 py-2 w-64"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
                 />
               </div>
               
-              <Button variant="outline" className="flex items-center gap-2">
+              <Button variant="outline" className="flex items-center gap-2" disabled>
                 <Filter size={16} />
                 Filter
               </Button>
@@ -234,13 +181,35 @@ const Projects = () => {
             </div>
           </div>
           
-          {viewMode === 'grid' ? (
+          {isLoading ? (
+            <div className="flex items-center justify-center py-12">
+              <Loader2 className="w-8 h-8 animate-spin text-muted-foreground" />
+            </div>
+          ) : viewMode === 'grid' ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {projects.map((project) => (
-                <div key={project.id}>
-                  <ProjectCard project={project} onClick={() => handleOpenProject(project)} />
+              {filteredProjects.length > 0 ? (
+                filteredProjects.map((project) => (
+                  <div key={project.id}>
+                    <ProjectCard 
+                      project={{
+                        id: project.id,
+                        title: project.title,
+                        description: project.description || '',
+                        progress: project.progress,
+                        team: (project.team as string[]) || [],
+                        dueDate: project.due_date || '',
+                        tags: (project.tags as string[]) || [],
+                        status: project.status
+                      }} 
+                      onClick={() => handleOpenProject(project)} 
+                    />
+                  </div>
+                ))
+              ) : (
+                <div className="col-span-3 text-center py-12 text-muted-foreground">
+                  {searchQuery ? 'No projects match your search' : 'No projects yet. Create your first project!'}
                 </div>
-              ))}
+              )}
             </div>
           ) : (
             <KanbanBoard />
@@ -285,9 +254,9 @@ const Projects = () => {
       <Dialog open={showAICreator} onOpenChange={setShowAICreator}>
         <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
           <AIProjectCreator 
-            onProjectCreated={(projectData) => {
-              // Add the AI-generated project to the list
-              setProjects(prevProjects => [...prevProjects, projectData]);
+            onProjectCreated={async (projectData) => {
+              // Create project via database
+              await handleCreateProject(projectData);
               setShowAICreator(false);
               toast({
                 title: "AI Project Created & Published!",

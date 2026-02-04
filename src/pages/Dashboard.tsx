@@ -34,6 +34,7 @@ import {
 import KanbanBoard from '@/components/projects/KanbanBoard';
 import LicensingOverview from '@/components/licensing/LicensingOverview';
 import MonetizationDashboard from '@/components/monetization/MonetizationDashboard';
+import { ProjectAnalyticsDashboard } from '@/components/dashboard/ProjectAnalyticsDashboard';
 
 const Dashboard = () => {
   const [activeTab, setActiveTab] = useState('all');
@@ -96,9 +97,10 @@ const Dashboard = () => {
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full mb-6">
-        <TabsList className="grid grid-cols-4 w-full max-w-md">
+        <TabsList className="grid grid-cols-5 w-full max-w-xl">
           <TabsTrigger value="all">All</TabsTrigger>
           <TabsTrigger value="projects">Projects</TabsTrigger>
+          <TabsTrigger value="analytics">Analytics</TabsTrigger>
           <TabsTrigger value="licensing">Licensing</TabsTrigger>
           <TabsTrigger value="monetization">Monetization</TabsTrigger>
         </TabsList>
@@ -196,6 +198,10 @@ const Dashboard = () => {
         
         <TabsContent value="projects" className="pt-4">
           <KanbanBoard />
+        </TabsContent>
+        
+        <TabsContent value="analytics" className="pt-4">
+          <ProjectAnalyticsDashboard />
         </TabsContent>
         
         <TabsContent value="licensing" className="pt-4">
