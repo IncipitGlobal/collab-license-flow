@@ -18,6 +18,8 @@ import { useNavigate } from 'react-router-dom';
 import SmartTemplateFormModal from '@/components/projects/SmartTemplateFormModal';
 import { useProjects, CreateProjectInput } from '@/hooks/useProjects';
 import { useAuth } from '@/contexts/AuthContext';
+ import ProjectFiltersComponent, { ProjectFilters } from '@/components/projects/ProjectFilters';
+ import { isAfter, isBefore, parseISO } from 'date-fns';
 
 const Projects = () => {
   const [activeTab, setActiveTab] = useState('projects');
@@ -28,18 +30,55 @@ const Projects = () => {
   const [selectedType, setSelectedType] = useState<ProjectType | null>(null);
   const [smartFormOpen, setSmartFormOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+   const [filters, setFilters] = useState<ProjectFilters>({
+     status: '',
+     projectType: '',
+     dateFrom: undefined,
+     dateTo: undefined
+   });
   
   const { projects, isLoading, createProject } = useProjects();
   const { user } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
   
-  // Filter projects based on search
-  const filteredProjects = projects.filter(project => 
-    project.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    project.description?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    (project.tags as string[])?.some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase()))
-  );
+   // Filter projects based on search and filters
+   const filteredProjects = projects.filter(project => {
+     // Search filter
+     const matchesSearch = 
+       project.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+       project.description?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+       (project.tags as string[])?.some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase()));
+     
+     if (!matchesSearch) return false;
+ 
+     // Status filter
+     if (filters.status && project.status !== filters.status) return false;
+ 
+     // Project type filter
+     if (filters.projectType && project.project_type !== filters.projectType) return false;
+ 
+     // Date range filter
+     if (filters.dateFrom && project.start_date) {
+       const startDate = parseISO(project.start_date);
+       if (isBefore(startDate, filters.dateFrom)) return false;
+     }
+     if (filters.dateTo && project.due_date) {
+       const dueDate = parseISO(project.due_date);
+       if (isAfter(dueDate, filters.dateTo)) return false;
+     }
+ 
+     return true;
+   });
+ 
+   const handleClearFilters = () => {
+     setFilters({
+       status: '',
+       projectType: '',
+       dateFrom: undefined,
+       dateTo: undefined
+     });
+   };
 
   const handleCreateProject = async (data: any) => {
     if (!user) {
@@ -157,10 +196,11 @@ const Projects = () => {
                 />
               </div>
               
-              <Button variant="outline" className="flex items-center gap-2" disabled>
-                <Filter size={16} />
-                Filter
-              </Button>
+               <ProjectFiltersComponent 
+                 filters={filters} 
+                 onFiltersChange={setFilters}
+                 onClear={handleClearFilters}
+               />
               
               <div className="border rounded-md flex">
                 <Button 

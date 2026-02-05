@@ -9,9 +9,14 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Progress } from '@/components/ui/progress';
-import { Brain, Sparkles, Clock, Users, Target, Lightbulb, CheckCircle } from 'lucide-react';
+ import { Brain, Sparkles, Clock, Users, Target, Lightbulb, CheckCircle, Calendar, Info } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useNavigate } from 'react-router-dom';
+ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+ import { Calendar as CalendarComponent } from '@/components/ui/calendar';
+ import { format } from 'date-fns';
+ import { cn } from '@/lib/utils';
+ import { Alert, AlertDescription } from '@/components/ui/alert';
 
 interface AIProjectCreatorProps {
   onProjectCreated?: (projectData: any) => void;
@@ -32,7 +37,9 @@ const AIProjectCreator = ({ onProjectCreated }: AIProjectCreatorProps) => {
     innovationLevel: '',
     complianceRequirements: [],
     description: '',
-    specificNeeds: ''
+     specificNeeds: '',
+     startDate: undefined as Date | undefined,
+     endDate: undefined as Date | undefined
   });
 
   const { toast } = useToast();
@@ -76,7 +83,8 @@ const AIProjectCreator = ({ onProjectCreated }: AIProjectCreatorProps) => {
       team: ["AI", "Lead", "Dev"],
       tags: [formData.industry, formData.projectType, "AI-Generated"],
       status: "Planning",
-      dueDate: "2025-12-31", // Add due date for compatibility
+       startDate: formData.startDate ? format(formData.startDate, 'yyyy-MM-dd') : format(new Date(), 'yyyy-MM-dd'),
+       dueDate: formData.endDate ? format(formData.endDate, 'yyyy-MM-dd') : "2025-12-31",
       milestones: generateMilestones(),
       tasks: generateTasks(),
       aiInsights: generateAIInsights(),
@@ -461,19 +469,98 @@ const AIProjectCreator = ({ onProjectCreated }: AIProjectCreatorProps) => {
             </div>
             
             <div className="space-y-4">
+               <Alert className="bg-muted/50 border-primary/20">
+                 <Info className="h-4 w-4" />
+                 <AlertDescription className="text-sm">
+                   <strong>How to fill this form:</strong> Provide detailed information to help our AI generate a better project plan. 
+                   Project Description requires at least <strong>20 characters</strong>.
+                 </AlertDescription>
+               </Alert>
+ 
+               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                 <div>
+                   <Label htmlFor="startDate">Project Start Date</Label>
+                   <Popover>
+                     <PopoverTrigger asChild>
+                       <Button
+                         variant="outline"
+                         className={cn(
+                           "w-full justify-start text-left font-normal mt-1",
+                           !formData.startDate && "text-muted-foreground"
+                         )}
+                       >
+                         <Calendar className="mr-2 h-4 w-4" />
+                         {formData.startDate ? format(formData.startDate, "PPP") : "Select start date"}
+                       </Button>
+                     </PopoverTrigger>
+                     <PopoverContent className="w-auto p-0" align="start">
+                       <CalendarComponent
+                         mode="single"
+                         selected={formData.startDate}
+                         onSelect={(date) => handleInputChange('startDate', date)}
+                         initialFocus
+                       />
+                     </PopoverContent>
+                   </Popover>
+                 </div>
+ 
+                 <div>
+                   <Label htmlFor="endDate">Project End Date</Label>
+                   <Popover>
+                     <PopoverTrigger asChild>
+                       <Button
+                         variant="outline"
+                         className={cn(
+                           "w-full justify-start text-left font-normal mt-1",
+                           !formData.endDate && "text-muted-foreground"
+                         )}
+                       >
+                         <Calendar className="mr-2 h-4 w-4" />
+                         {formData.endDate ? format(formData.endDate, "PPP") : "Select end date"}
+                       </Button>
+                     </PopoverTrigger>
+                     <PopoverContent className="w-auto p-0" align="start">
+                       <CalendarComponent
+                         mode="single"
+                         selected={formData.endDate}
+                         onSelect={(date) => handleInputChange('endDate', date)}
+                         disabled={(date) => formData.startDate ? date < formData.startDate : false}
+                         initialFocus
+                       />
+                     </PopoverContent>
+                   </Popover>
+                 </div>
+               </div>
+ 
               <div>
-                <Label htmlFor="description">Project Description</Label>
+                 <Label htmlFor="description">
+                   Project Description
+                   <span className="text-xs text-muted-foreground ml-2">
+                     ({formData.description.length}/20 min characters)
+                   </span>
+                 </Label>
                 <Textarea
                   id="description"
                   placeholder="Provide a brief description of your project objectives and vision..."
                   value={formData.description}
                   onChange={(e) => handleInputChange('description', e.target.value)}
                   rows={4}
+                   className={cn(
+                     formData.description.length > 0 && formData.description.length < 20 && "border-amber-500"
+                   )}
                 />
+                 {formData.description.length > 0 && formData.description.length < 20 && (
+                   <p className="text-xs text-amber-600 mt-1">
+                     Please enter at least 20 characters ({20 - formData.description.length} more needed)
+                   </p>
+                 )}
               </div>
 
               <div>
-                <Label htmlFor="specificNeeds">Specific Needs or Constraints</Label>
+                 <Label htmlFor="specificNeeds">
+                   Specific Needs or Constraints
+                   <span className="text-xs text-muted-foreground ml-2">(Optional)</span>
+                 </Label>
                 <Textarea
                   id="specificNeeds"
                   placeholder="Any specific requirements, constraints, or considerations we should know about..."
@@ -521,7 +608,7 @@ const AIProjectCreator = ({ onProjectCreated }: AIProjectCreatorProps) => {
       case 3:
         return formData.targetMarket && formData.riskTolerance && formData.innovationLevel;
       case 4:
-        return formData.description.length > 10;
+         return formData.description.length >= 20;
       default:
         return false;
     }
