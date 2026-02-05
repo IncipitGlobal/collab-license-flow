@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+ import React, { useState, useEffect } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -10,6 +10,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { useToast } from '@/hooks/use-toast';
 import { Plus, Minus, Percent, DollarSign, TrendingUp, Target } from 'lucide-react';
+ import { useRoyaltyStructures } from '@/hooks/useRoyaltyStructures';
 
 interface CreateStructureModalProps {
   open: boolean;
@@ -340,19 +341,90 @@ interface EditStructureModalProps {
 
 export const EditStructureModal = ({ open, onOpenChange, structure }: EditStructureModalProps) => {
   const { toast } = useToast();
-  const [formData, setFormData] = useState({
-    name: structure?.name || '',
-    type: structure?.type || 'tiered',
-    description: structure?.description || '',
-    baseRate: structure?.baseRate || ''
+   const { updateStructure } = useRoyaltyStructures();
+   const [isSubmitting, setIsSubmitting] = useState(false);
+   const [formData, setFormData] = useState<{
+     name: string;
+     type: string;
+     description: string;
+     baseRate: string;
+     minimumGuarantee: string;
+     paymentFrequency: string;
+   }>({
+     name: '',
+     type: 'tiered',
+     description: '',
+     baseRate: '',
+     minimumGuarantee: '',
+     paymentFrequency: 'quarterly'
   });
 
-  const handleSubmit = () => {
-    toast({
-      title: "Structure Updated",
-      description: `${formData.name} has been updated successfully.`
-    });
-    onOpenChange(false);
+   const [tiers, setTiers] = useState([
+     { min: '0', max: '100000', rate: '10' },
+     { min: '100001', max: '500000', rate: '15' }
+   ]);
+ 
+   // Update form data when structure changes
+   useEffect(() => {
+     if (structure) {
+       setFormData({
+         name: structure.name || '',
+         type: structure.type?.toLowerCase() || 'tiered',
+         description: structure.description || '',
+         baseRate: structure.baseRate?.replace('%', '').replace('-', '') || '',
+         minimumGuarantee: '',
+         paymentFrequency: 'quarterly'
+       });
+     }
+   }, [structure]);
+ 
+   const handleAddTier = () => {
+     setTiers([...tiers, { min: '', max: '', rate: '' }]);
+   };
+ 
+   const handleRemoveTier = (index: number) => {
+     setTiers(tiers.filter((_, i) => i !== index));
+   };
+ 
+   const handleTierChange = (index: number, field: string, value: string) => {
+     const newTiers = [...tiers];
+     newTiers[index] = { ...newTiers[index], [field]: value };
+     setTiers(newTiers);
+   };
+ 
+   const handleSubmit = async () => {
+     if (!structure?.id) return;
+     
+     setIsSubmitting(true);
+     try {
+       await updateStructure.mutateAsync({
+         id: structure.id,
+         name: formData.name,
+         description: formData.description,
+         structure_type: formData.type,
+         base_rate: parseFloat(formData.baseRate) || 0,
+         minimum_guarantee: parseFloat(formData.minimumGuarantee) || 0,
+         payment_frequency: formData.paymentFrequency,
+         tiers: tiers.map(t => ({
+           min: parseFloat(t.min) || 0,
+           max: parseFloat(t.max) || 0,
+           rate: parseFloat(t.rate) || 0
+         }))
+       });
+       toast({
+         title: "Structure Updated",
+         description: `${formData.name} has been updated successfully.`
+       });
+       onOpenChange(false);
+     } catch (error) {
+       toast({
+         title: "Update Failed",
+         description: "Failed to update the royalty structure.",
+         variant: "destructive"
+       });
+     } finally {
+       setIsSubmitting(false);
+     }
   };
 
   if (!structure) return null;
@@ -404,22 +476,122 @@ export const EditStructureModal = ({ open, onOpenChange, structure }: EditStruct
             />
           </div>
 
-          <div>
-            <Label htmlFor="edit-baseRate">Base Rate</Label>
-            <Input
-              id="edit-baseRate"
-              value={formData.baseRate}
-              onChange={(e) => setFormData({ ...formData, baseRate: e.target.value })}
-            />
+           <div className="grid grid-cols-2 gap-4">
+             <div>
+               <Label htmlFor="edit-baseRate">Base Rate (%)</Label>
+               <div className="relative">
+                 <Input
+                   id="edit-baseRate"
+                   type="number"
+                   value={formData.baseRate}
+                   onChange={(e) => setFormData({ ...formData, baseRate: e.target.value })}
+                 />
+                 <Percent className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+               </div>
+             </div>
+ 
+             <div>
+               <Label htmlFor="edit-mg">Minimum Guarantee</Label>
+               <div className="relative">
+                 <Input
+                   id="edit-mg"
+                   type="number"
+                   placeholder="0"
+                   value={formData.minimumGuarantee}
+                   onChange={(e) => setFormData({ ...formData, minimumGuarantee: e.target.value })}
+                 />
+                 <DollarSign className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+               </div>
+             </div>
           </div>
+ 
+           <div>
+             <Label htmlFor="edit-frequency">Payment Frequency</Label>
+             <Select value={formData.paymentFrequency} onValueChange={(value) => setFormData({ ...formData, paymentFrequency: value })}>
+               <SelectTrigger>
+                 <SelectValue />
+               </SelectTrigger>
+               <SelectContent>
+                 <SelectItem value="monthly">Monthly</SelectItem>
+                 <SelectItem value="quarterly">Quarterly</SelectItem>
+                 <SelectItem value="semi-annually">Semi-Annually</SelectItem>
+                 <SelectItem value="annually">Annually</SelectItem>
+               </SelectContent>
+             </Select>
+           </div>
+ 
+           {formData.type !== 'flat' && (
+             <div>
+               <div className="flex items-center justify-between mb-3">
+                 <Label>Rate Tiers</Label>
+                 <Button variant="outline" size="sm" onClick={handleAddTier}>
+                   <Plus className="mr-1 h-4 w-4" />
+                   Add Tier
+                 </Button>
+               </div>
+               <div className="space-y-3">
+                 {tiers.map((tier, index) => (
+                   <Card key={index}>
+                     <CardContent className="pt-4">
+                       <div className="flex items-center gap-2">
+                         <div className="flex-1 grid grid-cols-3 gap-2">
+                           <div>
+                             <Label className="text-xs">Min Amount</Label>
+                             <Input
+                               type="number"
+                               placeholder="0"
+                               value={tier.min}
+                               onChange={(e) => handleTierChange(index, 'min', e.target.value)}
+                             />
+                           </div>
+                           <div>
+                             <Label className="text-xs">Max Amount</Label>
+                             <Input
+                               type="number"
+                               placeholder="100000"
+                               value={tier.max}
+                               onChange={(e) => handleTierChange(index, 'max', e.target.value)}
+                             />
+                           </div>
+                           <div>
+                             <Label className="text-xs">Rate (%)</Label>
+                             <Input
+                               type="number"
+                               placeholder="10"
+                               value={tier.rate}
+                               onChange={(e) => handleTierChange(index, 'rate', e.target.value)}
+                             />
+                           </div>
+                         </div>
+                         {tiers.length > 1 && (
+                           <Button
+                             variant="ghost"
+                             size="sm"
+                             onClick={() => handleRemoveTier(index)}
+                             className="mt-5"
+                           >
+                             <Minus className="h-4 w-4" />
+                           </Button>
+                         )}
+                       </div>
+                     </CardContent>
+                   </Card>
+                 ))}
+               </div>
+             </div>
+           )}
         </div>
 
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>
             Cancel
           </Button>
-          <Button onClick={handleSubmit} className="bg-brand-purple hover:bg-brand-dark-purple">
-            Save Changes
+           <Button 
+             onClick={handleSubmit} 
+             className="bg-brand-purple hover:bg-brand-dark-purple"
+             disabled={isSubmitting || !formData.name}
+           >
+             {isSubmitting ? "Saving..." : "Save Changes"}
           </Button>
         </DialogFooter>
       </DialogContent>
