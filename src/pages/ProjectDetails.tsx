@@ -71,13 +71,13 @@ const ProjectDetails = () => {
   const projectFromStorage = storedProjects.find((p: any) => p.id === Number(id));
   
   // Fallback project if none provided via navigation state or storage
-  const project = routedProject ?? projectFromStorage ?? {
+  const rawProject = routedProject ?? projectFromStorage ?? {
     id: Number(id),
     title: "Incipit Licensing Program",
     description: "Global merchandise licensing program with retail distribution and e-commerce channels. This project involves multiple stakeholders across different regions and requires careful coordination of licensing agreements, legal compliance, and distribution logistics.",
     progress: 65,
-    startDate: "2025-01-15",
-    dueDate: "2025-06-30",
+    start_date: "2025-01-15",
+    due_date: "2025-06-30",
     team: [
       { id: 1, name: "Jane Doe", role: "Project Lead", avatar: "JD" },
       { id: 2, name: "Alex Rivera", role: "Legal Advisor", avatar: "AR" },
@@ -85,6 +85,13 @@ const ProjectDetails = () => {
     ],
     tags: ["Merchandise", "Global", "Retail"],
     status: "In Progress"
+  };
+  
+  // Normalize the project to handle both camelCase and snake_case date fields
+  const project = {
+    ...rawProject,
+    startDate: rawProject.start_date || rawProject.startDate,
+    dueDate: rawProject.due_date || rawProject.dueDate
   };
   
   // Normalize team to a consistent object shape
@@ -206,31 +213,47 @@ const ProjectDetails = () => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
           <Card>
             <CardContent className="p-4 flex flex-col items-center justify-center">
-              <Calendar className="text-brand-purple mb-1" size={20} />
-              <p className="text-xs text-gray-500">Start Date</p>
-              <p className="font-medium">{new Date(project.startDate).toLocaleDateString()}</p>
+              <Calendar className="text-primary mb-1" size={20} />
+              <p className="text-xs text-muted-foreground">Start Date</p>
+              <p className="font-medium">
+                {project.startDate 
+                  ? (() => {
+                      const [year, month, day] = project.startDate.split('-').map(Number);
+                      const date = new Date(year, month - 1, day);
+                      return isNaN(date.getTime()) ? 'Not set' : date.toLocaleDateString();
+                    })()
+                  : 'Not set'}
+              </p>
             </CardContent>
           </Card>
           <Card>
             <CardContent className="p-4 flex flex-col items-center justify-center">
-              <Calendar className="text-brand-purple mb-1" size={20} />
-              <p className="text-xs text-gray-500">Due Date</p>
-              <p className="font-medium">{new Date(project.dueDate).toLocaleDateString()}</p>
+              <Calendar className="text-primary mb-1" size={20} />
+              <p className="text-xs text-muted-foreground">Due Date</p>
+              <p className="font-medium">
+                {project.dueDate 
+                  ? (() => {
+                      const [year, month, day] = project.dueDate.split('-').map(Number);
+                      const date = new Date(year, month - 1, day);
+                      return isNaN(date.getTime()) ? 'Not set' : date.toLocaleDateString();
+                    })()
+                  : 'Not set'}
+              </p>
             </CardContent>
           </Card>
           <Card>
             <CardContent className="p-4 flex flex-col items-center justify-center">
-              <Users className="text-brand-purple mb-1" size={20} />
-              <p className="text-xs text-gray-500">Team</p>
+              <Users className="text-primary mb-1" size={20} />
+              <p className="text-xs text-muted-foreground">Team</p>
               <p className="font-medium">{normalizedTeam.length} Members</p>
             </CardContent>
           </Card>
           <Card>
             <CardContent className="p-4 flex flex-col items-center justify-center">
-              <Clock className="text-brand-purple mb-1" size={20} />
-              <p className="text-xs text-gray-500">Progress</p>
+              <Clock className="text-primary mb-1" size={20} />
+              <p className="text-xs text-muted-foreground">Progress</p>
               <div className="w-full mt-1">
-                <CustomProgress value={project.progress} className="h-2 bg-gray-100" indicatorClassName="bg-brand-purple" />
+                <CustomProgress value={project.progress} className="h-2 bg-muted" indicatorClassName="bg-primary" />
                 <p className="text-xs text-center mt-1">{project.progress}%</p>
               </div>
             </CardContent>
