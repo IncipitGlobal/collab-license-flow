@@ -45,7 +45,7 @@ import { InviteMemberModal } from '@/components/projects/InviteMemberModal';
 import { QuickActionsModal } from '@/components/projects/QuickActionsModal';
 import { TeamMemberActions } from '@/components/projects/TeamMemberActions';
 import { ServiceProviderCard } from '@/components/projects/ServiceProviderCard';
-import { AIProjectAdvisor } from '@/components/projects/AIProjectAdvisor';
+import { EnhancedAIAdvisor } from '@/components/projects/EnhancedAIAdvisor';
 
 const ProjectDetails = () => {
   const { id } = useParams<{id: string}>();
@@ -650,14 +650,15 @@ const ProjectDetails = () => {
           
           <TabsContent value="ai-assistant" className="mt-0">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <AIProjectAdvisor 
+              <EnhancedAIAdvisor 
                 project={{
+                  id: project.id?.toString(),
                   title: project.title,
                   description: project.description,
                   project_type: 'licensing',
                   tags: project.tags,
                   territories: ['Global']
-                }} 
+                }}
               />
               <ProjectAIAssistant projectId={Number(id)} projectTitle={project.title} />
             </div>

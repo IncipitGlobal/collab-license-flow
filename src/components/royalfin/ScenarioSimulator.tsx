@@ -1,0 +1,307 @@
+import React, { useState } from 'react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Badge } from '@/components/ui/badge';
+import { Slider } from '@/components/ui/slider';
+import { Separator } from '@/components/ui/separator';
+import {
+  Calculator,
+  TrendingUp,
+  TrendingDown,
+  DollarSign,
+  Percent,
+  Play,
+  BarChart3,
+  ArrowRight,
+  Lightbulb
+} from 'lucide-react';
+import { RoyaltyStructure } from '@/hooks/useRoyaltyStructures';
+
+interface ScenarioSimulatorProps {
+  structure: RoyaltyStructure;
+}
+
+interface SimulationResult {
+  scenario: string;
+  revenue: number;
+  royaltyAmount: number;
+  effectiveRate: number;
+  tierApplied: string;
+  probability: number;
+}
+
+export const ScenarioSimulator: React.FC<ScenarioSimulatorProps> = ({ structure }) => {
+  const [salesVolume, setSalesVolume] = useState(100000);
+  const [growthRate, setGrowthRate] = useState(10);
+  const [periods, setPeriods] = useState(4);
+  const [results, setResults] = useState<SimulationResult[]>([]);
+  const [isSimulating, setIsSimulating] = useState(false);
+
+  const calculateRoyalty = (revenue: number): { amount: number; rate: number; tier: string } => {
+    const tiers = structure.tiers as { threshold: number; rate: number; name?: string }[] || [];
+    
+    if (tiers.length === 0) {
+      const amount = revenue * (structure.base_rate / 100);
+      return { amount, rate: structure.base_rate, tier: 'Base Rate' };
+    }
+
+    // Find applicable tier
+    let applicableTier: { threshold: number; rate: number; name?: string } = { threshold: 0, rate: structure.base_rate, name: 'Base' };
+    for (const tier of tiers.sort((a, b) => a.threshold - b.threshold)) {
+      if (revenue >= tier.threshold) {
+        applicableTier = tier;
+      }
+    }
+
+    const amount = revenue * (applicableTier.rate / 100);
+    const minGuarantee = structure.minimum_guarantee || 0;
+    
+    return {
+      amount: Math.max(amount, minGuarantee),
+      rate: applicableTier.rate,
+      tier: applicableTier.name || `Tier ${tiers.indexOf(applicableTier) + 1}`
+    };
+  };
+
+  const runSimulation = () => {
+    setIsSimulating(true);
+
+    const scenarios: SimulationResult[] = [];
+    
+    // Conservative scenario (lower growth)
+    const conservativeGrowth = growthRate * 0.5;
+    let conservativeRevenue = salesVolume;
+    for (let i = 0; i < periods; i++) {
+      conservativeRevenue *= (1 + conservativeGrowth / 100);
+    }
+    const conservativeResult = calculateRoyalty(conservativeRevenue);
+    scenarios.push({
+      scenario: 'Conservative',
+      revenue: conservativeRevenue,
+      royaltyAmount: conservativeResult.amount,
+      effectiveRate: conservativeResult.rate,
+      tierApplied: conservativeResult.tier,
+      probability: 25
+    });
+
+    // Expected scenario (normal growth)
+    let expectedRevenue = salesVolume;
+    for (let i = 0; i < periods; i++) {
+      expectedRevenue *= (1 + growthRate / 100);
+    }
+    const expectedResult = calculateRoyalty(expectedRevenue);
+    scenarios.push({
+      scenario: 'Expected',
+      revenue: expectedRevenue,
+      royaltyAmount: expectedResult.amount,
+      effectiveRate: expectedResult.rate,
+      tierApplied: expectedResult.tier,
+      probability: 50
+    });
+
+    // Optimistic scenario (higher growth)
+    const optimisticGrowth = growthRate * 1.5;
+    let optimisticRevenue = salesVolume;
+    for (let i = 0; i < periods; i++) {
+      optimisticRevenue *= (1 + optimisticGrowth / 100);
+    }
+    const optimisticResult = calculateRoyalty(optimisticRevenue);
+    scenarios.push({
+      scenario: 'Optimistic',
+      revenue: optimisticRevenue,
+      royaltyAmount: optimisticResult.amount,
+      effectiveRate: optimisticResult.rate,
+      tierApplied: optimisticResult.tier,
+      probability: 25
+    });
+
+    setTimeout(() => {
+      setResults(scenarios);
+      setIsSimulating(false);
+    }, 500);
+  };
+
+  const getScenarioColor = (scenario: string) => {
+    switch (scenario) {
+      case 'Conservative': return 'text-amber-600 bg-amber-50';
+      case 'Expected': return 'text-blue-600 bg-blue-50';
+      case 'Optimistic': return 'text-green-600 bg-green-50';
+      default: return 'text-gray-600 bg-gray-50';
+    }
+  };
+
+  const weightedAverageRoyalty = results.reduce((sum, r) => 
+    sum + (r.royaltyAmount * r.probability / 100), 0
+  );
+
+  return (
+    <Card>
+      <CardHeader>
+        <div className="flex items-center gap-2">
+          <Calculator className="h-5 w-5 text-primary" />
+          <div>
+            <CardTitle>Scenario Simulator</CardTitle>
+            <CardDescription>Model different revenue scenarios for "{structure.name}"</CardDescription>
+          </div>
+        </div>
+      </CardHeader>
+      <CardContent className="space-y-6">
+        {/* Input Parameters */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="space-y-2">
+            <Label>Initial Sales Volume</Label>
+            <div className="relative">
+              <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <Input
+                type="number"
+                value={salesVolume}
+                onChange={(e) => setSalesVolume(Number(e.target.value))}
+                className="pl-9"
+              />
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <Label>Growth Rate: {growthRate}%</Label>
+            <Slider
+              value={[growthRate]}
+              onValueChange={(v) => setGrowthRate(v[0])}
+              max={50}
+              min={-20}
+              step={1}
+              className="mt-3"
+            />
+          </div>
+
+          <div className="space-y-2">
+            <Label>Periods ({structure.payment_frequency || 'quarterly'})</Label>
+            <Input
+              type="number"
+              value={periods}
+              onChange={(e) => setPeriods(Number(e.target.value))}
+              min={1}
+              max={20}
+            />
+          </div>
+        </div>
+
+        <Button onClick={runSimulation} disabled={isSimulating} className="w-full">
+          {isSimulating ? (
+            <>Simulating...</>
+          ) : (
+            <>
+              <Play className="h-4 w-4 mr-2" />
+              Run Simulation
+            </>
+          )}
+        </Button>
+
+        {/* Results */}
+        {results.length > 0 && (
+          <>
+            <Separator />
+            
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {results.map((result) => (
+                <Card key={result.scenario} className={`${getScenarioColor(result.scenario)} border-0`}>
+                  <CardContent className="p-4">
+                    <div className="flex items-center justify-between mb-3">
+                      <h4 className="font-semibold">{result.scenario}</h4>
+                      <Badge variant="outline">{result.probability}% probability</Badge>
+                    </div>
+                    
+                    <div className="space-y-2">
+                      <div className="flex justify-between text-sm">
+                        <span>Projected Revenue</span>
+                        <span className="font-medium">${result.revenue.toLocaleString(undefined, { maximumFractionDigits: 0 })}</span>
+                      </div>
+                      <div className="flex justify-between text-sm">
+                        <span>Royalty Amount</span>
+                        <span className="font-bold">${result.royaltyAmount.toLocaleString(undefined, { maximumFractionDigits: 0 })}</span>
+                      </div>
+                      <div className="flex justify-between text-sm">
+                        <span>Effective Rate</span>
+                        <span>{result.effectiveRate}%</span>
+                      </div>
+                      <div className="flex justify-between text-sm">
+                        <span>Tier Applied</span>
+                        <Badge variant="secondary" className="text-xs">{result.tierApplied}</Badge>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+
+            {/* Summary */}
+            <Card className="bg-primary/5 border-primary/20">
+              <CardContent className="p-4">
+                <div className="flex items-center gap-2 mb-3">
+                  <BarChart3 className="h-5 w-5 text-primary" />
+                  <h4 className="font-semibold">Simulation Summary</h4>
+                </div>
+                
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                  <div>
+                    <span className="text-sm text-muted-foreground">Weighted Avg Royalty</span>
+                    <p className="text-xl font-bold text-primary">
+                      ${weightedAverageRoyalty.toLocaleString(undefined, { maximumFractionDigits: 0 })}
+                    </p>
+                  </div>
+                  <div>
+                    <span className="text-sm text-muted-foreground">Best Case</span>
+                    <p className="text-xl font-bold text-green-600">
+                      ${results.find(r => r.scenario === 'Optimistic')?.royaltyAmount.toLocaleString(undefined, { maximumFractionDigits: 0 })}
+                    </p>
+                  </div>
+                  <div>
+                    <span className="text-sm text-muted-foreground">Worst Case</span>
+                    <p className="text-xl font-bold text-amber-600">
+                      ${results.find(r => r.scenario === 'Conservative')?.royaltyAmount.toLocaleString(undefined, { maximumFractionDigits: 0 })}
+                    </p>
+                  </div>
+                  <div>
+                    <span className="text-sm text-muted-foreground">Min Guarantee</span>
+                    <p className="text-xl font-bold">
+                      ${(structure.minimum_guarantee || 0).toLocaleString()}
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Insights */}
+            <div className="p-4 bg-muted/50 rounded-lg">
+              <div className="flex items-center gap-2 mb-2">
+                <Lightbulb className="h-4 w-4 text-primary" />
+                <h4 className="font-medium">Insights</h4>
+              </div>
+              <ul className="text-sm text-muted-foreground space-y-1">
+                {results.some(r => r.royaltyAmount <= (structure.minimum_guarantee || 0)) && (
+                  <li className="flex items-center gap-2">
+                    <ArrowRight className="h-3 w-3" />
+                    Minimum guarantee applies in some scenarios - consider if the floor is appropriate
+                  </li>
+                )}
+                {results.some(r => r.tierApplied !== results[0].tierApplied) && (
+                  <li className="flex items-center gap-2">
+                    <ArrowRight className="h-3 w-3" />
+                    Different tiers apply across scenarios - tier thresholds are well-positioned
+                  </li>
+                )}
+                {growthRate > 20 && (
+                  <li className="flex items-center gap-2">
+                    <ArrowRight className="h-3 w-3" />
+                    High growth assumption ({growthRate}%) - consider if this is realistic for the market
+                  </li>
+                )}
+              </ul>
+            </div>
+          </>
+        )}
+      </CardContent>
+    </Card>
+  );
+};
