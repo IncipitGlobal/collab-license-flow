@@ -49,6 +49,115 @@ export type Database = {
           },
         ]
       }
+      ai_advisor_feedback: {
+        Row: {
+          analysis_type: string
+          created_at: string
+          feedback_rating: number | null
+          feedback_text: string | null
+          id: string
+          model_used: string
+          project_id: string | null
+          recommendation_category: string
+          recommendation_content: Json
+          updated_at: string
+          user_id: string
+          was_applied: boolean | null
+        }
+        Insert: {
+          analysis_type: string
+          created_at?: string
+          feedback_rating?: number | null
+          feedback_text?: string | null
+          id?: string
+          model_used?: string
+          project_id?: string | null
+          recommendation_category: string
+          recommendation_content: Json
+          updated_at?: string
+          user_id: string
+          was_applied?: boolean | null
+        }
+        Update: {
+          analysis_type?: string
+          created_at?: string
+          feedback_rating?: number | null
+          feedback_text?: string | null
+          id?: string
+          model_used?: string
+          project_id?: string | null
+          recommendation_category?: string
+          recommendation_content?: Json
+          updated_at?: string
+          user_id?: string
+          was_applied?: boolean | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_advisor_feedback_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      analytics_anomalies: {
+        Row: {
+          acknowledged_at: string | null
+          actual_value: number | null
+          anomaly_type: string
+          created_at: string
+          description: string
+          deviation_percentage: number | null
+          expected_value: number | null
+          id: string
+          is_acknowledged: boolean | null
+          metric_name: string
+          project_id: string | null
+          severity: string
+          user_id: string
+        }
+        Insert: {
+          acknowledged_at?: string | null
+          actual_value?: number | null
+          anomaly_type: string
+          created_at?: string
+          description: string
+          deviation_percentage?: number | null
+          expected_value?: number | null
+          id?: string
+          is_acknowledged?: boolean | null
+          metric_name: string
+          project_id?: string | null
+          severity?: string
+          user_id: string
+        }
+        Update: {
+          acknowledged_at?: string | null
+          actual_value?: number | null
+          anomaly_type?: string
+          created_at?: string
+          description?: string
+          deviation_percentage?: number | null
+          expected_value?: number | null
+          id?: string
+          is_acknowledged?: boolean | null
+          metric_name?: string
+          project_id?: string | null
+          severity?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "analytics_anomalies_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       condition_checks: {
         Row: {
           actual_value: number | null
@@ -96,6 +205,39 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      dashboard_layouts: {
+        Row: {
+          chart_settings: Json
+          created_at: string
+          id: string
+          is_default: boolean | null
+          layout_config: Json
+          name: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          chart_settings?: Json
+          created_at?: string
+          id?: string
+          is_default?: boolean | null
+          layout_config?: Json
+          name?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          chart_settings?: Json
+          created_at?: string
+          id?: string
+          is_default?: boolean | null
+          layout_config?: Json
+          name?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
       }
       draft_approvals: {
         Row: {
@@ -544,6 +686,44 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      royalty_structure_versions: {
+        Row: {
+          change_summary: string | null
+          changed_by: string
+          created_at: string
+          id: string
+          structure_id: string
+          version: number
+          version_data: Json
+        }
+        Insert: {
+          change_summary?: string | null
+          changed_by: string
+          created_at?: string
+          id?: string
+          structure_id: string
+          version: number
+          version_data: Json
+        }
+        Update: {
+          change_summary?: string | null
+          changed_by?: string
+          created_at?: string
+          id?: string
+          structure_id?: string
+          version?: number
+          version_data?: Json
+        }
+        Relationships: [
+          {
+            foreignKeyName: "royalty_structure_versions_structure_id_fkey"
+            columns: ["structure_id"]
+            isOneToOne: false
+            referencedRelation: "royalty_structures"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       royalty_structures: {
         Row: {

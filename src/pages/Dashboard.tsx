@@ -34,7 +34,7 @@ import {
 import KanbanBoard from '@/components/projects/KanbanBoard';
 import LicensingOverview from '@/components/licensing/LicensingOverview';
 import MonetizationDashboard from '@/components/monetization/MonetizationDashboard';
-import { ProjectAnalyticsDashboard } from '@/components/dashboard/ProjectAnalyticsDashboard';
+import { EnhancedAnalyticsDashboard } from '@/components/dashboard/EnhancedAnalyticsDashboard';
 
 const Dashboard = () => {
   const [activeTab, setActiveTab] = useState('all');
@@ -201,7 +201,7 @@ const Dashboard = () => {
         </TabsContent>
         
         <TabsContent value="analytics" className="pt-4">
-          <ProjectAnalyticsDashboard />
+          <EnhancedAnalyticsDashboard />
         </TabsContent>
         
         <TabsContent value="licensing" className="pt-4">
