@@ -39,6 +39,8 @@ import AIAssistant from '@/components/royalfin/AIAssistant';
 import PerformanceTracking from '@/components/royalfin/PerformanceTracking';
 import SmartRecommendations from '@/components/royalfin/SmartRecommendations';
 import PredictiveAnalytics from '@/components/royalfin/PredictiveAnalytics';
+import { RoyaltyVersionHistory } from '@/components/royalfin/RoyaltyVersionHistory';
+import { ScenarioSimulator } from '@/components/royalfin/ScenarioSimulator';
 
 // Define proper types for our entity data
 type RoyaltyAgreement = {
@@ -313,6 +315,8 @@ const RoyalFinDetails = () => {
           <TabsTrigger value="performance">Performance</TabsTrigger>
           <TabsTrigger value="analytics">Predictive Analytics</TabsTrigger>
           <TabsTrigger value="recommendations">Smart Recommendations</TabsTrigger>
+          <TabsTrigger value="versions">Version History</TabsTrigger>
+          <TabsTrigger value="simulator">Simulator</TabsTrigger>
           <TabsTrigger value="history">History</TabsTrigger>
         </TabsList>
         
@@ -532,6 +536,14 @@ const RoyalFinDetails = () => {
         
         <TabsContent value="recommendations" className="pt-4">
           <SmartRecommendations />
+        </TabsContent>
+
+        <TabsContent value="versions" className="pt-4">
+          <RoyaltyVersionHistory />
+        </TabsContent>
+
+        <TabsContent value="simulator" className="pt-4">
+          <ScenarioSimulator />
         </TabsContent>
         
         <TabsContent value="history" className="pt-4">

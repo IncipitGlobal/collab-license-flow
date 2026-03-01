@@ -3,9 +3,12 @@ import { useNavigate } from 'react-router-dom';
 import MainLayout from '@/components/MainLayout';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, Plus, TrendingUp, Percent, DollarSign } from 'lucide-react';
+import { ArrowLeft, Plus, TrendingUp, Percent, DollarSign, History, Calculator } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { CreateStructureModal, ViewDetailsModal, EditStructureModal } from '@/components/royalfin/RoyaltyStructureModals';
+import { RoyaltyVersionHistory } from '@/components/royalfin/RoyaltyVersionHistory';
+import { ScenarioSimulator } from '@/components/royalfin/ScenarioSimulator';
 
 const RoyaltyStructures = () => {
   const navigate = useNavigate();
@@ -13,6 +16,7 @@ const RoyaltyStructures = () => {
   const [showDetailsModal, setShowDetailsModal] = useState(false);
   const [showEditModal, setShowEditModal] = useState(false);
   const [selectedStructure, setSelectedStructure] = useState<any>(null);
+  const [activeTab, setActiveTab] = useState('structures');
 
   const structures = [
     {
@@ -91,9 +95,9 @@ const RoyaltyStructures = () => {
               Back to RoyalFin
             </Button>
             <h1 className="text-2xl font-bold">Royalty Structures</h1>
-            <p className="text-gray-500">Manage and configure royalty calculation structures</p>
+            <p className="text-muted-foreground">Manage and configure royalty calculation structures</p>
           </div>
-          <Button className="bg-brand-purple hover:bg-brand-dark-purple" onClick={() => setShowCreateModal(true)}>
+          <Button className="bg-primary hover:bg-primary/90" onClick={() => setShowCreateModal(true)}>
             <Plus size={18} className="mr-2" />
             Create New Structure
           </Button>
@@ -109,7 +113,7 @@ const RoyaltyStructures = () => {
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">6</div>
-              <div className="text-xs text-gray-500 mt-1">Across all agreements</div>
+              <div className="text-xs text-muted-foreground mt-1">Across all agreements</div>
             </CardContent>
           </Card>
 
@@ -122,7 +126,7 @@ const RoyaltyStructures = () => {
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">50</div>
-              <div className="text-xs text-gray-500 mt-1">Total active agreements</div>
+              <div className="text-xs text-muted-foreground mt-1">Total active agreements</div>
             </CardContent>
           </Card>
 
@@ -135,70 +139,91 @@ const RoyaltyStructures = () => {
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">15.8%</div>
-              <div className="text-xs text-gray-500 mt-1">Across all structures</div>
+              <div className="text-xs text-muted-foreground mt-1">Across all structures</div>
             </CardContent>
           </Card>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {structures.map((structure) => (
-            <Card key={structure.id} className="hover:shadow-lg transition-shadow">
-              <CardHeader>
-                <div className="flex justify-between items-start">
-                  <CardTitle className="text-lg">{structure.name}</CardTitle>
-                  <Badge className="bg-green-100 text-green-800 border-green-200">
-                    {structure.status}
-                  </Badge>
-                </div>
-                <CardDescription>{structure.description}</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-gray-500">Type</span>
-                  <span className="font-medium">{structure.type}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-gray-500">Base Rate</span>
-                  <span className="font-medium">{structure.baseRate}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-gray-500">Tiers</span>
-                  <span className="font-medium">{structure.tiers}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-gray-500">Active Agreements</span>
-                  <Badge variant="outline">{structure.agreements}</Badge>
-                </div>
-              </CardContent>
-              <CardFooter className="border-t pt-4 flex gap-2">
-                <Button 
-                  variant="outline" 
-                  size="sm" 
-                  className="flex-1"
-                  onClick={() => {
-                    setSelectedStructure(structure);
-                    setShowDetailsModal(true);
-                  }}
-                >
-                  View Details
-                </Button>
-                <Button 
-                  size="sm" 
-                  className="flex-1"
-                  onClick={() => {
-                    setSelectedStructure(structure);
-                    setShowEditModal(true);
-                  }}
-                >
-                  Edit
-                </Button>
-              </CardFooter>
-            </Card>
-          ))}
-        </div>
+        <Tabs value={activeTab} onValueChange={setActiveTab}>
+          <TabsList>
+            <TabsTrigger value="structures">Structures</TabsTrigger>
+            <TabsTrigger value="version-history" className="flex items-center gap-1">
+              <History className="h-3.5 w-3.5" /> Version History
+            </TabsTrigger>
+            <TabsTrigger value="simulator" className="flex items-center gap-1">
+              <Calculator className="h-3.5 w-3.5" /> Scenario Simulator
+            </TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="structures">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {structures.map((structure) => (
+                <Card key={structure.id} className="hover:shadow-lg transition-shadow">
+                  <CardHeader>
+                    <div className="flex justify-between items-start">
+                      <CardTitle className="text-lg">{structure.name}</CardTitle>
+                      <Badge className="bg-green-100 text-green-800 border-green-200">
+                        {structure.status}
+                      </Badge>
+                    </div>
+                    <CardDescription>{structure.description}</CardDescription>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm text-muted-foreground">Type</span>
+                      <span className="font-medium">{structure.type}</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm text-muted-foreground">Base Rate</span>
+                      <span className="font-medium">{structure.baseRate}</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm text-muted-foreground">Tiers</span>
+                      <span className="font-medium">{structure.tiers}</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm text-muted-foreground">Active Agreements</span>
+                      <Badge variant="outline">{structure.agreements}</Badge>
+                    </div>
+                  </CardContent>
+                  <CardFooter className="border-t pt-4 flex gap-2">
+                    <Button 
+                      variant="outline" 
+                      size="sm" 
+                      className="flex-1"
+                      onClick={() => {
+                        setSelectedStructure(structure);
+                        setShowDetailsModal(true);
+                      }}
+                    >
+                      View Details
+                    </Button>
+                    <Button 
+                      size="sm" 
+                      className="flex-1"
+                      onClick={() => {
+                        setSelectedStructure(structure);
+                        setShowEditModal(true);
+                      }}
+                    >
+                      Edit
+                    </Button>
+                  </CardFooter>
+                </Card>
+              ))}
+            </div>
+          </TabsContent>
+
+          <TabsContent value="version-history">
+            <RoyaltyVersionHistory />
+          </TabsContent>
+
+          <TabsContent value="simulator">
+            <ScenarioSimulator />
+          </TabsContent>
+        </Tabs>
       </div>
 
-      {/* Modals */}
       <CreateStructureModal open={showCreateModal} onOpenChange={setShowCreateModal} />
       <ViewDetailsModal 
         open={showDetailsModal} 

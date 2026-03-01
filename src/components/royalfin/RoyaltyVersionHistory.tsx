@@ -16,14 +16,14 @@ import {
 } from 'lucide-react';
 import { useRoyaltyVersionControl, RoyaltyVersion } from '@/hooks/useRoyaltyVersionControl';
 
-interface RoyaltyVersionHistoryProps {
-  structureId: string;
-  structureName: string;
+export interface RoyaltyVersionHistoryProps {
+  structureId?: string;
+  structureName?: string;
 }
 
 export const RoyaltyVersionHistory: React.FC<RoyaltyVersionHistoryProps> = ({
-  structureId,
-  structureName
+  structureId = 'all',
+  structureName = 'All Structures'
 }) => {
   const { versions, isLoading, restoreVersion, compareVersions } = useRoyaltyVersionControl(structureId);
   const [showCompareDialog, setShowCompareDialog] = useState(false);

@@ -19,8 +19,8 @@ import {
 } from 'lucide-react';
 import { RoyaltyStructure } from '@/hooks/useRoyaltyStructures';
 
-interface ScenarioSimulatorProps {
-  structure: RoyaltyStructure;
+export interface ScenarioSimulatorProps {
+  structure?: RoyaltyStructure;
 }
 
 interface SimulationResult {
@@ -32,7 +32,30 @@ interface SimulationResult {
   probability: number;
 }
 
-export const ScenarioSimulator: React.FC<ScenarioSimulatorProps> = ({ structure }) => {
+const defaultStructure: RoyaltyStructure = {
+  id: 'default',
+  user_id: '',
+  name: 'Sample Structure',
+  description: 'Default structure for simulation',
+  structure_type: 'tiered',
+  base_rate: 10,
+  minimum_guarantee: 5000,
+  payment_frequency: 'quarterly',
+  territories: [],
+  tiers: [
+    { threshold: 0, rate: 8, label: 'Base Tier' },
+    { threshold: 100000, rate: 12, label: 'Growth Tier' },
+    { threshold: 500000, rate: 15, label: 'Premium Tier' }
+  ],
+  conditions: {},
+  metadata: {},
+  is_template: false,
+  status: 'active',
+  created_at: new Date().toISOString(),
+  updated_at: new Date().toISOString()
+};
+
+export const ScenarioSimulator: React.FC<ScenarioSimulatorProps> = ({ structure = defaultStructure }) => {
   const [salesVolume, setSalesVolume] = useState(100000);
   const [growthRate, setGrowthRate] = useState(10);
   const [periods, setPeriods] = useState(4);
