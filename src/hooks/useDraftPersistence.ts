@@ -20,7 +20,7 @@ export const useDraftPersistence = () => {
   const [currentDraft, setCurrentDraft] = useState<Draft | null>(null);
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
-  const autoSaveTimer = useRef<NodeJS.Timeout | null>(null);
+  const autoSaveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const fetchDrafts = useCallback(async () => {
     if (!user) return;
