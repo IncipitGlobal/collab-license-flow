@@ -46,6 +46,7 @@ import InvoiceGenerator from '@/pages/InvoiceGenerator';
 import KnowledgeBase from '@/pages/KnowledgeBase';
 import Profile from '@/pages/Profile';
 import NotFound from '@/pages/NotFound';
+import UIAudit from '@/pages/UIAudit';
 import NotificationHistory from '@/pages/NotificationHistory';
 import ApprovalDashboard from '@/pages/ApprovalDashboard';
 
@@ -103,6 +104,7 @@ function App() {
             <Route path="/royalfin/reports/generate" element={<ReportsGenerator />} />
             <Route path="/knowledge-base" element={<KnowledgeBase />} />
             <Route path="/profile" element={<Profile />} />
+            <Route path="/ui-audit" element={<UIAudit />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
           <Toaster />
