@@ -11,6 +11,9 @@ import { Separator } from '@/components/ui/separator';
 import { useToast } from '@/hooks/use-toast';
 import { Plus, Minus, Percent, DollarSign, TrendingUp, Target } from 'lucide-react';
  import { useRoyaltyStructures } from '@/hooks/useRoyaltyStructures';
+import { useRoyaltyVersionControl } from '@/hooks/useRoyaltyVersionControl';
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 interface CreateStructureModalProps {
   open: boolean;
@@ -342,6 +345,9 @@ interface EditStructureModalProps {
 export const EditStructureModal = ({ open, onOpenChange, structure }: EditStructureModalProps) => {
   const { toast } = useToast();
    const { updateStructure } = useRoyaltyStructures();
+   const { createVersion } = useRoyaltyVersionControl(
+     structure?.id && UUID_RE.test(structure.id) ? structure.id : undefined
+   );
    const [isSubmitting, setIsSubmitting] = useState(false);
    const [formData, setFormData] = useState<{
      name: string;
@@ -397,7 +403,7 @@ export const EditStructureModal = ({ open, onOpenChange, structure }: EditStruct
      
      setIsSubmitting(true);
      try {
-       await updateStructure.mutateAsync({
+       const updatePayload = {
          id: structure.id,
          name: formData.name,
          description: formData.description,
@@ -410,7 +416,25 @@ export const EditStructureModal = ({ open, onOpenChange, structure }: EditStruct
            max: parseFloat(t.max) || 0,
            rate: parseFloat(t.rate) || 0
          }))
-       });
+       };
+
+       if (UUID_RE.test(structure.id)) {
+         await updateStructure.mutateAsync(updatePayload);
+
+         // Create an audit version snapshot for the edit
+         try {
+           const { id: _omit, ...snapshot } = updatePayload;
+           await createVersion.mutateAsync({
+             structureId: structure.id,
+             versionData: snapshot,
+             changeSummary: `Updated "${formData.name}" via Edit modal`
+           });
+         } catch (versionErr) {
+           // Non-fatal — surface but don't block the save
+           console.warn('Version snapshot failed:', versionErr);
+         }
+       }
+
        toast({
          title: "Structure Updated",
          description: `${formData.name} has been updated successfully.`
