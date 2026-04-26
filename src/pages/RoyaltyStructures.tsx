@@ -162,7 +162,7 @@ const RoyaltyStructures = () => {
                   <CardHeader>
                     <div className="flex justify-between items-start">
                       <CardTitle className="text-lg">{structure.name}</CardTitle>
-                      <Badge className="bg-green-100 text-green-800 border-green-200">
+                      <Badge className="bg-success/15 text-success border-success/20">
                         {structure.status}
                       </Badge>
                     </div>

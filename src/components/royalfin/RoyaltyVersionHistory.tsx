@@ -182,13 +182,13 @@ export const RoyaltyVersionHistory: React.FC<RoyaltyVersionHistoryProps> = ({
                           <Badge variant="outline">{change.field}</Badge>
                         </div>
                         <div className="grid grid-cols-2 gap-4 text-sm">
-                          <div className="p-2 bg-red-50 dark:bg-red-950/30 rounded">
+                          <div className="p-2 bg-destructive/10 rounded">
                             <span className="text-xs text-muted-foreground block mb-1">Old Value</span>
                             <code className="text-xs">
                               {JSON.stringify(change.oldValue, null, 2)}
                             </code>
                           </div>
-                          <div className="p-2 bg-green-50 dark:bg-green-950/30 rounded">
+                          <div className="p-2 bg-success/10 rounded">
                             <span className="text-xs text-muted-foreground block mb-1">New Value</span>
                             <code className="text-xs">
                               {JSON.stringify(change.newValue, null, 2)}

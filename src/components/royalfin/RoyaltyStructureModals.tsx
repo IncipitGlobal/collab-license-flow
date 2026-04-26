@@ -11,6 +11,9 @@ import { Separator } from '@/components/ui/separator';
 import { useToast } from '@/hooks/use-toast';
 import { Plus, Minus, Percent, DollarSign, TrendingUp, Target } from 'lucide-react';
  import { useRoyaltyStructures } from '@/hooks/useRoyaltyStructures';
+import { useRoyaltyVersionControl } from '@/hooks/useRoyaltyVersionControl';
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 interface CreateStructureModalProps {
   open: boolean;
@@ -205,7 +208,7 @@ export const CreateStructureModal = ({ open, onOpenChange }: CreateStructureModa
           <Button variant="outline" onClick={() => onOpenChange(false)}>
             Cancel
           </Button>
-          <Button onClick={handleSubmit} className="bg-brand-purple hover:bg-brand-dark-purple">
+          <Button onClick={handleSubmit} className="bg-primary hover:bg-primary/90 text-primary-foreground">
             Create Structure
           </Button>
         </DialogFooter>
@@ -229,7 +232,7 @@ export const ViewDetailsModal = ({ open, onOpenChange, structure }: ViewDetailsM
         <DialogHeader>
           <DialogTitle className="flex items-center justify-between">
             <span>{structure.name}</span>
-            <Badge className="bg-green-100 text-green-800">{structure.status}</Badge>
+            <Badge className="bg-success/15 text-success border-success/20">{structure.status}</Badge>
           </DialogTitle>
           <DialogDescription>{structure.description}</DialogDescription>
         </DialogHeader>
@@ -280,22 +283,22 @@ export const ViewDetailsModal = ({ open, onOpenChange, structure }: ViewDetailsM
             <div className="space-y-2">
               {structure.tiers === '3 Tiers' && (
                 <>
-                  <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                  <div className="flex justify-between items-center p-3 bg-muted/50 rounded-lg">
                     <span className="text-sm">$0 - $100,000</span>
                     <Badge>10%</Badge>
                   </div>
-                  <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                  <div className="flex justify-between items-center p-3 bg-muted/50 rounded-lg">
                     <span className="text-sm">$100,001 - $500,000</span>
                     <Badge>15%</Badge>
                   </div>
-                  <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                  <div className="flex justify-between items-center p-3 bg-muted/50 rounded-lg">
                     <span className="text-sm">$500,001+</span>
                     <Badge>20%</Badge>
                   </div>
                 </>
               )}
               {structure.tiers === '1 Tier' && (
-                <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                <div className="flex justify-between items-center p-3 bg-muted/50 rounded-lg">
                   <span className="text-sm">All Sales</span>
                   <Badge>{structure.baseRate}</Badge>
                 </div>
@@ -308,13 +311,13 @@ export const ViewDetailsModal = ({ open, onOpenChange, structure }: ViewDetailsM
           <div>
             <h3 className="font-semibold mb-3">Performance Metrics</h3>
             <div className="grid grid-cols-2 gap-4">
-              <div className="p-3 bg-blue-50 rounded-lg">
-                <p className="text-sm text-gray-600">Total Revenue</p>
-                <p className="text-xl font-bold text-blue-600">$2.4M</p>
+              <div className="p-3 bg-info/10 rounded-lg">
+                <p className="text-sm text-muted-foreground">Total Revenue</p>
+                <p className="text-xl font-bold text-info">$2.4M</p>
               </div>
-              <div className="p-3 bg-green-50 rounded-lg">
-                <p className="text-sm text-gray-600">Royalties Paid</p>
-                <p className="text-xl font-bold text-green-600">$360K</p>
+              <div className="p-3 bg-success/10 rounded-lg">
+                <p className="text-sm text-muted-foreground">Royalties Paid</p>
+                <p className="text-xl font-bold text-success">$360K</p>
               </div>
             </div>
           </div>
@@ -324,7 +327,7 @@ export const ViewDetailsModal = ({ open, onOpenChange, structure }: ViewDetailsM
           <Button variant="outline" onClick={() => onOpenChange(false)}>
             Close
           </Button>
-          <Button className="bg-brand-purple hover:bg-brand-dark-purple">
+          <Button className="bg-primary hover:bg-primary/90 text-primary-foreground">
             Edit Structure
           </Button>
         </DialogFooter>
@@ -342,6 +345,9 @@ interface EditStructureModalProps {
 export const EditStructureModal = ({ open, onOpenChange, structure }: EditStructureModalProps) => {
   const { toast } = useToast();
    const { updateStructure } = useRoyaltyStructures();
+   const { createVersion } = useRoyaltyVersionControl(
+     structure?.id && UUID_RE.test(structure.id) ? structure.id : undefined
+   );
    const [isSubmitting, setIsSubmitting] = useState(false);
    const [formData, setFormData] = useState<{
      name: string;
@@ -397,7 +403,7 @@ export const EditStructureModal = ({ open, onOpenChange, structure }: EditStruct
      
      setIsSubmitting(true);
      try {
-       await updateStructure.mutateAsync({
+       const updatePayload = {
          id: structure.id,
          name: formData.name,
          description: formData.description,
@@ -410,7 +416,25 @@ export const EditStructureModal = ({ open, onOpenChange, structure }: EditStruct
            max: parseFloat(t.max) || 0,
            rate: parseFloat(t.rate) || 0
          }))
-       });
+       };
+
+       if (UUID_RE.test(structure.id)) {
+         await updateStructure.mutateAsync(updatePayload);
+
+         // Create an audit version snapshot for the edit
+         try {
+           const { id: _omit, ...snapshot } = updatePayload;
+           await createVersion.mutateAsync({
+             structureId: structure.id,
+             versionData: snapshot,
+             changeSummary: `Updated "${formData.name}" via Edit modal`
+           });
+         } catch (versionErr) {
+           // Non-fatal — surface but don't block the save
+           console.warn('Version snapshot failed:', versionErr);
+         }
+       }
+
        toast({
          title: "Structure Updated",
          description: `${formData.name} has been updated successfully.`
@@ -588,7 +612,7 @@ export const EditStructureModal = ({ open, onOpenChange, structure }: EditStruct
           </Button>
            <Button 
              onClick={handleSubmit} 
-             className="bg-brand-purple hover:bg-brand-dark-purple"
+             className="bg-primary hover:bg-primary/90 text-primary-foreground"
              disabled={isSubmitting || !formData.name}
            >
              {isSubmitting ? "Saving..." : "Save Changes"}
