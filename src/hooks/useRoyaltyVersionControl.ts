@@ -18,7 +18,8 @@ export const useRoyaltyVersionControl = (structureId?: string) => {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
-  const { data: versions = [], isLoading } = useQuery({
+  const queryEnabled = !!structureId && !!user?.id;
+  const { data: versions = [], isLoading: queryLoading } = useQuery({
     queryKey: ['royalty-versions', structureId],
     queryFn: async () => {
       if (!structureId || !user?.id) return [];
@@ -32,8 +33,9 @@ export const useRoyaltyVersionControl = (structureId?: string) => {
       if (error) throw error;
       return data as RoyaltyVersion[];
     },
-    enabled: !!structureId && !!user?.id
+    enabled: queryEnabled
   });
+  const isLoading = queryEnabled && queryLoading;
 
   const createVersion = useMutation({
     mutationFn: async ({
