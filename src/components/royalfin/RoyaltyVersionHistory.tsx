@@ -5,6 +5,8 @@ import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Separator } from '@/components/ui/separator';
+import { Skeleton } from '@/components/ui/skeleton';
+import { EmptyState } from '@/components/shared/EmptyState';
 import {
   History,
   Clock,
@@ -12,9 +14,49 @@ import {
   GitCompare,
   ChevronRight,
   User,
-  ArrowRight
+  ArrowRight,
+  Plus,
+  Minus,
+  PencilLine
 } from 'lucide-react';
 import { useRoyaltyVersionControl, RoyaltyVersion } from '@/hooks/useRoyaltyVersionControl';
+import { cn } from '@/lib/utils';
+
+/**
+ * Render the change_summary into a richer, scannable block.
+ * Splits on bullet markers (- *) or newlines, keeps a leading sentence as the title.
+ */
+function formatChangeSummary(summary: string | null): { headline: string; bullets: string[] } {
+  if (!summary) return { headline: '', bullets: [] };
+  const lines = summary
+    .split(/\r?\n|(?<=\.)\s+(?=[A-Z])/)
+    .map(l => l.trim())
+    .filter(Boolean);
+  if (lines.length <= 1) return { headline: summary.trim(), bullets: [] };
+  const [headline, ...rest] = lines;
+  return {
+    headline,
+    bullets: rest.map(l => l.replace(/^[-*•]\s*/, '')),
+  };
+}
+
+function shortValue(v: any): string {
+  if (v === null || v === undefined) return '∅';
+  if (typeof v === 'string') return v;
+  if (typeof v === 'number' || typeof v === 'boolean') return String(v);
+  try {
+    const json = JSON.stringify(v);
+    return json.length > 80 ? json.slice(0, 77) + '…' : json;
+  } catch {
+    return String(v);
+  }
+}
+
+function changeKind(oldVal: any, newVal: any): 'added' | 'removed' | 'modified' {
+  if (oldVal === undefined || oldVal === null) return 'added';
+  if (newVal === undefined || newVal === null) return 'removed';
+  return 'modified';
+}
 
 export interface RoyaltyVersionHistoryProps {
   structureId?: string;
@@ -50,10 +92,26 @@ export const RoyaltyVersionHistory: React.FC<RoyaltyVersionHistoryProps> = ({
   if (isLoading) {
     return (
       <Card>
-        <CardContent className="py-8">
-          <div className="flex items-center justify-center">
-            <div className="animate-spin h-6 w-6 border-2 border-primary border-t-transparent rounded-full" />
+        <CardHeader>
+          <div className="flex items-center gap-2">
+            <History className="h-5 w-5 text-primary" />
+            <div>
+              <CardTitle>Version History</CardTitle>
+              <CardDescription>Loading change history…</CardDescription>
+            </div>
           </div>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          {[0, 1, 2].map(i => (
+            <div key={i} className="flex items-start gap-4 p-4 border border-border rounded-lg">
+              <Skeleton className="h-8 w-8 rounded-full" />
+              <div className="flex-1 space-y-2">
+                <Skeleton className="h-3 w-1/3" />
+                <Skeleton className="h-3 w-2/3" />
+                <Skeleton className="h-3 w-1/4" />
+              </div>
+            </div>
+          ))}
         </CardContent>
       </Card>
     );
@@ -80,22 +138,24 @@ export const RoyaltyVersionHistory: React.FC<RoyaltyVersionHistoryProps> = ({
       </CardHeader>
       <CardContent>
         {versions.length === 0 ? (
-          <div className="text-center py-8 text-muted-foreground">
-            <History className="h-12 w-12 mx-auto mb-4 opacity-50" />
-            <p>No version history yet. Changes will be tracked automatically.</p>
-          </div>
+          <EmptyState
+            icon={<History className="h-5 w-5" />}
+            title="No versions yet"
+            description="Each time this structure is edited, a snapshot will appear here so you can review or restore previous versions."
+          />
         ) : (
           <ScrollArea className="h-[400px] pr-4">
             <div className="space-y-4">
               {versions.map((version, index) => {
                 const isSelected = selectedVersions.some(v => v.id === version.id);
                 const isLatest = index === 0;
+                const summary = formatChangeSummary(version.change_summary);
 
                 return (
                   <div
                     key={version.id}
                     className={`relative p-4 border rounded-lg transition-all cursor-pointer ${
-                      isSelected ? 'border-primary bg-primary/5' : 'hover:border-muted-foreground/30'
+                      isSelected ? 'border-primary bg-primary/5' : 'border-border hover:border-muted-foreground/30 hover:bg-muted/30'
                     }`}
                     onClick={() => toggleVersionSelection(version)}
                   >
@@ -122,8 +182,18 @@ export const RoyaltyVersionHistory: React.FC<RoyaltyVersionHistoryProps> = ({
                           </span>
                         </div>
 
-                        {version.change_summary && (
-                          <p className="text-sm mb-2">{version.change_summary}</p>
+                        {summary.headline && (
+                          <p className="text-sm font-medium mb-1 text-foreground">{summary.headline}</p>
+                        )}
+                        {summary.bullets.length > 0 && (
+                          <ul className="text-sm text-muted-foreground space-y-0.5 mb-2">
+                            {summary.bullets.map((b, i) => (
+                              <li key={i} className="flex items-start gap-2">
+                                <ArrowRight className="h-3 w-3 mt-1 flex-shrink-0 text-muted-foreground" />
+                                <span>{b}</span>
+                              </li>
+                            ))}
+                          </ul>
                         )}
 
                         <div className="flex items-center gap-4 text-xs text-muted-foreground">
@@ -170,32 +240,51 @@ export const RoyaltyVersionHistory: React.FC<RoyaltyVersionHistoryProps> = ({
 
             <div className="space-y-4 mt-4">
               {comparisonResult.length === 0 ? (
-                <div className="text-center py-8 text-muted-foreground">
-                  No differences found between these versions.
-                </div>
+                <EmptyState
+                  variant="compact"
+                  icon={<GitCompare className="h-5 w-5" />}
+                  title="No differences"
+                  description="These two versions are identical."
+                />
               ) : (
                 <ScrollArea className="h-[400px]">
                   <div className="space-y-3">
                     {comparisonResult.map((change, index) => (
-                      <div key={index} className="p-3 border rounded-lg">
-                        <div className="flex items-center gap-2 mb-2">
-                          <Badge variant="outline">{change.field}</Badge>
-                        </div>
-                        <div className="grid grid-cols-2 gap-4 text-sm">
-                          <div className="p-2 bg-destructive/10 rounded">
-                            <span className="text-xs text-muted-foreground block mb-1">Old Value</span>
-                            <code className="text-xs">
-                              {JSON.stringify(change.oldValue, null, 2)}
-                            </code>
+                      (() => {
+                        const kind = changeKind(change.oldValue, change.newValue);
+                        const KindIcon = kind === 'added' ? Plus : kind === 'removed' ? Minus : PencilLine;
+                        const tone =
+                          kind === 'added'
+                            ? 'bg-success/10 text-success border-success/20'
+                            : kind === 'removed'
+                              ? 'bg-destructive/10 text-destructive border-destructive/20'
+                              : 'bg-info/10 text-info border-info/20';
+                        return (
+                          <div key={index} className="p-3 border border-border rounded-lg">
+                            <div className="flex items-center gap-2 mb-3">
+                              <span className={cn("inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full border", tone)}>
+                                <KindIcon className="h-3 w-3" />
+                                {kind}
+                              </span>
+                              <Badge variant="outline" className="font-mono text-xs">{change.field}</Badge>
+                            </div>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+                              <div className="p-2 bg-destructive/5 border border-destructive/15 rounded">
+                                <span className="text-xs text-muted-foreground block mb-1">Before</span>
+                                <code className="text-xs break-all text-destructive">
+                                  {shortValue(change.oldValue)}
+                                </code>
+                              </div>
+                              <div className="p-2 bg-success/5 border border-success/15 rounded">
+                                <span className="text-xs text-muted-foreground block mb-1">After</span>
+                                <code className="text-xs break-all text-success">
+                                  {shortValue(change.newValue)}
+                                </code>
+                              </div>
+                            </div>
                           </div>
-                          <div className="p-2 bg-success/10 rounded">
-                            <span className="text-xs text-muted-foreground block mb-1">New Value</span>
-                            <code className="text-xs">
-                              {JSON.stringify(change.newValue, null, 2)}
-                            </code>
-                          </div>
-                        </div>
-                      </div>
+                        );
+                      })()
                     ))}
                   </div>
                 </ScrollArea>
