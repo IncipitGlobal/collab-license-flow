@@ -25,7 +25,7 @@ export const useFieldLocking = (draftId: string | null): UseFieldLockingResult =
   const [lockedFields, setLockedFields] = useState<FieldLock[]>([]);
   const [channel, setChannel] = useState<RealtimeChannel | null>(null);
   const myLocks = useRef<Set<string>>(new Set());
-  const lockTimeouts = useRef<Map<string, NodeJS.Timeout>>(new Map());
+  const lockTimeouts = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map());
 
   useEffect(() => {
     if (!draftId || !user) return;
