@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { supabase } from '@/integrations/supabase/client';
+import { useToast } from '@/hooks/use-toast';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -15,9 +17,12 @@ import {
   Play,
   BarChart3,
   ArrowRight,
-  Lightbulb
+  Lightbulb,
+  Sparkles,
+  Loader2
 } from 'lucide-react';
 import { RoyaltyStructure } from '@/hooks/useRoyaltyStructures';
+import { cn } from '@/lib/utils';
 
 export interface ScenarioSimulatorProps {
   structure?: RoyaltyStructure;
@@ -61,6 +66,10 @@ export const ScenarioSimulator: React.FC<ScenarioSimulatorProps> = ({ structure 
   const [periods, setPeriods] = useState(4);
   const [results, setResults] = useState<SimulationResult[]>([]);
   const [isSimulating, setIsSimulating] = useState(false);
+  const [aiNarrative, setAiNarrative] = useState<string | null>(null);
+  const [aiLoading, setAiLoading] = useState(false);
+  const [aiError, setAiError] = useState<string | null>(null);
+  const { toast } = useToast();
 
   const calculateRoyalty = (revenue: number): { amount: number; rate: number; tier: string } => {
     const tiers = structure.tiers as { threshold: number; rate: number; name?: string }[] || [];
@@ -146,18 +155,70 @@ export const ScenarioSimulator: React.FC<ScenarioSimulatorProps> = ({ structure 
     }, 500);
   };
 
-  const getScenarioColor = (scenario: string) => {
+  const getScenarioStyle = (scenario: string) => {
     switch (scenario) {
-      case 'Conservative': return 'text-amber-600 bg-amber-50';
-      case 'Expected': return 'text-blue-600 bg-blue-50';
-      case 'Optimistic': return 'text-green-600 bg-green-50';
-      default: return 'text-gray-600 bg-gray-50';
+      case 'Conservative':
+        return { surface: 'bg-warning/10', text: 'text-warning-foreground', accent: 'border-warning/30' };
+      case 'Expected':
+        return { surface: 'bg-info/10', text: 'text-info', accent: 'border-info/30' };
+      case 'Optimistic':
+        return { surface: 'bg-success/10', text: 'text-success', accent: 'border-success/30' };
+      default:
+        return { surface: 'bg-muted/50', text: 'text-muted-foreground', accent: 'border-border' };
     }
   };
 
   const weightedAverageRoyalty = results.reduce((sum, r) => 
     sum + (r.royaltyAmount * r.probability / 100), 0
   );
+
+  const generateNarrative = async () => {
+    if (results.length === 0) return;
+    setAiLoading(true);
+    setAiError(null);
+    setAiNarrative(null);
+    try {
+      const agreementData = {
+        agreementType: structure.structure_type,
+        royaltyRate: structure.base_rate,
+        territories: structure.territories,
+        paymentFrequency: structure.payment_frequency,
+        minimumGuarantee: structure.minimum_guarantee,
+        scenarios: results,
+        weightedAverageRoyalty,
+      };
+      const { data, error } = await supabase.functions.invoke('ai-scenario-simulation', {
+        body: {
+          agreementData,
+          salesVolume,
+          marketGrowth: growthRate,
+        },
+      });
+      if (error) throw error;
+      if (data?.error) throw new Error(data.error);
+
+      // Synthesize a short narrative from the structured response
+      const intro = `Based on a starting volume of $${salesVolume.toLocaleString()} growing at ${growthRate}% over ${periods} periods, the model projects an expected royalty around $${Math.round(weightedAverageRoyalty).toLocaleString()}.`;
+      const recs = (data.recommendations || []).slice(0, 3).map((r: string) => `• ${r}`).join('\n');
+      const risks = (data.riskFactors || []).slice(0, 2).map((r: string) => `• ${r}`).join('\n');
+      const narrative = [
+        intro,
+        recs ? `\nKey recommendations:\n${recs}` : '',
+        risks ? `\nRisk factors:\n${risks}` : '',
+      ].join('\n').trim();
+      setAiNarrative(narrative);
+    } catch (err: any) {
+      const msg = err?.message || 'Failed to generate narrative';
+      setAiError(msg);
+      toast({
+        title: 'AI narrative unavailable',
+        description: msg,
+        variant: 'destructive',
+      });
+    } finally {
+      setAiLoading(false);
+    }
+  };
 
   return (
     <Card>
@@ -228,10 +289,13 @@ export const ScenarioSimulator: React.FC<ScenarioSimulatorProps> = ({ structure 
             
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {results.map((result) => (
-                <Card key={result.scenario} className={`${getScenarioColor(result.scenario)} border-0`}>
+                <Card
+                  key={result.scenario}
+                  className={cn(getScenarioStyle(result.scenario).surface, 'border', getScenarioStyle(result.scenario).accent)}
+                >
                   <CardContent className="p-4">
                     <div className="flex items-center justify-between mb-3">
-                      <h4 className="font-semibold">{result.scenario}</h4>
+                      <h4 className={cn('font-semibold', getScenarioStyle(result.scenario).text)}>{result.scenario}</h4>
                       <Badge variant="outline">{result.probability}% probability</Badge>
                     </div>
                     
@@ -275,13 +339,13 @@ export const ScenarioSimulator: React.FC<ScenarioSimulatorProps> = ({ structure 
                   </div>
                   <div>
                     <span className="text-sm text-muted-foreground">Best Case</span>
-                    <p className="text-xl font-bold text-green-600">
+                    <p className="text-xl font-bold text-success">
                       ${results.find(r => r.scenario === 'Optimistic')?.royaltyAmount.toLocaleString(undefined, { maximumFractionDigits: 0 })}
                     </p>
                   </div>
                   <div>
                     <span className="text-sm text-muted-foreground">Worst Case</span>
-                    <p className="text-xl font-bold text-amber-600">
+                    <p className="text-xl font-bold text-warning-foreground">
                       ${results.find(r => r.scenario === 'Conservative')?.royaltyAmount.toLocaleString(undefined, { maximumFractionDigits: 0 })}
                     </p>
                   </div>
@@ -292,6 +356,47 @@ export const ScenarioSimulator: React.FC<ScenarioSimulatorProps> = ({ structure 
                     </p>
                   </div>
                 </div>
+              </CardContent>
+            </Card>
+
+            {/* AI narrative */}
+            <Card className="border-primary/20 bg-primary/5">
+              <CardContent className="p-4 space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <Sparkles className="h-4 w-4 text-primary" />
+                    <h4 className="font-semibold">AI Narrative</h4>
+                  </div>
+                  <Button size="sm" variant="outline" onClick={generateNarrative} disabled={aiLoading}>
+                    {aiLoading ? (
+                      <><Loader2 className="h-3 w-3 mr-1 animate-spin" />Generating…</>
+                    ) : aiNarrative ? (
+                      <><Sparkles className="h-3 w-3 mr-1" />Regenerate</>
+                    ) : (
+                      <><Sparkles className="h-3 w-3 mr-1" />Generate narrative</>
+                    )}
+                  </Button>
+                </div>
+                {aiError && (
+                  <p className="text-sm text-destructive">{aiError}</p>
+                )}
+                {!aiNarrative && !aiError && !aiLoading && (
+                  <p className="text-sm text-muted-foreground">
+                    Generate a short AI-written explanation of these projections, with recommendations and risk factors.
+                  </p>
+                )}
+                {aiLoading && !aiNarrative && (
+                  <div className="space-y-2">
+                    <div className="h-3 w-3/4 rounded bg-muted animate-pulse" />
+                    <div className="h-3 w-2/3 rounded bg-muted animate-pulse" />
+                    <div className="h-3 w-1/2 rounded bg-muted animate-pulse" />
+                  </div>
+                )}
+                {aiNarrative && (
+                  <pre className="text-sm whitespace-pre-wrap font-sans text-foreground/90 leading-relaxed">
+                    {aiNarrative}
+                  </pre>
+                )}
               </CardContent>
             </Card>
 
