@@ -414,9 +414,61 @@ export const ScenarioSimulator: React.FC<ScenarioSimulatorProps> = ({ structure 
                   </div>
                 )}
                 {aiNarrative && (
-                  <pre className="text-sm whitespace-pre-wrap font-sans text-foreground/90 leading-relaxed">
-                    {aiNarrative}
-                  </pre>
+                  <div className="space-y-3 text-sm">
+                    <div className="flex items-start justify-between gap-2">
+                      <p className="text-foreground/90 leading-relaxed flex-1">{aiNarrative.summary}</p>
+                      <Badge
+                        variant="outline"
+                        className={cn(
+                          "text-xs flex-shrink-0",
+                          aiNarrative.confidence === 'high' && "bg-success/10 text-success border-success/20",
+                          aiNarrative.confidence === 'medium' && "bg-info/10 text-info border-info/20",
+                          aiNarrative.confidence === 'low' && "bg-warning/15 text-warning-foreground border-warning/30",
+                        )}
+                      >
+                        {aiNarrative.confidence} confidence
+                      </Badge>
+                    </div>
+                    <ul className="space-y-1.5">
+                      {aiNarrative.bullets.map((b, i) => (
+                        <li key={i} className="flex items-start gap-2">
+                          <ArrowRight className="h-3.5 w-3.5 mt-0.5 flex-shrink-0 text-primary" />
+                          <span
+                            className="text-foreground/90"
+                            dangerouslySetInnerHTML={{
+                              __html: b.replace(/\*\*(.+?)\*\*/g, '<strong class="text-foreground">$1</strong>'),
+                            }}
+                          />
+                        </li>
+                      ))}
+                    </ul>
+                    {aiNarrative.recommendations.length > 0 && (
+                      <div className="pt-2 border-t border-border">
+                        <p className="text-xs font-semibold text-success mb-1.5 uppercase tracking-wide">Recommendations</p>
+                        <ul className="space-y-1">
+                          {aiNarrative.recommendations.map((r, i) => (
+                            <li key={i} className="flex items-start gap-2 text-foreground/80">
+                              <span className="text-success mt-0.5">✓</span>
+                              <span>{r}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                    {aiNarrative.risks.length > 0 && (
+                      <div className="pt-2 border-t border-border">
+                        <p className="text-xs font-semibold text-warning-foreground mb-1.5 uppercase tracking-wide">Risks to watch</p>
+                        <ul className="space-y-1">
+                          {aiNarrative.risks.map((r, i) => (
+                            <li key={i} className="flex items-start gap-2 text-foreground/80">
+                              <span className="text-warning-foreground mt-0.5">!</span>
+                              <span>{r}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                  </div>
                 )}
               </CardContent>
             </Card>
