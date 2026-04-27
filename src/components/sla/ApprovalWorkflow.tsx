@@ -45,10 +45,10 @@ const getInitials = (email: string): string => {
 };
 
 const statusConfig = {
-  pending: { label: 'Pending', color: 'bg-amber-500/10 text-amber-600 border-amber-500/20', icon: Clock },
-  approved: { label: 'Approved', color: 'bg-green-500/10 text-green-600 border-green-500/20', icon: CheckCircle },
-  rejected: { label: 'Rejected', color: 'bg-red-500/10 text-red-600 border-red-500/20', icon: XCircle },
-  changes_requested: { label: 'Changes Requested', color: 'bg-orange-500/10 text-orange-600 border-orange-500/20', icon: MessageSquare },
+  pending: { label: 'Pending', color: 'bg-warning/10 text-warning border-warning/40', icon: Clock },
+  approved: { label: 'Approved', color: 'bg-success/10 text-success border-success/40', icon: CheckCircle },
+  rejected: { label: 'Rejected', color: 'bg-destructive/10 text-destructive border-destructive/40', icon: XCircle },
+  changes_requested: { label: 'Changes Requested', color: 'bg-warning/10 text-warning border-warning/40', icon: MessageSquare },
 };
 
 export const ApprovalWorkflow: React.FC<ApprovalWorkflowProps> = ({
@@ -328,11 +328,11 @@ export const ApprovalWorkflow: React.FC<ApprovalWorkflowProps> = ({
               <span className="text-sm font-medium">Progress</span>
               <div className="flex items-center gap-2">
                 <Badge variant="outline" className="gap-1">
-                  <CheckCircle className="h-3 w-3 text-green-500" />
+                  <CheckCircle className="h-3 w-3 text-success" />
                   {approvedCount} approved
                 </Badge>
                 <Badge variant="outline" className="gap-1">
-                  <Clock className="h-3 w-3 text-amber-500" />
+                  <Clock className="h-3 w-3 text-warning" />
                   {pendingCount} pending
                 </Badge>
               </div>

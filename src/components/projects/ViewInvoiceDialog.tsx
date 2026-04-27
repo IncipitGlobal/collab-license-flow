@@ -62,10 +62,10 @@ const ViewInvoiceDialog: React.FC<ViewInvoiceDialogProps> = ({ open, onOpenChang
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'paid': return 'bg-green-100 text-green-800 border-green-200';
-      case 'pending': return 'bg-yellow-100 text-yellow-800 border-yellow-200';
-      case 'overdue': return 'bg-red-100 text-red-800 border-red-200';
-      default: return 'bg-gray-100 text-gray-800 border-gray-200';
+      case 'paid': return 'bg-success/10 text-success border-success/20';
+      case 'pending': return 'bg-warning/10 text-warning border-warning/20';
+      case 'overdue': return 'bg-destructive/10 text-destructive border-destructive/20';
+      default: return 'bg-muted/40 text-foreground border-border';
     }
   };
 
@@ -180,13 +180,13 @@ const ViewInvoiceDialog: React.FC<ViewInvoiceDialogProps> = ({ open, onOpenChang
 
           {/* Payment Information */}
           {invoice.status === 'paid' && (
-            <Card className="bg-green-50">
+            <Card className="bg-success/10">
               <CardContent className="p-4">
-                <div className="flex items-center gap-2 text-green-800">
+                <div className="flex items-center gap-2 text-success">
                   <CreditCard className="h-4 w-4" />
                   <span className="font-medium">Payment Received</span>
                 </div>
-                <div className="text-sm text-green-700 mt-1">
+                <div className="text-sm text-success mt-1">
                   Payment of ${invoice.amount.toLocaleString()} was received on {new Date(invoice.date).toLocaleDateString()}
                 </div>
               </CardContent>
@@ -194,13 +194,13 @@ const ViewInvoiceDialog: React.FC<ViewInvoiceDialogProps> = ({ open, onOpenChang
           )}
 
           {invoice.status === 'overdue' && (
-            <Card className="bg-red-50">
+            <Card className="bg-destructive/10">
               <CardContent className="p-4">
-                <div className="flex items-center gap-2 text-red-800">
+                <div className="flex items-center gap-2 text-destructive">
                   <Calendar className="h-4 w-4" />
                   <span className="font-medium">Payment Overdue</span>
                 </div>
-                <div className="text-sm text-red-700 mt-1">
+                <div className="text-sm text-destructive mt-1">
                   This invoice was due on {new Date(invoice.dueDate).toLocaleDateString()}
                 </div>
               </CardContent>
@@ -221,7 +221,7 @@ const ViewInvoiceDialog: React.FC<ViewInvoiceDialogProps> = ({ open, onOpenChang
           </div>
           <div className="flex gap-2">
             {invoice.status !== 'paid' && (
-              <Button onClick={handleMarkAsPaid} className="bg-green-600 hover:bg-green-700">
+              <Button onClick={handleMarkAsPaid} className="bg-success hover:bg-success">
                 <CreditCard className="mr-2 h-4 w-4" />
                 Mark as Paid
               </Button>

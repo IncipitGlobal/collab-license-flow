@@ -110,7 +110,7 @@ export const LegacyAssetReplacement: React.FC<LegacyAssetReplacementProps> = ({ 
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <RefreshCw className="w-5 h-5 text-blue-600" />
+            <RefreshCw className="w-5 h-5 text-info" />
             Legacy Asset Replacement Logic
           </CardTitle>
           <p className="text-sm text-muted-foreground">
@@ -119,15 +119,15 @@ export const LegacyAssetReplacement: React.FC<LegacyAssetReplacementProps> = ({ 
         </CardHeader>
         <CardContent className="space-y-6">
           {/* AI Mapping Assistant */}
-          <Card className="bg-gradient-to-r from-blue-50 to-purple-50 border-blue-200">
+          <Card className="bg-gradient-to-r from-info to-primary border-info/20">
             <CardContent className="pt-6">
               <div className="flex items-center justify-between">
                 <div className="space-y-2">
                   <div className="flex items-center gap-2">
-                    <Brain className="w-5 h-5 text-blue-600" />
-                    <span className="font-medium text-blue-900">AI-Powered Asset Mapping</span>
+                    <Brain className="w-5 h-5 text-info" />
+                    <span className="font-medium text-info">AI-Powered Asset Mapping</span>
                   </div>
-                  <p className="text-sm text-blue-700">
+                  <p className="text-sm text-info">
                     Let AI analyze your assets and suggest optimal replacement strategies
                   </p>
                 </div>
@@ -135,7 +135,7 @@ export const LegacyAssetReplacement: React.FC<LegacyAssetReplacementProps> = ({ 
                   onClick={generateAIMapping}
                   disabled={aiMappingEnabled}
                   variant="outline"
-                  className="border-blue-300"
+                  className="border-info/20"
                 >
                   {aiMappingEnabled ? (
                     <RefreshCw className="w-4 h-4 mr-2 animate-spin" />
@@ -241,13 +241,13 @@ export const LegacyAssetReplacement: React.FC<LegacyAssetReplacementProps> = ({ 
                       <div className="flex items-start justify-between">
                         <div className="space-y-2 flex-1">
                           <div className="flex items-center gap-2">
-                            <FileText className="w-4 h-4 text-blue-600" />
+                            <FileText className="w-4 h-4 text-info" />
                             <span className="font-medium">{asset.currentAsset}</span>
-                            <ArrowRight className="w-4 h-4 text-gray-400" />
-                            <span className="font-medium text-green-600">{asset.replacementAsset}</span>
+                            <ArrowRight className="w-4 h-4 text-muted-foreground" />
+                            <span className="font-medium text-success">{asset.replacementAsset}</span>
                           </div>
                           
-                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-600">
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-foreground">
                             <div className="flex items-center gap-2">
                               <Calendar className="w-3 h-3" />
                               <span>Migration: {new Date(asset.migrationDate).toLocaleDateString()}</span>
@@ -289,7 +289,7 @@ export const LegacyAssetReplacement: React.FC<LegacyAssetReplacementProps> = ({ 
                       const daysDiff = Math.ceil((migrationDate.getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24));
                       
                       return (
-                        <div key={asset.id} className={`p-3 rounded-lg border ${isUpcoming ? 'bg-blue-50 border-blue-200' : 'bg-gray-50 border-gray-200'}`}>
+                        <div key={asset.id} className={`p-3 rounded-lg border ${isUpcoming ? 'bg-info/10 border-info/20' : 'bg-muted/40 border-border'}`}>
                           <div className="flex items-center justify-between">
                             <div className="flex items-center gap-3">
                               <Badge variant={isUpcoming ? "default" : "secondary"}>
@@ -297,7 +297,7 @@ export const LegacyAssetReplacement: React.FC<LegacyAssetReplacementProps> = ({ 
                               </Badge>
                               <span className="text-sm">{asset.currentAsset} → {asset.replacementAsset}</span>
                             </div>
-                            <div className="text-xs text-gray-600">
+                            <div className="text-xs text-foreground">
                               {isUpcoming ? `${daysDiff} days remaining` : 'Completed'}
                             </div>
                           </div>
@@ -312,26 +312,26 @@ export const LegacyAssetReplacement: React.FC<LegacyAssetReplacementProps> = ({ 
       </Card>
 
       {/* Summary Card */}
-      <Card className="bg-blue-50 border-blue-200">
+      <Card className="bg-info/10 border-info/20">
         <CardContent className="pt-6">
           <div className="flex items-center gap-2 mb-2">
-            <RefreshCw className="w-5 h-5 text-blue-600" />
-            <span className="font-medium text-blue-900">Asset Replacement Summary</span>
+            <RefreshCw className="w-5 h-5 text-info" />
+            <span className="font-medium text-info">Asset Replacement Summary</span>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
             <div>
               <span className="font-medium">Total Mappings:</span>
-              <p className="text-blue-700">{data.legacyAssets?.length || 0} configured</p>
+              <p className="text-info">{data.legacyAssets?.length || 0} configured</p>
             </div>
             <div>
               <span className="font-medium">Upcoming Migrations:</span>
-              <p className="text-blue-700">
+              <p className="text-info">
                 {data.legacyAssets?.filter(asset => new Date(asset.migrationDate) > new Date()).length || 0}
               </p>
             </div>
             <div>
               <span className="font-medium">AI Assistance:</span>
-              <p className="text-blue-700">{aiMappingEnabled ? 'Active' : 'Available'}</p>
+              <p className="text-info">{aiMappingEnabled ? 'Active' : 'Available'}</p>
             </div>
           </div>
         </CardContent>

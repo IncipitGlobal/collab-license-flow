@@ -130,13 +130,13 @@ export const AgreementList = ({ searchQuery, filter }: AgreementListProps) => {
   const getStatusBadge = (status: string) => {
     switch (status) {
       case 'Active':
-        return <Badge className="bg-green-100 text-green-800 hover:bg-green-200">{status}</Badge>;
+        return <Badge className="bg-success/10 text-success hover:bg-success/15">{status}</Badge>;
       case 'In Review':
-        return <Badge className="bg-amber-100 text-amber-800 hover:bg-amber-200">{status}</Badge>;
+        return <Badge className="bg-warning/10 text-warning hover:bg-warning/15">{status}</Badge>;
       case 'Draft':
-        return <Badge className="bg-gray-100 text-gray-800 hover:bg-gray-200">{status}</Badge>;
+        return <Badge className="bg-muted/40 text-foreground hover:bg-muted">{status}</Badge>;
       case 'Expired':
-        return <Badge className="bg-red-100 text-red-800 hover:bg-red-200">{status}</Badge>;
+        return <Badge className="bg-destructive/10 text-destructive hover:bg-destructive/15">{status}</Badge>;
       default:
         return <Badge>{status}</Badge>;
     }
@@ -145,11 +145,11 @@ export const AgreementList = ({ searchQuery, filter }: AgreementListProps) => {
   const getAccessLevelIcon = (level: 'private' | 'team' | 'public') => {
     switch (level) {
       case 'private':
-        return <Lock size={14} className="text-red-500" />;
+        return <Lock size={14} className="text-destructive" />;
       case 'team':
-        return <Lock size={14} className="text-amber-500" />;
+        return <Lock size={14} className="text-warning" />;
       case 'public':
-        return <Lock size={14} className="text-green-500" />;
+        return <Lock size={14} className="text-success" />;
     }
   };
   
@@ -180,10 +180,10 @@ export const AgreementList = ({ searchQuery, filter }: AgreementListProps) => {
               <TableRow key={agreement.id}>
                 <TableCell>
                   <div className="flex items-center gap-2">
-                    <FileText size={16} className="text-gray-500" />
+                    <FileText size={16} className="text-foreground" />
                     <div>
                       <div className="font-medium">{agreement.title}</div>
-                      <div className="text-xs text-gray-500">ID: {agreement.id}</div>
+                      <div className="text-xs text-foreground">ID: {agreement.id}</div>
                     </div>
                   </div>
                 </TableCell>
@@ -200,7 +200,7 @@ export const AgreementList = ({ searchQuery, filter }: AgreementListProps) => {
                 </TableCell>
                 <TableCell>
                   <div className="flex items-center">
-                    <Clock size={14} className="mr-1 text-gray-500" />
+                    <Clock size={14} className="mr-1 text-foreground" />
                     {agreement.updated}
                   </div>
                 </TableCell>
@@ -231,7 +231,7 @@ export const AgreementList = ({ searchQuery, filter }: AgreementListProps) => {
                         <DropdownMenuItem>Version History</DropdownMenuItem>
                         <DropdownMenuItem>Change Access</DropdownMenuItem>
                         <DropdownMenuSeparator />
-                        <DropdownMenuItem className="text-red-500">Delete</DropdownMenuItem>
+                        <DropdownMenuItem className="text-destructive">Delete</DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
                   </div>
@@ -240,7 +240,7 @@ export const AgreementList = ({ searchQuery, filter }: AgreementListProps) => {
             ))
           ) : (
             <TableRow>
-              <TableCell colSpan={7} className="text-center py-10 text-gray-500">
+              <TableCell colSpan={7} className="text-center py-10 text-foreground">
                 No agreements found matching your criteria
               </TableCell>
             </TableRow>

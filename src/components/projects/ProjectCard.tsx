@@ -37,11 +37,11 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onClick }) => {
   
   const getStatusColor = (status: string) => {
     switch(status) {
-      case 'Planning': return 'bg-blue-100 text-blue-800';
-      case 'In Progress': return 'bg-amber-100 text-amber-800';
-      case 'Review': return 'bg-purple-100 text-purple-800';
-      case 'Completed': return 'bg-green-100 text-green-800';
-      default: return 'bg-gray-100 text-gray-800';
+      case 'Planning': return 'bg-info/10 text-info';
+      case 'In Progress': return 'bg-warning/10 text-warning';
+      case 'Review': return 'bg-primary/10 text-primary';
+      case 'Completed': return 'bg-success/10 text-success';
+      default: return 'bg-muted/40 text-foreground';
     }
   };
 
@@ -65,12 +65,12 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onClick }) => {
             <DropdownMenuItem>Share</DropdownMenuItem>
             <DropdownMenuItem>Duplicate</DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem className="text-red-500">Archive</DropdownMenuItem>
+            <DropdownMenuItem className="text-destructive">Archive</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </CardHeader>
       <CardContent className="p-4">
-        <p className="text-sm text-gray-500 line-clamp-2 mb-4">{project.description}</p>
+        <p className="text-sm text-foreground line-clamp-2 mb-4">{project.description}</p>
         
         <div className="flex flex-wrap gap-1 mb-4">
           {project.tags.map((tag) => (
@@ -81,11 +81,11 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onClick }) => {
         </div>
         
         <div className="mb-2">
-          <div className="flex justify-between text-xs text-gray-500 mb-1">
+          <div className="flex justify-between text-xs text-foreground mb-1">
             <span>Progress</span>
             <span>{project.progress}%</span>
           </div>
-          <CustomProgress value={project.progress} className="h-2 bg-gray-100" indicatorClassName="bg-brand-purple" />
+          <CustomProgress value={project.progress} className="h-2 bg-muted/40" indicatorClassName="bg-brand-purple" />
         </div>
       </CardContent>
       <CardFooter className="p-4 pt-0 flex items-center justify-between">
@@ -99,14 +99,14 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onClick }) => {
           ))}
           {project.team.length > 3 && (
             <Avatar className="border-2 border-white w-7 h-7">
-              <AvatarFallback className="text-xs bg-gray-200">
+              <AvatarFallback className="text-xs bg-muted">
                 +{project.team.length - 3}
               </AvatarFallback>
             </Avatar>
           )}
         </div>
         
-        <div className="flex items-center text-xs text-gray-500">
+        <div className="flex items-center text-xs text-foreground">
           <Calendar size={12} className="mr-1" />
           <span>Due {formattedDate}</span>
         </div>

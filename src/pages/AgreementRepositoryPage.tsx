@@ -114,21 +114,21 @@ const AgreementRepositoryPage = () => {
 
   const getStatusIcon = (status: string) => {
     switch (status) {
-      case 'active': return <CheckCircle className="h-4 w-4 text-green-500" />;
-      case 'pending': return <Clock className="h-4 w-4 text-yellow-500" />;
-      case 'expired': return <AlertCircle className="h-4 w-4 text-red-500" />;
-      case 'draft': return <Edit className="h-4 w-4 text-gray-500" />;
+      case 'active': return <CheckCircle className="h-4 w-4 text-success" />;
+      case 'pending': return <Clock className="h-4 w-4 text-warning" />;
+      case 'expired': return <AlertCircle className="h-4 w-4 text-destructive" />;
+      case 'draft': return <Edit className="h-4 w-4 text-foreground" />;
       default: return <FileText className="h-4 w-4" />;
     }
   };
 
   const getTypeColor = (type: string) => {
     switch (type) {
-      case 'licensing': return 'bg-blue-100 text-blue-800';
-      case 'royalty': return 'bg-green-100 text-green-800';
-      case 'distribution': return 'bg-purple-100 text-purple-800';
-      case 'partnership': return 'bg-orange-100 text-orange-800';
-      default: return 'bg-gray-100 text-gray-800';
+      case 'licensing': return 'bg-info/10 text-info';
+      case 'royalty': return 'bg-success/10 text-success';
+      case 'distribution': return 'bg-primary/10 text-primary';
+      case 'partnership': return 'bg-warning/10 text-warning';
+      default: return 'bg-muted/40 text-foreground';
     }
   };
 
@@ -218,7 +218,7 @@ const AgreementRepositoryPage = () => {
                   <p className="text-sm text-muted-foreground">Active Value</p>
                   <p className="text-2xl font-bold">${(mockAgreements.filter(a => a.status === 'active').reduce((sum, a) => sum + a.value, 0) / 1000000).toFixed(1)}M</p>
                 </div>
-                <DollarSign className="h-8 w-8 text-green-500" />
+                <DollarSign className="h-8 w-8 text-success" />
               </div>
             </CardContent>
           </Card>
@@ -229,7 +229,7 @@ const AgreementRepositoryPage = () => {
                   <p className="text-sm text-muted-foreground">Avg AI Score</p>
                   <p className="text-2xl font-bold">{Math.round(mockAgreements.reduce((sum, a) => sum + a.aiScore, 0) / mockAgreements.length)}</p>
                 </div>
-                <Star className="h-8 w-8 text-yellow-500" />
+                <Star className="h-8 w-8 text-warning" />
               </div>
             </CardContent>
           </Card>
@@ -240,7 +240,7 @@ const AgreementRepositoryPage = () => {
                   <p className="text-sm text-muted-foreground">Expiring Soon</p>
                   <p className="text-2xl font-bold">2</p>
                 </div>
-                <AlertCircle className="h-8 w-8 text-orange-500" />
+                <AlertCircle className="h-8 w-8 text-warning" />
               </div>
             </CardContent>
           </Card>

@@ -195,13 +195,13 @@ const RoyalFinDetails = () => {
           <div>
             <h1 className="text-2xl font-bold">{getEntityName()}</h1>
             <div className="flex items-center gap-2 mt-1">
-              <p className="text-gray-500">ID: {entityData.id}</p>
+              <p className="text-foreground">ID: {entityData.id}</p>
               <Badge 
                 variant="outline" 
                 className={`${
                   (getEntityStatus() === 'Active' || getEntityStatus() === 'Completed') 
-                    ? 'bg-green-50 text-green-700 border-green-200' 
-                    : 'bg-blue-50 text-blue-700 border-blue-200'
+                    ? 'bg-success/10 text-success border-success/20' 
+                    : 'bg-info/10 text-info border-info/20'
                 }`}
               >
                 {getEntityStatus()}
@@ -232,8 +232,8 @@ const RoyalFinDetails = () => {
               <CardContent>
                 <div className="text-2xl font-bold">{royaltyAgreement.ytdRevenue}</div>
                 <div className="text-xs text-muted-foreground mt-1 flex items-center">
-                  <ArrowUpRight className="mr-1 h-4 w-4 text-green-500" />
-                  <span className="text-green-500 font-medium">{royaltyAgreement.performance.percent}</span>
+                  <ArrowUpRight className="mr-1 h-4 w-4 text-success" />
+                  <span className="text-success font-medium">{royaltyAgreement.performance.percent}</span>
                   <span className="ml-1">vs. last year</span>
                 </div>
               </CardContent>
@@ -332,46 +332,46 @@ const RoyalFinDetails = () => {
                     {entityType === 'agreement' ? (
                       <>
                         <div>
-                          <p className="text-sm text-gray-500">Partner</p>
+                          <p className="text-sm text-foreground">Partner</p>
                           <p className="font-medium">{royaltyAgreement.partner}</p>
                         </div>
                         <div>
-                          <p className="text-sm text-gray-500">Agreement Type</p>
+                          <p className="text-sm text-foreground">Agreement Type</p>
                           <p className="font-medium">{royaltyAgreement.type}</p>
                         </div>
                         <div>
-                          <p className="text-sm text-gray-500">Start Date</p>
+                          <p className="text-sm text-foreground">Start Date</p>
                           <p className="font-medium">{royaltyAgreement.startDate}</p>
                         </div>
                         <div>
-                          <p className="text-sm text-gray-500">End Date</p>
+                          <p className="text-sm text-foreground">End Date</p>
                           <p className="font-medium">{royaltyAgreement.endDate}</p>
                         </div>
                         <div>
-                          <p className="text-sm text-gray-500">YTD Earnings</p>
+                          <p className="text-sm text-foreground">YTD Earnings</p>
                           <p className="font-medium">{royaltyAgreement.performance.ytdEarnings}</p>
                         </div>
                         <div>
-                          <p className="text-sm text-gray-500">Last Payment</p>
+                          <p className="text-sm text-foreground">Last Payment</p>
                           <p className="font-medium">{royaltyAgreement.lastPayment.amount} ({royaltyAgreement.lastPayment.date})</p>
                         </div>
                       </>
                     ) : (
                       <>
                         <div>
-                          <p className="text-sm text-gray-500">Recipient</p>
+                          <p className="text-sm text-foreground">Recipient</p>
                           <p className="font-medium">{payment.recipient}</p>
                         </div>
                         <div>
-                          <p className="text-sm text-gray-500">Agreement</p>
+                          <p className="text-sm text-foreground">Agreement</p>
                           <p className="font-medium">{payment.agreement}</p>
                         </div>
                         <div>
-                          <p className="text-sm text-gray-500">Method</p>
+                          <p className="text-sm text-foreground">Method</p>
                           <p className="font-medium">{payment.method}</p>
                         </div>
                         <div>
-                          <p className="text-sm text-gray-500">Status</p>
+                          <p className="text-sm text-foreground">Status</p>
                           <p className="font-medium">{payment.status}</p>
                         </div>
                       </>
@@ -388,8 +388,8 @@ const RoyalFinDetails = () => {
                   <CardContent>
                     <div className="h-64 flex items-center justify-center">
                       <div className="text-center">
-                        <BarChart3 className="mx-auto h-16 w-16 text-gray-300" />
-                        <p className="mt-4 text-gray-500">
+                        <BarChart3 className="mx-auto h-16 w-16 text-muted-foreground" />
+                        <p className="mt-4 text-foreground">
                           Revenue and royalty performance chart will be displayed here
                         </p>
                       </div>
@@ -489,18 +489,18 @@ const RoyalFinDetails = () => {
                   </CardHeader>
                   <CardContent>
                     <div className="space-y-3">
-                      <div className="p-3 border rounded-lg bg-amber-50 border-amber-200">
+                      <div className="p-3 border rounded-lg bg-warning/10 border-warning/20">
                         <div className="flex items-start gap-2">
-                          <Lightbulb className="h-5 w-5 text-amber-500 mt-0.5" />
+                          <Lightbulb className="h-5 w-5 text-warning mt-0.5" />
                           <div>
                             <h4 className="font-medium text-sm">Optimize royalty structure</h4>
                             <p className="text-xs mt-1">Consider tiered rates to increase revenue by up to 12%</p>
                           </div>
                         </div>
                       </div>
-                      <div className="p-3 border rounded-lg bg-green-50 border-green-200">
+                      <div className="p-3 border rounded-lg bg-success/10 border-success/20">
                         <div className="flex items-start gap-2">
-                          <Calendar className="h-5 w-5 text-green-500 mt-0.5" />
+                          <Calendar className="h-5 w-5 text-success mt-0.5" />
                           <div>
                             <h4 className="font-medium text-sm">Adjust payment schedule</h4>
                             <p className="text-xs mt-1">Switch from biannual to quarterly payments for better cash flow</p>
@@ -553,47 +553,47 @@ const RoyalFinDetails = () => {
             </CardHeader>
             <CardContent>
               <div className="space-y-6">
-                <div className="relative pl-6 pb-6 border-l border-gray-200">
-                  <div className="absolute w-3 h-3 bg-blue-500 rounded-full -left-1.5 mt-1.5"></div>
+                <div className="relative pl-6 pb-6 border-l border-border">
+                  <div className="absolute w-3 h-3 bg-info rounded-full -left-1.5 mt-1.5"></div>
                   <div className="mb-1">
                     <span className="font-medium">Statement Generated</span>
-                    <span className="text-gray-500 text-sm ml-2">May 15, 2025</span>
+                    <span className="text-foreground text-sm ml-2">May 15, 2025</span>
                   </div>
                   <p className="text-sm">Q1 2025 royalty statement was generated and sent to partner.</p>
                 </div>
                 
-                <div className="relative pl-6 pb-6 border-l border-gray-200">
-                  <div className="absolute w-3 h-3 bg-green-500 rounded-full -left-1.5 mt-1.5"></div>
+                <div className="relative pl-6 pb-6 border-l border-border">
+                  <div className="absolute w-3 h-3 bg-success rounded-full -left-1.5 mt-1.5"></div>
                   <div className="mb-1">
                     <span className="font-medium">Payment Processed</span>
-                    <span className="text-gray-500 text-sm ml-2">May 15, 2025</span>
+                    <span className="text-foreground text-sm ml-2">May 15, 2025</span>
                   </div>
                   <p className="text-sm">Payment of $42,780 was processed via bank transfer.</p>
                 </div>
                 
-                <div className="relative pl-6 pb-6 border-l border-gray-200">
-                  <div className="absolute w-3 h-3 bg-purple-500 rounded-full -left-1.5 mt-1.5"></div>
+                <div className="relative pl-6 pb-6 border-l border-border">
+                  <div className="absolute w-3 h-3 bg-primary rounded-full -left-1.5 mt-1.5"></div>
                   <div className="mb-1">
                     <span className="font-medium">Sales Data Updated</span>
-                    <span className="text-gray-500 text-sm ml-2">May 10, 2025</span>
+                    <span className="text-foreground text-sm ml-2">May 10, 2025</span>
                   </div>
                   <p className="text-sm">Q1 2025 sales data was uploaded and processed.</p>
                 </div>
                 
-                <div className="relative pl-6 pb-6 border-l border-gray-200">
-                  <div className="absolute w-3 h-3 bg-amber-500 rounded-full -left-1.5 mt-1.5"></div>
+                <div className="relative pl-6 pb-6 border-l border-border">
+                  <div className="absolute w-3 h-3 bg-warning rounded-full -left-1.5 mt-1.5"></div>
                   <div className="mb-1">
                     <span className="font-medium">AI Recommendation Applied</span>
-                    <span className="text-gray-500 text-sm ml-2">Apr 5, 2025</span>
+                    <span className="text-foreground text-sm ml-2">Apr 5, 2025</span>
                   </div>
                   <p className="text-sm">Payment schedule was adjusted from biannual to quarterly.</p>
                 </div>
                 
-                <div className="relative pl-6 border-l border-gray-200">
-                  <div className="absolute w-3 h-3 bg-gray-500 rounded-full -left-1.5 mt-1.5"></div>
+                <div className="relative pl-6 border-l border-border">
+                  <div className="absolute w-3 h-3 bg-muted rounded-full -left-1.5 mt-1.5"></div>
                   <div className="mb-1">
                     <span className="font-medium">{entityType === 'agreement' ? 'Agreement Created' : 'Payment Scheduled'}</span>
-                    <span className="text-gray-500 text-sm ml-2">Jan 15, 2025</span>
+                    <span className="text-foreground text-sm ml-2">Jan 15, 2025</span>
                   </div>
                   <p className="text-sm">{entityType === 'agreement' ? 'Agreement was created and signed by all parties.' : 'Payment was scheduled for Q1 2025.'}</p>
                 </div>

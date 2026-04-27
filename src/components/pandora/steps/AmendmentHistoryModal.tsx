@@ -109,7 +109,7 @@ export const AmendmentHistoryModal: React.FC<AmendmentHistoryModalProps> = ({
       <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <History className="w-5 h-5 text-blue-600" />
+            <History className="w-5 h-5 text-info" />
             Amendment Details: {amendment.amendmentType}
           </DialogTitle>
           <div className="flex gap-2 mt-2">
@@ -145,7 +145,7 @@ export const AmendmentHistoryModal: React.FC<AmendmentHistoryModalProps> = ({
                   </div>
                   <div>
                     <h4 className="font-medium text-sm text-muted-foreground">Business Impact</h4>
-                    <p className="text-sm mt-1 text-green-600 font-medium">{amendment.impact}</p>
+                    <p className="text-sm mt-1 text-success font-medium">{amendment.impact}</p>
                   </div>
                   <div>
                     <h4 className="font-medium text-sm text-muted-foreground">Initiated By</h4>
@@ -167,7 +167,7 @@ export const AmendmentHistoryModal: React.FC<AmendmentHistoryModalProps> = ({
                     <div className="space-y-2 mt-2">
                       {amendment.approvers.map((approver: string, index: number) => (
                         <div key={index} className="flex items-center gap-2">
-                          <CheckCircle className="w-4 h-4 text-green-600" />
+                          <CheckCircle className="w-4 h-4 text-success" />
                           <span className="text-sm">{approver}</span>
                         </div>
                       ))}
@@ -182,13 +182,13 @@ export const AmendmentHistoryModal: React.FC<AmendmentHistoryModalProps> = ({
               </Card>
             </div>
 
-            <Card className="bg-blue-50 border-blue-200">
+            <Card className="bg-info/10 border-info/20">
               <CardContent className="pt-6">
                 <div className="flex items-start gap-3">
-                  <Target className="w-6 h-6 text-blue-600 mt-1" />
+                  <Target className="w-6 h-6 text-info mt-1" />
                   <div>
-                    <h4 className="font-medium text-blue-900">Performance Outcome</h4>
-                    <p className="text-sm text-blue-700 mt-1">
+                    <h4 className="font-medium text-info">Performance Outcome</h4>
+                    <p className="text-sm text-info mt-1">
                       This amendment has resulted in a {amendment.impact.includes('increase') ? 'positive' : 'neutral'} impact 
                       on agreement performance. Revenue projections have improved by 25% following implementation.
                     </p>
@@ -215,16 +215,16 @@ export const AmendmentHistoryModal: React.FC<AmendmentHistoryModalProps> = ({
                     <div key={event.id} className="flex gap-4">
                       <div className="flex flex-col items-center">
                         <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
-                          event.type === 'system' ? 'bg-blue-100 text-blue-600' :
-                          event.type === 'ai' ? 'bg-purple-100 text-purple-600' :
-                          'bg-green-100 text-green-600'
+                          event.type === 'system' ? 'bg-info/10 text-info' :
+                          event.type === 'ai' ? 'bg-primary/10 text-primary' :
+                          'bg-success/10 text-success'
                         }`}>
                           {event.type === 'system' ? <AlertTriangle className="w-5 h-5" /> :
                            event.type === 'ai' ? <Target className="w-5 h-5" /> :
                            <User className="w-5 h-5" />}
                         </div>
                         {index < mockTimeline.length - 1 && (
-                          <div className="w-px h-12 bg-gray-200 mt-2" />
+                          <div className="w-px h-12 bg-muted mt-2" />
                         )}
                       </div>
                       <div className="flex-1 pb-6">
@@ -255,7 +255,7 @@ export const AmendmentHistoryModal: React.FC<AmendmentHistoryModalProps> = ({
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2 text-lg">
-                    <DollarSign className="w-5 h-5 text-green-600" />
+                    <DollarSign className="w-5 h-5 text-success" />
                     Financial Impact
                   </CardTitle>
                 </CardHeader>
@@ -266,15 +266,15 @@ export const AmendmentHistoryModal: React.FC<AmendmentHistoryModalProps> = ({
                   </div>
                   <div className="flex justify-between">
                     <span className="text-sm text-muted-foreground">Projected Revenue</span>
-                    <span className="text-sm font-medium text-green-600">{mockImpactAnalysis.financial.projectedRevenue}</span>
+                    <span className="text-sm font-medium text-success">{mockImpactAnalysis.financial.projectedRevenue}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-sm text-muted-foreground">Revenue Increase</span>
-                    <Badge className="text-xs bg-green-100 text-green-800">{mockImpactAnalysis.financial.revenueIncrease}</Badge>
+                    <Badge className="text-xs bg-success/10 text-success">{mockImpactAnalysis.financial.revenueIncrease}</Badge>
                   </div>
                   <div className="flex justify-between pt-2 border-t">
                     <span className="text-sm text-muted-foreground">ROI</span>
-                    <span className="text-sm font-bold text-green-600">{mockImpactAnalysis.financial.roi}</span>
+                    <span className="text-sm font-bold text-success">{mockImpactAnalysis.financial.roi}</span>
                   </div>
                 </CardContent>
               </Card>
@@ -282,7 +282,7 @@ export const AmendmentHistoryModal: React.FC<AmendmentHistoryModalProps> = ({
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2 text-lg">
-                    <Target className="w-5 h-5 text-blue-600" />
+                    <Target className="w-5 h-5 text-info" />
                     Operational Impact
                   </CardTitle>
                 </CardHeader>
@@ -301,7 +301,7 @@ export const AmendmentHistoryModal: React.FC<AmendmentHistoryModalProps> = ({
                   </div>
                   <div className="flex justify-between pt-2 border-t">
                     <span className="text-sm text-muted-foreground">Compliance</span>
-                    <Badge className="text-xs bg-blue-100 text-blue-800">{mockImpactAnalysis.operational.complianceStatus}</Badge>
+                    <Badge className="text-xs bg-info/10 text-info">{mockImpactAnalysis.operational.complianceStatus}</Badge>
                   </div>
                 </CardContent>
               </Card>
@@ -309,14 +309,14 @@ export const AmendmentHistoryModal: React.FC<AmendmentHistoryModalProps> = ({
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2 text-lg">
-                    <CheckCircle className="w-5 h-5 text-purple-600" />
+                    <CheckCircle className="w-5 h-5 text-primary" />
                     Performance Impact
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3">
                   <div className="flex justify-between">
                     <span className="text-sm text-muted-foreground">Agreement Score</span>
-                    <span className="text-sm font-medium text-green-600">{mockImpactAnalysis.performance.agreementScore}</span>
+                    <span className="text-sm font-medium text-success">{mockImpactAnalysis.performance.agreementScore}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-sm text-muted-foreground">Partner Satisfaction</span>
@@ -324,11 +324,11 @@ export const AmendmentHistoryModal: React.FC<AmendmentHistoryModalProps> = ({
                   </div>
                   <div className="flex justify-between">
                     <span className="text-sm text-muted-foreground">Risk Level</span>
-                    <Badge className="text-xs bg-green-100 text-green-800">{mockImpactAnalysis.performance.riskLevel}</Badge>
+                    <Badge className="text-xs bg-success/10 text-success">{mockImpactAnalysis.performance.riskLevel}</Badge>
                   </div>
                   <div className="flex justify-between pt-2 border-t">
                     <span className="text-sm text-muted-foreground">Future Outlook</span>
-                    <Badge className="text-xs bg-purple-100 text-purple-800">{mockImpactAnalysis.performance.futureProjections}</Badge>
+                    <Badge className="text-xs bg-primary/10 text-primary">{mockImpactAnalysis.performance.futureProjections}</Badge>
                   </div>
                 </CardContent>
               </Card>
@@ -354,7 +354,7 @@ export const AmendmentHistoryModal: React.FC<AmendmentHistoryModalProps> = ({
                   ].map((doc, index) => (
                     <div key={index} className="flex items-center justify-between p-3 border rounded-lg">
                       <div className="flex items-center gap-3">
-                        <FileText className="w-5 h-5 text-blue-600" />
+                        <FileText className="w-5 h-5 text-info" />
                         <div>
                           <h4 className="font-medium text-sm">{doc.name}</h4>
                           <div className="flex items-center gap-2 text-xs text-muted-foreground">

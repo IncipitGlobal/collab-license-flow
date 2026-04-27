@@ -208,7 +208,7 @@ const AnalyticsDetail: React.FC<AnalyticsDetailProps> = ({
         <div className="flex flex-col sm:flex-row justify-between gap-4 items-start sm:items-center">
           <div>
             <h3 className="text-lg font-semibold">Performance Metrics</h3>
-            <p className="text-sm text-gray-500">YTD Metrics with YoY Comparison</p>
+            <p className="text-sm text-foreground">YTD Metrics with YoY Comparison</p>
           </div>
           
           <div className="flex flex-wrap gap-2">
@@ -242,15 +242,15 @@ const AnalyticsDetail: React.FC<AnalyticsDetailProps> = ({
           <Card>
             <CardContent className="p-4">
               <div className="flex flex-col space-y-1">
-                <p className="text-sm text-gray-500">Total Revenue</p>
+                <p className="text-sm text-foreground">Total Revenue</p>
                 <div className="flex justify-between items-baseline">
                   <p className="text-2xl font-semibold">$2.45M</p>
-                  <div className="flex items-center text-green-600 text-xs">
+                  <div className="flex items-center text-success text-xs">
                     <ChevronUp className="h-3 w-3" />
                     <span>8.7%</span>
                   </div>
                 </div>
-                <p className="text-xs text-gray-500">vs. previous year</p>
+                <p className="text-xs text-foreground">vs. previous year</p>
               </div>
             </CardContent>
           </Card>
@@ -258,15 +258,15 @@ const AnalyticsDetail: React.FC<AnalyticsDetailProps> = ({
           <Card>
             <CardContent className="p-4">
               <div className="flex flex-col space-y-1">
-                <p className="text-sm text-gray-500">Total Royalties</p>
+                <p className="text-sm text-foreground">Total Royalties</p>
                 <div className="flex justify-between items-baseline">
                   <p className="text-2xl font-semibold">$742K</p>
-                  <div className="flex items-center text-green-600 text-xs">
+                  <div className="flex items-center text-success text-xs">
                     <ChevronUp className="h-3 w-3" />
                     <span>12.4%</span>
                   </div>
                 </div>
-                <p className="text-xs text-gray-500">vs. previous year</p>
+                <p className="text-xs text-foreground">vs. previous year</p>
               </div>
             </CardContent>
           </Card>
@@ -274,15 +274,15 @@ const AnalyticsDetail: React.FC<AnalyticsDetailProps> = ({
           <Card>
             <CardContent className="p-4">
               <div className="flex flex-col space-y-1">
-                <p className="text-sm text-gray-500">Effective Rate</p>
+                <p className="text-sm text-foreground">Effective Rate</p>
                 <div className="flex justify-between items-baseline">
                   <p className="text-2xl font-semibold">9.8%</p>
-                  <div className="flex items-center text-green-600 text-xs">
+                  <div className="flex items-center text-success text-xs">
                     <ChevronUp className="h-3 w-3" />
                     <span>0.5%</span>
                   </div>
                 </div>
-                <p className="text-xs text-gray-500">vs. previous year</p>
+                <p className="text-xs text-foreground">vs. previous year</p>
               </div>
             </CardContent>
           </Card>
@@ -290,15 +290,15 @@ const AnalyticsDetail: React.FC<AnalyticsDetailProps> = ({
           <Card>
             <CardContent className="p-4">
               <div className="flex flex-col space-y-1">
-                <p className="text-sm text-gray-500">YoY Growth</p>
+                <p className="text-sm text-foreground">YoY Growth</p>
                 <div className="flex justify-between items-baseline">
                   <p className="text-2xl font-semibold">12.4%</p>
-                  <div className="flex items-center text-green-600 text-xs">
+                  <div className="flex items-center text-success text-xs">
                     <ChevronUp className="h-3 w-3" />
                     <span>4.2%</span>
                   </div>
                 </div>
-                <p className="text-xs text-gray-500">vs. industry average</p>
+                <p className="text-xs text-foreground">vs. industry average</p>
               </div>
             </CardContent>
           </Card>
@@ -371,12 +371,12 @@ const AnalyticsDetail: React.FC<AnalyticsDetailProps> = ({
                   
                   {showDetails && (
                     <div className="mt-4 space-y-4">
-                      <div className="bg-blue-50 rounded p-3">
+                      <div className="bg-info/10 rounded p-3">
                         <div className="flex items-start">
-                          <Info className="h-4 w-4 text-blue-600 mt-0.5 mr-2" />
+                          <Info className="h-4 w-4 text-info mt-0.5 mr-2" />
                           <div>
-                            <h4 className="text-sm font-medium text-blue-800">Trend Analysis</h4>
-                            <p className="text-sm text-blue-700 mt-1">
+                            <h4 className="text-sm font-medium text-info">Trend Analysis</h4>
+                            <p className="text-sm text-info mt-1">
                               {metricType === 'royalty' ? 
                                 'Royalty performance shows consistent growth with seasonal peaks in Q4 and Q2. The average monthly growth rate is 7.5%.' :
                                 'Revenue has grown steadily with an average monthly increase of 6.8%. Q4 shows the strongest performance due to seasonal factors.'}
@@ -385,12 +385,12 @@ const AnalyticsDetail: React.FC<AnalyticsDetailProps> = ({
                         </div>
                       </div>
                       
-                      <div className="bg-amber-50 rounded p-3">
+                      <div className="bg-warning/10 rounded p-3">
                         <div className="flex items-start">
-                          <Lightbulb className="h-4 w-4 text-amber-600 mt-0.5 mr-2" />
+                          <Lightbulb className="h-4 w-4 text-warning mt-0.5 mr-2" />
                           <div>
-                            <h4 className="text-sm font-medium text-amber-800">Key Insights</h4>
-                            <ul className="list-disc list-inside text-sm text-amber-700 mt-1 space-y-1">
+                            <h4 className="text-sm font-medium text-warning">Key Insights</h4>
+                            <ul className="list-disc list-inside text-sm text-warning mt-1 space-y-1">
                               <li>Growth rate exceeds industry average by 4.2%</li>
                               <li>Q2 showed the strongest performance with 15.3% YoY growth</li>
                               <li>Digital content agreements are driving the majority of growth</li>
@@ -414,26 +414,26 @@ const AnalyticsDetail: React.FC<AnalyticsDetailProps> = ({
                             <TableRow>
                               <TableCell>Q1 2025</TableCell>
                               <TableCell className="text-right">$145,000</TableCell>
-                              <TableCell className="text-right text-green-600">+12.4%</TableCell>
-                              <TableCell className="text-right text-green-600">+5.2%</TableCell>
+                              <TableCell className="text-right text-success">+12.4%</TableCell>
+                              <TableCell className="text-right text-success">+5.2%</TableCell>
                             </TableRow>
                             <TableRow>
                               <TableCell>Q2 2025</TableCell>
                               <TableCell className="text-right">$183,000</TableCell>
-                              <TableCell className="text-right text-green-600">+15.3%</TableCell>
-                              <TableCell className="text-right text-green-600">+26.2%</TableCell>
+                              <TableCell className="text-right text-success">+15.3%</TableCell>
+                              <TableCell className="text-right text-success">+26.2%</TableCell>
                             </TableRow>
                             <TableRow>
                               <TableCell>Q3 2025</TableCell>
                               <TableCell className="text-right">$220,000</TableCell>
-                              <TableCell className="text-right text-green-600">+10.8%</TableCell>
-                              <TableCell className="text-right text-green-600">+20.2%</TableCell>
+                              <TableCell className="text-right text-success">+10.8%</TableCell>
+                              <TableCell className="text-right text-success">+20.2%</TableCell>
                             </TableRow>
                             <TableRow>
                               <TableCell>Q4 2025</TableCell>
                               <TableCell className="text-right">$262,000</TableCell>
-                              <TableCell className="text-right text-green-600">+14.2%</TableCell>
-                              <TableCell className="text-right text-green-600">+19.1%</TableCell>
+                              <TableCell className="text-right text-success">+14.2%</TableCell>
+                              <TableCell className="text-right text-success">+19.1%</TableCell>
                             </TableRow>
                           </TableBody>
                         </Table>
@@ -489,9 +489,9 @@ const AnalyticsDetail: React.FC<AnalyticsDetailProps> = ({
                         <TableCell>Standard</TableCell>
                         <TableCell className="text-right">$100,000</TableCell>
                         <TableCell className="text-right">$114,000</TableCell>
-                        <TableCell className="text-right text-green-600">114%</TableCell>
+                        <TableCell className="text-right text-success">114%</TableCell>
                         <TableCell>
-                          <Badge className="bg-green-100 text-green-800 hover:bg-green-100">
+                          <Badge className="bg-success/10 text-success hover:bg-success/10">
                             Exceeding
                           </Badge>
                         </TableCell>
@@ -502,9 +502,9 @@ const AnalyticsDetail: React.FC<AnalyticsDetailProps> = ({
                         <TableCell>Tiered</TableCell>
                         <TableCell className="text-right">$90,000</TableCell>
                         <TableCell className="text-right">$77,400</TableCell>
-                        <TableCell className="text-right text-amber-600">86%</TableCell>
+                        <TableCell className="text-right text-warning">86%</TableCell>
                         <TableCell>
-                          <Badge className="bg-amber-100 text-amber-800 hover:bg-amber-100">
+                          <Badge className="bg-warning/10 text-warning hover:bg-warning/10">
                             At Risk
                           </Badge>
                         </TableCell>
@@ -515,9 +515,9 @@ const AnalyticsDetail: React.FC<AnalyticsDetailProps> = ({
                         <TableCell>Min Guarantee</TableCell>
                         <TableCell className="text-right">$75,000</TableCell>
                         <TableCell className="text-right">$78,750</TableCell>
-                        <TableCell className="text-right text-green-600">105%</TableCell>
+                        <TableCell className="text-right text-success">105%</TableCell>
                         <TableCell>
-                          <Badge className="bg-green-100 text-green-800 hover:bg-green-100">
+                          <Badge className="bg-success/10 text-success hover:bg-success/10">
                             On Target
                           </Badge>
                         </TableCell>
@@ -528,9 +528,9 @@ const AnalyticsDetail: React.FC<AnalyticsDetailProps> = ({
                         <TableCell>Revenue Share</TableCell>
                         <TableCell className="text-right">$50,000</TableCell>
                         <TableCell className="text-right">$61,000</TableCell>
-                        <TableCell className="text-right text-green-600">122%</TableCell>
+                        <TableCell className="text-right text-success">122%</TableCell>
                         <TableCell>
-                          <Badge className="bg-green-100 text-green-800 hover:bg-green-100">
+                          <Badge className="bg-success/10 text-success hover:bg-success/10">
                             Exceeding
                           </Badge>
                         </TableCell>
@@ -541,9 +541,9 @@ const AnalyticsDetail: React.FC<AnalyticsDetailProps> = ({
                         <TableCell>Standard</TableCell>
                         <TableCell className="text-right">$40,000</TableCell>
                         <TableCell className="text-right">$36,800</TableCell>
-                        <TableCell className="text-right text-amber-600">92%</TableCell>
+                        <TableCell className="text-right text-warning">92%</TableCell>
                         <TableCell>
-                          <Badge className="bg-amber-100 text-amber-800 hover:bg-amber-100">
+                          <Badge className="bg-warning/10 text-warning hover:bg-warning/10">
                             At Risk
                           </Badge>
                         </TableCell>
@@ -636,7 +636,7 @@ const AnalyticsDetail: React.FC<AnalyticsDetailProps> = ({
               </CardHeader>
               <CardContent>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                  <div className="bg-gray-50 rounded-lg p-4 text-center">
+                  <div className="bg-muted/40 rounded-lg p-4 text-center">
                     <h4 className="font-medium mb-2">Age Distribution</h4>
                     <div className="flex items-center justify-center mb-2">
                       <CircleDollarSign className="h-8 w-8 text-brand-purple" />
@@ -661,10 +661,10 @@ const AnalyticsDetail: React.FC<AnalyticsDetailProps> = ({
                     </div>
                   </div>
                   
-                  <div className="bg-gray-50 rounded-lg p-4 text-center">
+                  <div className="bg-muted/40 rounded-lg p-4 text-center">
                     <h4 className="font-medium mb-2">Gender Distribution</h4>
                     <div className="flex items-center justify-center mb-2">
-                      <CircleDollarSign className="h-8 w-8 text-blue-500" />
+                      <CircleDollarSign className="h-8 w-8 text-info" />
                     </div>
                     <div className="space-y-1 text-sm">
                       <div className="flex justify-between">
@@ -682,10 +682,10 @@ const AnalyticsDetail: React.FC<AnalyticsDetailProps> = ({
                     </div>
                   </div>
                   
-                  <div className="bg-gray-50 rounded-lg p-4 text-center">
+                  <div className="bg-muted/40 rounded-lg p-4 text-center">
                     <h4 className="font-medium mb-2">Device Usage</h4>
                     <div className="flex items-center justify-center mb-2">
-                      <CircleDollarSign className="h-8 w-8 text-green-500" />
+                      <CircleDollarSign className="h-8 w-8 text-success" />
                     </div>
                     <div className="space-y-1 text-sm">
                       <div className="flex justify-between">
@@ -703,10 +703,10 @@ const AnalyticsDetail: React.FC<AnalyticsDetailProps> = ({
                     </div>
                   </div>
                   
-                  <div className="bg-gray-50 rounded-lg p-4 text-center">
+                  <div className="bg-muted/40 rounded-lg p-4 text-center">
                     <h4 className="font-medium mb-2">Purchase Frequency</h4>
                     <div className="flex items-center justify-center mb-2">
-                      <CircleDollarSign className="h-8 w-8 text-amber-500" />
+                      <CircleDollarSign className="h-8 w-8 text-warning" />
                     </div>
                     <div className="space-y-1 text-sm">
                       <div className="flex justify-between">
@@ -785,36 +785,36 @@ const AnalyticsDetail: React.FC<AnalyticsDetailProps> = ({
                           <TableCell>Annual Revenue</TableCell>
                           <TableCell className="text-right">$2.45M</TableCell>
                           <TableCell className="text-right">$3.12M</TableCell>
-                          <TableCell className="text-right text-green-600">+27.3%</TableCell>
+                          <TableCell className="text-right text-success">+27.3%</TableCell>
                         </TableRow>
                         <TableRow>
                           <TableCell>Annual Royalties</TableCell>
                           <TableCell className="text-right">$742K</TableCell>
                           <TableCell className="text-right">$980K</TableCell>
-                          <TableCell className="text-right text-green-600">+32.1%</TableCell>
+                          <TableCell className="text-right text-success">+32.1%</TableCell>
                         </TableRow>
                         <TableRow>
                           <TableCell>Effective Rate</TableCell>
                           <TableCell className="text-right">9.8%</TableCell>
                           <TableCell className="text-right">10.2%</TableCell>
-                          <TableCell className="text-right text-green-600">+0.4%</TableCell>
+                          <TableCell className="text-right text-success">+0.4%</TableCell>
                         </TableRow>
                         <TableRow>
                           <TableCell>Agreement Count</TableCell>
                           <TableCell className="text-right">23</TableCell>
                           <TableCell className="text-right">28</TableCell>
-                          <TableCell className="text-right text-green-600">+5</TableCell>
+                          <TableCell className="text-right text-success">+5</TableCell>
                         </TableRow>
                       </TableBody>
                     </Table>
                   </div>
                   
-                  <div className="bg-blue-50 rounded-lg p-4">
-                    <h4 className="text-sm font-medium text-blue-800 mb-2 flex items-center">
+                  <div className="bg-info/10 rounded-lg p-4">
+                    <h4 className="text-sm font-medium text-info mb-2 flex items-center">
                       <Sparkles className="h-4 w-4 mr-2" />
                       AI Forecast Insights
                     </h4>
-                    <div className="space-y-3 text-sm text-blue-700">
+                    <div className="space-y-3 text-sm text-info">
                       <div className="flex items-start">
                         <ArrowRight className="h-4 w-4 mr-2 mt-0.5 shrink-0" />
                         <p>Based on current growth patterns and market trends, royalty revenue is projected to grow by 32.1% over the next fiscal year.</p>
@@ -844,12 +844,12 @@ const AnalyticsDetail: React.FC<AnalyticsDetailProps> = ({
       </CardContent>
       
       <CardFooter className="border-t pt-4 flex justify-between">
-        <div className="bg-amber-50 border-l-4 border-amber-500 p-3 flex-grow">
+        <div className="bg-warning/10 border-l-4 border-warning/40 p-3 flex-grow">
           <div className="flex items-start">
-            <AlertTriangle className="h-5 w-5 text-amber-500 mr-2 mt-0.5" />
+            <AlertTriangle className="h-5 w-5 text-warning mr-2 mt-0.5" />
             <div>
-              <h4 className="text-sm font-medium text-amber-800">Risk Alert</h4>
-              <p className="text-sm text-amber-700 mt-1">
+              <h4 className="text-sm font-medium text-warning">Risk Alert</h4>
+              <p className="text-sm text-warning mt-1">
                 Digital Content agreement is performing 14% below target. Consider implementing recommended 
                 optimization strategies to improve performance.
               </p>

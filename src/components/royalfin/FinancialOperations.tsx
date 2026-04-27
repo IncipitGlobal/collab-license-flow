@@ -117,17 +117,17 @@ const FinancialOperations = () => {
   const getStatusBadge = (status: string) => {
     switch (status) {
       case 'Paid':
-        return <span className="px-2 py-1 rounded text-xs bg-green-100 text-green-800">{status}</span>;
+        return <span className="px-2 py-1 rounded text-xs bg-success/10 text-success">{status}</span>;
       case 'Pending':
-        return <span className="px-2 py-1 rounded text-xs bg-yellow-100 text-yellow-800">{status}</span>;
+        return <span className="px-2 py-1 rounded text-xs bg-warning/10 text-warning">{status}</span>;
       case 'Overdue':
-        return <span className="px-2 py-1 rounded text-xs bg-red-100 text-red-800">{status}</span>;
+        return <span className="px-2 py-1 rounded text-xs bg-destructive/10 text-destructive">{status}</span>;
       case 'Draft':
-        return <span className="px-2 py-1 rounded text-xs bg-gray-100 text-gray-800">{status}</span>;
+        return <span className="px-2 py-1 rounded text-xs bg-muted/40 text-foreground">{status}</span>;
       case 'Scheduled':
-        return <span className="px-2 py-1 rounded text-xs bg-blue-100 text-blue-800">{status}</span>;
+        return <span className="px-2 py-1 rounded text-xs bg-info/10 text-info">{status}</span>;
       default:
-        return <span className="px-2 py-1 rounded text-xs bg-gray-100 text-gray-800">{status}</span>;
+        return <span className="px-2 py-1 rounded text-xs bg-muted/40 text-foreground">{status}</span>;
     }
   };
 
@@ -146,11 +146,11 @@ const FinancialOperations = () => {
               <div className="text-2xl font-bold">{metric.current}</div>
               <div className="text-xs text-muted-foreground mt-1 flex items-center">
                 {metric.change > 0 ? (
-                  <ArrowUp className="mr-1 h-4 w-4 text-green-500" />
+                  <ArrowUp className="mr-1 h-4 w-4 text-success" />
                 ) : (
-                  <ArrowDown className="mr-1 h-4 w-4 text-red-500" />
+                  <ArrowDown className="mr-1 h-4 w-4 text-destructive" />
                 )}
-                <span className={metric.change > 0 ? "text-green-500 font-medium" : "text-red-500 font-medium"}>
+                <span className={metric.change > 0 ? "text-success font-medium" : "text-destructive font-medium"}>
                   {metric.change}%
                 </span>
                 <span className="ml-1">from previous quarter</span>
@@ -283,13 +283,13 @@ const FinancialOperations = () => {
     <div className="space-y-3">
       {forecastData.map((d) => (
         <div key={d.month} className="space-y-1">
-          <div className="flex justify-between text-xs text-gray-600">
+          <div className="flex justify-between text-xs text-foreground">
             <span>{d.month}</span>
             <span>Rev: ${d.revenue}K • Exp: ${d.expenses}K</span>
           </div>
           <div className="flex gap-1 h-4">
-            <div className="bg-blue-500 rounded" style={{ width: `${d.revenue}%` }} />
-            <div className="bg-rose-500 rounded" style={{ width: `${d.expenses}%` }} />
+            <div className="bg-info rounded" style={{ width: `${d.revenue}%` }} />
+            <div className="bg-destructive rounded" style={{ width: `${d.expenses}%` }} />
           </div>
         </div>
       ))}
@@ -297,8 +297,8 @@ const FinancialOperations = () => {
   ) : (
     <div className="h-full flex items-center justify-center">
       <div className="text-center">
-        <BarChart3 className="mx-auto h-16 w-16 text-gray-300" />
-        <p className="mt-4 text-gray-500">Interactive financial forecast chart will be displayed here</p>
+        <BarChart3 className="mx-auto h-16 w-16 text-muted-foreground" />
+        <p className="mt-4 text-foreground">Interactive financial forecast chart will be displayed here</p>
         <Button className="mt-4 bg-brand-purple hover:bg-brand-dark-purple" onClick={() => setShowForecastModal(true)}>
           <BarChart3 className="mr-2 h-4 w-4" />
           Generate Forecast

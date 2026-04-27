@@ -60,8 +60,8 @@ const StandardInvoiceTemplate = ({
     <div className="p-6 font-sans">
       <div className="flex justify-between items-start mb-8">
         <div>
-          <h2 className="text-2xl font-bold text-gray-800">INVOICE</h2>
-          <div className="text-gray-500 mt-1">{invoiceNumber}</div>
+          <h2 className="text-2xl font-bold text-foreground">INVOICE</h2>
+          <div className="text-foreground mt-1">{invoiceNumber}</div>
         </div>
         <div className="text-right">
           <div className="text-sm">
@@ -77,23 +77,23 @@ const StandardInvoiceTemplate = ({
       
       <div className="flex justify-between mb-8">
         <div>
-          <div className="text-sm font-medium text-gray-500 mb-1">FROM</div>
+          <div className="text-sm font-medium text-foreground mb-1">FROM</div>
           <div className="font-medium">{fromName}</div>
           <div className="text-sm">{fromEmail}</div>
           <div className="text-sm whitespace-pre-line">{fromAddress}</div>
         </div>
         <div className="text-right">
-          <div className="text-sm font-medium text-gray-500 mb-1">BILL TO</div>
+          <div className="text-sm font-medium text-foreground mb-1">BILL TO</div>
           <div className="font-medium">{toName}</div>
           <div className="text-sm">{toEmail}</div>
           <div className="text-sm whitespace-pre-line">{toAddress}</div>
         </div>
       </div>
       
-      <div className="border border-gray-200 rounded-md overflow-hidden mb-6">
+      <div className="border border-border rounded-md overflow-hidden mb-6">
         <table className="w-full text-sm">
-          <thead className="bg-gray-50">
-            <tr className="border-b border-gray-200">
+          <thead className="bg-muted/40">
+            <tr className="border-b border-border">
               <th className="py-3 px-4 text-left">Description</th>
               <th className="py-3 px-4 text-center">Qty</th>
               <th className="py-3 px-4 text-right">Rate</th>
@@ -102,7 +102,7 @@ const StandardInvoiceTemplate = ({
           </thead>
           <tbody>
             {items.map((item) => (
-              <tr key={item.id} className="border-b border-gray-200">
+              <tr key={item.id} className="border-b border-border">
                 <td className="py-3 px-4">{item.description}</td>
                 <td className="py-3 px-4 text-center">{item.quantity}</td>
                 <td className="py-3 px-4 text-right">
@@ -135,17 +135,17 @@ const StandardInvoiceTemplate = ({
       </div>
       
       {(notes || terms) && (
-        <div className="border-t border-gray-200 pt-4 mt-6 text-sm">
+        <div className="border-t border-border pt-4 mt-6 text-sm">
           {notes && (
             <div className="mb-4">
               <div className="font-medium mb-1">Notes</div>
-              <div className="text-gray-600 whitespace-pre-line">{notes}</div>
+              <div className="text-foreground whitespace-pre-line">{notes}</div>
             </div>
           )}
           {terms && (
             <div>
               <div className="font-medium mb-1">Terms & Conditions</div>
-              <div className="text-gray-600 whitespace-pre-line">{terms}</div>
+              <div className="text-foreground whitespace-pre-line">{terms}</div>
             </div>
           )}
         </div>
@@ -179,25 +179,25 @@ const ModernInvoiceTemplate = ({
         </div>
       </div>
       
-      <div className="border-x border-gray-200 p-6 bg-white">
+      <div className="border-x border-border p-6 bg-white">
         <div className="flex justify-between mb-8">
           <div>
             <div className="uppercase text-xs font-bold text-brand-purple tracking-wider mb-2">FROM</div>
             <div className="font-bold text-lg">{fromName}</div>
             <div>{fromEmail}</div>
-            <div className="whitespace-pre-line text-gray-600 mt-1">{fromAddress}</div>
+            <div className="whitespace-pre-line text-foreground mt-1">{fromAddress}</div>
           </div>
           <div className="text-right">
             <div className="uppercase text-xs font-bold text-brand-purple tracking-wider mb-2">BILL TO</div>
             <div className="font-bold text-lg">{toName}</div>
             <div>{toEmail}</div>
-            <div className="whitespace-pre-line text-gray-600 mt-1">{toAddress}</div>
+            <div className="whitespace-pre-line text-foreground mt-1">{toAddress}</div>
           </div>
         </div>
         
         <div className="mb-8">
-          <div className="bg-gray-50 rounded-t-lg border border-gray-200 px-4 py-3">
-            <div className="grid grid-cols-12 font-medium text-gray-600">
+          <div className="bg-muted/40 rounded-t-lg border border-border px-4 py-3">
+            <div className="grid grid-cols-12 font-medium text-foreground">
               <div className="col-span-5">Item Description</div>
               <div className="col-span-2 text-center">Quantity</div>
               <div className="col-span-2 text-right">Rate</div>
@@ -205,11 +205,11 @@ const ModernInvoiceTemplate = ({
             </div>
           </div>
           
-          <div className="border-x border-b border-gray-200 rounded-b-lg overflow-hidden">
+          <div className="border-x border-b border-border rounded-b-lg overflow-hidden">
             {items.map((item, index) => (
               <div 
                 key={item.id} 
-                className={`grid grid-cols-12 px-4 py-3 ${index % 2 === 0 ? 'bg-white' : 'bg-gray-50'}`}
+                className={`grid grid-cols-12 px-4 py-3 ${index % 2 === 0 ? 'bg-white' : 'bg-muted/40'}`}
               >
                 <div className="col-span-5">{item.description}</div>
                 <div className="col-span-2 text-center">{item.quantity}</div>
@@ -242,24 +242,24 @@ const ModernInvoiceTemplate = ({
         </div>
         
         {(notes || terms) && (
-          <div className="border-t border-gray-200 pt-4">
+          <div className="border-t border-border pt-4">
             {notes && (
               <div className="mb-4">
                 <div className="uppercase text-xs font-bold text-brand-purple tracking-wider mb-2">Notes</div>
-                <div className="text-gray-600 whitespace-pre-line">{notes}</div>
+                <div className="text-foreground whitespace-pre-line">{notes}</div>
               </div>
             )}
             {terms && (
               <div>
                 <div className="uppercase text-xs font-bold text-brand-purple tracking-wider mb-2">Terms & Conditions</div>
-                <div className="text-gray-600 whitespace-pre-line">{terms}</div>
+                <div className="text-foreground whitespace-pre-line">{terms}</div>
               </div>
             )}
           </div>
         )}
       </div>
       
-      <div className="bg-gray-50 p-6 rounded-b-lg border-x border-b border-gray-200 text-center text-gray-500 text-sm">
+      <div className="bg-muted/40 p-6 rounded-b-lg border-x border-b border-border text-center text-foreground text-sm">
         <div className="flex items-center justify-center">
           <CreditCard size={16} className="mr-2" />
           Thank you for your business!
@@ -278,11 +278,11 @@ const MinimalInvoiceTemplate = ({
       <div className="flex justify-between items-start mb-10">
         <div>
           <h2 className="text-2xl font-light">Invoice {invoiceNumber}</h2>
-          <div className="mt-1 text-sm text-gray-500">Issued on {invoiceDate}</div>
+          <div className="mt-1 text-sm text-foreground">Issued on {invoiceDate}</div>
         </div>
         <div className="text-right">
           <div className="text-sm">
-            <div className="text-sm text-gray-500">Due Date</div>
+            <div className="text-sm text-foreground">Due Date</div>
             <div className="font-medium">{dueDate}</div>
           </div>
         </div>
@@ -290,26 +290,26 @@ const MinimalInvoiceTemplate = ({
       
       <div className="flex justify-between mb-10">
         <div>
-          <div className="text-sm text-gray-400 uppercase mb-1">From</div>
+          <div className="text-sm text-muted-foreground uppercase mb-1">From</div>
           <div className="font-medium">{fromName}</div>
           <div className="text-sm">{fromEmail}</div>
-          <div className="text-sm text-gray-500 whitespace-pre-line">{fromAddress}</div>
+          <div className="text-sm text-foreground whitespace-pre-line">{fromAddress}</div>
         </div>
         <div className="text-right">
-          <div className="text-sm text-gray-400 uppercase mb-1">To</div>
+          <div className="text-sm text-muted-foreground uppercase mb-1">To</div>
           <div className="font-medium">{toName}</div>
           <div className="text-sm">{toEmail}</div>
-          <div className="text-sm text-gray-500 whitespace-pre-line">{toAddress}</div>
+          <div className="text-sm text-foreground whitespace-pre-line">{toAddress}</div>
         </div>
       </div>
       
       <table className="w-full text-sm mb-10">
         <thead>
-          <tr className="border-b border-gray-200">
-            <th className="py-2 text-left font-normal text-gray-500">Item</th>
-            <th className="py-2 text-center font-normal text-gray-500">Qty</th>
-            <th className="py-2 text-right font-normal text-gray-500">Rate</th>
-            <th className="py-2 text-right font-normal text-gray-500">Amount</th>
+          <tr className="border-b border-border">
+            <th className="py-2 text-left font-normal text-foreground">Item</th>
+            <th className="py-2 text-center font-normal text-foreground">Qty</th>
+            <th className="py-2 text-right font-normal text-foreground">Rate</th>
+            <th className="py-2 text-right font-normal text-foreground">Amount</th>
           </tr>
         </thead>
         <tbody>
@@ -331,11 +331,11 @@ const MinimalInvoiceTemplate = ({
       <div className="flex justify-end mb-10">
         <div className="w-1/3">
           <div className="flex justify-between py-2 text-sm">
-            <span className="text-gray-500">Subtotal</span>
+            <span className="text-foreground">Subtotal</span>
             <span>{currency === 'usd' && '$'}{subtotal.toFixed(2)}</span>
           </div>
-          <div className="flex justify-between py-2 text-sm border-b border-gray-100">
-            <span className="text-gray-500">Tax</span>
+          <div className="flex justify-between py-2 text-sm border-b border-border">
+            <span className="text-foreground">Tax</span>
             <span>{currency === 'usd' && '$'}{tax.toFixed(2)}</span>
           </div>
           <div className="flex justify-between py-2 font-medium">
@@ -349,14 +349,14 @@ const MinimalInvoiceTemplate = ({
         <div className="text-sm">
           {notes && (
             <div className="mb-4">
-              <div className="text-gray-400 uppercase mb-1">Notes</div>
-              <div className="text-gray-600 whitespace-pre-line">{notes}</div>
+              <div className="text-muted-foreground uppercase mb-1">Notes</div>
+              <div className="text-foreground whitespace-pre-line">{notes}</div>
             </div>
           )}
           {terms && (
             <div>
-              <div className="text-gray-400 uppercase mb-1">Terms</div>
-              <div className="text-gray-600 whitespace-pre-line">{terms}</div>
+              <div className="text-muted-foreground uppercase mb-1">Terms</div>
+              <div className="text-foreground whitespace-pre-line">{terms}</div>
             </div>
           )}
         </div>
@@ -403,11 +403,11 @@ const ClassicInvoiceTemplate = ({
         </div>
       </div>
       
-      <div className="border-t border-b border-gray-800 py-1 mb-6"></div>
+      <div className="border-t border-b border-border py-1 mb-6"></div>
       
       <table className="w-full text-sm mb-8">
         <thead>
-          <tr className="border-b border-gray-300">
+          <tr className="border-b border-border">
             <th className="py-2 text-left">Description</th>
             <th className="py-2 text-center">Quantity</th>
             <th className="py-2 text-right">Rate</th>
@@ -416,7 +416,7 @@ const ClassicInvoiceTemplate = ({
         </thead>
         <tbody>
           {items.map((item) => (
-            <tr key={item.id} className="border-b border-gray-100">
+            <tr key={item.id} className="border-b border-border">
               <td className="py-3">{item.description}</td>
               <td className="py-3 text-center">{item.quantity}</td>
               <td className="py-3 text-right">
@@ -432,11 +432,11 @@ const ClassicInvoiceTemplate = ({
       
       <div className="flex justify-end mb-8">
         <div className="w-1/3">
-          <div className="flex justify-between py-2 border-b border-gray-100">
+          <div className="flex justify-between py-2 border-b border-border">
             <span>Subtotal:</span>
             <span>{currency === 'usd' && '$'}{subtotal.toFixed(2)}</span>
           </div>
-          <div className="flex justify-between py-2 border-b border-gray-100">
+          <div className="flex justify-between py-2 border-b border-border">
             <span>Tax:</span>
             <span>{currency === 'usd' && '$'}{tax.toFixed(2)}</span>
           </div>
@@ -447,22 +447,22 @@ const ClassicInvoiceTemplate = ({
         </div>
       </div>
       
-      <div className="border-t border-gray-300 pt-6">
+      <div className="border-t border-border pt-6">
         {notes && (
           <div className="mb-4">
             <div className="font-bold mb-1">Notes:</div>
-            <div className="text-sm text-gray-600 whitespace-pre-line">{notes}</div>
+            <div className="text-sm text-foreground whitespace-pre-line">{notes}</div>
           </div>
         )}
         
         {terms && (
           <div>
             <div className="font-bold mb-1">Terms & Conditions:</div>
-            <div className="text-sm text-gray-600 whitespace-pre-line">{terms}</div>
+            <div className="text-sm text-foreground whitespace-pre-line">{terms}</div>
           </div>
         )}
         
-        <div className="text-center mt-8 text-gray-500 text-sm">
+        <div className="text-center mt-8 text-foreground text-sm">
           Thank you for your business.
         </div>
       </div>
@@ -524,14 +524,14 @@ const InvoiceGenerator = () => {
       id: 'standard',
       name: 'Standard',
       thumbnail: (
-        <div className="h-16 w-full bg-white rounded border-2 border-gray-200 flex flex-col justify-center items-center p-1">
-          <div className="w-full h-2 bg-gray-200 mb-1"></div>
+        <div className="h-16 w-full bg-white rounded border-2 border-border flex flex-col justify-center items-center p-1">
+          <div className="w-full h-2 bg-muted mb-1"></div>
           <div className="flex w-full">
-            <div className="w-2/3 h-2 bg-gray-200 mr-1"></div>
-            <div className="w-1/3 h-2 bg-gray-200"></div>
+            <div className="w-2/3 h-2 bg-muted mr-1"></div>
+            <div className="w-1/3 h-2 bg-muted"></div>
           </div>
-          <div className="w-full h-6 bg-gray-100 mt-1 flex items-center justify-center">
-            <div className="w-1/2 h-1 bg-gray-200"></div>
+          <div className="w-full h-6 bg-muted/40 mt-1 flex items-center justify-center">
+            <div className="w-1/2 h-1 bg-muted"></div>
           </div>
         </div>
       ),
@@ -541,13 +541,13 @@ const InvoiceGenerator = () => {
       id: 'modern',
       name: 'Modern',
       thumbnail: (
-        <div className="h-16 w-full bg-white rounded border-2 border-gray-200 flex flex-col justify-center items-center p-1">
+        <div className="h-16 w-full bg-white rounded border-2 border-border flex flex-col justify-center items-center p-1">
           <div className="w-full h-4 bg-brand-purple mb-1"></div>
           <div className="flex w-full">
-            <div className="w-1/2 h-2 bg-gray-200 mr-1"></div>
-            <div className="w-1/2 h-2 bg-gray-200"></div>
+            <div className="w-1/2 h-2 bg-muted mr-1"></div>
+            <div className="w-1/2 h-2 bg-muted"></div>
           </div>
-          <div className="w-full h-4 bg-gray-100 mt-1 flex items-center justify-center">
+          <div className="w-full h-4 bg-muted/40 mt-1 flex items-center justify-center">
             <div className="w-1/3 h-1 bg-brand-purple/30"></div>
           </div>
         </div>
@@ -558,17 +558,17 @@ const InvoiceGenerator = () => {
       id: 'minimal',
       name: 'Minimal',
       thumbnail: (
-        <div className="h-16 w-full bg-white rounded border-2 border-gray-200 flex flex-col justify-center items-center p-1">
-          <div className="w-1/3 h-2 bg-gray-300 mb-3"></div>
+        <div className="h-16 w-full bg-white rounded border-2 border-border flex flex-col justify-center items-center p-1">
+          <div className="w-1/3 h-2 bg-muted mb-3"></div>
           <div className="flex w-full">
-            <div className="w-2/3 h-1 bg-gray-200 mr-1"></div>
-            <div className="w-1/3 h-1 bg-gray-200"></div>
+            <div className="w-2/3 h-1 bg-muted mr-1"></div>
+            <div className="w-1/3 h-1 bg-muted"></div>
           </div>
           <div className="flex w-full mt-1">
-            <div className="w-1/2 h-1 bg-gray-200 mr-1"></div>
-            <div className="w-1/2 h-1 bg-gray-200"></div>
+            <div className="w-1/2 h-1 bg-muted mr-1"></div>
+            <div className="w-1/2 h-1 bg-muted"></div>
           </div>
-          <div className="w-1/4 h-2 bg-gray-300 mt-3 ml-auto"></div>
+          <div className="w-1/4 h-2 bg-muted mt-3 ml-auto"></div>
         </div>
       ),
       component: MinimalInvoiceTemplate
@@ -577,14 +577,14 @@ const InvoiceGenerator = () => {
       id: 'classic',
       name: 'Classic',
       thumbnail: (
-        <div className="h-16 w-full bg-white rounded border-2 border-gray-200 flex flex-col justify-center items-center p-1">
-          <div className="w-1/2 h-2 bg-gray-300 mb-1 mx-auto"></div>
-          <div className="w-full h-0.5 bg-gray-800 my-1"></div>
+        <div className="h-16 w-full bg-white rounded border-2 border-border flex flex-col justify-center items-center p-1">
+          <div className="w-1/2 h-2 bg-muted mb-1 mx-auto"></div>
+          <div className="w-full h-0.5 bg-muted my-1"></div>
           <div className="flex w-full">
-            <div className="w-2/3 h-1 bg-gray-200 mr-1"></div>
-            <div className="w-1/3 h-1 bg-gray-200"></div>
+            <div className="w-2/3 h-1 bg-muted mr-1"></div>
+            <div className="w-1/3 h-1 bg-muted"></div>
           </div>
-          <div className="w-full h-0.5 bg-gray-300 mt-1"></div>
+          <div className="w-full h-0.5 bg-muted mt-1"></div>
         </div>
       ),
       component: MinimalInvoiceTemplate
@@ -696,7 +696,7 @@ const InvoiceGenerator = () => {
       <div className="flex justify-between items-center mb-6">
         <div>
           <h1 className="text-2xl font-bold">Invoice Generator</h1>
-          <p className="text-gray-500">Create and manage professional invoices</p>
+          <p className="text-foreground">Create and manage professional invoices</p>
         </div>
         <div className="flex gap-2">
           {isGenerated && (
@@ -909,7 +909,7 @@ const InvoiceGenerator = () => {
                           <Button 
                             variant="ghost" 
                             size="icon" 
-                            className="text-gray-500 hover:text-red-500"
+                            className="text-foreground hover:text-destructive"
                             onClick={() => handleRemoveItem(item.id)}
                           >
                             <Trash size={16} />
@@ -919,7 +919,7 @@ const InvoiceGenerator = () => {
                     ))}
                     
                     {items.length === 0 && (
-                      <div className="text-center py-6 text-gray-500">
+                      <div className="text-center py-6 text-foreground">
                         No items added yet. Click "Add Item" to start building your invoice.
                       </div>
                     )}
@@ -990,13 +990,13 @@ const InvoiceGenerator = () => {
                   </CardHeader>
                   <CardContent className="flex flex-col items-center">
                     {isGenerated ? (
-                      <div className="p-2 bg-gray-50 border rounded-md w-full aspect-[3/4] overflow-hidden text-xs scale-[0.8] origin-top">
+                      <div className="p-2 bg-muted/40 border rounded-md w-full aspect-[3/4] overflow-hidden text-xs scale-[0.8] origin-top">
                         <TemplateComponent {...previewProps} />
                       </div>
                     ) : (
                       <div className="p-4 border border-dashed rounded-md flex flex-col items-center justify-center w-full aspect-[3/4] text-center">
-                        <FileText size={48} className="text-gray-300 mb-4" />
-                        <p className="text-gray-500">Generate an invoice to see the preview</p>
+                        <FileText size={48} className="text-muted-foreground mb-4" />
+                        <p className="text-foreground">Generate an invoice to see the preview</p>
                       </div>
                     )}
                   </CardContent>
@@ -1021,7 +1021,7 @@ const InvoiceGenerator = () => {
                     </CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-sm text-gray-500 mb-3">
+                    <p className="text-sm text-foreground mb-3">
                       You can change the template in the Templates tab.
                     </p>
                     <Button 
@@ -1046,7 +1046,7 @@ const InvoiceGenerator = () => {
                   <TemplateComponent {...previewProps} />
                 </div>
               </CardContent>
-              <CardFooter className="flex justify-end gap-2 border-t bg-gray-50 p-4">
+              <CardFooter className="flex justify-end gap-2 border-t bg-muted/40 p-4">
                 <Button variant="outline" onClick={handleSendInvoice}>
                   <Send size={18} className="mr-2" />
                   Send Invoice
@@ -1058,10 +1058,10 @@ const InvoiceGenerator = () => {
               </CardFooter>
             </Card>
           ) : (
-            <div className="flex flex-col items-center justify-center py-12 text-center border rounded-lg bg-gray-50">
-              <FileText size={64} className="text-gray-300 mb-4" />
+            <div className="flex flex-col items-center justify-center py-12 text-center border rounded-lg bg-muted/40">
+              <FileText size={64} className="text-muted-foreground mb-4" />
               <h3 className="text-lg font-medium mb-2">No Invoice Generated Yet</h3>
-              <p className="text-gray-500 max-w-md mb-6">
+              <p className="text-foreground max-w-md mb-6">
                 Complete your invoice details and generate a preview to see how your invoice will look.
               </p>
               <Button onClick={() => handleGenerate()}>
@@ -1082,8 +1082,8 @@ const InvoiceGenerator = () => {
                 {templates.map((template) => (
                   <div 
                     key={template.id}
-                    className={`border rounded-md p-2 flex flex-col items-center cursor-pointer hover:bg-gray-50 transition-colors ${
-                      selectedTemplate === template.id ? 'bg-brand-purple/10 border-brand-purple ring-1 ring-brand-purple' : 'border-gray-200'
+                    className={`border rounded-md p-2 flex flex-col items-center cursor-pointer hover:bg-muted/40 transition-colors ${
+                      selectedTemplate === template.id ? 'bg-brand-purple/10 border-brand-purple ring-1 ring-brand-purple' : 'border-border'
                     }`}
                     onClick={() => setSelectedTemplate(template.id)}
                   >
@@ -1152,13 +1152,13 @@ const InvoiceGenerator = () => {
                 defaultValue={`Dear ${toName},\n\nPlease find attached invoice ${invoiceNumber} for your recent services. Payment is due by ${dueDate}.\n\nThank you for your business.\n\nRegards,\n${fromName}`}
               />
             </div>
-            <div className="flex items-center p-3 border rounded-md bg-gray-50">
-              <FileText className="h-5 w-5 mr-2 text-gray-500" />
+            <div className="flex items-center p-3 border rounded-md bg-muted/40">
+              <FileText className="h-5 w-5 mr-2 text-foreground" />
               <div className="flex-1">
                 <div className="text-sm font-medium">Invoice_{invoiceNumber}.pdf</div>
-                <div className="text-xs text-gray-500">PDF Document</div>
+                <div className="text-xs text-foreground">PDF Document</div>
               </div>
-              <Check className="h-5 w-5 text-green-500" />
+              <Check className="h-5 w-5 text-success" />
             </div>
           </div>
           

@@ -40,18 +40,18 @@ const GanttBar = ({
   // Determine colors based on status
   const getBarColor = () => {
     switch(status) {
-      case 'completed': return 'bg-green-500';
+      case 'completed': return 'bg-success';
       case 'inProgress': return 'bg-brand-purple';
-      case 'delayed': return 'bg-red-500';
-      case 'notStarted': return 'bg-gray-300';
-      default: return 'bg-gray-300';
+      case 'delayed': return 'bg-destructive';
+      case 'notStarted': return 'bg-muted';
+      default: return 'bg-muted';
     }
   };
   
   return (
     <div className="h-10 flex items-center mb-2 relative">
       <div className="w-1/4 pr-4 text-sm font-medium text-right">{task}</div>
-      <div className="w-3/4 bg-gray-100 h-6 rounded-md relative">
+      <div className="w-3/4 bg-muted/40 h-6 rounded-md relative">
         <div 
           className={`absolute h-full rounded-md ${getBarColor()}`}
           style={{ 
@@ -62,7 +62,7 @@ const GanttBar = ({
         >
           {delay > 0 && (
             <div className="absolute top-0 right-0 transform translate-x-full -translate-y-1/2 whitespace-nowrap">
-              <Badge className="bg-red-100 text-red-800 text-xs">+{delay} days</Badge>
+              <Badge className="bg-destructive/10 text-destructive text-xs">+{delay} days</Badge>
             </div>
           )}
         </div>
@@ -205,37 +205,37 @@ const TimelineAnalytics: React.FC<TimelineAnalyticsProps> = ({ projectId }) => {
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <Card>
           <CardContent className="p-4 flex flex-col items-center justify-center">
-            <div className="h-8 w-8 rounded-full bg-green-100 flex items-center justify-center mb-2">
-              <div className="h-3 w-3 rounded-full bg-green-500"></div>
+            <div className="h-8 w-8 rounded-full bg-success/10 flex items-center justify-center mb-2">
+              <div className="h-3 w-3 rounded-full bg-success"></div>
             </div>
-            <p className="text-xs text-gray-500">Completed</p>
+            <p className="text-xs text-foreground">Completed</p>
             <p className="font-medium">{statusCounts.completed || 0} Tasks</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4 flex flex-col items-center justify-center">
-            <div className="h-8 w-8 rounded-full bg-purple-100 flex items-center justify-center mb-2">
+            <div className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center mb-2">
               <div className="h-3 w-3 rounded-full bg-brand-purple"></div>
             </div>
-            <p className="text-xs text-gray-500">In Progress</p>
+            <p className="text-xs text-foreground">In Progress</p>
             <p className="font-medium">{statusCounts.inProgress || 0} Tasks</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4 flex flex-col items-center justify-center">
-            <div className="h-8 w-8 rounded-full bg-red-100 flex items-center justify-center mb-2">
-              <div className="h-3 w-3 rounded-full bg-red-500"></div>
+            <div className="h-8 w-8 rounded-full bg-destructive/10 flex items-center justify-center mb-2">
+              <div className="h-3 w-3 rounded-full bg-destructive"></div>
             </div>
-            <p className="text-xs text-gray-500">Delayed</p>
+            <p className="text-xs text-foreground">Delayed</p>
             <p className="font-medium">{statusCounts.delayed || 0} Tasks</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4 flex flex-col items-center justify-center">
-            <div className="h-8 w-8 rounded-full bg-amber-100 flex items-center justify-center mb-2">
-              <span className="font-medium text-amber-800">{totalDelayedDays}</span>
+            <div className="h-8 w-8 rounded-full bg-warning/10 flex items-center justify-center mb-2">
+              <span className="font-medium text-warning">{totalDelayedDays}</span>
             </div>
-            <p className="text-xs text-gray-500">Total Delay</p>
+            <p className="text-xs text-foreground">Total Delay</p>
             <p className="font-medium">Days</p>
           </CardContent>
         </Card>
@@ -256,7 +256,7 @@ const TimelineAnalytics: React.FC<TimelineAnalyticsProps> = ({ projectId }) => {
             {monthMarkers.map((marker, i) => (
               <div 
                 key={i} 
-                className="absolute text-xs text-gray-500"
+                className="absolute text-xs text-foreground"
                 style={{ left: `${marker.position}%` }}
               >
                 {marker.month}
@@ -283,20 +283,20 @@ const TimelineAnalytics: React.FC<TimelineAnalyticsProps> = ({ projectId }) => {
           {/* Legend */}
           <div className="flex gap-4 justify-center border-t pt-3">
             <div className="flex items-center gap-2">
-              <div className="h-3 w-3 bg-green-500 rounded-sm"></div>
-              <span className="text-xs text-gray-600">Completed</span>
+              <div className="h-3 w-3 bg-success rounded-sm"></div>
+              <span className="text-xs text-foreground">Completed</span>
             </div>
             <div className="flex items-center gap-2">
               <div className="h-3 w-3 bg-brand-purple rounded-sm"></div>
-              <span className="text-xs text-gray-600">In Progress</span>
+              <span className="text-xs text-foreground">In Progress</span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="h-3 w-3 bg-red-500 rounded-sm"></div>
-              <span className="text-xs text-gray-600">Delayed</span>
+              <div className="h-3 w-3 bg-destructive rounded-sm"></div>
+              <span className="text-xs text-foreground">Delayed</span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="h-3 w-3 bg-gray-300 rounded-sm"></div>
-              <span className="text-xs text-gray-600">Not Started</span>
+              <div className="h-3 w-3 bg-muted rounded-sm"></div>
+              <span className="text-xs text-foreground">Not Started</span>
             </div>
           </div>
         </CardContent>
@@ -310,19 +310,19 @@ const TimelineAnalytics: React.FC<TimelineAnalyticsProps> = ({ projectId }) => {
         <CardContent>
           <div className="space-y-4">
             {timelineData.filter(task => task.delay > 0).map((task) => (
-              <div key={task.id} className="flex items-center justify-between p-3 rounded-md bg-gray-50 border-l-4 border-red-500">
+              <div key={task.id} className="flex items-center justify-between p-3 rounded-md bg-muted/40 border-l-4 border-destructive/40">
                 <div>
                   <h4 className="font-medium">{task.task}</h4>
-                  <div className="flex items-center gap-3 text-sm text-gray-500">
+                  <div className="flex items-center gap-3 text-sm text-foreground">
                     <span>Due: {new Date(task.dueDate).toLocaleDateString()}</span>
-                    <Badge className="bg-red-100 text-red-800">{task.delay} days overdue</Badge>
+                    <Badge className="bg-destructive/10 text-destructive">{task.delay} days overdue</Badge>
                   </div>
                 </div>
                 <Button variant="outline" size="sm">Resolve</Button>
               </div>
             ))}
             {timelineData.filter(task => task.delay > 0).length === 0 && (
-              <p className="text-center text-gray-500 py-4">No delayed tasks found.</p>
+              <p className="text-center text-foreground py-4">No delayed tasks found.</p>
             )}
           </div>
         </CardContent>

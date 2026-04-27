@@ -107,7 +107,7 @@ export const FinancialTerms: React.FC<FinancialTermsProps> = ({
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Calculator className="w-5 h-5 text-blue-600" />
+            <Calculator className="w-5 h-5 text-info" />
             Royalty Rate Calculator
           </CardTitle>
           <p className="text-sm text-muted-foreground">
@@ -183,7 +183,7 @@ export const FinancialTerms: React.FC<FinancialTermsProps> = ({
         <CardHeader>
           <CardTitle className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <TrendingUp className="w-5 h-5 text-green-600" />
+              <TrendingUp className="w-5 h-5 text-success" />
               Tiered Royalty Structure
             </div>
             <Button onClick={addRoyaltyTier} variant="outline" size="sm">
@@ -198,7 +198,7 @@ export const FinancialTerms: React.FC<FinancialTermsProps> = ({
         <CardContent>
           {data.royaltyTiers && data.royaltyTiers.length > 0 ? (
             <div className="space-y-4">
-              <div className="grid grid-cols-12 gap-4 text-sm font-medium text-gray-700 border-b pb-2">
+              <div className="grid grid-cols-12 gap-4 text-sm font-medium text-foreground border-b pb-2">
                 <div className="col-span-5">Revenue Threshold ({selectedCurrency.symbol})</div>
                 <div className="col-span-5">Royalty Rate (%)</div>
                 <div className="col-span-2">Action</div>
@@ -236,7 +236,7 @@ export const FinancialTerms: React.FC<FinancialTermsProps> = ({
             </div>
           ) : (
             <div className="text-center py-6">
-              <Target className="w-8 h-8 mx-auto text-gray-400 mb-2" />
+              <Target className="w-8 h-8 mx-auto text-muted-foreground mb-2" />
               <p className="text-muted-foreground">No tiers configured. Add tiers for progressive royalty structure.</p>
             </div>
           )}
@@ -247,7 +247,7 @@ export const FinancialTerms: React.FC<FinancialTermsProps> = ({
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <DollarSign className="w-5 h-5 text-yellow-600" />
+            <DollarSign className="w-5 h-5 text-warning" />
             Financial Guarantees & Caps
           </CardTitle>
         </CardHeader>
@@ -293,7 +293,7 @@ export const FinancialTerms: React.FC<FinancialTermsProps> = ({
         <CardHeader>
           <CardTitle className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Brain className="w-5 h-5 text-purple-600" />
+              <Brain className="w-5 h-5 text-primary" />
               AI-Powered Financial Engine
             </div>
             <Button onClick={calculateRoyaltyProjection} variant="outline">
@@ -309,45 +309,45 @@ export const FinancialTerms: React.FC<FinancialTermsProps> = ({
           {forecastResults ? (
             <div className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div className="p-4 border rounded-lg bg-blue-50">
-                  <div className="text-sm text-blue-600 font-medium">Projected Revenue</div>
-                  <div className="text-2xl font-bold text-blue-900">
+                <div className="p-4 border rounded-lg bg-info/10">
+                  <div className="text-sm text-info font-medium">Projected Revenue</div>
+                  <div className="text-2xl font-bold text-info">
                     {selectedCurrency.symbol}{forecastResults.projectedRevenue.toLocaleString()}
                   </div>
                 </div>
-                <div className="p-4 border rounded-lg bg-green-50">
-                  <div className="text-sm text-green-600 font-medium">Royalty Earnings</div>
-                  <div className="text-2xl font-bold text-green-900">
+                <div className="p-4 border rounded-lg bg-success/10">
+                  <div className="text-sm text-success font-medium">Royalty Earnings</div>
+                  <div className="text-2xl font-bold text-success">
                     {selectedCurrency.symbol}{forecastResults.royaltyEarnings.toLocaleString()}
                   </div>
                 </div>
-                <div className="p-4 border rounded-lg bg-yellow-50">
-                  <div className="text-sm text-yellow-600 font-medium">Final Earnings</div>
-                  <div className="text-2xl font-bold text-yellow-900">
+                <div className="p-4 border rounded-lg bg-warning/10">
+                  <div className="text-sm text-warning font-medium">Final Earnings</div>
+                  <div className="text-2xl font-bold text-warning">
                     {selectedCurrency.symbol}{forecastResults.finalEarnings.toLocaleString()}
                   </div>
                 </div>
-                <div className="p-4 border rounded-lg bg-purple-50">
-                  <div className="text-sm text-purple-600 font-medium">Effective Rate</div>
-                  <div className="text-2xl font-bold text-purple-900">
+                <div className="p-4 border rounded-lg bg-primary/10">
+                  <div className="text-sm text-primary font-medium">Effective Rate</div>
+                  <div className="text-2xl font-bold text-primary">
                     {forecastResults.effectiveRate.toFixed(2)}%
                   </div>
                 </div>
               </div>
 
-              <div className="p-4 bg-gray-50 rounded-lg">
+              <div className="p-4 bg-muted/40 rounded-lg">
                 <h4 className="font-medium mb-2">AI Optimization Recommendations</h4>
                 <div className="space-y-2 text-sm">
                   <div className="flex items-center gap-2">
-                    <CheckCircle className="w-4 h-4 text-green-600" />
+                    <CheckCircle className="w-4 h-4 text-success" />
                     <span>Current royalty structure is well-balanced for projected revenue</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <AlertTriangle className="w-4 h-4 text-yellow-600" />
+                    <AlertTriangle className="w-4 h-4 text-warning" />
                     <span>Consider tiered structure for revenues above {selectedCurrency.symbol}300K</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <TrendingUp className="w-4 h-4 text-blue-600" />
+                    <TrendingUp className="w-4 h-4 text-info" />
                     <span>Market analysis suggests 12-15% rate optimal for this asset type</span>
                   </div>
                 </div>
@@ -355,7 +355,7 @@ export const FinancialTerms: React.FC<FinancialTermsProps> = ({
             </div>
           ) : (
             <div className="text-center py-8">
-              <Brain className="w-12 h-12 mx-auto text-gray-400 mb-4" />
+              <Brain className="w-12 h-12 mx-auto text-muted-foreground mb-4" />
               <p className="text-muted-foreground">Generate AI forecast to see financial projections and optimization recommendations</p>
             </div>
           )}
@@ -364,13 +364,13 @@ export const FinancialTerms: React.FC<FinancialTermsProps> = ({
 
       {/* Validation Summary */}
       {data.royaltyRate && data.currency && (
-        <Card className="bg-green-50 border-green-200">
+        <Card className="bg-success/10 border-success/20">
           <CardContent className="pt-6">
             <div className="flex items-center gap-2 mb-2">
-              <CheckCircle className="w-5 h-5 text-green-600" />
-              <span className="font-medium text-green-900">Financial Terms Configuration Complete</span>
+              <CheckCircle className="w-5 h-5 text-success" />
+              <span className="font-medium text-success">Financial Terms Configuration Complete</span>
             </div>
-            <div className="text-sm text-green-700 space-y-1">
+            <div className="text-sm text-success space-y-1">
               <p>• Base royalty rate: {data.royaltyRate}% in {data.currency}</p>
               <p>• {data.royaltyTiers?.length || 0} tier(s) configured</p>
               <p>• {data.minimumGuarantee ? `Minimum guarantee: ${selectedCurrency.symbol}${data.minimumGuarantee.toLocaleString()}` : 'No minimum guarantee'}</p>

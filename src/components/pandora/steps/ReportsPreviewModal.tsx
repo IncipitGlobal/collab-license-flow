@@ -173,44 +173,44 @@ export const ReportsPreviewModal: React.FC<ReportsPreviewModalProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           <Card className="p-4">
             <div className="flex items-center gap-3">
-              <DollarSign className="w-8 h-8 text-green-600 bg-green-100 rounded-lg p-2" />
+              <DollarSign className="w-8 h-8 text-success bg-success/10 rounded-lg p-2" />
               <div>
                 <p className="text-2xl font-bold">${(selectedReportData.summary.totalRevenue / 1000).toFixed(0)}K</p>
                 <p className="text-sm text-muted-foreground">Total Revenue</p>
-                <Badge variant="secondary" className="text-green-600">+{selectedReportData.summary.growth}%</Badge>
+                <Badge variant="secondary" className="text-success">+{selectedReportData.summary.growth}%</Badge>
               </div>
             </div>
           </Card>
           
           <Card className="p-4">
             <div className="flex items-center gap-3">
-              <TrendingUp className="w-8 h-8 text-blue-600 bg-blue-100 rounded-lg p-2" />
+              <TrendingUp className="w-8 h-8 text-info bg-info/10 rounded-lg p-2" />
               <div>
                 <p className="text-2xl font-bold">${(selectedReportData.summary.projectedNext / 1000).toFixed(0)}K</p>
                 <p className="text-sm text-muted-foreground">Projected Next</p>
-                <Badge variant="secondary" className="text-blue-600">Forecast</Badge>
+                <Badge variant="secondary" className="text-info">Forecast</Badge>
               </div>
             </div>
           </Card>
 
           <Card className="p-4">
             <div className="flex items-center gap-3">
-              <Globe className="w-8 h-8 text-purple-600 bg-purple-100 rounded-lg p-2" />
+              <Globe className="w-8 h-8 text-primary bg-primary/10 rounded-lg p-2" />
               <div>
                 <p className="text-2xl font-bold">{selectedReportData.summary.territories}</p>
                 <p className="text-sm text-muted-foreground">Active Territories</p>
-                <Badge variant="secondary" className="text-purple-600">Global</Badge>
+                <Badge variant="secondary" className="text-primary">Global</Badge>
               </div>
             </div>
           </Card>
 
           <Card className="p-4">
             <div className="flex items-center gap-3">
-              <BarChart3 className="w-8 h-8 text-orange-600 bg-orange-100 rounded-lg p-2" />
+              <BarChart3 className="w-8 h-8 text-warning bg-warning/10 rounded-lg p-2" />
               <div>
                 <p className="text-2xl font-bold">6</p>
                 <p className="text-sm text-muted-foreground">Months Data</p>
-                <Badge variant="secondary" className="text-orange-600">Period</Badge>
+                <Badge variant="secondary" className="text-warning">Period</Badge>
               </div>
             </div>
           </Card>
@@ -230,7 +230,7 @@ export const ReportsPreviewModal: React.FC<ReportsPreviewModalProps> = ({
                  (selectedReportData.charts[0].data as number[]).map((value, index) => (
                   <div key={index} className="flex flex-col items-center gap-2">
                     <div 
-                      className="w-8 bg-blue-500 rounded-t"
+                      className="w-8 bg-info rounded-t"
                       style={{ height: `${(value / 70000) * 160}px` }}
                     />
                     <span className="text-xs text-muted-foreground">
@@ -284,44 +284,44 @@ export const ReportsPreviewModal: React.FC<ReportsPreviewModalProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           <Card className="p-4">
             <div className="flex items-center gap-3">
-              <CheckCircle className="w-8 h-8 text-green-600 bg-green-100 rounded-lg p-2" />
+              <CheckCircle className="w-8 h-8 text-success bg-success/10 rounded-lg p-2" />
               <div>
                 <p className="text-2xl font-bold">{selectedReportData.summary.overallScore}%</p>
                 <p className="text-sm text-muted-foreground">Overall Score</p>
-                <Badge variant="secondary" className="text-green-600">Excellent</Badge>
+                <Badge variant="secondary" className="text-success">Excellent</Badge>
               </div>
             </div>
           </Card>
 
           <Card className="p-4">
             <div className="flex items-center gap-3">
-              <AlertTriangle className="w-8 h-8 text-yellow-600 bg-yellow-100 rounded-lg p-2" />
+              <AlertTriangle className="w-8 h-8 text-warning bg-warning/10 rounded-lg p-2" />
               <div>
                 <p className="text-2xl font-bold">{selectedReportData.summary.issues}</p>
                 <p className="text-sm text-muted-foreground">Open Issues</p>
-                <Badge variant="secondary" className="text-yellow-600">Action Required</Badge>
+                <Badge variant="secondary" className="text-warning">Action Required</Badge>
               </div>
             </div>
           </Card>
 
           <Card className="p-4">
             <div className="flex items-center gap-3">
-              <CheckCircle className="w-8 h-8 text-blue-600 bg-blue-100 rounded-lg p-2" />
+              <CheckCircle className="w-8 h-8 text-info bg-info/10 rounded-lg p-2" />
               <div>
                 <p className="text-2xl font-bold">{selectedReportData.summary.resolved}</p>
                 <p className="text-sm text-muted-foreground">Resolved</p>
-                <Badge variant="secondary" className="text-blue-600">This Month</Badge>
+                <Badge variant="secondary" className="text-info">This Month</Badge>
               </div>
             </div>
           </Card>
 
           <Card className="p-4">
             <div className="flex items-center gap-3">
-              <Calendar className="w-8 h-8 text-purple-600 bg-purple-100 rounded-lg p-2" />
+              <Calendar className="w-8 h-8 text-primary bg-primary/10 rounded-lg p-2" />
               <div>
                 <p className="text-2xl font-bold">{selectedReportData.summary.upcoming}</p>
                 <p className="text-sm text-muted-foreground">Upcoming</p>
-                <Badge variant="secondary" className="text-purple-600">Next 30 days</Badge>
+                <Badge variant="secondary" className="text-primary">Next 30 days</Badge>
               </div>
             </div>
           </Card>
@@ -336,7 +336,7 @@ export const ReportsPreviewModal: React.FC<ReportsPreviewModalProps> = ({
               {selectedReportData.alerts.map((alert, index) => (
                 <div key={index} className="flex items-start gap-3 p-3 border rounded-lg">
                   <div className={`w-2 h-2 rounded-full mt-2 ${
-                    alert.type === 'warning' ? 'bg-yellow-500' : 'bg-blue-500'
+                    alert.type === 'warning' ? 'bg-warning' : 'bg-info'
                   }`} />
                   <div className="flex-1">
                     <p className="text-sm">{alert.message}</p>
@@ -413,7 +413,7 @@ export const ReportsPreviewModal: React.FC<ReportsPreviewModalProps> = ({
       default:
         return (
           <div className="text-center py-12">
-            <BarChart3 className="w-16 h-16 text-gray-400 mx-auto mb-4" />
+            <BarChart3 className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
             <h3 className="text-lg font-medium mb-2">Report Preview</h3>
             <p className="text-muted-foreground">
               {selectedReportType?.name} report preview will be displayed here
@@ -428,7 +428,7 @@ export const ReportsPreviewModal: React.FC<ReportsPreviewModalProps> = ({
       <DialogContent className="max-w-7xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Eye className="w-5 h-5 text-blue-600" />
+            <Eye className="w-5 h-5 text-info" />
             Reports Preview
           </DialogTitle>
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -462,7 +462,7 @@ export const ReportsPreviewModal: React.FC<ReportsPreviewModalProps> = ({
 
           {/* Report Header */}
           {selectedReportData && (
-            <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+            <div className="flex items-center justify-between p-4 bg-muted/40 rounded-lg">
               <div>
                 <h3 className="text-lg font-semibold">{selectedReportData.title}</h3>
                 <p className="text-sm text-muted-foreground">
