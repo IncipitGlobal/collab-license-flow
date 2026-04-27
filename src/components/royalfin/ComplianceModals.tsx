@@ -81,12 +81,12 @@ export const UploadDocumentModal = ({ open, onOpenChange }: UploadDocumentModalP
 
           <div className="space-y-2">
             <Label>Upload File</Label>
-            <div className="border-2 border-dashed rounded-lg p-8 text-center hover:bg-gray-50 cursor-pointer">
-              <Upload className="mx-auto h-12 w-12 text-gray-400" />
-              <p className="mt-2 text-sm text-gray-600">
+            <div className="border-2 border-dashed rounded-lg p-8 text-center hover:bg-muted/40 cursor-pointer">
+              <Upload className="mx-auto h-12 w-12 text-muted-foreground" />
+              <p className="mt-2 text-sm text-foreground">
                 Click to upload or drag and drop
               </p>
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-foreground">
                 PDF, DOCX, or XLSX (max. 25MB)
               </p>
             </div>
@@ -154,9 +154,9 @@ export const ViewCalendarModal = ({ open, onOpenChange }: ViewCalendarModalProps
                   <div className="flex justify-between items-start">
                     <div>
                       <p className="font-medium">{task.task}</p>
-                      <p className="text-sm text-gray-500">{task.date}</p>
+                      <p className="text-sm text-foreground">{task.date}</p>
                     </div>
-                    <Badge className={task.priority === 'High' ? 'bg-red-100 text-red-800' : 'bg-amber-100 text-amber-800'}>
+                    <Badge className={task.priority === 'High' ? 'bg-destructive/10 text-destructive' : 'bg-warning/10 text-warning'}>
                       {task.priority}
                     </Badge>
                   </div>
@@ -192,12 +192,12 @@ export const ViewFullReportModal = ({ open, onOpenChange }: ViewFullReportModalP
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center">
-                <CheckCircle className="mr-2 h-5 w-5 text-green-500" />
+                <CheckCircle className="mr-2 h-5 w-5 text-success" />
                 Executive Summary
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-gray-700">
+              <p className="text-foreground">
                 The Q1 2025 royalty audit has been completed with a comprehensive review of all
                 royalty calculations, payment schedules, and contract compliance. No material
                 discrepancies were identified during the audit period.
@@ -211,19 +211,19 @@ export const ViewFullReportModal = ({ open, onOpenChange }: ViewFullReportModalP
             </CardHeader>
             <CardContent className="space-y-2">
               <div className="flex justify-between">
-                <span className="text-gray-600">Period Covered:</span>
+                <span className="text-foreground">Period Covered:</span>
                 <span className="font-medium">January 1 - March 31, 2025</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-gray-600">Agreements Reviewed:</span>
+                <span className="text-foreground">Agreements Reviewed:</span>
                 <span className="font-medium">42 Active Agreements</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-gray-600">Total Royalties Audited:</span>
+                <span className="text-foreground">Total Royalties Audited:</span>
                 <span className="font-medium">$1,247,890</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-gray-600">Payments Verified:</span>
+                <span className="text-foreground">Payments Verified:</span>
                 <span className="font-medium">126 Transactions</span>
               </div>
             </CardContent>
@@ -236,28 +236,28 @@ export const ViewFullReportModal = ({ open, onOpenChange }: ViewFullReportModalP
             <CardContent>
               <ul className="space-y-3">
                 <li className="flex items-start">
-                  <CheckCircle className="mr-2 h-5 w-5 text-green-500 mt-0.5" />
+                  <CheckCircle className="mr-2 h-5 w-5 text-success mt-0.5" />
                   <div>
                     <p className="font-medium">Calculation Accuracy</p>
-                    <p className="text-sm text-gray-600">
+                    <p className="text-sm text-foreground">
                       All royalty calculations were accurate and in compliance with contract terms
                     </p>
                   </div>
                 </li>
                 <li className="flex items-start">
-                  <CheckCircle className="mr-2 h-5 w-5 text-green-500 mt-0.5" />
+                  <CheckCircle className="mr-2 h-5 w-5 text-success mt-0.5" />
                   <div>
                     <p className="font-medium">Payment Timeliness</p>
-                    <p className="text-sm text-gray-600">
+                    <p className="text-sm text-foreground">
                       98% of payments were processed within the contractual timeframe
                     </p>
                   </div>
                 </li>
                 <li className="flex items-start">
-                  <CheckCircle className="mr-2 h-5 w-5 text-green-500 mt-0.5" />
+                  <CheckCircle className="mr-2 h-5 w-5 text-success mt-0.5" />
                   <div>
                     <p className="font-medium">Documentation</p>
-                    <p className="text-sm text-gray-600">
+                    <p className="text-sm text-foreground">
                       Comprehensive audit trail maintained for all transactions
                     </p>
                   </div>
@@ -271,7 +271,7 @@ export const ViewFullReportModal = ({ open, onOpenChange }: ViewFullReportModalP
               <CardTitle>Recommendations</CardTitle>
             </CardHeader>
             <CardContent>
-              <ol className="list-decimal list-inside space-y-2 text-gray-700">
+              <ol className="list-decimal list-inside space-y-2 text-foreground">
                 <li>Implement automated reconciliation for high-volume agreements</li>
                 <li>Enhance reporting dashboard with real-time tracking capabilities</li>
                 <li>Schedule quarterly review meetings with major licensors</li>

@@ -103,7 +103,7 @@ export const SLAAIAssistant: React.FC<SLAAIAssistantProps> = ({
     <Card className="h-fit">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Brain className="w-5 h-5 text-purple-600" />
+          <Brain className="w-5 h-5 text-primary" />
           AI Assistant
         </CardTitle>
       </CardHeader>
@@ -111,7 +111,7 @@ export const SLAAIAssistant: React.FC<SLAAIAssistantProps> = ({
         {/* Risk Assessment */}
         <div>
           <div className="flex items-center gap-2 mb-3">
-            <AlertTriangle className="w-4 h-4 text-orange-600" />
+            <AlertTriangle className="w-4 h-4 text-warning" />
             <span className="font-medium">Risk Assessment</span>
           </div>
           <div className="space-y-2">
@@ -124,7 +124,7 @@ export const SLAAIAssistant: React.FC<SLAAIAssistantProps> = ({
             {riskFactors.length > 0 && (
               <div className="space-y-1">
                 {riskFactors.map((factor, index) => (
-                  <p key={index} className="text-xs text-orange-600">
+                  <p key={index} className="text-xs text-warning">
                     • {factor}
                   </p>
                 ))}
@@ -138,7 +138,7 @@ export const SLAAIAssistant: React.FC<SLAAIAssistantProps> = ({
         {/* Performance Prediction */}
         <div>
           <div className="flex items-center gap-2 mb-3">
-            <TrendingUp className="w-4 h-4 text-green-600" />
+            <TrendingUp className="w-4 h-4 text-success" />
             <span className="font-medium">Performance Forecast</span>
           </div>
           <div className="space-y-2 text-sm">
@@ -148,7 +148,7 @@ export const SLAAIAssistant: React.FC<SLAAIAssistantProps> = ({
             </div>
             <div className="flex justify-between">
               <span>Est. Royalties:</span>
-              <span className="font-medium text-green-600">${prediction.projectedRoyalties.toLocaleString()}</span>
+              <span className="font-medium text-success">${prediction.projectedRoyalties.toLocaleString()}</span>
             </div>
             <div className="flex justify-between">
               <span>Confidence:</span>
@@ -162,13 +162,13 @@ export const SLAAIAssistant: React.FC<SLAAIAssistantProps> = ({
         {/* Step-Specific Suggestions */}
         <div>
           <div className="flex items-center gap-2 mb-3">
-            <Lightbulb className="w-4 h-4 text-yellow-600" />
+            <Lightbulb className="w-4 h-4 text-warning" />
             <span className="font-medium">Smart Suggestions</span>
           </div>
           <div className="space-y-2">
             {suggestions.map((suggestion, index) => (
-              <div key={index} className="p-2 bg-blue-50 rounded-lg">
-                <p className="text-xs text-blue-800 mb-2">{suggestion}</p>
+              <div key={index} className="p-2 bg-info/10 rounded-lg">
+                <p className="text-xs text-info mb-2">{suggestion}</p>
                 <Button
                   size="sm"
                   variant="outline"
@@ -197,11 +197,11 @@ export const SLAAIAssistant: React.FC<SLAAIAssistantProps> = ({
 
         {/* Quick Stats */}
         <div className="grid grid-cols-2 gap-2 text-xs">
-          <div className="p-2 bg-gray-50 rounded">
+          <div className="p-2 bg-muted/40 rounded">
             <div className="font-medium">Completion</div>
             <div>{Math.round((slaData.completedSteps.length / 12) * 100)}%</div>
           </div>
-          <div className="p-2 bg-gray-50 rounded">
+          <div className="p-2 bg-muted/40 rounded">
             <div className="font-medium">Territories</div>
             <div>{slaData.territories?.length || 0}</div>
           </div>

@@ -96,21 +96,21 @@ export const InviteMemberModal: React.FC<InviteMemberModalProps> = ({
 
         <div className="space-y-6">
           {/* Project Info */}
-          <div className="bg-gray-50 p-3 rounded-lg">
-            <p className="text-sm text-gray-600">Inviting to project:</p>
-            <p className="font-medium text-gray-900">{projectTitle}</p>
+          <div className="bg-muted/40 p-3 rounded-lg">
+            <p className="text-sm text-foreground">Inviting to project:</p>
+            <p className="font-medium text-foreground">{projectTitle}</p>
           </div>
 
           {/* Suggested Members */}
           <div>
-            <Label className="text-sm font-medium text-gray-700 mb-2 block">
+            <Label className="text-sm font-medium text-foreground mb-2 block">
               Suggested Team Members
             </Label>
             <div className="space-y-2">
               {suggestedMembers.map((member) => (
                 <div
                   key={member.email}
-                  className="flex items-center justify-between p-2 border rounded-lg hover:bg-gray-50 cursor-pointer"
+                  className="flex items-center justify-between p-2 border rounded-lg hover:bg-muted/40 cursor-pointer"
                   onClick={() => handleSuggestedMemberClick(member)}
                 >
                   <div className="flex items-center gap-2">
@@ -121,7 +121,7 @@ export const InviteMemberModal: React.FC<InviteMemberModalProps> = ({
                     </Avatar>
                     <div>
                       <p className="text-sm font-medium">{member.name}</p>
-                      <p className="text-xs text-gray-500">{member.department}</p>
+                      <p className="text-xs text-foreground">{member.department}</p>
                     </div>
                   </div>
                   <Badge variant="outline" className="text-xs">
@@ -134,11 +134,11 @@ export const InviteMemberModal: React.FC<InviteMemberModalProps> = ({
 
           {/* Email Input */}
           <div>
-            <Label htmlFor="email" className="text-sm font-medium text-gray-700">
+            <Label htmlFor="email" className="text-sm font-medium text-foreground">
               Email Address *
             </Label>
             <div className="relative mt-1">
-              <Mail className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
+              <Mail className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
               <Input
                 id="email"
                 type="email"
@@ -152,7 +152,7 @@ export const InviteMemberModal: React.FC<InviteMemberModalProps> = ({
 
           {/* Role Selection */}
           <div>
-            <Label className="text-sm font-medium text-gray-700 mb-2 block">
+            <Label className="text-sm font-medium text-foreground mb-2 block">
               Role & Permissions
             </Label>
             <Select value={role} onValueChange={setRole}>
@@ -166,7 +166,7 @@ export const InviteMemberModal: React.FC<InviteMemberModalProps> = ({
                       <option.icon size={14} />
                       <div>
                         <div className="font-medium">{option.label}</div>
-                        <div className="text-xs text-gray-500">{option.description}</div>
+                        <div className="text-xs text-foreground">{option.description}</div>
                       </div>
                     </div>
                   </SelectItem>
@@ -177,7 +177,7 @@ export const InviteMemberModal: React.FC<InviteMemberModalProps> = ({
 
           {/* Optional Message */}
           <div>
-            <Label htmlFor="message" className="text-sm font-medium text-gray-700">
+            <Label htmlFor="message" className="text-sm font-medium text-foreground">
               Personal Message (Optional)
             </Label>
             <textarea
@@ -185,7 +185,7 @@ export const InviteMemberModal: React.FC<InviteMemberModalProps> = ({
               placeholder="Add a personal message to the invitation..."
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              className="mt-1 w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-brand-purple focus:border-transparent"
+              className="mt-1 w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-brand-purple focus:border-transparent"
               rows={3}
             />
           </div>

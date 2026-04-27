@@ -25,7 +25,7 @@ export const LegalSafeguards: React.FC<LegalSafeguardsProps> = ({ data, updateDa
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Shield className="w-5 h-5 text-blue-600" />
+            <Shield className="w-5 h-5 text-info" />
             Indemnification & Liability
           </CardTitle>
         </CardHeader>
@@ -96,7 +96,7 @@ export const LegalSafeguards: React.FC<LegalSafeguardsProps> = ({ data, updateDa
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Scale className="w-5 h-5 text-purple-600" />
+            <Scale className="w-5 h-5 text-primary" />
             Dispute Resolution
           </CardTitle>
         </CardHeader>
@@ -152,14 +152,14 @@ export const LegalSafeguards: React.FC<LegalSafeguardsProps> = ({ data, updateDa
         </CardContent>
       </Card>
 
-      <Card className="bg-amber-50 border-amber-200">
+      <Card className="bg-warning/10 border-warning/20">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-amber-800">
+          <CardTitle className="flex items-center gap-2 text-warning">
             <AlertTriangle className="w-5 h-5" />
             Legal Review Recommended
           </CardTitle>
         </CardHeader>
-        <CardContent className="text-sm text-amber-700">
+        <CardContent className="text-sm text-warning">
           <p>
             These legal safeguards are critical to protecting all parties. We strongly recommend 
             having these terms reviewed by legal counsel familiar with IP licensing and the 
@@ -169,9 +169,9 @@ export const LegalSafeguards: React.FC<LegalSafeguardsProps> = ({ data, updateDa
       </Card>
 
       {isComplete && (
-        <Card className="bg-green-50 border-green-200">
+        <Card className="bg-success/10 border-success/20">
           <CardContent className="pt-6">
-            <div className="flex items-center gap-2 text-green-700">
+            <div className="flex items-center gap-2 text-success">
               <CheckCircle className="w-5 h-5" />
               <span className="font-medium">Legal safeguards configured</span>
             </div>

@@ -22,39 +22,39 @@ const MonetizationDashboard = () => {
           <Card>
             <CardHeader className="pb-2">
               <CardTitle className="text-lg flex items-center">
-                <DollarSign className="h-5 w-5 mr-2 text-green-500" />
+                <DollarSign className="h-5 w-5 mr-2 text-success" />
                 Total Revenue
               </CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-2xl font-bold">$127,500</p>
-              <p className="text-xs text-gray-500">+12% from last quarter</p>
+              <p className="text-xs text-foreground">+12% from last quarter</p>
             </CardContent>
           </Card>
           
           <Card>
             <CardHeader className="pb-2">
               <CardTitle className="text-lg flex items-center">
-                <Receipt className="h-5 w-5 mr-2 text-blue-500" />
+                <Receipt className="h-5 w-5 mr-2 text-info" />
                 Invoices
               </CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-2xl font-bold">28</p>
-              <p className="text-xs text-gray-500">4 pending payment</p>
+              <p className="text-xs text-foreground">4 pending payment</p>
             </CardContent>
           </Card>
           
           <Card>
             <CardHeader className="pb-2">
               <CardTitle className="text-lg flex items-center">
-                <BarChart3 className="h-5 w-5 mr-2 text-purple-500" />
+                <BarChart3 className="h-5 w-5 mr-2 text-primary" />
                 Royalties
               </CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-2xl font-bold">$45,800</p>
-              <p className="text-xs text-gray-500">From 3 active licenses</p>
+              <p className="text-xs text-foreground">From 3 active licenses</p>
             </CardContent>
           </Card>
         </div>
@@ -84,28 +84,28 @@ const MonetizationDashboard = () => {
               <div>
                 <div className="flex justify-between">
                   <h3 className="font-medium">Sports Merchandise Expansion</h3>
-                  <span className="text-sm text-amber-500">In Review</span>
+                  <span className="text-sm text-warning">In Review</span>
                 </div>
-                <p className="text-sm text-gray-500 my-1">Proposed value: $85,000</p>
-                <CustomProgress value={65} className="h-2 bg-gray-100" indicatorClassName="bg-amber-500" />
+                <p className="text-sm text-foreground my-1">Proposed value: $85,000</p>
+                <CustomProgress value={65} className="h-2 bg-muted/40" indicatorClassName="bg-warning" />
               </div>
               
               <div>
                 <div className="flex justify-between">
                   <h3 className="font-medium">Digital Content Distribution</h3>
-                  <span className="text-sm text-green-500">Approved</span>
+                  <span className="text-sm text-success">Approved</span>
                 </div>
-                <p className="text-sm text-gray-500 my-1">Proposed value: $120,000</p>
-                <CustomProgress value={90} className="h-2 bg-gray-100" indicatorClassName="bg-green-500" />
+                <p className="text-sm text-foreground my-1">Proposed value: $120,000</p>
+                <CustomProgress value={90} className="h-2 bg-muted/40" indicatorClassName="bg-success" />
               </div>
               
               <div>
                 <div className="flex justify-between">
                   <h3 className="font-medium">International Licensing</h3>
-                  <span className="text-sm text-blue-500">Draft</span>
+                  <span className="text-sm text-info">Draft</span>
                 </div>
-                <p className="text-sm text-gray-500 my-1">Proposed value: $240,000</p>
-                <CustomProgress value={30} className="h-2 bg-gray-100" indicatorClassName="bg-blue-500" />
+                <p className="text-sm text-foreground my-1">Proposed value: $240,000</p>
+                <CustomProgress value={30} className="h-2 bg-muted/40" indicatorClassName="bg-info" />
               </div>
             </div>
           </CardContent>
@@ -124,7 +124,7 @@ const MonetizationDashboard = () => {
                   <span>Marketing</span>
                   <span>$42,500 / $50,000</span>
                 </div>
-                <CustomProgress value={85} className="h-2 mt-2 bg-gray-100" indicatorClassName="bg-brand-purple" />
+                <CustomProgress value={85} className="h-2 mt-2 bg-muted/40" indicatorClassName="bg-brand-purple" />
               </div>
               
               <div>
@@ -132,7 +132,7 @@ const MonetizationDashboard = () => {
                   <span>Product Development</span>
                   <span>$68,000 / $75,000</span>
                 </div>
-                <CustomProgress value={91} className="h-2 mt-2 bg-gray-100" indicatorClassName="bg-brand-purple" />
+                <CustomProgress value={91} className="h-2 mt-2 bg-muted/40" indicatorClassName="bg-brand-purple" />
               </div>
               
               <div>
@@ -140,7 +140,7 @@ const MonetizationDashboard = () => {
                   <span>Legal</span>
                   <span>$12,500 / $20,000</span>
                 </div>
-                <CustomProgress value={62} className="h-2 mt-2 bg-gray-100" indicatorClassName="bg-brand-purple" />
+                <CustomProgress value={62} className="h-2 mt-2 bg-muted/40" indicatorClassName="bg-brand-purple" />
               </div>
             </div>
           </CardContent>
@@ -154,35 +154,35 @@ const MonetizationDashboard = () => {
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <FileText className="h-5 w-5 text-gray-400" />
+                  <FileText className="h-5 w-5 text-muted-foreground" />
                   <div>
                     <p className="font-medium">INV-2025-042</p>
-                    <p className="text-xs text-gray-500">Sports Brand Co.</p>
+                    <p className="text-xs text-foreground">Sports Brand Co.</p>
                   </div>
                 </div>
-                <span className="text-green-500">$12,500</span>
+                <span className="text-success">$12,500</span>
               </div>
               
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <FileText className="h-5 w-5 text-gray-400" />
+                  <FileText className="h-5 w-5 text-muted-foreground" />
                   <div>
                     <p className="font-medium">INV-2025-041</p>
-                    <p className="text-xs text-gray-500">Media Partners</p>
+                    <p className="text-xs text-foreground">Media Partners</p>
                   </div>
                 </div>
-                <span className="text-green-500">$8,750</span>
+                <span className="text-success">$8,750</span>
               </div>
               
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <FileText className="h-5 w-5 text-gray-400" />
+                  <FileText className="h-5 w-5 text-muted-foreground" />
                   <div>
                     <p className="font-medium">INV-2025-040</p>
-                    <p className="text-xs text-gray-500">Retail Chain Inc.</p>
+                    <p className="text-xs text-foreground">Retail Chain Inc.</p>
                   </div>
                 </div>
-                <span className="text-amber-500">$15,200</span>
+                <span className="text-warning">$15,200</span>
               </div>
             </div>
           </CardContent>
@@ -193,9 +193,9 @@ const MonetizationDashboard = () => {
             <CardTitle className="text-lg">AI Revenue Insights</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="bg-gray-50 p-3 rounded-lg border">
+            <div className="bg-muted/40 p-3 rounded-lg border">
               <p className="font-medium mb-2 text-sm">Recommendations</p>
-              <ul className="list-disc list-inside text-sm text-gray-600 space-y-2">
+              <ul className="list-disc list-inside text-sm text-foreground space-y-2">
                 <li>Renegotiate Sports Brand contract for 15% higher royalty rate</li>
                 <li>Followup on overdue invoice #INV-2025-038</li>
                 <li>Consider expanding digital distribution channels based on current growth metrics</li>

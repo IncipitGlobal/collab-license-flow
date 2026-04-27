@@ -438,12 +438,12 @@ const ContractEditorPage = () => {
                           rows={4}
                         />
                         {clause.aiSuggestion && (
-                          <div className="bg-blue-50 p-3 rounded-md border border-blue-200">
+                          <div className="bg-info/10 p-3 rounded-md border border-info/20">
                             <div className="flex items-start gap-2">
-                              <Lightbulb className="h-4 w-4 text-blue-500 mt-0.5" />
+                              <Lightbulb className="h-4 w-4 text-info mt-0.5" />
                               <div>
-                                <p className="text-sm font-medium text-blue-800">AI Suggestion</p>
-                                <p className="text-sm text-blue-700">{clause.aiSuggestion}</p>
+                                <p className="text-sm font-medium text-info">AI Suggestion</p>
+                                <p className="text-sm text-info">{clause.aiSuggestion}</p>
                               </div>
                             </div>
                           </div>
@@ -482,9 +482,9 @@ const ContractEditorPage = () => {
                 {aiInsights.map((insight, index) => (
                   <div key={index} className="p-3 rounded-lg border">
                     <div className="flex items-start gap-2">
-                      {insight.severity === 'high' && <AlertTriangle className="h-4 w-4 text-red-500 mt-0.5" />}
-                      {insight.severity === 'medium' && <MessageSquare className="h-4 w-4 text-yellow-500 mt-0.5" />}
-                      {insight.severity === 'low' && <CheckCircle className="h-4 w-4 text-green-500 mt-0.5" />}
+                      {insight.severity === 'high' && <AlertTriangle className="h-4 w-4 text-destructive mt-0.5" />}
+                      {insight.severity === 'medium' && <MessageSquare className="h-4 w-4 text-warning mt-0.5" />}
+                      {insight.severity === 'low' && <CheckCircle className="h-4 w-4 text-success mt-0.5" />}
                       <div>
                         <p className="text-sm font-medium capitalize">{insight.type}</p>
                         <p className="text-sm text-muted-foreground">{insight.message}</p>

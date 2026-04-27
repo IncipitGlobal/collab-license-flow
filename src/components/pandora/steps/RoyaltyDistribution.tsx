@@ -142,7 +142,7 @@ export const RoyaltyDistribution: React.FC<RoyaltyDistributionProps> = ({ data, 
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Coins className="w-5 h-5 text-yellow-600" />
+            <Coins className="w-5 h-5 text-warning" />
             Multi-Party Royalty Distribution
           </CardTitle>
           <p className="text-sm text-muted-foreground">
@@ -228,12 +228,12 @@ export const RoyaltyDistribution: React.FC<RoyaltyDistributionProps> = ({ data, 
                     <div key={index} className="p-4 border rounded-lg">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center text-sm font-medium">
+                          <div className="w-8 h-8 bg-info/10 rounded-full flex items-center justify-center text-sm font-medium">
                             {entry.priority}
                           </div>
                           <div>
                             <div className="font-medium">{entry.party}</div>
-                            <div className="text-sm text-gray-600">{entry.description}</div>
+                            <div className="text-sm text-foreground">{entry.description}</div>
                           </div>
                         </div>
                         <div className="flex items-center gap-3">
@@ -251,7 +251,7 @@ export const RoyaltyDistribution: React.FC<RoyaltyDistributionProps> = ({ data, 
                       </div>
                       {index < data.distributionWaterfall!.length - 1 && (
                         <div className="flex justify-center mt-2">
-                          <ArrowDown className="w-4 h-4 text-gray-400" />
+                          <ArrowDown className="w-4 h-4 text-muted-foreground" />
                         </div>
                       )}
                     </div>
@@ -325,9 +325,9 @@ export const RoyaltyDistribution: React.FC<RoyaltyDistributionProps> = ({ data, 
                     {platformFee.volumeTiers.map((tier, index) => (
                       <div key={index} className="p-3 border rounded-lg flex items-center justify-between">
                         <div className="flex items-center gap-3">
-                          <TrendingUp className="w-4 h-4 text-green-600" />
+                          <TrendingUp className="w-4 h-4 text-success" />
                           <span>Revenue ≥ ${tier.threshold.toLocaleString()}</span>
-                          <ArrowDown className="w-3 h-3 text-gray-400" />
+                          <ArrowDown className="w-3 h-3 text-muted-foreground" />
                           <span className="font-medium">{tier.rate}% fee</span>
                         </div>
                         <Button
@@ -420,28 +420,28 @@ export const RoyaltyDistribution: React.FC<RoyaltyDistributionProps> = ({ data, 
 
       {/* Summary */}
       {data.distributionWaterfall && data.distributionWaterfall.length > 0 && (
-        <Card className="bg-yellow-50 border-yellow-200">
+        <Card className="bg-warning/10 border-warning/20">
           <CardContent className="pt-6">
             <div className="flex items-center gap-2 mb-2">
-              <Coins className="w-5 h-5 text-yellow-600" />
-              <span className="font-medium text-yellow-900">Distribution Summary</span>
+              <Coins className="w-5 h-5 text-warning" />
+              <span className="font-medium text-warning">Distribution Summary</span>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
               <div>
                 <span className="font-medium">Waterfall Entries:</span>
-                <p className="text-yellow-700">{data.distributionWaterfall.length}</p>
+                <p className="text-warning">{data.distributionWaterfall.length}</p>
               </div>
               <div>
                 <span className="font-medium">Total Allocated:</span>
-                <p className="text-yellow-700">{totalWaterfallPercentage}%</p>
+                <p className="text-warning">{totalWaterfallPercentage}%</p>
               </div>
               <div>
                 <span className="font-medium">Platform Fee:</span>
-                <p className="text-yellow-700">{platformFee.baseRate}%</p>
+                <p className="text-warning">{platformFee.baseRate}%</p>
               </div>
             </div>
             {totalWaterfallPercentage !== 100 && (
-              <div className="mt-2 p-2 bg-yellow-100 rounded text-yellow-800 text-sm">
+              <div className="mt-2 p-2 bg-warning/10 rounded text-warning text-sm">
                 <AlertTriangle className="w-4 h-4 inline mr-1" />
                 Warning: Total allocation is {totalWaterfallPercentage}%. Consider allocating the remaining {100 - totalWaterfallPercentage}%.
               </div>

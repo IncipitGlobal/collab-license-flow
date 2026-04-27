@@ -17,7 +17,7 @@ export const AmendmentTermination: React.FC<AmendmentTerminationProps> = ({ data
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Globe className="w-5 h-5 text-purple-600" />
+            <Globe className="w-5 h-5 text-primary" />
             Amendment & Termination Engine Module
             <Badge variant={isActive ? "default" : "secondary"}>
               {isActive ? "Active" : "Inactive"}
@@ -30,22 +30,22 @@ export const AmendmentTermination: React.FC<AmendmentTerminationProps> = ({ data
               <p>Amendment engine is active for controlled agreement changes and termination management.</p>
               
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="p-4 bg-blue-50 rounded-lg text-center">
-                  <Edit className="w-8 h-8 mx-auto text-blue-600 mb-2" />
+                <div className="p-4 bg-info/10 rounded-lg text-center">
+                  <Edit className="w-8 h-8 mx-auto text-info mb-2" />
                   <div className="font-medium">Draft Amendments</div>
-                  <div className="text-sm text-gray-600">Version control with digital signing</div>
+                  <div className="text-sm text-foreground">Version control with digital signing</div>
                 </div>
                 
-                <div className="p-4 bg-green-50 rounded-lg text-center">
-                  <RefreshCw className="w-8 h-8 mx-auto text-green-600 mb-2" />
+                <div className="p-4 bg-success/10 rounded-lg text-center">
+                  <RefreshCw className="w-8 h-8 mx-auto text-success mb-2" />
                   <div className="font-medium">Re-tokenization</div>
-                  <div className="text-sm text-gray-600">Token revocation and renewal logic</div>
+                  <div className="text-sm text-foreground">Token revocation and renewal logic</div>
                 </div>
                 
-                <div className="p-4 bg-orange-50 rounded-lg text-center">
-                  <AlertTriangle className="w-8 h-8 mx-auto text-orange-600 mb-2" />
+                <div className="p-4 bg-warning/10 rounded-lg text-center">
+                  <AlertTriangle className="w-8 h-8 mx-auto text-warning mb-2" />
                   <div className="font-medium">Dispute Resolution</div>
-                  <div className="text-sm text-gray-600">Metadata stamping and logs</div>
+                  <div className="text-sm text-foreground">Metadata stamping and logs</div>
                 </div>
               </div>
               
@@ -55,7 +55,7 @@ export const AmendmentTermination: React.FC<AmendmentTerminationProps> = ({ data
               </p>
             </div>
           ) : (
-            <div className="text-center py-8 text-gray-500">
+            <div className="text-center py-8 text-foreground">
               <Globe className="w-12 h-12 mx-auto mb-3 opacity-50" />
               <p>Amendment & Termination Engine will be activated after agreement tokenization (Step 16)</p>
             </div>

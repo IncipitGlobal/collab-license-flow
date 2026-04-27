@@ -270,7 +270,7 @@ const AICalculator = () => {
                 <div className="space-y-2">
                   <div className="flex justify-between">
                     <Label htmlFor="royalty-rate">Base Royalty Rate (%)</Label>
-                    <span className="text-sm text-gray-500">{baseRoyaltyRate}%</span>
+                    <span className="text-sm text-foreground">{baseRoyaltyRate}%</span>
                   </div>
                   <Slider 
                     id="royalty-rate"
@@ -314,7 +314,7 @@ const AICalculator = () => {
                 <div className="space-y-2">
                   <div className="flex justify-between">
                     <Label htmlFor="growth-rate">Historical Growth Rate (%)</Label>
-                    <span className="text-sm text-gray-500">{historicalGrowth}%</span>
+                    <span className="text-sm text-foreground">{historicalGrowth}%</span>
                   </div>
                   <Slider 
                     id="growth-rate"
@@ -387,7 +387,7 @@ const AICalculator = () => {
                 <div className="space-y-2">
                   <div className="flex justify-between">
                     <Label htmlFor="historical-growth">Historical Growth Rate (%)</Label>
-                    <span className="text-sm text-gray-500">{historicalGrowth}%</span>
+                    <span className="text-sm text-foreground">{historicalGrowth}%</span>
                   </div>
                   <Slider 
                     id="historical-growth"
@@ -415,7 +415,7 @@ const AICalculator = () => {
                   <div className="space-y-2">
                     <div className="flex justify-between">
                       <Label htmlFor="primary-contribution">Primary Partner Contribution (%)</Label>
-                      <span className="text-sm text-gray-500">{primaryContribution}%</span>
+                      <span className="text-sm text-foreground">{primaryContribution}%</span>
                     </div>
                     <Slider 
                       id="primary-contribution"
@@ -425,7 +425,7 @@ const AICalculator = () => {
                       step={1}
                       onValueChange={(value) => setPrimaryContribution(value[0])}
                     />
-                    <p className="text-xs text-gray-500">
+                    <p className="text-xs text-foreground">
                       Remaining {100 - primaryContribution}% split among {partnerCount - 1} secondary partners
                     </p>
                   </div>
@@ -463,7 +463,7 @@ const AICalculator = () => {
                   <div className="space-y-2">
                     <div className="flex justify-between">
                       <Label htmlFor="expected-growth">Expected Growth (%)</Label>
-                      <span className="text-sm text-gray-500">{expectedGrowth}%</span>
+                      <span className="text-sm text-foreground">{expectedGrowth}%</span>
                     </div>
                     <Slider 
                       id="expected-growth"
@@ -477,7 +477,7 @@ const AICalculator = () => {
                   <div className="space-y-2">
                     <div className="flex justify-between">
                       <Label htmlFor="actual-growth">Actual Growth (%)</Label>
-                      <span className="text-sm text-gray-500">{actualGrowth}%</span>
+                      <span className="text-sm text-foreground">{actualGrowth}%</span>
                     </div>
                     <Slider 
                       id="actual-growth"
@@ -489,9 +489,9 @@ const AICalculator = () => {
                   </div>
                 </div>
                 
-                <div className="bg-amber-50 rounded-md p-3 flex">
-                  <Info className="h-4 w-4 text-amber-500 mr-2 mt-0.5" />
-                  <p className="text-sm text-amber-800">
+                <div className="bg-warning/10 rounded-md p-3 flex">
+                  <Info className="h-4 w-4 text-warning mr-2 mt-0.5" />
+                  <p className="text-sm text-warning">
                     Performance analysis helps identify discrepancies between expected and actual results,
                     enabling targeted optimizations and early risk detection.
                   </p>
@@ -503,7 +503,7 @@ const AICalculator = () => {
         
         {showResults && results && (
           <div className="mt-8 space-y-6">
-            <div className="bg-gray-50 rounded-lg p-4">
+            <div className="bg-muted/40 rounded-lg p-4">
               <h3 className="font-semibold mb-4 flex items-center">
                 <Sparkles className="h-5 w-5 text-brand-purple mr-2" />
                 AI Calculation Results
@@ -511,37 +511,37 @@ const AICalculator = () => {
               
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div className="bg-white rounded-md p-3 border shadow-sm">
-                  <p className="text-sm text-gray-500">Projected Revenue</p>
+                  <p className="text-sm text-foreground">Projected Revenue</p>
                   <p className="text-xl font-bold">{formatCurrency(results.projectedRevenue)}</p>
-                  <div className="text-xs text-green-600 flex items-center mt-1">
+                  <div className="text-xs text-success flex items-center mt-1">
                     <ArrowUpRight className="h-3 w-3 mr-1" />
                     <span>{results.growthRate.toFixed(1)}% growth</span>
                   </div>
                 </div>
                 
                 <div className="bg-white rounded-md p-3 border shadow-sm">
-                  <p className="text-sm text-gray-500">Projected Royalties</p>
+                  <p className="text-sm text-foreground">Projected Royalties</p>
                   <p className="text-xl font-bold">{formatCurrency(results.projectedRoyalties)}</p>
-                  <div className="text-xs text-gray-500 mt-1">
+                  <div className="text-xs text-foreground mt-1">
                     <span>Effective Rate: {(results.projectedRoyalties / results.projectedRevenue * 100).toFixed(1)}%</span>
                   </div>
                 </div>
                 
                 <div className="bg-white rounded-md p-3 border shadow-sm">
-                  <p className="text-sm text-gray-500">Risk Assessment</p>
+                  <p className="text-sm text-foreground">Risk Assessment</p>
                   <p className={`text-xl font-bold ${
-                    results.riskFactor === 'Low' ? 'text-green-600' :
-                    results.riskFactor === 'Medium' ? 'text-amber-600' : 'text-red-600'
+                    results.riskFactor === 'Low' ? 'text-success' :
+                    results.riskFactor === 'Medium' ? 'text-warning' : 'text-destructive'
                   }`}>
                     {results.riskFactor} Risk
                   </p>
-                  <div className="text-xs text-gray-500 mt-1">
+                  <div className="text-xs text-foreground mt-1">
                     <span>Based on model confidence</span>
                   </div>
                 </div>
                 
                 <div className="bg-white rounded-md p-3 border shadow-sm">
-                  <p className="text-sm text-gray-500">
+                  <p className="text-sm text-foreground">
                     {calculationType === 'forecast' ? 'Forecast Period' :
                      calculationType === 'cobranded' ? 'Partnership Structure' :
                      'Performance Gap'}
@@ -551,7 +551,7 @@ const AICalculator = () => {
                      calculationType === 'cobranded' ? `${partnerCount} Partners` :
                      `${((actualRoyalties / targetRoyalties) * 100 - 100).toFixed(1)}%`}
                   </p>
-                  <div className="text-xs text-gray-500 mt-1">
+                  <div className="text-xs text-foreground mt-1">
                     {calculationType === 'forecast' ? 'Projected timeframe' : 
                      calculationType === 'cobranded' ? 'Collaboration model' :
                      'vs. target royalties'}
@@ -561,7 +561,7 @@ const AICalculator = () => {
               
               <div className="mt-6">
                 <h4 className="text-sm font-medium mb-2 flex items-center">
-                  <Lightbulb className="h-4 w-4 text-amber-500 mr-2" />
+                  <Lightbulb className="h-4 w-4 text-warning mr-2" />
                   AI Insights
                 </h4>
                 <div className="space-y-2">

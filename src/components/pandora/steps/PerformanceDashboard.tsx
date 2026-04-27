@@ -42,7 +42,7 @@ export const PerformanceDashboard: React.FC<PerformanceDashboardProps> = ({ data
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <BarChart3 className="w-5 h-5 text-blue-600" />
+            <BarChart3 className="w-5 h-5 text-info" />
             Performance Dashboard Module
             <Badge variant={isActive ? "default" : "secondary"}>
               {isActive ? "Active" : "Inactive"}
@@ -83,44 +83,44 @@ export const PerformanceDashboard: React.FC<PerformanceDashboardProps> = ({ data
                     <Card>
                       <CardContent className="p-4">
                         <div className="flex items-center gap-2">
-                          <DollarSign className="w-4 h-4 text-green-600" />
+                          <DollarSign className="w-4 h-4 text-success" />
                           <span className="text-sm font-medium">Total Revenue</span>
                         </div>
                         <div className="text-2xl font-bold">$24,562</div>
-                        <div className="text-xs text-green-600">+12.5% from last month</div>
+                        <div className="text-xs text-success">+12.5% from last month</div>
                       </CardContent>
                     </Card>
 
                     <Card>
                       <CardContent className="p-4">
                         <div className="flex items-center gap-2">
-                          <Users className="w-4 h-4 text-blue-600" />
+                          <Users className="w-4 h-4 text-info" />
                           <span className="text-sm font-medium">Active Licenses</span>
                         </div>
                         <div className="text-2xl font-bold">347</div>
-                        <div className="text-xs text-blue-600">+23 new this month</div>
+                        <div className="text-xs text-info">+23 new this month</div>
                       </CardContent>
                     </Card>
 
                     <Card>
                       <CardContent className="p-4">
                         <div className="flex items-center gap-2">
-                          <Globe className="w-4 h-4 text-purple-600" />
+                          <Globe className="w-4 h-4 text-primary" />
                           <span className="text-sm font-medium">Territories</span>
                         </div>
                         <div className="text-2xl font-bold">12</div>
-                        <div className="text-xs text-purple-600">Across 4 continents</div>
+                        <div className="text-xs text-primary">Across 4 continents</div>
                       </CardContent>
                     </Card>
 
                     <Card>
                       <CardContent className="p-4">
                         <div className="flex items-center gap-2">
-                          <TrendingUp className="w-4 h-4 text-orange-600" />
+                          <TrendingUp className="w-4 h-4 text-warning" />
                           <span className="text-sm font-medium">Growth Rate</span>
                         </div>
                         <div className="text-2xl font-bold">18.2%</div>
-                        <div className="text-xs text-orange-600">Year over year</div>
+                        <div className="text-xs text-warning">Year over year</div>
                       </CardContent>
                     </Card>
                   </div>
@@ -131,11 +131,11 @@ export const PerformanceDashboard: React.FC<PerformanceDashboardProps> = ({ data
                     </CardHeader>
                     <CardContent>
                       <div className="space-y-3">
-                        <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg">
-                          <Bell className="w-5 h-5 text-green-600" />
+                        <div className="flex items-center gap-3 p-3 bg-success/10 rounded-lg">
+                          <Bell className="w-5 h-5 text-success" />
                           <div>
                             <div className="font-medium">New License Agreement</div>
-                            <div className="text-sm text-gray-600">Fashion brand XYZ signed exclusive rights</div>
+                            <div className="text-sm text-foreground">Fashion brand XYZ signed exclusive rights</div>
                           </div>
                         </div>
                       </div>
@@ -155,11 +155,11 @@ export const PerformanceDashboard: React.FC<PerformanceDashboardProps> = ({ data
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div className="p-4 border rounded-lg">
                           <div className="font-medium">Monthly Recurring Revenue</div>
-                          <div className="text-2xl font-bold text-green-600">$8,420</div>
+                          <div className="text-2xl font-bold text-success">$8,420</div>
                         </div>
                         <div className="p-4 border rounded-lg">
                           <div className="font-medium">One-time Payments</div>
-                          <div className="text-2xl font-bold text-blue-600">$16,142</div>
+                          <div className="text-2xl font-bold text-info">$16,142</div>
                         </div>
                       </div>
                     </CardContent>
@@ -174,7 +174,7 @@ export const PerformanceDashboard: React.FC<PerformanceDashboardProps> = ({ data
                     <CardContent>
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                         <div className="p-4 border rounded-lg text-center">
-                          <Eye className="w-8 h-8 mx-auto text-blue-600 mb-2" />
+                          <Eye className="w-8 h-8 mx-auto text-info mb-2" />
                           <div className="font-medium">Total Views</div>
                           <div className="text-xl font-bold">2.3M</div>
                         </div>
@@ -191,7 +191,7 @@ export const PerformanceDashboard: React.FC<PerformanceDashboardProps> = ({ data
                     <CardContent>
                       <div className="space-y-4">
                         <div className="flex items-center gap-2">
-                          <MapPin className="w-4 h-4 text-gray-600" />
+                          <MapPin className="w-4 h-4 text-foreground" />
                           <span className="font-medium">Top Performing Regions</span>
                         </div>
                         <div className="space-y-2">
@@ -221,9 +221,9 @@ export const PerformanceDashboard: React.FC<PerformanceDashboardProps> = ({ data
                     <CardContent>
                       <div className="space-y-3">
                         {activeAlerts > 0 && (
-                          <div className="flex items-center justify-between p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
+                          <div className="flex items-center justify-between p-3 bg-warning/10 border border-warning/20 rounded-lg">
                             <div className="flex items-center gap-2">
-                              <Bell className="w-4 h-4 text-yellow-600" />
+                              <Bell className="w-4 h-4 text-warning" />
                               <span className="font-medium">Payment Due Reminder</span>
                             </div>
                             <Button variant="outline" size="sm" onClick={dismissAlert}>
@@ -243,7 +243,7 @@ export const PerformanceDashboard: React.FC<PerformanceDashboardProps> = ({ data
               </Tabs>
             </div>
           ) : (
-            <div className="text-center py-8 text-gray-500">
+            <div className="text-center py-8 text-foreground">
               <BarChart3 className="w-12 h-12 mx-auto mb-3 opacity-50" />
               <p>Performance Dashboard will be activated after agreement tokenization (Step 16)</p>
             </div>

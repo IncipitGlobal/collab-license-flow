@@ -48,7 +48,7 @@ export const RoyaltyDistribution: React.FC<RoyaltyDistributionProps> = ({ data, 
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Coins className="w-5 h-5 text-yellow-600" />
+            <Coins className="w-5 h-5 text-warning" />
             Multi-Party Revenue Distribution
           </CardTitle>
         </CardHeader>
@@ -91,7 +91,7 @@ export const RoyaltyDistribution: React.FC<RoyaltyDistributionProps> = ({ data, 
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <TrendingDown className="w-5 h-5 text-green-600" />
+            <TrendingDown className="w-5 h-5 text-success" />
             Distribution Configuration
             <Badge variant={isValid ? "default" : "destructive"} className="ml-auto">
               {totalPercentage.toFixed(1)}% Allocated
@@ -204,9 +204,9 @@ export const RoyaltyDistribution: React.FC<RoyaltyDistributionProps> = ({ data, 
           </Card>
 
           {!isValid && distributions.length > 0 && (
-            <Card className="bg-amber-50 border-amber-200">
+            <Card className="bg-warning/10 border-warning/20">
               <CardContent className="pt-4">
-                <div className="flex items-center gap-2 text-amber-700">
+                <div className="flex items-center gap-2 text-warning">
                   <AlertCircle className="w-5 h-5" />
                   <span className="text-sm font-medium">
                     Distribution percentages must total 100%. Current total: {totalPercentage.toFixed(1)}%
@@ -217,9 +217,9 @@ export const RoyaltyDistribution: React.FC<RoyaltyDistributionProps> = ({ data, 
           )}
 
           {isValid && distributions.length > 0 && (
-            <Card className="bg-green-50 border-green-200">
+            <Card className="bg-success/10 border-success/20">
               <CardContent className="pt-4">
-                <div className="flex items-center gap-2 text-green-700">
+                <div className="flex items-center gap-2 text-success">
                   <CheckCircle className="w-5 h-5" />
                   <span className="text-sm font-medium">
                     Distribution configuration is valid ({distributions.length} parties)

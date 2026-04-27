@@ -48,7 +48,7 @@ export const PerformanceDashboard: React.FC<PerformanceDashboardProps> = ({
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-4">
-          <Badge variant="outline" className="text-green-600">
+          <Badge variant="outline" className="text-success">
             <Activity className="w-3 h-3 mr-1" />
             Live Dashboard
           </Badge>
@@ -73,8 +73,8 @@ export const PerformanceDashboard: React.FC<PerformanceDashboardProps> = ({
         {kpiMetrics.map((kpi) => (
           <Card key={kpi.id} className="relative overflow-hidden">
             <div className={`absolute top-0 left-0 right-0 h-1 ${
-              kpi.status === 'good' ? 'bg-green-500' : 
-              kpi.status === 'warning' ? 'bg-yellow-500' : 'bg-red-500'
+              kpi.status === 'good' ? 'bg-success' : 
+              kpi.status === 'warning' ? 'bg-warning' : 'bg-destructive'
             }`} />
             <CardContent className="pt-6">
               <div className="flex items-center justify-between">
@@ -102,7 +102,7 @@ export const PerformanceDashboard: React.FC<PerformanceDashboardProps> = ({
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Globe className="w-5 h-5 text-blue-600" />
+            <Globe className="w-5 h-5 text-info" />
             Territory Performance Overview
           </CardTitle>
         </CardHeader>
@@ -122,7 +122,7 @@ export const PerformanceDashboard: React.FC<PerformanceDashboardProps> = ({
                     <div className="text-xs text-muted-foreground">Revenue</div>
                   </div>
                   <div className="text-center">
-                    <div className="text-lg font-bold text-green-600">+{territory.growth}%</div>
+                    <div className="text-lg font-bold text-success">+{territory.growth}%</div>
                     <div className="text-xs text-muted-foreground">Growth</div>
                   </div>
                   <div className="text-center">
@@ -140,28 +140,28 @@ export const PerformanceDashboard: React.FC<PerformanceDashboardProps> = ({
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Activity className="w-5 h-5 text-green-600" />
+            <Activity className="w-5 h-5 text-success" />
             Real-time Activity Feed
           </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="space-y-3">
-            <div className="flex items-center gap-3 p-3 bg-green-50 border border-green-200 rounded-lg">
-              <CheckCircle className="w-5 h-5 text-green-600" />
+            <div className="flex items-center gap-3 p-3 bg-success/10 border border-success/20 rounded-lg">
+              <CheckCircle className="w-5 h-5 text-success" />
               <div className="flex-1">
                 <p className="text-sm font-medium">New partnership activated in Germany</p>
                 <p className="text-xs text-muted-foreground">2 minutes ago</p>
               </div>
             </div>
-            <div className="flex items-center gap-3 p-3 bg-blue-50 border border-blue-200 rounded-lg">
-              <DollarSign className="w-5 h-5 text-blue-600" />
+            <div className="flex items-center gap-3 p-3 bg-info/10 border border-info/20 rounded-lg">
+              <DollarSign className="w-5 h-5 text-info" />
               <div className="flex-1">
                 <p className="text-sm font-medium">Revenue milestone reached: $280K</p>
                 <p className="text-xs text-muted-foreground">15 minutes ago</p>
               </div>
             </div>
-            <div className="flex items-center gap-3 p-3 bg-orange-50 border border-orange-200 rounded-lg">
-              <Shield className="w-5 h-5 text-orange-600" />
+            <div className="flex items-center gap-3 p-3 bg-warning/10 border border-warning/20 rounded-lg">
+              <Shield className="w-5 h-5 text-warning" />
               <div className="flex-1">
                 <p className="text-sm font-medium">Compliance audit completed for EMEA region</p>
                 <p className="text-xs text-muted-foreground">1 hour ago</p>

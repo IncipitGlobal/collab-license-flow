@@ -48,11 +48,11 @@ const PaymentSchedulePage = () => {
   const getStatusBadge = (status: string) => {
     switch (status) {
       case 'Scheduled':
-        return <Badge className="bg-blue-100 text-blue-800 border-blue-200">{status}</Badge>;
+        return <Badge className="bg-info/10 text-info border-info/20">{status}</Badge>;
       case 'Pending Approval':
-        return <Badge className="bg-amber-100 text-amber-800 border-amber-200">{status}</Badge>;
+        return <Badge className="bg-warning/10 text-warning border-warning/20">{status}</Badge>;
       case 'Under Review':
-        return <Badge className="bg-purple-100 text-purple-800 border-purple-200">{status}</Badge>;
+        return <Badge className="bg-primary/10 text-primary border-primary/20">{status}</Badge>;
       default:
         return <Badge>{status}</Badge>;
     }
@@ -71,7 +71,7 @@ const PaymentSchedulePage = () => {
             Back to RoyalFin
           </Button>
           <h1 className="text-2xl font-bold">Payment Schedule</h1>
-          <p className="text-gray-500">View and manage upcoming royalty payments</p>
+          <p className="text-foreground">View and manage upcoming royalty payments</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -84,7 +84,7 @@ const PaymentSchedulePage = () => {
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">$116,850</div>
-              <div className="text-xs text-gray-500 mt-1">4 payments this month</div>
+              <div className="text-xs text-foreground mt-1">4 payments this month</div>
             </CardContent>
           </Card>
 
@@ -97,7 +97,7 @@ const PaymentSchedulePage = () => {
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">June 1</div>
-              <div className="text-xs text-gray-500 mt-1">7 days remaining</div>
+              <div className="text-xs text-foreground mt-1">7 days remaining</div>
             </CardContent>
           </Card>
 
@@ -110,7 +110,7 @@ const PaymentSchedulePage = () => {
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">12</div>
-              <div className="text-xs text-gray-500 mt-1">With scheduled payments</div>
+              <div className="text-xs text-foreground mt-1">With scheduled payments</div>
             </CardContent>
           </Card>
         </div>

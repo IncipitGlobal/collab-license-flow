@@ -17,7 +17,7 @@ export const AuditTrail: React.FC<AuditTrailProps> = ({ data, updateData }) => {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Settings className="w-5 h-5 text-gray-600" />
+            <Settings className="w-5 h-5 text-foreground" />
             Audit Trail Module
             <Badge variant={isActive ? "default" : "secondary"}>
               {isActive ? "Active" : "Inactive"}
@@ -30,27 +30,27 @@ export const AuditTrail: React.FC<AuditTrailProps> = ({ data, updateData }) => {
               <p>Immutable audit trail is now logging all agreement changes and signatures.</p>
               
               <div className="space-y-3">
-                <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg">
-                  <Clock className="w-5 h-5 text-green-600" />
+                <div className="flex items-center gap-3 p-3 bg-success/10 rounded-lg">
+                  <Clock className="w-5 h-5 text-success" />
                   <div>
                     <div className="font-medium">Agreement Tokenized</div>
-                    <div className="text-sm text-gray-600">2024-01-15 14:30:22 UTC</div>
+                    <div className="text-sm text-foreground">2024-01-15 14:30:22 UTC</div>
                   </div>
                 </div>
                 
-                <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg">
-                  <Shield className="w-5 h-5 text-blue-600" />
+                <div className="flex items-center gap-3 p-3 bg-info/10 rounded-lg">
+                  <Shield className="w-5 h-5 text-info" />
                   <div>
                     <div className="font-medium">Digital Signature Applied</div>
-                    <div className="text-sm text-gray-600">2024-01-15 14:29:45 UTC</div>
+                    <div className="text-sm text-foreground">2024-01-15 14:29:45 UTC</div>
                   </div>
                 </div>
                 
-                <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
-                  <FileText className="w-5 h-5 text-gray-600" />
+                <div className="flex items-center gap-3 p-3 bg-muted/40 rounded-lg">
+                  <FileText className="w-5 h-5 text-foreground" />
                   <div>
                     <div className="font-medium">Final Review Completed</div>
-                    <div className="text-sm text-gray-600">2024-01-15 14:25:12 UTC</div>
+                    <div className="text-sm text-foreground">2024-01-15 14:25:12 UTC</div>
                   </div>
                 </div>
               </div>
@@ -60,7 +60,7 @@ export const AuditTrail: React.FC<AuditTrailProps> = ({ data, updateData }) => {
               </p>
             </div>
           ) : (
-            <div className="text-center py-8 text-gray-500">
+            <div className="text-center py-8 text-foreground">
               <Settings className="w-12 h-12 mx-auto mb-3 opacity-50" />
               <p>Audit Trail will be activated after agreement tokenization (Step 16)</p>
             </div>

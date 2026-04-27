@@ -97,7 +97,7 @@ export const CoBrandingPartnership: React.FC<CoBrandingPartnershipProps> = ({ da
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Users className="w-5 h-5 text-purple-600" />
+            <Users className="w-5 h-5 text-primary" />
             Co-branding & Partnership Management
           </CardTitle>
           <p className="text-sm text-muted-foreground">
@@ -122,10 +122,10 @@ export const CoBrandingPartnership: React.FC<CoBrandingPartnershipProps> = ({ da
                   <div className="flex items-center justify-between p-4 border rounded-lg">
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
-                        <FileText className="w-4 h-4 text-blue-600" />
+                        <FileText className="w-4 h-4 text-info" />
                         <span className="font-medium">Enable Co-branding</span>
                       </div>
-                      <p className="text-sm text-gray-600">
+                      <p className="text-sm text-foreground">
                         Allow joint branding and co-marketing activities
                       </p>
                     </div>
@@ -150,19 +150,19 @@ export const CoBrandingPartnership: React.FC<CoBrandingPartnershipProps> = ({ da
                       </Button>
                     </div>
                     {data.brandGuidelinesFile && (
-                      <p className="text-sm text-green-600">
+                      <p className="text-sm text-success">
                         ✓ {data.brandGuidelinesFile.name} uploaded
                       </p>
                     )}
                   </div>
 
                   {data.allowCobranding && (
-                    <div className="p-4 bg-purple-50 rounded-lg">
+                    <div className="p-4 bg-primary/10 rounded-lg">
                       <div className="flex items-center gap-2 mb-2">
-                        <CheckCircle className="w-4 h-4 text-purple-600" />
-                        <span className="font-medium text-purple-900">Co-branding Enabled</span>
+                        <CheckCircle className="w-4 h-4 text-primary" />
+                        <span className="font-medium text-primary">Co-branding Enabled</span>
                       </div>
-                      <p className="text-sm text-purple-700">
+                      <p className="text-sm text-primary">
                         Partners can now use joint branding subject to the uploaded guidelines and restrictions
                       </p>
                     </div>
@@ -234,11 +234,11 @@ export const CoBrandingPartnership: React.FC<CoBrandingPartnershipProps> = ({ da
                           <div className="flex items-start justify-between">
                             <div className="space-y-2">
                               <div className="flex items-center gap-2">
-                                <Calendar className="w-4 h-4 text-blue-600" />
+                                <Calendar className="w-4 h-4 text-info" />
                                 <span className="font-medium">{commitment.party}</span>
                                 <Badge variant="outline">{commitment.deadline}</Badge>
                               </div>
-                              <p className="text-sm text-gray-600">{commitment.commitment}</p>
+                              <p className="text-sm text-foreground">{commitment.commitment}</p>
                             </div>
                             <Button
                               variant="ghost"
@@ -284,7 +284,7 @@ export const CoBrandingPartnership: React.FC<CoBrandingPartnershipProps> = ({ da
                         {data.crossPromotionalTerms.map((term, index) => (
                           <div key={index} className="flex items-center justify-between p-3 border rounded-lg">
                             <div className="flex items-center gap-2">
-                              <Megaphone className="w-4 h-4 text-green-600" />
+                              <Megaphone className="w-4 h-4 text-success" />
                               <span className="text-sm">{term}</span>
                             </div>
                             <Button
@@ -316,7 +316,7 @@ export const CoBrandingPartnership: React.FC<CoBrandingPartnershipProps> = ({ da
                         <div
                           key={restriction}
                           className={`p-3 border rounded-lg cursor-pointer transition-colors ${
-                            isSelected ? 'bg-blue-50 border-blue-200' : 'hover:bg-gray-50'
+                            isSelected ? 'bg-info/10 border-info/20' : 'hover:bg-muted/40'
                           }`}
                           onClick={() => {
                             const current = data.brandingRestrictions || [];
@@ -328,7 +328,7 @@ export const CoBrandingPartnership: React.FC<CoBrandingPartnershipProps> = ({ da
                         >
                           <div className="flex items-center gap-2">
                             {isSelected ? (
-                              <CheckCircle className="w-4 h-4 text-blue-600" />
+                              <CheckCircle className="w-4 h-4 text-info" />
                             ) : (
                               <div className="w-4 h-4 border rounded-full" />
                             )}
@@ -346,26 +346,26 @@ export const CoBrandingPartnership: React.FC<CoBrandingPartnershipProps> = ({ da
       </Card>
 
       {/* Summary Card */}
-      <Card className="bg-blue-50 border-blue-200">
+      <Card className="bg-info/10 border-info/20">
         <CardContent className="pt-6">
           <div className="flex items-center gap-2 mb-2">
-            <Target className="w-5 h-5 text-blue-600" />
-            <span className="font-medium text-blue-900">Co-branding Configuration Summary</span>
+            <Target className="w-5 h-5 text-info" />
+            <span className="font-medium text-info">Co-branding Configuration Summary</span>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
             <div>
               <span className="font-medium">Co-branding Status:</span>
-              <p className={data.allowCobranding ? 'text-green-600' : 'text-gray-600'}>
+              <p className={data.allowCobranding ? 'text-success' : 'text-foreground'}>
                 {data.allowCobranding ? 'Enabled' : 'Disabled'}
               </p>
             </div>
             <div>
               <span className="font-medium">Marketing Commitments:</span>
-              <p className="text-blue-700">{data.marketingCommitments?.length || 0} active</p>
+              <p className="text-info">{data.marketingCommitments?.length || 0} active</p>
             </div>
             <div>
               <span className="font-medium">Brand Restrictions:</span>
-              <p className="text-blue-700">{data.brandingRestrictions?.length || 0} applied</p>
+              <p className="text-info">{data.brandingRestrictions?.length || 0} applied</p>
             </div>
           </div>
         </CardContent>

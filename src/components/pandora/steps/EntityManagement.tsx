@@ -134,7 +134,7 @@ export const EntityManagement: React.FC<EntityManagementProps> = ({
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Users className="w-5 h-5 text-blue-600" />
+            <Users className="w-5 h-5 text-info" />
             Entity Management
           </CardTitle>
           <p className="text-sm text-muted-foreground">
@@ -256,7 +256,7 @@ export const EntityManagement: React.FC<EntityManagementProps> = ({
             </div>
 
             {validationError && (
-              <div className="text-sm text-red-500 mt-2">
+              <div className="text-sm text-destructive mt-2">
                 {validationError}
               </div>
             )}
@@ -266,7 +266,7 @@ export const EntityManagement: React.FC<EntityManagementProps> = ({
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="font-medium">Parties ({data.parties.length})</h3>
-                <div className={`text-sm ${isRevenueValid ? 'text-green-600' : 'text-red-500'}`}>
+                <div className={`text-sm ${isRevenueValid ? 'text-success' : 'text-destructive'}`}>
                   Total Revenue Share: {totalRevenue.toFixed(2)}%
                   {!isRevenueValid && ' (Must equal 100%)'}
                 </div>
@@ -277,9 +277,9 @@ export const EntityManagement: React.FC<EntityManagementProps> = ({
                   <div key={party.id} className="p-4 border rounded-lg">
                     <div className="flex items-start justify-between mb-4">
                       <div className="flex items-center gap-2">
-                        {party.role === 'licensor' && <Building className="w-5 h-5 text-blue-600" />}
-                        {party.role === 'licensee' && <Users className="w-5 h-5 text-green-600" />}
-                        {party.role === 'platform' && <Globe className="w-5 h-5 text-purple-600" />}
+                        {party.role === 'licensor' && <Building className="w-5 h-5 text-info" />}
+                        {party.role === 'licensee' && <Users className="w-5 h-5 text-success" />}
+                        {party.role === 'platform' && <Globe className="w-5 h-5 text-primary" />}
                         <div>
                           <div className="font-medium">{party.legalName}</div>
                           <div className="text-sm text-muted-foreground capitalize">{party.role}</div>
@@ -313,7 +313,7 @@ export const EntityManagement: React.FC<EntityManagementProps> = ({
                       </div>
                       <div className="flex items-center justify-end">
                         {party.businessValidated ? (
-                          <Badge variant="outline" className="text-green-600">
+                          <Badge variant="outline" className="text-success">
                             <CheckCircle className="w-3 h-3 mr-1" />
                             Validated
                           </Badge>
@@ -333,7 +333,7 @@ export const EntityManagement: React.FC<EntityManagementProps> = ({
               </div>
             </div>
           ) : (
-            <div className="text-center py-8 text-gray-500">
+            <div className="text-center py-8 text-foreground">
               <Users className="w-12 h-12 mx-auto mb-3 opacity-50" />
               <p>No parties added yet</p>
               <p className="text-sm">Add at least two parties (licensor and licensee)</p>
@@ -343,19 +343,19 @@ export const EntityManagement: React.FC<EntityManagementProps> = ({
       </Card>
 
       {data.parties && data.parties.length >= 2 ? (
-        <Card className={isRevenueValid ? "bg-green-50 border-green-200" : "bg-yellow-50 border-yellow-200"}>
+        <Card className={isRevenueValid ? "bg-success/10 border-success/20" : "bg-warning/10 border-warning/20"}>
           <CardContent className="pt-6">
             <div className="flex items-center gap-2">
               {isRevenueValid ? (
-                <CheckCircle className="w-5 h-5 text-green-600" />
+                <CheckCircle className="w-5 h-5 text-success" />
               ) : (
-                <AlertTriangle className="w-5 h-5 text-yellow-600" />
+                <AlertTriangle className="w-5 h-5 text-warning" />
               )}
-              <span className={`font-medium ${isRevenueValid ? "text-green-900" : "text-yellow-900"}`}>
+              <span className={`font-medium ${isRevenueValid ? "text-success" : "text-warning"}`}>
                 Entity Configuration {isRevenueValid ? 'Complete' : 'Incomplete'}
               </span>
             </div>
-            <p className={`text-sm mt-1 ${isRevenueValid ? "text-green-600" : "text-yellow-600"}`}>
+            <p className={`text-sm mt-1 ${isRevenueValid ? "text-success" : "text-warning"}`}>
               {isRevenueValid 
                 ? `${data.parties.length} parties configured with balanced revenue shares.`
                 : `Revenue shares must total exactly 100% (currently ${totalRevenue.toFixed(2)}%).`}
@@ -363,13 +363,13 @@ export const EntityManagement: React.FC<EntityManagementProps> = ({
           </CardContent>
         </Card>
       ) : (
-        <Card className="bg-yellow-50 border-yellow-200">
+        <Card className="bg-warning/10 border-warning/20">
           <CardContent className="pt-6">
             <div className="flex items-center gap-2">
-              <AlertTriangle className="w-5 h-5 text-yellow-600" />
-              <span className="font-medium text-yellow-900">Entity Configuration Incomplete</span>
+              <AlertTriangle className="w-5 h-5 text-warning" />
+              <span className="font-medium text-warning">Entity Configuration Incomplete</span>
             </div>
-            <p className="text-sm text-yellow-600 mt-1">
+            <p className="text-sm text-warning mt-1">
               At least 2 parties (licensor and licensee) are required.
             </p>
           </CardContent>

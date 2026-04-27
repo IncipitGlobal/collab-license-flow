@@ -116,7 +116,7 @@ export const ScenarioSimulation: React.FC<ScenarioSimulationProps> = ({ data, up
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Brain className="w-5 h-5 text-purple-600" />
+            <Brain className="w-5 h-5 text-primary" />
             Scenario Input Parameters
           </CardTitle>
         </CardHeader>
@@ -173,7 +173,7 @@ export const ScenarioSimulation: React.FC<ScenarioSimulationProps> = ({ data, up
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <TrendingUp className="w-5 h-5 text-green-600" />
+                <TrendingUp className="w-5 h-5 text-success" />
                 Revenue Scenarios
               </CardTitle>
             </CardHeader>
@@ -215,29 +215,29 @@ export const ScenarioSimulation: React.FC<ScenarioSimulationProps> = ({ data, up
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Zap className="w-5 h-5 text-yellow-600" />
+                <Zap className="w-5 h-5 text-warning" />
                 AI Optimization Recommendations
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
               {suggestions.map((suggestion, index) => (
-                <Card key={index} className="bg-blue-50 border-blue-200">
+                <Card key={index} className="bg-info/10 border-info/20">
                   <CardContent className="pt-4">
                     <div className="flex gap-3">
-                      <div className="w-6 h-6 rounded-full bg-blue-500 text-white flex items-center justify-center text-xs font-bold flex-shrink-0">
+                      <div className="w-6 h-6 rounded-full bg-info text-white flex items-center justify-center text-xs font-bold flex-shrink-0">
                         {index + 1}
                       </div>
-                      <p className="text-sm text-blue-900">{suggestion}</p>
+                      <p className="text-sm text-info">{suggestion}</p>
                     </div>
                   </CardContent>
                 </Card>
               ))}
 
-              <Card className="bg-amber-50 border-amber-200">
+              <Card className="bg-warning/10 border-warning/20">
                 <CardContent className="pt-4">
                   <div className="flex items-start gap-2">
-                    <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
-                    <div className="text-sm text-amber-700">
+                    <AlertTriangle className="w-5 h-5 text-warning flex-shrink-0 mt-0.5" />
+                    <div className="text-sm text-warning">
                       <p className="font-medium mb-1">Model Limitations</p>
                       <p>
                         These simulations are AI-generated estimates based on historical data. 

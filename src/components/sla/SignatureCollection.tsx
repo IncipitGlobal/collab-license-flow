@@ -118,7 +118,7 @@ export function SignatureCollection({ draftId, isApproved, onSignatureComplete, 
         setHasUserSigned(true);
       }
       toast.success('New signature collected!', {
-        icon: <Radio className="h-4 w-4 text-green-500 animate-pulse" />
+        icon: <Radio className="h-4 w-4 text-success animate-pulse" />
       });
     },
     onDelete: (sigId) => {
@@ -348,9 +348,9 @@ export function SignatureCollection({ draftId, isApproved, onSignatureComplete, 
 
   if (!isApproved) {
     return (
-      <Card className="border-yellow-500/30 bg-yellow-500/5">
+      <Card className="border-warning/40 bg-warning/5">
         <CardContent className="pt-6">
-          <div className="flex items-center gap-3 text-yellow-500">
+          <div className="flex items-center gap-3 text-warning">
             <AlertCircle className="h-5 w-5" />
             <p>Agreement must be fully approved before signatures can be collected.</p>
           </div>
@@ -368,7 +368,7 @@ export function SignatureCollection({ draftId, isApproved, onSignatureComplete, 
               <CardTitle className="flex items-center gap-2">
                 <FileSignature className="h-5 w-5" />
                 Digital Signatures
-                <Badge variant="outline" className="ml-2 bg-green-500/10 text-green-600 border-green-500/30">
+                <Badge variant="outline" className="ml-2 bg-success/10 text-success border-success/40">
                   <Radio className="h-3 w-3 mr-1 animate-pulse" />
                   Live
                 </Badge>
@@ -396,7 +396,7 @@ export function SignatureCollection({ draftId, isApproved, onSignatureComplete, 
             </div>
             <div className="w-full bg-muted rounded-full h-2">
               <div 
-                className="bg-green-500 h-2 rounded-full transition-all"
+                className="bg-success h-2 rounded-full transition-all"
                 style={{ width: `${requiredSigners > 0 ? (collectedSignatures / requiredSigners) * 100 : 0}%` }}
               />
             </div>
@@ -426,7 +426,7 @@ export function SignatureCollection({ draftId, isApproved, onSignatureComplete, 
                     <div className="flex items-center gap-3">
                       {hasSigned ? (
                         <>
-                          <Badge className="bg-green-500/20 text-green-600 border-green-500/30">
+                          <Badge className="bg-success/20 text-success border-success/40">
                             <CheckCircle2 className="h-3 w-3 mr-1" />
                             Signed
                           </Badge>
@@ -435,7 +435,7 @@ export function SignatureCollection({ draftId, isApproved, onSignatureComplete, 
                           </span>
                         </>
                       ) : (
-                        <Badge className="bg-blue-500/20 text-blue-600 border-blue-500/30">
+                        <Badge className="bg-info/20 text-info border-info/40">
                           <Clock className="h-3 w-3 mr-1" />
                           Pending
                         </Badge>
@@ -449,11 +449,11 @@ export function SignatureCollection({ draftId, isApproved, onSignatureComplete, 
 
           {/* Finalization Status */}
           {allSigned && (
-            <div className="p-4 bg-green-500/10 border border-green-500/30 rounded-lg">
+            <div className="p-4 bg-success/10 border border-success/40 rounded-lg">
               <div className="flex items-center gap-3">
-                <Shield className="h-6 w-6 text-green-600" />
+                <Shield className="h-6 w-6 text-success" />
                 <div>
-                  <p className="font-medium text-green-600">Agreement Fully Executed</p>
+                  <p className="font-medium text-success">Agreement Fully Executed</p>
                   <p className="text-sm text-muted-foreground">
                     All required signatures have been collected. The agreement is now legally binding.
                   </p>

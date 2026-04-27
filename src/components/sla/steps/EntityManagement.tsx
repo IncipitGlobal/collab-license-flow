@@ -96,7 +96,7 @@ export const EntityManagement: React.FC<EntityManagementProps> = ({
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Users className="w-5 h-5 text-blue-600" />
+            <Users className="w-5 h-5 text-info" />
             Agreement Parties
             <Badge variant={data.parties && data.parties.length >= 2 ? "default" : "destructive"}>
               {data.parties?.length || 0} parties
@@ -112,7 +112,7 @@ export const EntityManagement: React.FC<EntityManagementProps> = ({
                     <div className="flex items-center gap-2">
                       <Badge variant="outline">{party.role}</Badge>
                       {party.businessValidated && (
-                        <CheckCircle className="w-4 h-4 text-green-600" />
+                        <CheckCircle className="w-4 h-4 text-success" />
                       )}
                     </div>
                     <Button
@@ -165,29 +165,29 @@ export const EntityManagement: React.FC<EntityManagementProps> = ({
               ))}
               
               {/* Revenue Share Summary */}
-              <div className={`p-3 rounded-lg ${isRevenueValid ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200'}`}>
+              <div className={`p-3 rounded-lg ${isRevenueValid ? 'bg-success/10 border-success/20' : 'bg-destructive/10 border-destructive/20'}`}>
                 <div className="flex justify-between items-center">
                   <span className="font-medium">Total Revenue Share:</span>
                   <div className="flex items-center gap-2">
-                    <span className={`font-bold ${isRevenueValid ? 'text-green-700' : 'text-red-700'}`}>
+                    <span className={`font-bold ${isRevenueValid ? 'text-success' : 'text-destructive'}`}>
                       {totalRevenue.toFixed(2)}%
                     </span>
                     {isRevenueValid ? (
-                      <CheckCircle className="w-4 h-4 text-green-600" />
+                      <CheckCircle className="w-4 h-4 text-success" />
                     ) : (
-                      <AlertCircle className="w-4 h-4 text-red-600" />
+                      <AlertCircle className="w-4 h-4 text-destructive" />
                     )}
                   </div>
                 </div>
                 {!isRevenueValid && (
-                  <p className="text-sm text-red-600 mt-1">
+                  <p className="text-sm text-destructive mt-1">
                     Revenue shares must total exactly 100%
                   </p>
                 )}
               </div>
             </div>
           ) : (
-            <div className="text-center py-8 text-gray-500">
+            <div className="text-center py-8 text-foreground">
               <Users className="w-12 h-12 mx-auto mb-3 opacity-50" />
               <p>No parties added yet. Add at least 2 parties to continue.</p>
             </div>
@@ -199,7 +199,7 @@ export const EntityManagement: React.FC<EntityManagementProps> = ({
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Plus className="w-5 h-5 text-green-600" />
+            <Plus className="w-5 h-5 text-success" />
             Add New Party
           </CardTitle>
         </CardHeader>
@@ -280,7 +280,7 @@ export const EntityManagement: React.FC<EntityManagementProps> = ({
                 onChange={(e) => setNewParty(prev => ({ ...prev, revenueShare: parseFloat(e.target.value) || 0 }))}
                 placeholder="Percentage of revenue"
               />
-              <p className="text-xs text-gray-500 mt-1">
+              <p className="text-xs text-foreground mt-1">
                 Remaining: {(100 - totalRevenue).toFixed(2)}%
               </p>
             </div>

@@ -196,7 +196,7 @@ const CustomizeCalculationsDialog: React.FC<CustomizeCalculationsDialogProps> = 
                         size="sm"
                         variant="ghost"
                         onClick={() => removeTier(tier.id)}
-                        className="text-red-600 hover:text-red-700 hover:bg-red-50"
+                        className="text-destructive hover:text-destructive hover:bg-destructive/10"
                       >
                         <Trash2 className="h-4 w-4" />
                       </Button>
@@ -204,9 +204,9 @@ const CustomizeCalculationsDialog: React.FC<CustomizeCalculationsDialogProps> = 
                   </div>
                 ))}
                 
-                <div className="bg-blue-50 p-4 rounded-lg">
-                  <div className="text-sm font-medium text-blue-800 mb-2">Preview Calculation</div>
-                  <div className="text-sm text-blue-700">
+                <div className="bg-info/10 p-4 rounded-lg">
+                  <div className="text-sm font-medium text-info mb-2">Preview Calculation</div>
+                  <div className="text-sm text-info">
                     For 25,000 units sold: Estimated royalty of $241,000 (15.06% effective rate)
                   </div>
                 </div>
@@ -354,14 +354,14 @@ const CustomizeCalculationsDialog: React.FC<CustomizeCalculationsDialogProps> = 
                     />
                     <div className="flex-1">
                       <div className="font-medium">{formula.name}</div>
-                      <div className="text-sm text-muted-foreground font-mono bg-gray-50 p-2 rounded mt-1">
+                      <div className="text-sm text-muted-foreground font-mono bg-muted/40 p-2 rounded mt-1">
                         {formula.formula}
                       </div>
                     </div>
                   </div>
                 ))}
 
-                <Card className="bg-gray-50">
+                <Card className="bg-muted/40">
                   <CardHeader className="pb-3">
                     <CardTitle className="text-sm">Available Variables</CardTitle>
                   </CardHeader>

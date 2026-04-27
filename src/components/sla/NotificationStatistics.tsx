@@ -185,33 +185,33 @@ export const NotificationStatistics: React.FC = () => {
                 <div className="text-xs text-muted-foreground">Total</div>
               </CardContent>
             </Card>
-            <Card className="bg-green-500/10 border-green-500/20">
+            <Card className="bg-success/10 border-success/40">
               <CardContent className="pt-4 text-center">
-                <div className="text-2xl font-bold text-green-600">{stats.delivered}</div>
+                <div className="text-2xl font-bold text-success">{stats.delivered}</div>
                 <div className="text-xs text-muted-foreground flex items-center justify-center gap-1">
                   <CheckCircle className="w-3 h-3" /> Delivered
                 </div>
               </CardContent>
             </Card>
-            <Card className="bg-red-500/10 border-red-500/20">
+            <Card className="bg-destructive/10 border-destructive/40">
               <CardContent className="pt-4 text-center">
-                <div className="text-2xl font-bold text-red-600">{stats.failed}</div>
+                <div className="text-2xl font-bold text-destructive">{stats.failed}</div>
                 <div className="text-xs text-muted-foreground flex items-center justify-center gap-1">
                   <XCircle className="w-3 h-3" /> Failed
                 </div>
               </CardContent>
             </Card>
-            <Card className="bg-amber-500/10 border-amber-500/20">
+            <Card className="bg-warning/10 border-warning/40">
               <CardContent className="pt-4 text-center">
-                <div className="text-2xl font-bold text-amber-600">{stats.retrying}</div>
+                <div className="text-2xl font-bold text-warning">{stats.retrying}</div>
                 <div className="text-xs text-muted-foreground flex items-center justify-center gap-1">
                   <RefreshCw className="w-3 h-3" /> Retrying
                 </div>
               </CardContent>
             </Card>
-            <Card className="bg-blue-500/10 border-blue-500/20">
+            <Card className="bg-info/10 border-info/40">
               <CardContent className="pt-4 text-center">
-                <div className="text-2xl font-bold text-blue-600">
+                <div className="text-2xl font-bold text-info">
                   {getSuccessRate(stats.delivered, stats.total)}
                 </div>
                 <div className="text-xs text-muted-foreground flex items-center justify-center gap-1">
@@ -263,15 +263,15 @@ export const NotificationStatistics: React.FC = () => {
                     <div className="text-xs text-muted-foreground">Total</div>
                   </div>
                   <div>
-                    <div className="font-semibold text-green-600">{channelStats.email.delivered}</div>
+                    <div className="font-semibold text-success">{channelStats.email.delivered}</div>
                     <div className="text-xs text-muted-foreground">Delivered</div>
                   </div>
                   <div>
-                    <div className="font-semibold text-red-600">{channelStats.email.failed}</div>
+                    <div className="font-semibold text-destructive">{channelStats.email.failed}</div>
                     <div className="text-xs text-muted-foreground">Failed</div>
                   </div>
                   <div>
-                    <div className="font-semibold text-blue-600">
+                    <div className="font-semibold text-info">
                       {getSuccessRate(channelStats.email.delivered, channelStats.email.total)}
                     </div>
                     <div className="text-xs text-muted-foreground">Rate</div>
@@ -292,15 +292,15 @@ export const NotificationStatistics: React.FC = () => {
                     <div className="text-xs text-muted-foreground">Total</div>
                   </div>
                   <div>
-                    <div className="font-semibold text-green-600">{channelStats.webhook.delivered}</div>
+                    <div className="font-semibold text-success">{channelStats.webhook.delivered}</div>
                     <div className="text-xs text-muted-foreground">Delivered</div>
                   </div>
                   <div>
-                    <div className="font-semibold text-red-600">{channelStats.webhook.failed}</div>
+                    <div className="font-semibold text-destructive">{channelStats.webhook.failed}</div>
                     <div className="text-xs text-muted-foreground">Failed</div>
                   </div>
                   <div>
-                    <div className="font-semibold text-blue-600">
+                    <div className="font-semibold text-info">
                       {getSuccessRate(channelStats.webhook.delivered, channelStats.webhook.total)}
                     </div>
                     <div className="text-xs text-muted-foreground">Rate</div>

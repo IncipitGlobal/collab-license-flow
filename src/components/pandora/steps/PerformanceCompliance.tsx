@@ -56,7 +56,7 @@ export const PerformanceCompliance: React.FC<PerformanceComplianceProps> = ({
         <CardHeader>
           <CardTitle className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Brain className="w-5 h-5 text-purple-600" />
+              <Brain className="w-5 h-5 text-primary" />
               AI Forecast Targets
             </div>
             <Button onClick={generateAIForecast} variant="outline">
@@ -101,23 +101,23 @@ export const PerformanceCompliance: React.FC<PerformanceComplianceProps> = ({
           {showAIForecast && (
             <div className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="p-4 border rounded-lg bg-blue-50">
-                  <div className="text-sm text-blue-600 font-medium">Forecasted Revenue</div>
-                  <div className="text-2xl font-bold text-blue-900">
+                <div className="p-4 border rounded-lg bg-info/10">
+                  <div className="text-sm text-info font-medium">Forecasted Revenue</div>
+                  <div className="text-2xl font-bold text-info">
                     ${mockForecastData.revenueTarget.toLocaleString()}
                   </div>
                   <Progress value={85} className="mt-2" />
                 </div>
-                <div className="p-4 border rounded-lg bg-green-50">
-                  <div className="text-sm text-green-600 font-medium">Market Expansion</div>
-                  <div className="text-2xl font-bold text-green-900">
+                <div className="p-4 border rounded-lg bg-success/10">
+                  <div className="text-sm text-success font-medium">Market Expansion</div>
+                  <div className="text-2xl font-bold text-success">
                     {mockForecastData.marketExpansion}%
                   </div>
                   <Progress value={mockForecastData.marketExpansion} className="mt-2" />
                 </div>
-                <div className="p-4 border rounded-lg bg-purple-50">
-                  <div className="text-sm text-purple-600 font-medium">Compliance Score</div>
-                  <div className="text-2xl font-bold text-purple-900">
+                <div className="p-4 border rounded-lg bg-primary/10">
+                  <div className="text-sm text-primary font-medium">Compliance Score</div>
+                  <div className="text-2xl font-bold text-primary">
                     {mockForecastData.complianceScore}%
                   </div>
                   <Progress value={mockForecastData.complianceScore} className="mt-2" />
@@ -132,7 +132,7 @@ export const PerformanceCompliance: React.FC<PerformanceComplianceProps> = ({
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Zap className="w-5 h-5 text-yellow-600" />
+            <Zap className="w-5 h-5 text-warning" />
             Automated Monitoring Hooks
           </CardTitle>
         </CardHeader>
@@ -189,7 +189,7 @@ export const PerformanceCompliance: React.FC<PerformanceComplianceProps> = ({
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Shield className="w-5 h-5 text-green-600" />
+            <Shield className="w-5 h-5 text-success" />
             Compliance Tokens
           </CardTitle>
           <p className="text-sm text-muted-foreground">
@@ -225,7 +225,7 @@ export const PerformanceCompliance: React.FC<PerformanceComplianceProps> = ({
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Globe className="w-5 h-5 text-blue-600" />
+            <Globe className="w-5 h-5 text-info" />
             Territory Expansion Triggers
           </CardTitle>
         </CardHeader>
@@ -263,7 +263,7 @@ export const PerformanceCompliance: React.FC<PerformanceComplianceProps> = ({
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <CheckCircle className="w-5 h-5 text-green-600" />
+            <CheckCircle className="w-5 h-5 text-success" />
             Real-time Legal Compliance Verification
           </CardTitle>
         </CardHeader>
@@ -272,7 +272,7 @@ export const PerformanceCompliance: React.FC<PerformanceComplianceProps> = ({
             {jurisdictions.map((jurisdiction) => (
               <div key={jurisdiction} className="flex items-center justify-between p-3 border rounded-lg">
                 <span className="font-medium">{jurisdiction}</span>
-                <Badge variant="default" className="text-green-600">
+                <Badge variant="default" className="text-success">
                   <CheckCircle className="w-3 h-3 mr-1" />
                   Verified
                 </Badge>
@@ -283,13 +283,13 @@ export const PerformanceCompliance: React.FC<PerformanceComplianceProps> = ({
       </Card>
 
       {/* Summary */}
-      <Card className="bg-purple-50 border-purple-200">
+      <Card className="bg-primary/10 border-primary/20">
         <CardContent className="pt-6">
           <div className="flex items-center gap-2 mb-2">
-            <Target className="w-5 h-5 text-purple-600" />
-            <span className="font-medium text-purple-900">Performance & Compliance Summary</span>
+            <Target className="w-5 h-5 text-primary" />
+            <span className="font-medium text-primary">Performance & Compliance Summary</span>
           </div>
-          <div className="text-sm text-purple-700 space-y-1">
+          <div className="text-sm text-primary space-y-1">
             <p>• Revenue target: ${data.revenueTarget?.toLocaleString() || 'Not set'}</p>
             <p>• Growth rate: {data.expectedGrowthRate || 15}% annually</p>
             <p>• {data.selectedComplianceTokens?.length || 0} compliance standards selected</p>

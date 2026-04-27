@@ -133,10 +133,10 @@ const RoyalFinProjectIntegration = ({ projectId }: RoyalFinProjectIntegrationPro
                   <div>
                     <p className="font-medium">{agreement.name}</p>
                     <div className="flex items-center mt-1">
-                      <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200 mr-2">
+                      <Badge variant="outline" className="bg-success/10 text-success border-success/20 mr-2">
                         {agreement.status}
                       </Badge>
-                      <span className="text-sm text-gray-500">
+                      <span className="text-sm text-foreground">
                         Last payment: {agreement.lastPayment.amount} ({agreement.lastPayment.date})
                       </span>
                     </div>
@@ -211,13 +211,13 @@ const RoyalFinProjectIntegration = ({ projectId }: RoyalFinProjectIntegrationPro
           <div className="space-y-3">
             {alerts.map((alert) => (
               <div key={alert.id} className={`p-3 border rounded-lg ${
-                alert.type === 'payment' ? 'bg-blue-50 border-blue-200' : 'bg-green-50 border-green-200'
+                alert.type === 'payment' ? 'bg-info/10 border-info/20' : 'bg-success/10 border-success/20'
               }`}>
                 <div className="flex items-center gap-2">
                   {alert.type === 'payment' ? (
-                    <DollarSign className="h-5 w-5 text-blue-500" />
+                    <DollarSign className="h-5 w-5 text-info" />
                   ) : (
-                    <TrendingUp className="h-5 w-5 text-green-500" />
+                    <TrendingUp className="h-5 w-5 text-success" />
                   )}
                   <p className="text-sm">{alert.text}</p>
                 </div>
@@ -225,8 +225,8 @@ const RoyalFinProjectIntegration = ({ projectId }: RoyalFinProjectIntegrationPro
             ))}
           </div>
         </CardContent>
-        <CardFooter className="bg-gray-50 flex justify-between">
-          <div className="text-sm text-gray-500">Last updated: May 18, 2025</div>
+        <CardFooter className="bg-muted/40 flex justify-between">
+          <div className="text-sm text-foreground">Last updated: May 18, 2025</div>
           <Button variant="ghost" size="sm">
             <Check className="mr-1 h-4 w-4" />
             Mark All as Read

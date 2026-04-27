@@ -121,7 +121,7 @@ const ScopeDefinition = ({ data, updateData, onComplete }: ScopeDefinitionProps)
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <FileBox size={20} className="text-blue-600" />
+            <FileBox size={20} className="text-info" />
             Subject Matter Definition
           </CardTitle>
         </CardHeader>
@@ -165,7 +165,7 @@ const ScopeDefinition = ({ data, updateData, onComplete }: ScopeDefinitionProps)
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <MapPin size={20} className="text-green-600" />
+            <MapPin size={20} className="text-success" />
             Geographic Territories
           </CardTitle>
         </CardHeader>
@@ -242,7 +242,7 @@ const ScopeDefinition = ({ data, updateData, onComplete }: ScopeDefinitionProps)
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Shield size={20} className="text-purple-600" />
+            <Shield size={20} className="text-primary" />
             Rights and Usage Scope
           </CardTitle>
         </CardHeader>
@@ -277,9 +277,9 @@ const ScopeDefinition = ({ data, updateData, onComplete }: ScopeDefinitionProps)
       </Card>
 
       {/* Summary */}
-      <Card className="bg-gradient-to-r from-green-50 to-blue-50 border-green-200">
+      <Card className="bg-gradient-to-r from-success to-info border-success/20">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-green-700">
+          <CardTitle className="flex items-center gap-2 text-success">
             <Globe size={20} />
             Scope Summary
           </CardTitle>

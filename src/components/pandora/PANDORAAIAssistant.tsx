@@ -130,9 +130,9 @@ export const PANDORAAIAssistant: React.FC<PANDORAAIAssistantProps> = ({
     
     const complexity = assetCount * partyCount * territoryCount;
     
-    if (complexity > 100) return { level: 'High', color: 'text-red-600', desc: 'Complex asset structure' };
-    if (complexity > 25) return { level: 'Medium', color: 'text-yellow-600', desc: 'Moderate complexity' };
-    return { level: 'Low', color: 'text-green-600', desc: 'Simple structure' };
+    if (complexity > 100) return { level: 'High', color: 'text-destructive', desc: 'Complex asset structure' };
+    if (complexity > 25) return { level: 'Medium', color: 'text-warning', desc: 'Moderate complexity' };
+    return { level: 'Low', color: 'text-success', desc: 'Simple structure' };
   };
 
   const handleRunAnalysis = async () => {
@@ -150,7 +150,7 @@ export const PANDORAAIAssistant: React.FC<PANDORAAIAssistantProps> = ({
     <Card className="h-fit">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Brain className="w-5 h-5 text-purple-600" />
+          <Brain className="w-5 h-5 text-primary" />
           PANDORA AI Assistant
         </CardTitle>
       </CardHeader>
@@ -158,7 +158,7 @@ export const PANDORAAIAssistant: React.FC<PANDORAAIAssistantProps> = ({
         {/* Risk Assessment */}
         <div>
           <div className="flex items-center gap-2 mb-3">
-            <AlertTriangle className="w-4 h-4 text-orange-600" />
+            <AlertTriangle className="w-4 h-4 text-warning" />
             <span className="font-medium">Risk Assessment</span>
           </div>
           <div className="space-y-2">
@@ -171,7 +171,7 @@ export const PANDORAAIAssistant: React.FC<PANDORAAIAssistantProps> = ({
             {riskFactors.length > 0 && (
               <div className="space-y-1">
                 {riskFactors.map((factor, index) => (
-                  <p key={index} className="text-xs text-orange-600">
+                  <p key={index} className="text-xs text-warning">
                     • {factor}
                   </p>
                 ))}
@@ -185,7 +185,7 @@ export const PANDORAAIAssistant: React.FC<PANDORAAIAssistantProps> = ({
         {/* Asset Complexity */}
         <div>
           <div className="flex items-center gap-2 mb-3">
-            <Zap className="w-4 h-4 text-purple-600" />
+            <Zap className="w-4 h-4 text-primary" />
             <span className="font-medium">Asset Complexity</span>
           </div>
           <div className="space-y-2 text-sm">
@@ -197,15 +197,15 @@ export const PANDORAAIAssistant: React.FC<PANDORAAIAssistantProps> = ({
             </div>
             <p className="text-xs text-muted-foreground">{assetComplexity.desc}</p>
             <div className="grid grid-cols-3 gap-2 text-xs">
-              <div className="text-center p-1 bg-gray-50 rounded">
+              <div className="text-center p-1 bg-muted/40 rounded">
                 <div className="font-medium">{pandoraData.assets?.length || 0}</div>
                 <div>Assets</div>
               </div>
-              <div className="text-center p-1 bg-gray-50 rounded">
+              <div className="text-center p-1 bg-muted/40 rounded">
                 <div className="font-medium">{pandoraData.parties?.length || 0}</div>
                 <div>Parties</div>
               </div>
-              <div className="text-center p-1 bg-gray-50 rounded">
+              <div className="text-center p-1 bg-muted/40 rounded">
                 <div className="font-medium">{pandoraData.territories?.length || 0}</div>
                 <div>Territories</div>
               </div>
@@ -218,7 +218,7 @@ export const PANDORAAIAssistant: React.FC<PANDORAAIAssistantProps> = ({
         {/* Performance Prediction */}
         <div>
           <div className="flex items-center gap-2 mb-3">
-            <TrendingUp className="w-4 h-4 text-green-600" />
+            <TrendingUp className="w-4 h-4 text-success" />
             <span className="font-medium">Performance Forecast</span>
           </div>
           <div className="space-y-2 text-sm">
@@ -228,12 +228,12 @@ export const PANDORAAIAssistant: React.FC<PANDORAAIAssistantProps> = ({
             </div>
             <div className="flex justify-between">
               <span>Est. Royalties:</span>
-              <span className="font-medium text-green-600">${prediction.projectedRoyalties.toLocaleString()}</span>
+              <span className="font-medium text-success">${prediction.projectedRoyalties.toLocaleString()}</span>
             </div>
             {prediction.assetBonus && (
               <div className="flex justify-between">
                 <span>Multi-Asset Bonus:</span>
-                <span className="font-medium text-blue-600">{prediction.assetBonus}</span>
+                <span className="font-medium text-info">{prediction.assetBonus}</span>
               </div>
             )}
             <div className="flex justify-between">
@@ -250,25 +250,25 @@ export const PANDORAAIAssistant: React.FC<PANDORAAIAssistantProps> = ({
           <>
             <div>
               <div className="flex items-center gap-2 mb-3">
-                <Users className="w-4 h-4 text-blue-600" />
+                <Users className="w-4 h-4 text-info" />
                 <span className="font-medium">Active Modules</span>
               </div>
               <div className="space-y-1 text-xs">
                 {pandoraData.moduleStates?.performanceDashboard && (
-                  <div className="flex items-center gap-2 text-green-600">
-                    <div className="w-2 h-2 bg-green-600 rounded-full"></div>
+                  <div className="flex items-center gap-2 text-success">
+                    <div className="w-2 h-2 bg-success rounded-full"></div>
                     Performance Dashboard Active
                   </div>
                 )}
                 {pandoraData.moduleStates?.auditTrail && (
-                  <div className="flex items-center gap-2 text-blue-600">
-                    <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
+                  <div className="flex items-center gap-2 text-info">
+                    <div className="w-2 h-2 bg-info rounded-full"></div>
                     Audit Trail Logging
                   </div>
                 )}
                 {pandoraData.moduleStates?.amendmentEngine && (
-                  <div className="flex items-center gap-2 text-purple-600">
-                    <div className="w-2 h-2 bg-purple-600 rounded-full"></div>
+                  <div className="flex items-center gap-2 text-primary">
+                    <div className="w-2 h-2 bg-primary rounded-full"></div>
                     Amendment Engine Ready
                   </div>
                 )}
@@ -281,13 +281,13 @@ export const PANDORAAIAssistant: React.FC<PANDORAAIAssistantProps> = ({
         {/* Step-Specific Suggestions */}
         <div>
           <div className="flex items-center gap-2 mb-3">
-            <Lightbulb className="w-4 h-4 text-yellow-600" />
+            <Lightbulb className="w-4 h-4 text-warning" />
             <span className="font-medium">Smart Suggestions</span>
           </div>
           <div className="space-y-2">
             {suggestions.map((suggestion, index) => (
-              <div key={index} className="p-2 bg-blue-50 rounded-lg">
-                <p className="text-xs text-blue-800 mb-2">{suggestion}</p>
+              <div key={index} className="p-2 bg-info/10 rounded-lg">
+                <p className="text-xs text-info mb-2">{suggestion}</p>
                 <Button
                   size="sm"
                   variant="outline"

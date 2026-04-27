@@ -81,7 +81,7 @@ const RecoupmentOptions = ({ data, updateData, onComplete }: RecoupmentOptionsPr
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <BadgeDollarSign size={20} className="text-green-600" />
+            <BadgeDollarSign size={20} className="text-success" />
             Advance Payment Structure
           </CardTitle>
         </CardHeader>
@@ -160,7 +160,7 @@ const RecoupmentOptions = ({ data, updateData, onComplete }: RecoupmentOptionsPr
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Calculator size={20} className="text-blue-600" />
+              <Calculator size={20} className="text-info" />
               Recoupment Methods
             </CardTitle>
           </CardHeader>
@@ -198,7 +198,7 @@ const RecoupmentOptions = ({ data, updateData, onComplete }: RecoupmentOptionsPr
                 onChange={(e) => handleRecoupmentChange('recoupmentRate', parseFloat(e.target.value) || 100)}
                 placeholder="Percentage of royalties used for recoupment"
               />
-              <p className="text-xs text-gray-500 mt-1">
+              <p className="text-xs text-foreground mt-1">
                 Percentage of earned royalties that will be used to recoup the advance
               </p>
             </div>
@@ -259,7 +259,7 @@ const RecoupmentOptions = ({ data, updateData, onComplete }: RecoupmentOptionsPr
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <TrendingUp size={20} className="text-purple-600" />
+              <TrendingUp size={20} className="text-primary" />
               Cross-Collateralization Options
             </CardTitle>
           </CardHeader>
@@ -291,9 +291,9 @@ const RecoupmentOptions = ({ data, updateData, onComplete }: RecoupmentOptionsPr
 
       {/* Recoupment Estimation */}
       {recoupment.hasAdvance && estimatedRecoupmentTime && (
-        <Card className="bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-200">
+        <Card className="bg-gradient-to-r from-info to-info border-info/20">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-blue-700">
+            <CardTitle className="flex items-center gap-2 text-info">
               <AlertCircle size={20} />
               Recoupment Estimation
             </CardTitle>
@@ -312,7 +312,7 @@ const RecoupmentOptions = ({ data, updateData, onComplete }: RecoupmentOptionsPr
                 <span className="font-medium">Estimated Recoupment Time:</span>{' '}
                 {estimatedRecoupmentTime} months (based on projected royalties)
               </div>
-              <p className="text-xs text-gray-600 mt-2">
+              <p className="text-xs text-foreground mt-2">
                 *This is an estimate based on projected average monthly royalties of $5,000
               </p>
             </div>

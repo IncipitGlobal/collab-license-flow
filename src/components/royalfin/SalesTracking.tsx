@@ -150,8 +150,8 @@ const SalesTracking = () => {
           <CardContent>
             <div className="text-2xl font-bold">$1,245,780</div>
             <div className="text-xs text-muted-foreground mt-1 flex items-center">
-              <ArrowUpRight className="mr-1 h-4 w-4 text-green-500" />
-              <span className="text-green-500 font-medium">8.7%</span>
+              <ArrowUpRight className="mr-1 h-4 w-4 text-success" />
+              <span className="text-success font-medium">8.7%</span>
               <span className="ml-1">from previous period</span>
             </div>
           </CardContent>
@@ -166,8 +166,8 @@ const SalesTracking = () => {
           <CardContent>
             <div className="text-2xl font-bold">54,420</div>
             <div className="text-xs text-muted-foreground mt-1 flex items-center">
-              <ArrowUpRight className="mr-1 h-4 w-4 text-green-500" />
-              <span className="text-green-500 font-medium">5.2%</span>
+              <ArrowUpRight className="mr-1 h-4 w-4 text-success" />
+              <span className="text-success font-medium">5.2%</span>
               <span className="ml-1">from previous period</span>
             </div>
           </CardContent>
@@ -182,8 +182,8 @@ const SalesTracking = () => {
           <CardContent>
             <div className="text-2xl font-bold">$78.25</div>
             <div className="text-xs text-muted-foreground mt-1 flex items-center">
-              <ArrowUpRight className="mr-1 h-4 w-4 text-green-500" />
-              <span className="text-green-500 font-medium">3.1%</span>
+              <ArrowUpRight className="mr-1 h-4 w-4 text-success" />
+              <span className="text-success font-medium">3.1%</span>
               <span className="ml-1">from previous period</span>
             </div>
           </CardContent>
@@ -198,8 +198,8 @@ const SalesTracking = () => {
           <CardContent>
             <div className="text-2xl font-bold">$93,287</div>
             <div className="text-xs text-muted-foreground mt-1 flex items-center">
-              <ArrowUpRight className="mr-1 h-4 w-4 text-green-500" />
-              <span className="text-green-500 font-medium">7.4%</span>
+              <ArrowUpRight className="mr-1 h-4 w-4 text-success" />
+              <span className="text-success font-medium">7.4%</span>
               <span className="ml-1">from previous period</span>
             </div>
           </CardContent>
@@ -232,7 +232,7 @@ const SalesTracking = () => {
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-<div className="h-[300px] bg-gray-50 rounded-lg p-4">
+<div className="h-[300px] bg-muted/40 rounded-lg p-4">
   <div className="text-sm font-medium mb-2">Channel Distribution</div>
   <div className="space-y-3">
     {(() => {
@@ -240,12 +240,12 @@ const SalesTracking = () => {
       const max = Math.max(...values);
       return channelPerformance.map((c, i) => (
         <div key={c.channel}>
-          <div className="flex justify-between text-xs text-gray-600">
+          <div className="flex justify-between text-xs text-foreground">
             <span>{c.channel}</span>
             <span>{c.revenue}</span>
           </div>
           <div className="h-3 bg-white rounded border mt-1">
-            <div className="h-3 bg-purple-500 rounded" style={{ width: `${(values[i]/max)*100}%` }} />
+            <div className="h-3 bg-primary rounded" style={{ width: `${(values[i]/max)*100}%` }} />
           </div>
         </div>
       ));
@@ -275,15 +275,15 @@ const SalesTracking = () => {
                         <TableCell>
                           <div className="flex items-center">
                             {channel.trend === "up" ? (
-                              <ArrowUpRight className="mr-1 h-4 w-4 text-green-500" />
+                              <ArrowUpRight className="mr-1 h-4 w-4 text-success" />
                             ) : (
-                              <ArrowDownRight className="mr-1 h-4 w-4 text-red-500" />
+                              <ArrowDownRight className="mr-1 h-4 w-4 text-destructive" />
                             )}
                             <span
                               className={
                                 channel.trend === "up"
-                                  ? "text-green-500 font-medium"
-                                  : "text-red-500 font-medium"
+                                  ? "text-success font-medium"
+                                  : "text-destructive font-medium"
                               }
                             >
                               {Math.abs(channel.growth)}%
@@ -309,17 +309,17 @@ const SalesTracking = () => {
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-<div className="h-[300px] bg-gray-50 rounded-lg p-4">
+<div className="h-[300px] bg-muted/40 rounded-lg p-4">
   <div className="text-sm font-medium mb-2">Regional Revenue</div>
   <div className="space-y-3">
     {geoPerformance.map((r) => (
       <div key={r.region}>
-        <div className="flex justify-between text-xs text-gray-600">
+        <div className="flex justify-between text-xs text-foreground">
           <span>{r.region}</span>
           <span>{r.revenue}</span>
         </div>
         <div className="h-3 bg-white rounded border mt-1">
-          <div className="h-3 bg-blue-500 rounded" style={{ width: r.percentage }} />
+          <div className="h-3 bg-info rounded" style={{ width: r.percentage }} />
         </div>
       </div>
     ))}
@@ -344,15 +344,15 @@ const SalesTracking = () => {
                         <TableCell>
                           <div className="flex items-center">
                             {region.trend === "up" ? (
-                              <ArrowUpRight className="mr-1 h-4 w-4 text-green-500" />
+                              <ArrowUpRight className="mr-1 h-4 w-4 text-success" />
                             ) : (
-                              <ArrowDownRight className="mr-1 h-4 w-4 text-red-500" />
+                              <ArrowDownRight className="mr-1 h-4 w-4 text-destructive" />
                             )}
                             <span
                               className={
                                 region.trend === "up"
-                                  ? "text-green-500 font-medium"
-                                  : "text-red-500 font-medium"
+                                  ? "text-success font-medium"
+                                  : "text-destructive font-medium"
                               }
                             >
                               {Math.abs(region.growth)}%
@@ -378,7 +378,7 @@ const SalesTracking = () => {
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-<div className="h-[300px] bg-gray-50 rounded-lg p-4">
+<div className="h-[300px] bg-muted/40 rounded-lg p-4">
   <div className="text-sm font-medium mb-2">Category Performance</div>
   <div className="space-y-3">
     {(() => {
@@ -386,12 +386,12 @@ const SalesTracking = () => {
       const max = Math.max(...values);
       return productCategories.map((c, i) => (
         <div key={c.category}>
-          <div className="flex justify-between text-xs text-gray-600">
+          <div className="flex justify-between text-xs text-foreground">
             <span>{c.category}</span>
             <span>{c.revenue}</span>
           </div>
           <div className="h-3 bg-white rounded border mt-1">
-            <div className="h-3 bg-emerald-500 rounded" style={{ width: `${(values[i]/max)*100}%` }} />
+            <div className="h-3 bg-success rounded" style={{ width: `${(values[i]/max)*100}%` }} />
           </div>
         </div>
       ));
