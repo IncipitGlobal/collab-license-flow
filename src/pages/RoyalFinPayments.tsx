@@ -225,15 +225,15 @@ const RoyalFinPayments = () => {
   const getStatusBadge = (status: string) => {
     switch (status) {
       case 'Scheduled':
-        return <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200">{status}</Badge>;
+        return <Badge variant="outline" className="bg-info/10 text-info border-info/20">{status}</Badge>;
       case 'Pending':
-        return <Badge variant="outline" className="bg-yellow-50 text-yellow-700 border-yellow-200">{status}</Badge>;
+        return <Badge variant="outline" className="bg-warning/10 text-warning border-warning/20">{status}</Badge>;
       case 'Processing':
-        return <Badge variant="outline" className="bg-purple-50 text-purple-700 border-purple-200">{status}</Badge>;
+        return <Badge variant="outline" className="bg-primary/10 text-primary border-primary/20">{status}</Badge>;
       case 'Completed':
-        return <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200">{status}</Badge>;
+        return <Badge variant="outline" className="bg-success/10 text-success border-success/20">{status}</Badge>;
       case 'Draft':
-        return <Badge variant="outline" className="bg-gray-50 text-gray-700 border-gray-200">{status}</Badge>;
+        return <Badge variant="outline" className="bg-muted/40 text-foreground border-border">{status}</Badge>;
       default:
         return <Badge variant="outline">{status}</Badge>;
     }
@@ -244,7 +244,7 @@ const RoyalFinPayments = () => {
       <div className="flex justify-between items-center mb-6">
         <div>
           <h1 className="text-2xl font-bold">Payments</h1>
-          <p className="text-gray-500">Manage incoming and outgoing payments</p>
+          <p className="text-foreground">Manage incoming and outgoing payments</p>
         </div>
         <div className="flex gap-2">
           <Button variant="outline" onClick={() => setShowScheduleModal(true)}>
@@ -268,7 +268,7 @@ const RoyalFinPayments = () => {
           <CardContent>
             <div className="text-2xl font-bold">$138,410</div>
             <div className="text-xs text-muted-foreground mt-1 flex items-center">
-              <Clock className="mr-1 h-4 w-4 text-yellow-500" />
+              <Clock className="mr-1 h-4 w-4 text-warning" />
               <span>Next 30 days</span>
             </div>
           </CardContent>
@@ -283,7 +283,7 @@ const RoyalFinPayments = () => {
           <CardContent>
             <div className="text-2xl font-bold">$39,050</div>
             <div className="text-xs text-muted-foreground mt-1 flex items-center">
-              <Clock className="mr-1 h-4 w-4 text-blue-500" />
+              <Clock className="mr-1 h-4 w-4 text-info" />
               <span>Next 30 days</span>
             </div>
           </CardContent>
@@ -298,8 +298,8 @@ const RoyalFinPayments = () => {
           <CardContent>
             <div className="text-2xl font-bold">98.7%</div>
             <div className="text-xs text-muted-foreground mt-1 flex items-center">
-              <ArrowUp className="mr-1 h-4 w-4 text-green-500" />
-              <span className="text-green-500 font-medium">1.2%</span>
+              <ArrowUp className="mr-1 h-4 w-4 text-success" />
+              <span className="text-success font-medium">1.2%</span>
               <span className="ml-1">from last quarter</span>
             </div>
           </CardContent>
@@ -310,7 +310,7 @@ const RoyalFinPayments = () => {
         <CardContent className="pt-6">
           <div className="flex flex-col sm:flex-row gap-4">
             <div className="flex relative flex-1">
-              <Search className="absolute left-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-500" />
+              <Search className="absolute left-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-foreground" />
               <Input 
                 placeholder="Search payments..." 
                 className="pl-8 flex-1"

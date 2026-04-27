@@ -187,11 +187,11 @@ const ProjectAIAssistant: React.FC<ProjectAIAssistantProps> = ({
   const getPriorityBadge = (priority: string) => {
     switch (priority) {
       case "High":
-        return <Badge className="bg-red-100 text-red-800 hover:bg-red-200">{priority}</Badge>;
+        return <Badge className="bg-destructive/10 text-destructive hover:bg-destructive/15">{priority}</Badge>;
       case "Medium":
-        return <Badge className="bg-amber-100 text-amber-800 hover:bg-amber-200">{priority}</Badge>;
+        return <Badge className="bg-warning/10 text-warning hover:bg-warning/15">{priority}</Badge>;
       case "Low":
-        return <Badge className="bg-green-100 text-green-800 hover:bg-green-200">{priority}</Badge>;
+        return <Badge className="bg-success/10 text-success hover:bg-success/15">{priority}</Badge>;
       default:
         return <Badge>{priority}</Badge>;
     }
@@ -200,11 +200,11 @@ const ProjectAIAssistant: React.FC<ProjectAIAssistantProps> = ({
   const getInsightBadge = (type: string) => {
     switch (type) {
       case "warning":
-        return <Badge className="bg-amber-100 text-amber-800 hover:bg-amber-200">Warning</Badge>;
+        return <Badge className="bg-warning/10 text-warning hover:bg-warning/15">Warning</Badge>;
       case "positive":
-        return <Badge className="bg-green-100 text-green-800 hover:bg-green-200">Opportunity</Badge>;
+        return <Badge className="bg-success/10 text-success hover:bg-success/15">Opportunity</Badge>;
       case "info":
-        return <Badge className="bg-blue-100 text-blue-800 hover:bg-blue-200">Info</Badge>;
+        return <Badge className="bg-info/10 text-info hover:bg-info/15">Info</Badge>;
       default:
         return <Badge>{type}</Badge>;
     }
@@ -309,8 +309,8 @@ const ProjectAIAssistant: React.FC<ProjectAIAssistantProps> = ({
                     </div>
                   ) : (
                     <div className="border rounded-md p-8 flex flex-col items-center justify-center text-center h-[280px]">
-                      <Mail className="h-10 w-10 text-gray-300 mb-2" />
-                      <p className="text-gray-500">Email will appear here after generation</p>
+                      <Mail className="h-10 w-10 text-muted-foreground mb-2" />
+                      <p className="text-foreground">Email will appear here after generation</p>
                     </div>
                   )}
                 </div>
@@ -331,16 +331,16 @@ const ProjectAIAssistant: React.FC<ProjectAIAssistantProps> = ({
                 <div className="space-y-4">
                   {generatedContent.agreement.clauses.map((clause, index) => (
                     <Card key={index} className="overflow-hidden">
-                      <CardHeader className="py-3 bg-gray-50">
+                      <CardHeader className="py-3 bg-muted/40">
                         <div className="flex justify-between items-center">
                           <h4 className="text-sm font-medium">{clause.title}</h4>
-                          <Badge className="bg-green-100 text-green-800">
+                          <Badge className="bg-success/10 text-success">
                             {clause.confidence}% Match
                           </Badge>
                         </div>
                       </CardHeader>
                       <CardContent className="pt-3">
-                        <p className="text-sm text-gray-700">{clause.content}</p>
+                        <p className="text-sm text-foreground">{clause.content}</p>
                         <div className="flex justify-end space-x-2 mt-4">
                           <Button variant="outline" size="sm">Edit</Button>
                           <Button size="sm" className="bg-brand-purple hover:bg-brand-dark-purple">
@@ -353,9 +353,9 @@ const ProjectAIAssistant: React.FC<ProjectAIAssistantProps> = ({
                 </div>
               ) : (
                 <div className="border rounded-md p-16 flex flex-col items-center justify-center text-center">
-                  <FileText className="h-10 w-10 text-gray-300 mb-2" />
-                  <p className="text-gray-500">AI-suggested clauses will appear here</p>
-                  <p className="text-xs text-gray-400 mt-2">Clauses are generated based on your project data and similar agreements</p>
+                  <FileText className="h-10 w-10 text-muted-foreground mb-2" />
+                  <p className="text-foreground">AI-suggested clauses will appear here</p>
+                  <p className="text-xs text-muted-foreground mt-2">Clauses are generated based on your project data and similar agreements</p>
                 </div>
               )}
             </div>
@@ -384,7 +384,7 @@ const ProjectAIAssistant: React.FC<ProjectAIAssistantProps> = ({
                             <Badge variant="outline">Impact: {insight.impact}</Badge>
                           </div>
                         </div>
-                        <p className="text-sm text-gray-700 mb-3">{insight.description}</p>
+                        <p className="text-sm text-foreground mb-3">{insight.description}</p>
                         <div className="flex justify-end">
                           <Button size="sm" variant="outline">
                             Apply Suggestion <ArrowRight className="ml-2 h-3 w-3" />
@@ -396,9 +396,9 @@ const ProjectAIAssistant: React.FC<ProjectAIAssistantProps> = ({
                 </div>
               ) : (
                 <div className="border rounded-md p-16 flex flex-col items-center justify-center text-center">
-                  <BarChart className="h-10 w-10 text-gray-300 mb-2" />
-                  <p className="text-gray-500">Budget insights will appear here</p>
-                  <p className="text-xs text-gray-400 mt-2">AI will analyze your budget data to identify optimization opportunities</p>
+                  <BarChart className="h-10 w-10 text-muted-foreground mb-2" />
+                  <p className="text-foreground">Budget insights will appear here</p>
+                  <p className="text-xs text-muted-foreground mt-2">AI will analyze your budget data to identify optimization opportunities</p>
                 </div>
               )}
             </div>
@@ -415,19 +415,19 @@ const ProjectAIAssistant: React.FC<ProjectAIAssistantProps> = ({
               
               {generatedContent.progress ? (
                 <div className="space-y-4">
-                  <Card className="border-gray-200">
+                  <Card className="border-border">
                     <CardContent className="p-4">
                       <div className="flex justify-between items-center mb-3">
                         <div>
-                          <p className="text-sm text-gray-500">Project Status</p>
+                          <p className="text-sm text-foreground">Project Status</p>
                           <p className="font-medium">{generatedContent.progress.status}</p>
                         </div>
                         <div>
-                          <p className="text-sm text-gray-500">Completion</p>
+                          <p className="text-sm text-foreground">Completion</p>
                           <p className="font-medium">{generatedContent.progress.completionRate}%</p>
                         </div>
                       </div>
-                      <div className="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
+                      <div className="w-full h-2 bg-muted/40 rounded-full overflow-hidden">
                         <div 
                           className="h-full bg-brand-purple" 
                           style={{ width: `${generatedContent.progress.completionRate}%` }}
@@ -446,11 +446,11 @@ const ProjectAIAssistant: React.FC<ProjectAIAssistantProps> = ({
                           {getPriorityBadge(rec.priority)}
                         </div>
                         <div className="space-y-2">
-                          <p className="text-sm text-gray-500">
+                          <p className="text-sm text-foreground">
                             <span className="font-medium">Why: </span>
                             {rec.reasoning}
                           </p>
-                          <p className="text-sm text-gray-500">
+                          <p className="text-sm text-foreground">
                             <span className="font-medium">Impact: </span>
                             {rec.impact}
                           </p>
@@ -464,9 +464,9 @@ const ProjectAIAssistant: React.FC<ProjectAIAssistantProps> = ({
                 </div>
               ) : (
                 <div className="border rounded-md p-16 flex flex-col items-center justify-center text-center">
-                  <ChartGantt className="h-10 w-10 text-gray-300 mb-2" />
-                  <p className="text-gray-500">Project recommendations will appear here</p>
-                  <p className="text-xs text-gray-400 mt-2">AI will analyze your project status to suggest optimal next steps</p>
+                  <ChartGantt className="h-10 w-10 text-muted-foreground mb-2" />
+                  <p className="text-foreground">Project recommendations will appear here</p>
+                  <p className="text-xs text-muted-foreground mt-2">AI will analyze your project status to suggest optimal next steps</p>
                 </div>
               )}
             </div>

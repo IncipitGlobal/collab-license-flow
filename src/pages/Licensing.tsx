@@ -61,11 +61,11 @@ const Licensing = () => {
   const getStatusBadge = (status: string) => {
     switch (status) {
       case 'Active':
-        return <Badge className="bg-green-100 text-green-800 hover:bg-green-200">{status}</Badge>;
+        return <Badge className="bg-success/10 text-success hover:bg-success/15">{status}</Badge>;
       case 'In Review':
-        return <Badge className="bg-amber-100 text-amber-800 hover:bg-amber-200">{status}</Badge>;
+        return <Badge className="bg-warning/10 text-warning hover:bg-warning/15">{status}</Badge>;
       case 'Draft':
-        return <Badge className="bg-gray-100 text-gray-800 hover:bg-gray-200">{status}</Badge>;
+        return <Badge className="bg-muted/40 text-foreground hover:bg-muted">{status}</Badge>;
       default:
         return <Badge>{status}</Badge>;
     }
@@ -77,35 +77,35 @@ const Licensing = () => {
       title: "Agreement Repository",
       description: "Centralized storage for all your agreements with advanced search and filtering",
       icon: <Archive size={24} />,
-      color: "bg-blue-500",
+      color: "bg-info",
       link: "/agreements/repository"
     }, 
     {
       title: "Agreement Editor",
       description: "Collaborative editing tools for contracts with version control",
       icon: <FileCog size={24} />,
-      color: "bg-purple-500",
+      color: "bg-primary",
       link: "/agreements/editor"
     }, 
     {
       title: "Agreement Templates",
       description: "Pre-built templates for various types of agreements",
       icon: <Files size={24} />,
-      color: "bg-green-500",
+      color: "bg-success",
       link: "/agreements/templates"
     }, 
     {
       title: "Licensing Agreement Builder",
       description: "Interactive tool to create custom licensing agreements",
       icon: <Wand size={24} />,
-      color: "bg-amber-500",
+      color: "bg-warning",
       link: "/licensing/builder"
     }, 
     {
       title: "Contract Repository",
       description: "Manage all your contracts in one centralized location",
       icon: <Briefcase size={24} />,
-      color: "bg-teal-500",
+      color: "bg-success",
       link: "/contracts/repository"
     }
   ];
@@ -116,28 +116,28 @@ const Licensing = () => {
       title: "Email Assistant",
       description: "Generate professional emails for licensing proposals, updates, and negotiations",
       icon: <Mail size={24} />,
-      color: "bg-indigo-500",
+      color: "bg-info",
       action: () => handleAIFeature("email")
     }, 
     {
       title: "Smart Agreement Drafting",
       description: "Get AI-suggested clauses and auto-fill terms based on your IP data",
       icon: <BrainCircuit size={24} />,
-      color: "bg-rose-500",
+      color: "bg-destructive",
       action: () => handleAIFeature("agreement")
     }, 
     {
       title: "Budget Insights",
       description: "Predict budget overages and get AI recommendations on cost optimization",
       icon: <BarChart size={24} />,
-      color: "bg-emerald-500",
+      color: "bg-success",
       action: () => handleAIFeature("budget")
     }, 
     {
       title: "Progress Assistant",
       description: "Get AI-powered recommendations on next steps based on project status",
       icon: <MessageSquare size={24} />,
-      color: "bg-sky-500",
+      color: "bg-info",
       action: () => handleAIFeature("progress")
     }
   ];
@@ -148,35 +148,35 @@ const Licensing = () => {
       title: "Royalty Management",
       description: "Connect agreements to royalty management in RoyalFin",
       icon: <DollarSign size={24} />,
-      color: "bg-indigo-500",
+      color: "bg-info",
       link: "/royalfin"
     }, 
     {
       title: "Payment Processing",
       description: "Process payments for licensing agreements",
       icon: <CreditCard size={24} />,
-      color: "bg-green-500",
+      color: "bg-success",
       link: "/royalfin/payments"
     }, 
     {
       title: "Financial Analytics",
       description: "View financial performance of your licensing agreements",
       icon: <BarChart size={24} />,
-      color: "bg-blue-500",
+      color: "bg-info",
       link: "/royalfin/analytics"
     }, 
     {
       title: "Invoice Generator",
       description: "Create professional invoices for your licensing agreements",
       icon: <Receipt size={24} />,
-      color: "bg-purple-500",
+      color: "bg-primary",
       link: "/royalfin/invoice"
     }, 
     {
       title: "Proposal Generator",
       description: "Create compelling licensing proposals for new partners",
       icon: <FileQuestion size={24} />,
-      color: "bg-rose-500",
+      color: "bg-destructive",
       link: "/royalfin/proposal"
     }
   ];
@@ -222,7 +222,7 @@ const Licensing = () => {
       <div className="flex justify-between items-center mb-6">
         <div>
           <h1 className="text-2xl font-bold">Licensing</h1>
-          <p className="text-gray-500">Manage licensing agreements, contracts, and related documents</p>
+          <p className="text-foreground">Manage licensing agreements, contracts, and related documents</p>
         </div>
         <div className="flex gap-2">
           <Button variant="outline" onClick={() => navigate('/royalfin')}>
@@ -260,7 +260,7 @@ const Licensing = () => {
                   <CardTitle className="text-lg">{card.title}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-sm text-gray-500">{card.description}</p>
+                  <p className="text-sm text-foreground">{card.description}</p>
                 </CardContent>
                 <CardFooter>
                   <Link to={card.link} className="w-full">
@@ -285,7 +285,7 @@ const Licensing = () => {
               <CardTitle className="text-lg">{card.title}</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-gray-500">{card.description}</p>
+              <p className="text-foreground">{card.description}</p>
             </CardContent>
             <CardFooter>
               <Link to={card.link} className="w-full">
@@ -328,7 +328,7 @@ const Licensing = () => {
                     <TableCell>{agreement.id}</TableCell>
                     <TableCell className="font-medium">
                       <div className="flex items-center">
-                        <FileText size={16} className="mr-2 text-gray-500" />
+                        <FileText size={16} className="mr-2 text-foreground" />
                         {agreement.title}
                       </div>
                     </TableCell>
@@ -339,7 +339,7 @@ const Licensing = () => {
                     <TableCell>
                       <div className="flex gap-2 items-center">
                         <button 
-                          className="p-1 text-gray-500 hover:text-gray-700"
+                          className="p-1 text-foreground hover:text-foreground"
                           onClick={() => {
                             toast({
                               title: "Downloading",
@@ -380,7 +380,7 @@ const Licensing = () => {
                     <TableCell>{contract.id}</TableCell>
                     <TableCell className="font-medium">
                       <div className="flex items-center">
-                        <Briefcase size={16} className="mr-2 text-gray-500" />
+                        <Briefcase size={16} className="mr-2 text-foreground" />
                         {contract.title}
                       </div>
                     </TableCell>
@@ -391,7 +391,7 @@ const Licensing = () => {
                     <TableCell>
                       <div className="flex gap-2 items-center">
                         <button 
-                          className="p-1 text-gray-500 hover:text-gray-700"
+                          className="p-1 text-foreground hover:text-foreground"
                           onClick={() => {
                             toast({
                               title: "Downloading",

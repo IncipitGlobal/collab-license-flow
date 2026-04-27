@@ -64,8 +64,8 @@ export const ScenarioSimulation: React.FC<StepProps> = ({ data, updateData }) =>
       name: 'Revenue Optimization',
       description: 'Optimize licensing terms for maximum revenue generation',
       icon: TrendingUp,
-      color: 'text-green-600',
-      bgColor: 'bg-green-50',
+      color: 'text-success',
+      bgColor: 'bg-success/10',
       complexity: 'Medium',
       estimatedTime: '5-8 minutes'
     },
@@ -74,8 +74,8 @@ export const ScenarioSimulation: React.FC<StepProps> = ({ data, updateData }) =>
       name: 'Market Expansion',
       description: 'Analyze impact of entering new geographical markets',
       icon: Target,
-      color: 'text-blue-600',
-      bgColor: 'bg-blue-50',
+      color: 'text-info',
+      bgColor: 'bg-info/10',
       complexity: 'High',
       estimatedTime: '8-12 minutes'
     },
@@ -84,8 +84,8 @@ export const ScenarioSimulation: React.FC<StepProps> = ({ data, updateData }) =>
       name: 'Risk Mitigation',
       description: 'Evaluate different risk scenarios and mitigation strategies',
       icon: AlertTriangle,
-      color: 'text-orange-600',
-      bgColor: 'bg-orange-50',
+      color: 'text-warning',
+      bgColor: 'bg-warning/10',
       complexity: 'High',
       estimatedTime: '10-15 minutes'
     },
@@ -94,8 +94,8 @@ export const ScenarioSimulation: React.FC<StepProps> = ({ data, updateData }) =>
       name: 'Competitive Analysis',
       description: 'Compare performance against industry benchmarks',
       icon: BarChart3,
-      color: 'text-purple-600',
-      bgColor: 'bg-purple-50',
+      color: 'text-primary',
+      bgColor: 'bg-primary/10',
       complexity: 'Medium',
       estimatedTime: '6-10 minutes'
     },
@@ -104,8 +104,8 @@ export const ScenarioSimulation: React.FC<StepProps> = ({ data, updateData }) =>
       name: 'Partnership Impact',
       description: 'Analyze the effects of strategic partnerships',
       icon: Zap,
-      color: 'text-cyan-600',
-      bgColor: 'bg-cyan-50',
+      color: 'text-info',
+      bgColor: 'bg-info/10',
       complexity: 'Low',
       estimatedTime: '3-5 minutes'
     },
@@ -114,8 +114,8 @@ export const ScenarioSimulation: React.FC<StepProps> = ({ data, updateData }) =>
       name: 'Compliance Stress Test',
       description: 'Test agreement resilience under regulatory changes',
       icon: CheckCircle,
-      color: 'text-indigo-600',
-      bgColor: 'bg-indigo-50',
+      color: 'text-info',
+      bgColor: 'bg-info/10',
       complexity: 'High',
       estimatedTime: '12-18 minutes'
     }
@@ -163,7 +163,7 @@ export const ScenarioSimulation: React.FC<StepProps> = ({ data, updateData }) =>
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Brain className="w-5 h-5 text-purple-600" />
+            <Brain className="w-5 h-5 text-primary" />
             Advanced AI Scenario Simulation
           </CardTitle>
           <p className="text-sm text-muted-foreground">
@@ -176,17 +176,17 @@ export const ScenarioSimulation: React.FC<StepProps> = ({ data, updateData }) =>
               <TabsTrigger value="scenarios" className="flex items-center gap-2">
                 <Target className="w-4 h-4" />
                 Scenarios
-                {completedScenarios.length > 0 && <CheckCircle className="w-3 h-3 text-green-600" />}
+                {completedScenarios.length > 0 && <CheckCircle className="w-3 h-3 text-success" />}
               </TabsTrigger>
               <TabsTrigger value="parameters" className="flex items-center gap-2">
                 <Settings className="w-4 h-4" />
                 Parameters
-                {completedParameters && <CheckCircle className="w-3 h-3 text-green-600" />}
+                {completedParameters && <CheckCircle className="w-3 h-3 text-success" />}
               </TabsTrigger>
               <TabsTrigger value="results" className="flex items-center gap-2">
                 <BarChart3 className="w-4 h-4" />
                 Results
-                {completedResults && <CheckCircle className="w-3 h-3 text-green-600" />}
+                {completedResults && <CheckCircle className="w-3 h-3 text-success" />}
               </TabsTrigger>
             </TabsList>
 
@@ -201,7 +201,7 @@ export const ScenarioSimulation: React.FC<StepProps> = ({ data, updateData }) =>
                 <Button 
                   onClick={handleCompleteScenarios}
                   disabled={!selectedScenario}
-                  className="bg-green-600 hover:bg-green-700"
+                  className="bg-success hover:bg-success"
                 >
                   <CheckCircle className="w-4 h-4 mr-2" />
                   Complete
@@ -249,7 +249,7 @@ export const ScenarioSimulation: React.FC<StepProps> = ({ data, updateData }) =>
               </div>
 
               {selectedScenarioData && (
-                <Card className="bg-gradient-to-r from-blue-50 to-purple-50 border-blue-200">
+                <Card className="bg-gradient-to-r from-info to-primary border-info/20">
                   <CardContent className="pt-6">
                     <div className="flex items-center gap-3">
                       <selectedScenarioData.icon className={`w-8 h-8 ${selectedScenarioData.color}`} />
@@ -269,7 +269,7 @@ export const ScenarioSimulation: React.FC<StepProps> = ({ data, updateData }) =>
                       <Button 
                         onClick={handleCompleteScenarios}
                         disabled={!selectedScenario}
-                        className="bg-green-600 hover:bg-green-700"
+                        className="bg-success hover:bg-success"
                       >
                         <CheckCircle className="w-4 h-4 mr-2" />
                         Complete
@@ -290,7 +290,7 @@ export const ScenarioSimulation: React.FC<StepProps> = ({ data, updateData }) =>
                 </div>
                 <Button 
                   onClick={handleCompleteParameters}
-                  className="bg-green-600 hover:bg-green-700"
+                  className="bg-success hover:bg-success"
                 >
                   <CheckCircle className="w-4 h-4 mr-2" />
                   Complete
@@ -411,11 +411,11 @@ export const ScenarioSimulation: React.FC<StepProps> = ({ data, updateData }) =>
                 </Card>
               </div>
 
-              <Card className="bg-gradient-to-r from-green-50 to-blue-50 border-green-200">
+              <Card className="bg-gradient-to-r from-success to-info border-success/20">
                 <CardContent className="pt-6">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <Calculator className="w-8 h-8 text-green-600" />
+                      <Calculator className="w-8 h-8 text-success" />
                       <div>
                         <h4 className="font-medium flex items-center gap-2">
                           Ready to Run Analysis
@@ -436,7 +436,7 @@ export const ScenarioSimulation: React.FC<StepProps> = ({ data, updateData }) =>
                       <Button 
                         onClick={handleRunSimulation}
                         disabled={isRunning}
-                        className="bg-green-600 hover:bg-green-700"
+                        className="bg-success hover:bg-success"
                       >
                         {isRunning ? (
                           <>
@@ -452,7 +452,7 @@ export const ScenarioSimulation: React.FC<StepProps> = ({ data, updateData }) =>
                       </Button>
                       <Button 
                         onClick={handleCompleteParameters}
-                        className="bg-blue-600 hover:bg-blue-700"
+                        className="bg-info hover:bg-info"
                       >
                         <CheckCircle className="w-4 h-4 mr-2" />
                         Complete
@@ -482,7 +482,7 @@ export const ScenarioSimulation: React.FC<StepProps> = ({ data, updateData }) =>
                 {showResults && (
                   <Button 
                     onClick={handleCompleteResults}
-                    className="bg-green-600 hover:bg-green-700"
+                    className="bg-success hover:bg-success"
                   >
                     <CheckCircle className="w-4 h-4 mr-2" />
                     Complete
@@ -500,7 +500,7 @@ export const ScenarioSimulation: React.FC<StepProps> = ({ data, updateData }) =>
               ) : (
                 <Card className="text-center py-12">
                   <CardContent>
-                    <Brain className="w-16 h-16 text-gray-400 mx-auto mb-4" />
+                    <Brain className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
                     <h3 className="text-lg font-medium mb-2">No Results Yet</h3>
                     <p className="text-muted-foreground mb-4">
                       Run a simulation analysis to see detailed results and recommendations
@@ -508,7 +508,7 @@ export const ScenarioSimulation: React.FC<StepProps> = ({ data, updateData }) =>
                     <Button 
                       onClick={handleRunSimulation}
                       disabled={isRunning}
-                      className="bg-blue-600 hover:bg-blue-700"
+                      className="bg-info hover:bg-info"
                     >
                       {isRunning ? (
                         <>
@@ -536,7 +536,7 @@ export const ScenarioSimulation: React.FC<StepProps> = ({ data, updateData }) =>
           <Card className="w-full max-w-4xl max-h-[80vh] overflow-y-auto">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Brain className="w-5 h-5 text-purple-600" />
+                <Brain className="w-5 h-5 text-primary" />
                 Monte Carlo Simulation in PANDORA
               </CardTitle>
             </CardHeader>
@@ -554,7 +554,7 @@ export const ScenarioSimulation: React.FC<StepProps> = ({ data, updateData }) =>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <Card className="p-4">
                     <h4 className="font-semibold flex items-center gap-2 mb-3">
-                      <Target className="w-4 h-4 text-blue-600" />
+                      <Target className="w-4 h-4 text-info" />
                       How We Apply It
                     </h4>
                     <ul className="space-y-2 text-sm">
@@ -567,7 +567,7 @@ export const ScenarioSimulation: React.FC<StepProps> = ({ data, updateData }) =>
 
                   <Card className="p-4">
                     <h4 className="font-semibold flex items-center gap-2 mb-3">
-                      <BarChart3 className="w-4 h-4 text-green-600" />
+                      <BarChart3 className="w-4 h-4 text-success" />
                       Key Variables We Model
                     </h4>
                     <ul className="space-y-2 text-sm">
@@ -582,29 +582,29 @@ export const ScenarioSimulation: React.FC<StepProps> = ({ data, updateData }) =>
                 <div>
                   <h4 className="font-semibold mb-3">Simulation Process in PANDORA</h4>
                   <div className="space-y-3">
-                    <div className="flex items-start gap-3 p-3 bg-blue-50 rounded-lg">
-                      <div className="w-6 h-6 bg-blue-600 text-white rounded-full flex items-center justify-center text-sm font-bold">1</div>
+                    <div className="flex items-start gap-3 p-3 bg-info/10 rounded-lg">
+                      <div className="w-6 h-6 bg-info text-white rounded-full flex items-center justify-center text-sm font-bold">1</div>
                       <div>
                         <strong>Parameter Definition:</strong> We define probability distributions for key variables 
                         (revenue growth rates, compliance scores, market penetration rates, etc.)
                       </div>
                     </div>
-                    <div className="flex items-start gap-3 p-3 bg-green-50 rounded-lg">
-                      <div className="w-6 h-6 bg-green-600 text-white rounded-full flex items-center justify-center text-sm font-bold">2</div>
+                    <div className="flex items-start gap-3 p-3 bg-success/10 rounded-lg">
+                      <div className="w-6 h-6 bg-success text-white rounded-full flex items-center justify-center text-sm font-bold">2</div>
                       <div>
                         <strong>Random Sampling:</strong> For each simulation run, we randomly sample values from 
                         these distributions to create a unique scenario
                       </div>
                     </div>
-                    <div className="flex items-start gap-3 p-3 bg-purple-50 rounded-lg">
-                      <div className="w-6 h-6 bg-purple-600 text-white rounded-full flex items-center justify-center text-sm font-bold">3</div>
+                    <div className="flex items-start gap-3 p-3 bg-primary/10 rounded-lg">
+                      <div className="w-6 h-6 bg-primary text-white rounded-full flex items-center justify-center text-sm font-bold">3</div>
                       <div>
                         <strong>Outcome Calculation:</strong> We calculate the resulting performance metrics 
                         (revenue, compliance scores, ROI) for each scenario
                       </div>
                     </div>
-                    <div className="flex items-start gap-3 p-3 bg-orange-50 rounded-lg">
-                      <div className="w-6 h-6 bg-orange-600 text-white rounded-full flex items-center justify-center text-sm font-bold">4</div>
+                    <div className="flex items-start gap-3 p-3 bg-warning/10 rounded-lg">
+                      <div className="w-6 h-6 bg-warning text-white rounded-full flex items-center justify-center text-sm font-bold">4</div>
                       <div>
                         <strong>Statistical Analysis:</strong> After running 10,000+ simulations, we analyze the 
                         distribution of outcomes to provide confidence intervals and risk assessments
@@ -613,7 +613,7 @@ export const ScenarioSimulation: React.FC<StepProps> = ({ data, updateData }) =>
                   </div>
                 </div>
 
-                <div className="p-4 bg-gray-50 rounded-lg">
+                <div className="p-4 bg-muted/40 rounded-lg">
                   <h4 className="font-semibold mb-2">Why Monte Carlo for Licensing Agreements?</h4>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                     <div>

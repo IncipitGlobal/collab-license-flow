@@ -96,7 +96,7 @@ export const TriggerCreation: React.FC<TriggerCreationProps> = ({ onCreateTrigge
         return (
           <div className="space-y-6">
             <div className="text-center mb-6">
-              <Zap className="w-12 h-12 text-purple-600 mx-auto mb-4" />
+              <Zap className="w-12 h-12 text-primary mx-auto mb-4" />
               <h3 className="text-xl font-semibold">Create New Amendment Trigger</h3>
               <p className="text-muted-foreground">Set up automated business rules for your agreements</p>
             </div>
@@ -131,8 +131,8 @@ export const TriggerCreation: React.FC<TriggerCreationProps> = ({ onCreateTrigge
                       key={type.value}
                       className={`cursor-pointer transition-all ${
                         triggerData.type === type.value 
-                          ? 'border-purple-500 bg-purple-50' 
-                          : 'hover:border-gray-300'
+                          ? 'border-primary/40 bg-primary/10' 
+                          : 'hover:border-border'
                       }`}
                       onClick={() => setTriggerData(prev => ({ ...prev, type: type.value }))}
                     >
@@ -155,7 +155,7 @@ export const TriggerCreation: React.FC<TriggerCreationProps> = ({ onCreateTrigge
         return (
           <div className="space-y-6">
             <div className="text-center mb-6">
-              <Target className="w-12 h-12 text-blue-600 mx-auto mb-4" />
+              <Target className="w-12 h-12 text-info mx-auto mb-4" />
               <h3 className="text-xl font-semibold">Define Trigger Conditions</h3>
               <p className="text-muted-foreground">Set the conditions that will activate this trigger</p>
             </div>
@@ -205,13 +205,13 @@ export const TriggerCreation: React.FC<TriggerCreationProps> = ({ onCreateTrigge
                 </p>
               </div>
 
-              <Card className="bg-blue-50 border-blue-200">
+              <Card className="bg-info/10 border-info/20">
                 <CardContent className="pt-4">
                   <div className="flex items-start gap-3">
-                    <Info className="w-5 h-5 text-blue-600 mt-0.5" />
+                    <Info className="w-5 h-5 text-info mt-0.5" />
                     <div>
-                      <h4 className="font-medium text-blue-900">Condition Examples</h4>
-                      <div className="text-sm text-blue-800 space-y-1 mt-2">
+                      <h4 className="font-medium text-info">Condition Examples</h4>
+                      <div className="text-sm text-info space-y-1 mt-2">
                         <div>• <code>Revenue {`>`} $500,000</code> - When revenue exceeds half a million</div>
                         <div>• <code>Compliance Score {`<`} 85%</code> - When compliance drops below 85%</div>
                         <div>• <code>Market Penetration {`>`} 80% AND Territory = "EMEA"</code> - Complex conditions</div>
@@ -228,7 +228,7 @@ export const TriggerCreation: React.FC<TriggerCreationProps> = ({ onCreateTrigge
         return (
           <div className="space-y-6">
             <div className="text-center mb-6">
-              <Settings className="w-12 h-12 text-green-600 mx-auto mb-4" />
+              <Settings className="w-12 h-12 text-success mx-auto mb-4" />
               <h3 className="text-xl font-semibold">Configure Actions</h3>
               <p className="text-muted-foreground">Define what happens when the trigger activates</p>
             </div>
@@ -284,15 +284,15 @@ export const TriggerCreation: React.FC<TriggerCreationProps> = ({ onCreateTrigge
                 </div>
               </div>
 
-              <Card className={`border-2 ${triggerData.isAutomatic ? 'border-orange-200 bg-orange-50' : 'border-green-200 bg-green-50'}`}>
+              <Card className={`border-2 ${triggerData.isAutomatic ? 'border-warning/20 bg-warning/10' : 'border-success/20 bg-success/10'}`}>
                 <CardContent className="pt-4">
                   <div className="flex items-start gap-3">
-                    <AlertTriangle className={`w-5 h-5 mt-0.5 ${triggerData.isAutomatic ? 'text-orange-600' : 'text-green-600'}`} />
+                    <AlertTriangle className={`w-5 h-5 mt-0.5 ${triggerData.isAutomatic ? 'text-warning' : 'text-success'}`} />
                     <div>
-                      <h4 className={`font-medium ${triggerData.isAutomatic ? 'text-orange-900' : 'text-green-900'}`}>
+                      <h4 className={`font-medium ${triggerData.isAutomatic ? 'text-warning' : 'text-success'}`}>
                         {triggerData.isAutomatic ? 'Automatic Execution' : 'Manual Review Required'}
                       </h4>
-                      <p className={`text-sm mt-1 ${triggerData.isAutomatic ? 'text-orange-800' : 'text-green-800'}`}>
+                      <p className={`text-sm mt-1 ${triggerData.isAutomatic ? 'text-warning' : 'text-success'}`}>
                         {triggerData.isAutomatic 
                           ? 'This trigger will execute automatically when conditions are met. Use with caution.'
                           : 'This trigger will flag conditions for human review before execution. Recommended for new triggers.'
@@ -310,7 +310,7 @@ export const TriggerCreation: React.FC<TriggerCreationProps> = ({ onCreateTrigge
         return (
           <div className="space-y-6">
             <div className="text-center mb-6">
-              <CheckCircle className="w-12 h-12 text-green-600 mx-auto mb-4" />
+              <CheckCircle className="w-12 h-12 text-success mx-auto mb-4" />
               <h3 className="text-xl font-semibold">Review & Confirm</h3>
               <p className="text-muted-foreground">Review your trigger configuration before creating</p>
             </div>
@@ -320,48 +320,48 @@ export const TriggerCreation: React.FC<TriggerCreationProps> = ({ onCreateTrigge
                 <div className="space-y-4">
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <Label className="text-sm font-medium text-gray-600">Trigger Name</Label>
+                      <Label className="text-sm font-medium text-foreground">Trigger Name</Label>
                       <p className="font-medium">{triggerData.name}</p>
                     </div>
                     <div>
-                      <Label className="text-sm font-medium text-gray-600">Type</Label>
+                      <Label className="text-sm font-medium text-foreground">Type</Label>
                       <p className="font-medium">{triggerTypes.find(t => t.value === triggerData.type)?.label}</p>
                     </div>
                     <div>
-                      <Label className="text-sm font-medium text-gray-600">Condition</Label>
-                      <p className="font-mono text-sm bg-gray-100 p-2 rounded">{triggerData.condition}</p>
+                      <Label className="text-sm font-medium text-foreground">Condition</Label>
+                      <p className="font-mono text-sm bg-muted/40 p-2 rounded">{triggerData.condition}</p>
                     </div>
                     <div>
-                      <Label className="text-sm font-medium text-gray-600">Action</Label>
+                      <Label className="text-sm font-medium text-foreground">Action</Label>
                       <p className="font-medium">{actions.find(a => a.value === triggerData.action)?.label}</p>
                     </div>
                     <div>
-                      <Label className="text-sm font-medium text-gray-600">Execution Mode</Label>
+                      <Label className="text-sm font-medium text-foreground">Execution Mode</Label>
                       <Badge variant={triggerData.isAutomatic ? "destructive" : "default"}>
                         {triggerData.isAutomatic ? 'Automatic' : 'Manual Review'}
                       </Badge>
                     </div>
                     <div>
-                      <Label className="text-sm font-medium text-gray-600">Priority</Label>
+                      <Label className="text-sm font-medium text-foreground">Priority</Label>
                       <Badge variant="outline">{triggerData.priority}</Badge>
                     </div>
                   </div>
                   
                   <div>
-                    <Label className="text-sm font-medium text-gray-600">Description</Label>
+                    <Label className="text-sm font-medium text-foreground">Description</Label>
                     <p className="text-sm text-muted-foreground">{triggerData.description}</p>
                   </div>
                 </div>
               </CardContent>
             </Card>
 
-            <Card className="bg-blue-50 border-blue-200">
+            <Card className="bg-info/10 border-info/20">
               <CardContent className="pt-4">
                 <div className="flex items-start gap-3">
-                  <Lightbulb className="w-5 h-5 text-blue-600 mt-0.5" />
+                  <Lightbulb className="w-5 h-5 text-info mt-0.5" />
                   <div>
-                    <h4 className="font-medium text-blue-900">Best Practices</h4>
-                    <div className="text-sm text-blue-800 space-y-1 mt-2">
+                    <h4 className="font-medium text-info">Best Practices</h4>
+                    <div className="text-sm text-info space-y-1 mt-2">
                       <div>• Start with manual review mode to test trigger behavior</div>
                       <div>• Use specific, measurable conditions to avoid false triggers</div>
                       <div>• Set appropriate priority levels for proper escalation</div>
@@ -387,9 +387,9 @@ export const TriggerCreation: React.FC<TriggerCreationProps> = ({ onCreateTrigge
             <CardTitle>Create New Trigger - Step {step} of 4</CardTitle>
             <Button variant="ghost" size="sm" onClick={onClose}>✕</Button>
           </div>
-          <div className="w-full bg-gray-200 rounded-full h-2">
+          <div className="w-full bg-muted rounded-full h-2">
             <div 
-              className="bg-purple-600 h-2 rounded-full transition-all duration-300" 
+              className="bg-primary h-2 rounded-full transition-all duration-300" 
               style={{ width: `${(step / 4) * 100}%` }}
             />
           </div>
@@ -420,7 +420,7 @@ export const TriggerCreation: React.FC<TriggerCreationProps> = ({ onCreateTrigge
               ) : (
                 <Button
                   onClick={handleCreate}
-                  className="bg-green-600 hover:bg-green-700"
+                  className="bg-success hover:bg-success"
                 >
                   <CheckCircle className="w-4 h-4 mr-2" />
                   Create Trigger

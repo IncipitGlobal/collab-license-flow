@@ -193,14 +193,14 @@ export const PerformanceAnalytics: React.FC<PerformanceAnalyticsProps> = ({ terr
             </Select>
           </div>
         </div>
-        <Button onClick={handleGenerateCustomReport} className="bg-purple-600 hover:bg-purple-700">
+        <Button onClick={handleGenerateCustomReport} className="bg-primary hover:bg-primary">
           <FileText className="w-4 h-4 mr-2" />
           Generate Custom Report
         </Button>
       </div>
 
       {/* Current Metric Overview */}
-      <Card className="bg-gradient-to-r from-blue-50 to-purple-50 border-blue-200">
+      <Card className="bg-gradient-to-r from-info to-primary border-info/20">
         <CardContent className="pt-6">
           <div className="flex items-center justify-between">
             <div>
@@ -211,7 +211,7 @@ export const PerformanceAnalytics: React.FC<PerformanceAnalyticsProps> = ({ terr
                    selectedMetric === 'partnerships' ? currentData.current :
                    `${currentData.current}%`}
                 </div>
-                <div className={`flex items-center gap-1 ${currentData.trend === 'up' ? 'text-green-600' : 'text-red-600'}`}>
+                <div className={`flex items-center gap-1 ${currentData.trend === 'up' ? 'text-success' : 'text-destructive'}`}>
                   {currentData.trend === 'up' ? <TrendingUp className="w-4 h-4" /> : <TrendingDown className="w-4 h-4" />}
                   <span className="font-medium">{currentData.change > 0 ? '+' : ''}{currentData.change}%</span>
                 </div>
@@ -222,7 +222,7 @@ export const PerformanceAnalytics: React.FC<PerformanceAnalyticsProps> = ({ terr
                 {currentData.chartData.map((value, index) => (
                   <div
                     key={index}
-                    className="bg-blue-500 rounded-t flex-1"
+                    className="bg-info rounded-t flex-1"
                     style={{ height: `${(value / Math.max(...currentData.chartData)) * 100}%` }}
                   />
                 ))}
@@ -252,8 +252,8 @@ export const PerformanceAnalytics: React.FC<PerformanceAnalyticsProps> = ({ terr
                   <div className="text-right">
                     <div className="font-semibold">${(territory.revenue / 1000).toFixed(0)}K</div>
                     <div className="flex items-center gap-1 text-sm">
-                      <TrendingUp className="w-3 h-3 text-green-600" />
-                      <span className="text-green-600">+{territory.growth}%</span>
+                      <TrendingUp className="w-3 h-3 text-success" />
+                      <span className="text-success">+{territory.growth}%</span>
                     </div>
                   </div>
                 </div>
@@ -271,30 +271,30 @@ export const PerformanceAnalytics: React.FC<PerformanceAnalyticsProps> = ({ terr
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
-              <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+              <div className="p-4 bg-success/10 border border-success/20 rounded-lg">
                 <div className="flex items-center gap-2 mb-2">
-                  <TrendingUp className="w-4 h-4 text-green-600" />
-                  <span className="font-medium text-green-800">Strong Performance</span>
+                  <TrendingUp className="w-4 h-4 text-success" />
+                  <span className="font-medium text-success">Strong Performance</span>
                 </div>
-                <p className="text-sm text-green-700">
+                <p className="text-sm text-success">
                   Revenue growth exceeded targets by 23% this quarter
                 </p>
               </div>
-              <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+              <div className="p-4 bg-info/10 border border-info/20 rounded-lg">
                 <div className="flex items-center gap-2 mb-2">
-                  <Globe className="w-4 h-4 text-blue-600" />
-                  <span className="font-medium text-blue-800">Market Expansion</span>
+                  <Globe className="w-4 h-4 text-info" />
+                  <span className="font-medium text-info">Market Expansion</span>
                 </div>
-                <p className="text-sm text-blue-700">
+                <p className="text-sm text-info">
                   Asia-Pacific showing highest growth potential
                 </p>
               </div>
-              <div className="p-4 bg-orange-50 border border-orange-200 rounded-lg">
+              <div className="p-4 bg-warning/10 border border-warning/20 rounded-lg">
                 <div className="flex items-center gap-2 mb-2">
-                  <Users className="w-4 h-4 text-orange-600" />
-                  <span className="font-medium text-orange-800">Engagement Alert</span>
+                  <Users className="w-4 h-4 text-warning" />
+                  <span className="font-medium text-warning">Engagement Alert</span>
                 </div>
-                <p className="text-sm text-orange-700">
+                <p className="text-sm text-warning">
                   Partner engagement slightly below target - consider outreach
                 </p>
               </div>
@@ -339,8 +339,8 @@ export const PerformanceAnalytics: React.FC<PerformanceAnalyticsProps> = ({ terr
                     <div className="space-y-1">
                       <Label className="text-xs font-medium text-muted-foreground">Key Insights:</Label>
                       {report.insights.map((insight, idx) => (
-                        <div key={idx} className="text-xs text-blue-600 flex items-center gap-1">
-                          <div className="w-1 h-1 bg-blue-600 rounded-full" />
+                        <div key={idx} className="text-xs text-info flex items-center gap-1">
+                          <div className="w-1 h-1 bg-info rounded-full" />
                           {insight}
                         </div>
                       ))}
@@ -380,11 +380,11 @@ export const PerformanceAnalytics: React.FC<PerformanceAnalyticsProps> = ({ terr
       </Card>
 
       {/* Complete Analytics Setup */}
-      <Card className="border-dashed border-purple-200 bg-purple-50">
+      <Card className="border-dashed border-primary/20 bg-primary/10">
         <CardContent className="pt-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <Layers className="w-8 h-8 text-purple-600" />
+              <Layers className="w-8 h-8 text-primary" />
               <div>
                 <h3 className="font-medium">Analytics Configuration Complete</h3>
                 <p className="text-sm text-muted-foreground">
@@ -394,7 +394,7 @@ export const PerformanceAnalytics: React.FC<PerformanceAnalyticsProps> = ({ terr
             </div>
             <Button 
               onClick={handleCompleteSetup}
-              className="bg-purple-600 hover:bg-purple-700"
+              className="bg-primary hover:bg-primary"
             >
               <CheckCircle className="w-4 h-4 mr-2" />
               Complete Performance Setup
@@ -409,7 +409,7 @@ export const PerformanceAnalytics: React.FC<PerformanceAnalyticsProps> = ({ terr
           <Card className="w-[600px] max-w-[90vw] max-h-[90vh] overflow-y-auto">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Zap className="w-5 h-5 text-purple-600" />
+                <Zap className="w-5 h-5 text-primary" />
                 Generate Custom Analytics Report
               </CardTitle>
               <p className="text-sm text-muted-foreground">
@@ -525,7 +525,7 @@ export const PerformanceAnalytics: React.FC<PerformanceAnalyticsProps> = ({ terr
                     Cancel
                   </Button>
                   <Button 
-                    className="flex-1 bg-purple-600 hover:bg-purple-700"
+                    className="flex-1 bg-primary hover:bg-primary"
                     onClick={handleReportSubmit}
                     disabled={!reportConfig.reportType || !reportConfig.timeRange}
                   >
@@ -545,7 +545,7 @@ export const PerformanceAnalytics: React.FC<PerformanceAnalyticsProps> = ({ terr
           <Card className="w-96">
             <CardContent className="pt-6">
               <div className="text-center">
-                <CheckCircle className="w-12 h-12 text-green-600 mx-auto mb-4" />
+                <CheckCircle className="w-12 h-12 text-success mx-auto mb-4" />
                 <h3 className="text-lg font-semibold mb-2">Analytics Setup Complete!</h3>
                 <p className="text-sm text-muted-foreground">
                   Your advanced analytics dashboard is now fully configured and ready to provide insights.

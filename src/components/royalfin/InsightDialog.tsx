@@ -48,7 +48,7 @@ const InsightDialog: React.FC<InsightDialogProps> = ({
           <>
             <DialogHeader>
               <div className="flex items-start gap-2">
-                <Lightbulb className="h-5 w-5 text-purple-500 mt-1" />
+                <Lightbulb className="h-5 w-5 text-primary mt-1" />
                 <div>
                   <DialogTitle>Optimize royalty structure</DialogTitle>
                   <DialogDescription className="mt-1">
@@ -60,9 +60,9 @@ const InsightDialog: React.FC<InsightDialogProps> = ({
             </DialogHeader>
             
             <div className="mt-4 space-y-4">
-              <div className="bg-purple-50 border border-purple-100 rounded-lg p-4">
+              <div className="bg-primary/10 border border-primary/20 rounded-lg p-4">
                 <h3 className="font-medium text-sm mb-2">Current Structure</h3>
-                <p className="text-sm text-gray-600">
+                <p className="text-sm text-foreground">
                   Sports Brand agreement uses a flat 7% royalty rate across all revenue tiers
                 </p>
                 
@@ -97,13 +97,13 @@ const InsightDialog: React.FC<InsightDialogProps> = ({
                 </div>
                 <div className="mt-3 grid grid-cols-2 gap-2 text-sm">
                   <div>
-                    <p className="text-gray-500">Current Annual:</p>
+                    <p className="text-foreground">Current Annual:</p>
                     <p className="text-lg font-medium">$245,000</p>
                   </div>
                   <div>
-                    <p className="text-gray-500">Projected Annual:</p>
-                    <p className="text-lg font-medium text-green-600">$274,400</p>
-                    <p className="text-xs text-green-600">+$29,400 (12%)</p>
+                    <p className="text-foreground">Projected Annual:</p>
+                    <p className="text-lg font-medium text-success">$274,400</p>
+                    <p className="text-xs text-success">+$29,400 (12%)</p>
                   </div>
                 </div>
               </div>
@@ -139,7 +139,7 @@ const InsightDialog: React.FC<InsightDialogProps> = ({
           <>
             <DialogHeader>
               <div className="flex items-start gap-2">
-                <AlertTriangle className="h-5 w-5 text-red-500 mt-1" />
+                <AlertTriangle className="h-5 w-5 text-destructive mt-1" />
                 <div>
                   <DialogTitle>Payment anomaly detected</DialogTitle>
                   <DialogDescription className="mt-1">
@@ -154,21 +154,21 @@ const InsightDialog: React.FC<InsightDialogProps> = ({
                 <CardContent className="p-4">
                   <div className="flex justify-between items-center mb-3">
                     <h3 className="font-medium">Payment Details</h3>
-                    <Badge className="bg-red-100 text-red-800 hover:bg-red-200">-15%</Badge>
+                    <Badge className="bg-destructive/10 text-destructive hover:bg-destructive/15">-15%</Badge>
                   </div>
                   
                   <div className="grid grid-cols-3 gap-4 text-sm">
                     <div>
-                      <p className="text-gray-500">Expected</p>
+                      <p className="text-foreground">Expected</p>
                       <p className="font-medium">$33,500</p>
                     </div>
                     <div>
-                      <p className="text-gray-500">Actual</p>
+                      <p className="text-foreground">Actual</p>
                       <p className="font-medium">$28,450</p>
                     </div>
                     <div>
-                      <p className="text-gray-500">Difference</p>
-                      <p className="font-medium text-red-600">-$5,050</p>
+                      <p className="text-foreground">Difference</p>
+                      <p className="font-medium text-destructive">-$5,050</p>
                     </div>
                   </div>
                 </CardContent>
@@ -264,7 +264,7 @@ const InsightDialog: React.FC<InsightDialogProps> = ({
           <>
             <DialogHeader>
               <div className="flex items-start gap-2">
-                <TrendingUp className="h-5 w-5 text-green-500 mt-1" />
+                <TrendingUp className="h-5 w-5 text-success mt-1" />
                 <div>
                   <DialogTitle>Revenue forecast updated</DialogTitle>
                   <DialogDescription className="mt-1">
@@ -287,40 +287,40 @@ const InsightDialog: React.FC<InsightDialogProps> = ({
                     <CardContent className="p-4">
                       <div className="flex justify-between items-center mb-3">
                         <h3 className="font-medium">Revenue Forecast</h3>
-                        <Badge className="bg-green-100 text-green-800 hover:bg-green-200">+8.2%</Badge>
+                        <Badge className="bg-success/10 text-success hover:bg-success/15">+8.2%</Badge>
                       </div>
                       
                       <div className="grid grid-cols-3 gap-4 mb-4 text-sm">
                         <div>
-                          <p className="text-gray-500">Previous</p>
+                          <p className="text-foreground">Previous</p>
                           <p className="font-medium">$3.4M</p>
                         </div>
                         <div>
-                          <p className="text-gray-500">Updated</p>
+                          <p className="text-foreground">Updated</p>
                           <p className="font-medium">$3.68M</p>
                         </div>
                         <div>
-                          <p className="text-gray-500">Difference</p>
-                          <p className="font-medium text-green-600">+$280K</p>
+                          <p className="text-foreground">Difference</p>
+                          <p className="font-medium text-success">+$280K</p>
                         </div>
                       </div>
                       
-                      <div className="h-40 flex items-center justify-center bg-gray-50 rounded-md">
-                        <TrendingUp className="h-12 w-12 text-gray-300" />
+                      <div className="h-40 flex items-center justify-center bg-muted/40 rounded-md">
+                        <TrendingUp className="h-12 w-12 text-muted-foreground" />
                       </div>
-                      <p className="text-xs text-center mt-2 text-gray-500">Revenue forecast chart</p>
+                      <p className="text-xs text-center mt-2 text-foreground">Revenue forecast chart</p>
                     </CardContent>
                   </Card>
                 </TabsContent>
                 
                 <TabsContent value="royalties" className="pt-4">
-                  <div className="text-center p-6 text-gray-500">
+                  <div className="text-center p-6 text-foreground">
                     Royalty forecast data will be displayed here
                   </div>
                 </TabsContent>
                 
                 <TabsContent value="accounts" className="pt-4">
-                  <div className="text-center p-6 text-gray-500">
+                  <div className="text-center p-6 text-foreground">
                     Account-specific forecast data will be displayed here
                   </div>
                 </TabsContent>
@@ -376,7 +376,7 @@ const InsightDialog: React.FC<InsightDialogProps> = ({
           <>
             <DialogHeader>
               <div className="flex items-start gap-2">
-                <CalendarClock className="h-5 w-5 text-amber-500 mt-1" />
+                <CalendarClock className="h-5 w-5 text-warning mt-1" />
                 <div>
                   <DialogTitle>Contract renewal approaching</DialogTitle>
                   <DialogDescription className="mt-1">
@@ -391,24 +391,24 @@ const InsightDialog: React.FC<InsightDialogProps> = ({
                 <CardContent className="p-4">
                   <div className="flex justify-between items-center mb-3">
                     <h3 className="font-medium">Agreement Details</h3>
-                    <Badge className="bg-amber-100 text-amber-800 hover:bg-amber-200">45 days</Badge>
+                    <Badge className="bg-warning/10 text-warning hover:bg-warning/15">45 days</Badge>
                   </div>
                   
                   <div className="grid grid-cols-2 gap-4 mb-2 text-sm">
                     <div>
-                      <p className="text-gray-500">Agreement</p>
+                      <p className="text-foreground">Agreement</p>
                       <p className="font-medium">Digital Content Distribution</p>
                     </div>
                     <div>
-                      <p className="text-gray-500">Partner</p>
+                      <p className="text-foreground">Partner</p>
                       <p className="font-medium">Global Media Inc.</p>
                     </div>
                     <div>
-                      <p className="text-gray-500">Effective Date</p>
+                      <p className="text-foreground">Effective Date</p>
                       <p className="font-medium">July 15, 2022</p>
                     </div>
                     <div>
-                      <p className="text-gray-500">Expiration Date</p>
+                      <p className="text-foreground">Expiration Date</p>
                       <p className="font-medium">July 15, 2025</p>
                     </div>
                   </div>
@@ -437,11 +437,11 @@ const InsightDialog: React.FC<InsightDialogProps> = ({
                   <h3 className="text-sm font-medium mb-2">Schedule Renewal Planning</h3>
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="text-xs text-gray-500 mb-1 block">Date</label>
+                      <label className="text-xs text-foreground mb-1 block">Date</label>
                       <Input type="date" className="h-8" />
                     </div>
                     <div>
-                      <label className="text-xs text-gray-500 mb-1 block">Assignee</label>
+                      <label className="text-xs text-foreground mb-1 block">Assignee</label>
                       <Select defaultValue="sarah">
                         <SelectTrigger className="h-8">
                           <SelectValue />

@@ -209,7 +209,7 @@ Audit frequency: [auditFrequency]`,
       <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <FileText className="w-5 h-5 text-green-600" />
+            <FileText className="w-5 h-5 text-success" />
             {editingTemplate ? 'Edit Amendment Template' : 'Create New Amendment Template'}
           </DialogTitle>
         </DialogHeader>
@@ -261,13 +261,13 @@ Audit frequency: [auditFrequency]`,
               </div>
 
               <div className="space-y-4">
-                <Card className="bg-gradient-to-r from-purple-50 to-blue-50 border-purple-200">
+                <Card className="bg-gradient-to-r from-primary to-info border-primary/20">
                   <CardContent className="pt-6">
                     <div className="flex items-center gap-3 mb-4">
                       <div className="relative">
-                        <Wand2 className="w-8 h-8 text-purple-600" />
+                        <Wand2 className="w-8 h-8 text-primary" />
                         {isGenerating && (
-                          <Sparkles className="w-4 h-4 text-yellow-500 absolute -top-1 -right-1 animate-pulse" />
+                          <Sparkles className="w-4 h-4 text-warning absolute -top-1 -right-1 animate-pulse" />
                         )}
                       </div>
                       <div>
@@ -280,7 +280,7 @@ Audit frequency: [auditFrequency]`,
                     <Button 
                       onClick={handleAIGenerate}
                       disabled={!templateData.category || isGenerating}
-                      className="w-full bg-purple-600 hover:bg-purple-700 disabled:opacity-50"
+                      className="w-full bg-primary hover:bg-primary disabled:opacity-50"
                     >
                       {isGenerating ? (
                         <>
@@ -298,14 +298,14 @@ Audit frequency: [auditFrequency]`,
                 </Card>
 
                 {templateData.aiGenerated && (
-                  <Card className="bg-green-50 border-green-200">
+                  <Card className="bg-success/10 border-success/20">
                     <CardContent className="pt-4">
                       <div className="flex items-center gap-2">
-                        <Badge variant="secondary" className="bg-green-100 text-green-800">
+                        <Badge variant="secondary" className="bg-success/10 text-success">
                           <Sparkles className="w-3 h-3 mr-1" />
                           AI Generated
                         </Badge>
-                        <span className="text-sm text-green-700">Template generated successfully!</span>
+                        <span className="text-sm text-success">Template generated successfully!</span>
                       </div>
                     </CardContent>
                   </Card>
@@ -366,7 +366,7 @@ Audit frequency: [auditFrequency]`,
                       [{variable}]
                       <button
                         onClick={() => handleRemoveVariable(variable)}
-                        className="ml-1 text-red-500 hover:text-red-700"
+                        className="ml-1 text-destructive hover:text-destructive"
                       >
                         ×
                       </button>
@@ -392,7 +392,7 @@ Audit frequency: [auditFrequency]`,
                   <div className="flex gap-2">
                     <Badge variant="outline">{templateData.category}</Badge>
                     {templateData.aiGenerated && (
-                      <Badge variant="secondary" className="bg-purple-100 text-purple-800">
+                      <Badge variant="secondary" className="bg-primary/10 text-primary">
                         <Sparkles className="w-3 h-3 mr-1" />
                         AI Generated
                       </Badge>
@@ -400,7 +400,7 @@ Audit frequency: [auditFrequency]`,
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <div className="bg-gray-50 p-4 rounded-lg">
+                  <div className="bg-muted/40 p-4 rounded-lg">
                     <pre className="whitespace-pre-wrap text-sm">
                       {templateData.content || 'No content defined yet.'}
                     </pre>
@@ -427,7 +427,7 @@ Audit frequency: [auditFrequency]`,
           <Button variant="outline" onClick={onClose}>
             Cancel
           </Button>
-          <Button onClick={handleSave} className="bg-green-600 hover:bg-green-700">
+          <Button onClick={handleSave} className="bg-success hover:bg-success">
             <Save className="w-4 h-4 mr-2" />
             {editingTemplate ? 'Update Template' : 'Create Template'}
           </Button>

@@ -62,12 +62,12 @@ export const PredictiveInsightActions: React.FC<PredictiveInsightActionsProps> =
     <div className="space-y-6">
       <div className="text-center">
         <div className={`w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 ${
-          insight.impact === 'high' ? 'bg-red-100' : 
-          insight.impact === 'medium' ? 'bg-yellow-100' : 'bg-green-100'
+          insight.impact === 'high' ? 'bg-destructive/10' : 
+          insight.impact === 'medium' ? 'bg-warning/10' : 'bg-success/10'
         }`}>
           <TrendingUp className={`w-8 h-8 ${
-            insight.impact === 'high' ? 'text-red-600' : 
-            insight.impact === 'medium' ? 'text-yellow-600' : 'text-green-600'
+            insight.impact === 'high' ? 'text-destructive' : 
+            insight.impact === 'medium' ? 'text-warning' : 'text-success'
           }`} />
         </div>
         <h3 className="text-xl font-semibold mb-2">{insight.title}</h3>
@@ -83,24 +83,24 @@ export const PredictiveInsightActions: React.FC<PredictiveInsightActionsProps> =
       </div>
 
       <div className="space-y-4">
-        <Card className="bg-blue-50 border-blue-200">
+        <Card className="bg-info/10 border-info/20">
           <CardContent className="pt-4">
-            <h4 className="font-semibold text-blue-900 mb-2">Prediction</h4>
-            <p className="text-blue-800">{insight.prediction}</p>
+            <h4 className="font-semibold text-info mb-2">Prediction</h4>
+            <p className="text-info">{insight.prediction}</p>
           </CardContent>
         </Card>
 
-        <Card className="bg-gray-50 border-gray-200">
+        <Card className="bg-muted/40 border-border">
           <CardContent className="pt-4">
-            <h4 className="font-semibold text-gray-900 mb-2">Key Insights</h4>
-            <p className="text-gray-800">{insight.insight}</p>
+            <h4 className="font-semibold text-foreground mb-2">Key Insights</h4>
+            <p className="text-foreground">{insight.insight}</p>
           </CardContent>
         </Card>
 
-        <Card className="bg-green-50 border-green-200">
+        <Card className="bg-success/10 border-success/20">
           <CardContent className="pt-4">
-            <h4 className="font-semibold text-green-900 mb-2">Recommended Action</h4>
-            <p className="text-green-800">{insight.recommendation}</p>
+            <h4 className="font-semibold text-success mb-2">Recommended Action</h4>
+            <p className="text-success">{insight.recommendation}</p>
           </CardContent>
         </Card>
 
@@ -111,19 +111,19 @@ export const PredictiveInsightActions: React.FC<PredictiveInsightActionsProps> =
             <div className="space-y-3 text-sm">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <span className="font-medium text-gray-600">Data Sources:</span>
+                  <span className="font-medium text-foreground">Data Sources:</span>
                   <p>Revenue data, market trends, competitor analysis</p>
                 </div>
                 <div>
-                  <span className="font-medium text-gray-600">Time Horizon:</span>
+                  <span className="font-medium text-foreground">Time Horizon:</span>
                   <p>Next 6 months</p>
                 </div>
                 <div>
-                  <span className="font-medium text-gray-600">Risk Factors:</span>
+                  <span className="font-medium text-foreground">Risk Factors:</span>
                   <p>Market volatility, regulatory changes</p>
                 </div>
                 <div>
-                  <span className="font-medium text-gray-600">Success Probability:</span>
+                  <span className="font-medium text-foreground">Success Probability:</span>
                   <p>{insight.confidence}% based on historical patterns</p>
                 </div>
               </div>
@@ -137,15 +137,15 @@ export const PredictiveInsightActions: React.FC<PredictiveInsightActionsProps> =
             <h4 className="font-semibold mb-3">Historical Context</h4>
             <div className="space-y-2 text-sm">
               <div className="flex items-center gap-2">
-                <CheckCircle className="w-4 h-4 text-green-600" />
+                <CheckCircle className="w-4 h-4 text-success" />
                 <span>Similar pattern observed in Q2 2023 - resulted in 18% growth</span>
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle className="w-4 h-4 text-green-600" />
+                <CheckCircle className="w-4 h-4 text-success" />
                 <span>Market conditions align with successful expansion in EMEA</span>
               </div>
               <div className="flex items-center gap-2">
-                <AlertTriangle className="w-4 h-4 text-yellow-600" />
+                <AlertTriangle className="w-4 h-4 text-warning" />
                 <span>Regulatory environment more complex than previous instances</span>
               </div>
             </div>
@@ -158,7 +158,7 @@ export const PredictiveInsightActions: React.FC<PredictiveInsightActionsProps> =
   const renderActionModal = () => (
     <div className="space-y-6">
       <div className="text-center">
-        <Activity className="w-12 h-12 text-blue-600 mx-auto mb-4" />
+        <Activity className="w-12 h-12 text-info mx-auto mb-4" />
         <h3 className="text-xl font-semibold mb-2">Create Action from Insight</h3>
         <p className="text-muted-foreground">Turn this predictive insight into actionable tasks</p>
       </div>
@@ -172,14 +172,14 @@ export const PredictiveInsightActions: React.FC<PredictiveInsightActionsProps> =
                 key={type.value}
                 className={`cursor-pointer transition-all ${
                   actionType === type.value 
-                    ? 'border-blue-500 bg-blue-50' 
-                    : 'hover:border-gray-300'
+                    ? 'border-info/40 bg-info/10' 
+                    : 'hover:border-border'
                 }`}
                 onClick={() => setActionType(type.value)}
               >
                 <CardContent className="pt-4">
                   <div className="flex items-center gap-3">
-                    <type.icon className="w-5 h-5 text-blue-600" />
+                    <type.icon className="w-5 h-5 text-info" />
                     <div>
                       <h4 className="font-medium">{type.label}</h4>
                       <p className="text-sm text-muted-foreground">{type.description}</p>
@@ -192,7 +192,7 @@ export const PredictiveInsightActions: React.FC<PredictiveInsightActionsProps> =
         </div>
 
         {actionType && (
-          <div className="space-y-4 p-4 bg-gray-50 rounded-lg">
+          <div className="space-y-4 p-4 bg-muted/40 rounded-lg">
             <div>
               <label className="text-sm font-medium mb-1 block">Action Title</label>
               <input
@@ -275,12 +275,12 @@ export const PredictiveInsightActions: React.FC<PredictiveInsightActionsProps> =
           <CardTitle className="flex items-center gap-2">
             {activeModal === 'details' ? (
               <>
-                <Eye className="w-5 h-5 text-blue-600" />
+                <Eye className="w-5 h-5 text-info" />
                 Insight Details
               </>
             ) : (
               <>
-                <Activity className="w-5 h-5 text-green-600" />
+                <Activity className="w-5 h-5 text-success" />
                 Create Action
               </>
             )}
@@ -296,7 +296,7 @@ export const PredictiveInsightActions: React.FC<PredictiveInsightActionsProps> =
                 <Button variant="outline" onClick={onClose}>
                   Close
                 </Button>
-                <Button onClick={() => setActiveModal('action')} className="bg-green-600 hover:bg-green-700">
+                <Button onClick={() => setActiveModal('action')} className="bg-success hover:bg-success">
                   <Activity className="w-4 h-4 mr-2" />
                   Create Action
                 </Button>
@@ -309,7 +309,7 @@ export const PredictiveInsightActions: React.FC<PredictiveInsightActionsProps> =
                 <Button 
                   onClick={handleCreateAction}
                   disabled={!actionType || !actionDetails.title}
-                  className="bg-green-600 hover:bg-green-700"
+                  className="bg-success hover:bg-success"
                 >
                   <Plus className="w-4 h-4 mr-2" />
                   Create Action

@@ -185,26 +185,26 @@ export const DigitalSignature: React.FC<DigitalSignatureProps> = ({
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'signed':
-        return 'bg-green-100 text-green-800 border-green-200';
+        return 'bg-success/10 text-success border-success/20';
       case 'pending':
-        return 'bg-yellow-100 text-yellow-800 border-yellow-200';
+        return 'bg-warning/10 text-warning border-warning/20';
       case 'declined':
-        return 'bg-red-100 text-red-800 border-red-200';
+        return 'bg-destructive/10 text-destructive border-destructive/20';
       default:
-        return 'bg-gray-100 text-gray-800 border-gray-200';
+        return 'bg-muted/40 text-foreground border-border';
     }
   };
 
   const getStatusIcon = (status: string) => {
     switch (status) {
       case 'signed':
-        return <Check size={14} className="text-green-600" />;
+        return <Check size={14} className="text-success" />;
       case 'pending':
-        return <Clock size={14} className="text-yellow-600" />;
+        return <Clock size={14} className="text-warning" />;
       case 'declined':
-        return <AlertCircle size={14} className="text-red-600" />;
+        return <AlertCircle size={14} className="text-destructive" />;
       default:
-        return <Clock size={14} className="text-gray-600" />;
+        return <Clock size={14} className="text-foreground" />;
     }
   };
 
@@ -237,7 +237,7 @@ export const DigitalSignature: React.FC<DigitalSignatureProps> = ({
 
             <TabsContent value="draw" className="mt-4">
               <div className="space-y-4">
-                <div className="border-2 border-dashed border-gray-300 rounded-lg p-4">
+                <div className="border-2 border-dashed border-border rounded-lg p-4">
                   <canvas
                     ref={canvasRef}
                     width={600}
@@ -249,7 +249,7 @@ export const DigitalSignature: React.FC<DigitalSignatureProps> = ({
                     onMouseLeave={stopDrawing}
                     style={{ touchAction: 'none' }}
                   />
-                  <p className="text-sm text-gray-500 mt-2">Draw your signature in the box above</p>
+                  <p className="text-sm text-foreground mt-2">Draw your signature in the box above</p>
                 </div>
                 <Button variant="outline" onClick={clearCanvas}>
                   Clear
@@ -267,7 +267,7 @@ export const DigitalSignature: React.FC<DigitalSignatureProps> = ({
                   style={{ fontFamily: 'Brush Script MT, cursive' }}
                 />
                 {typedSignature && (
-                  <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center">
+                  <div className="border-2 border-dashed border-border rounded-lg p-8 text-center">
                     <span className="text-4xl" style={{ fontFamily: 'Brush Script MT, cursive' }}>
                       {typedSignature}
                     </span>
@@ -278,7 +278,7 @@ export const DigitalSignature: React.FC<DigitalSignatureProps> = ({
 
             <TabsContent value="upload" className="mt-4">
               <div className="space-y-4">
-                <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center">
+                <div className="border-2 border-dashed border-border rounded-lg p-8 text-center">
                   <input
                     type="file"
                     accept="image/*"
@@ -290,8 +290,8 @@ export const DigitalSignature: React.FC<DigitalSignatureProps> = ({
                     htmlFor="signature-upload"
                     className="cursor-pointer flex flex-col items-center gap-2"
                   >
-                    <Upload size={32} className="text-gray-400" />
-                    <span className="text-sm text-gray-600">Click to upload signature image</span>
+                    <Upload size={32} className="text-muted-foreground" />
+                    <span className="text-sm text-foreground">Click to upload signature image</span>
                   </label>
                 </div>
                 {uploadedSignature && (
@@ -328,13 +328,13 @@ export const DigitalSignature: React.FC<DigitalSignatureProps> = ({
             <Mail size={20} />
             Signature Requests
           </CardTitle>
-          <p className="text-sm text-gray-600">Manage signature requests for {documentName}</p>
+          <p className="text-sm text-foreground">Manage signature requests for {documentName}</p>
         </CardHeader>
         <CardContent>
           <div className="space-y-4">
             {/* Request new signature */}
-            <div className="border rounded-lg p-4 bg-gray-50">
-              <h3 className="font-medium text-gray-900 mb-3">Request New Signature</h3>
+            <div className="border rounded-lg p-4 bg-muted/40">
+              <h3 className="font-medium text-foreground mb-3">Request New Signature</h3>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
                 <Input placeholder="Signer Name" />
                 <Input placeholder="Email Address" type="email" />
@@ -359,15 +359,15 @@ export const DigitalSignature: React.FC<DigitalSignatureProps> = ({
                       </AvatarFallback>
                     </Avatar>
                     <div>
-                      <p className="font-medium text-gray-900">{request.name}</p>
-                      <p className="text-sm text-gray-500">{request.email}</p>
-                      <p className="text-xs text-gray-400">{request.role}</p>
+                      <p className="font-medium text-foreground">{request.name}</p>
+                      <p className="text-sm text-foreground">{request.email}</p>
+                      <p className="text-xs text-muted-foreground">{request.role}</p>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-3">
                     {request.signedAt && (
-                      <p className="text-xs text-gray-500">
+                      <p className="text-xs text-foreground">
                         Signed {new Date(request.signedAt).toLocaleDateString()}
                       </p>
                     )}
@@ -399,31 +399,31 @@ export const DigitalSignature: React.FC<DigitalSignatureProps> = ({
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="text-center p-4 border rounded-lg">
-              <div className="text-2xl font-bold text-green-600">
+              <div className="text-2xl font-bold text-success">
                 {signatureRequests.filter(r => r.status === 'signed').length}
               </div>
-              <p className="text-sm text-gray-600">Signed</p>
+              <p className="text-sm text-foreground">Signed</p>
             </div>
             <div className="text-center p-4 border rounded-lg">
-              <div className="text-2xl font-bold text-yellow-600">
+              <div className="text-2xl font-bold text-warning">
                 {signatureRequests.filter(r => r.status === 'pending').length}
               </div>
-              <p className="text-sm text-gray-600">Pending</p>
+              <p className="text-sm text-foreground">Pending</p>
             </div>
             <div className="text-center p-4 border rounded-lg">
-              <div className="text-2xl font-bold text-gray-600">
+              <div className="text-2xl font-bold text-foreground">
                 {signatureRequests.length}
               </div>
-              <p className="text-sm text-gray-600">Total Signers</p>
+              <p className="text-sm text-foreground">Total Signers</p>
             </div>
           </div>
 
           {signatureRequests.every(r => r.status === 'signed') && (
-            <div className="mt-4 p-4 bg-green-50 border border-green-200 rounded-lg text-center">
-              <Check size={24} className="mx-auto text-green-600 mb-2" />
-              <p className="font-medium text-green-800">All signatures collected!</p>
-              <p className="text-sm text-green-600">The document is ready for execution.</p>
-              <Button className="mt-3 bg-green-600 hover:bg-green-700">
+            <div className="mt-4 p-4 bg-success/10 border border-success/20 rounded-lg text-center">
+              <Check size={24} className="mx-auto text-success mb-2" />
+              <p className="font-medium text-success">All signatures collected!</p>
+              <p className="text-sm text-success">The document is ready for execution.</p>
+              <Button className="mt-3 bg-success hover:bg-success">
                 <Download size={16} className="mr-2" />
                 Download Completed Document
               </Button>

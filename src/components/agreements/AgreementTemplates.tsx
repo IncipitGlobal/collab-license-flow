@@ -679,17 +679,17 @@ This SLA ensures measurable service delivery and performance accountability.`,
 export const getCategoryColor = (category: string) => {
   switch (category) {
     case 'licensing':
-      return 'bg-blue-100 text-blue-800 border-blue-200';
+      return 'bg-info/10 text-info border-info/20';
     case 'copyrights':
-      return 'bg-green-100 text-green-800 border-green-200';
+      return 'bg-success/10 text-success border-success/20';
     case 'co-branding':
-      return 'bg-purple-100 text-purple-800 border-purple-200';
+      return 'bg-primary/10 text-primary border-primary/20';
     case 'trademarks':
-      return 'bg-orange-100 text-orange-800 border-orange-200';
+      return 'bg-warning/10 text-warning border-warning/20';
     case 'service':
-      return 'bg-red-100 text-red-800 border-red-200';
+      return 'bg-destructive/10 text-destructive border-destructive/20';
     default:
-      return 'bg-gray-100 text-gray-800 border-gray-200';
+      return 'bg-muted/40 text-foreground border-border';
   }
 };
 

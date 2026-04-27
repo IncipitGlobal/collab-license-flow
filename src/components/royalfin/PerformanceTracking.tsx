@@ -197,7 +197,7 @@ const PerformanceTracking = () => {
       <div className="flex justify-between items-center">
         <div>
           <h2 className="text-xl font-semibold">Performance Tracking</h2>
-          <p className="text-gray-500">Monitor royalty performance and financial metrics</p>
+          <p className="text-foreground">Monitor royalty performance and financial metrics</p>
         </div>
         <div className="flex gap-2">
           <Button variant="outline">
@@ -254,11 +254,11 @@ const PerformanceTracking = () => {
               <div className="text-2xl font-bold">{metric.value}</div>
               <div className="text-xs text-muted-foreground mt-1 flex items-center">
                 {metric.trend === 'up' ? (
-                  <ArrowUpRight className="mr-1 h-4 w-4 text-green-500" />
+                  <ArrowUpRight className="mr-1 h-4 w-4 text-success" />
                 ) : (
-                  <ArrowDownRight className="mr-1 h-4 w-4 text-red-500" />
+                  <ArrowDownRight className="mr-1 h-4 w-4 text-destructive" />
                 )}
-                <span className={metric.trend === 'up' ? "text-green-500 font-medium" : "text-red-500 font-medium"}>
+                <span className={metric.trend === 'up' ? "text-success font-medium" : "text-destructive font-medium"}>
                   {metric.percent}
                 </span>
                 <span className="ml-1">{metric.timeFrame}</span>
@@ -284,8 +284,8 @@ const PerformanceTracking = () => {
             </CardHeader>
             <CardContent className="h-80 flex items-center justify-center">
               <div className="text-center">
-                <BarChart3 className="mx-auto h-16 w-16 text-gray-300" />
-                <p className="mt-4 text-gray-500">
+                <BarChart3 className="mx-auto h-16 w-16 text-muted-foreground" />
+                <p className="mt-4 text-foreground">
                   Revenue & Royalty Performance visualization
                 </p>
                 <p className="text-sm text-muted-foreground mt-2">
@@ -322,36 +322,36 @@ const PerformanceTracking = () => {
                         <TableCell>
                           {quarter.actual 
                             ? `$${quarter.actual.toLocaleString()}` 
-                            : <span className="text-gray-400">Pending</span>
+                            : <span className="text-muted-foreground">Pending</span>
                           }
                         </TableCell>
                         <TableCell>
                           {quarter.variance !== null ? (
                             <div className="flex items-center">
                               {quarter.variance > 0 ? (
-                                <ChevronUp className="mr-1 h-4 w-4 text-green-500" />
+                                <ChevronUp className="mr-1 h-4 w-4 text-success" />
                               ) : (
-                                <ChevronDown className="mr-1 h-4 w-4 text-red-500" />
+                                <ChevronDown className="mr-1 h-4 w-4 text-destructive" />
                               )}
-                              <span className={quarter.variance > 0 ? "text-green-500" : "text-red-500"}>
+                              <span className={quarter.variance > 0 ? "text-success" : "text-destructive"}>
                                 {Math.abs(quarter.variance).toFixed(1)}%
                               </span>
                             </div>
                           ) : (
-                            <span className="text-gray-400">-</span>
+                            <span className="text-muted-foreground">-</span>
                           )}
                         </TableCell>
                         <TableCell>
                           {quarter.variance !== null ? (
                             <span className={`px-2 py-1 rounded text-xs ${
                               quarter.variance > 0 
-                                ? 'bg-green-100 text-green-800' 
-                                : 'bg-red-100 text-red-800'
+                                ? 'bg-success/10 text-success' 
+                                : 'bg-destructive/10 text-destructive'
                             }`}>
                               {quarter.variance > 0 ? 'Exceeding' : 'Below Target'}
                             </span>
                           ) : (
-                            <span className="px-2 py-1 rounded text-xs bg-gray-100 text-gray-800">
+                            <span className="px-2 py-1 rounded text-xs bg-muted/40 text-foreground">
                               Projected
                             </span>
                           )}
@@ -366,8 +366,8 @@ const PerformanceTracking = () => {
                 <h4 className="font-medium mb-2">Annual Forecast</h4>
                 <div className="h-40 flex items-center justify-center">
                   <div className="text-center">
-                    <TrendingUp className="mx-auto h-12 w-12 text-gray-300" />
-                    <p className="mt-2 text-gray-500">
+                    <TrendingUp className="mx-auto h-12 w-12 text-muted-foreground" />
+                    <p className="mt-2 text-foreground">
                       Forecast visualization will be displayed here
                     </p>
                   </div>
@@ -403,11 +403,11 @@ const PerformanceTracking = () => {
                           <TableCell>
                             <div className="flex items-center">
                               {parseFloat(agreement.growth) > 0 ? (
-                                <ArrowUpRight className="mr-1 h-4 w-4 text-green-500" />
+                                <ArrowUpRight className="mr-1 h-4 w-4 text-success" />
                               ) : (
-                                <ArrowDownRight className="mr-1 h-4 w-4 text-red-500" />
+                                <ArrowDownRight className="mr-1 h-4 w-4 text-destructive" />
                               )}
-                              <span className={parseFloat(agreement.growth) > 0 ? "text-green-500" : "text-red-500"}>
+                              <span className={parseFloat(agreement.growth) > 0 ? "text-success" : "text-destructive"}>
                                 {agreement.growth}
                               </span>
                             </div>
@@ -415,8 +415,8 @@ const PerformanceTracking = () => {
                           <TableCell>
                             <span className={`px-2 py-1 rounded text-xs ${
                               agreement.status === 'Growing' 
-                                ? 'bg-green-100 text-green-800' 
-                                : 'bg-red-100 text-red-800'
+                                ? 'bg-success/10 text-success' 
+                                : 'bg-destructive/10 text-destructive'
                             }`}>
                               {agreement.status}
                             </span>
@@ -429,8 +429,8 @@ const PerformanceTracking = () => {
                 <div>
                   <div className="h-64 flex items-center justify-center">
                     <div className="text-center">
-                      <PieChart className="mx-auto h-16 w-16 text-gray-300" />
-                      <p className="mt-4 text-gray-500">
+                      <PieChart className="mx-auto h-16 w-16 text-muted-foreground" />
+                      <p className="mt-4 text-foreground">
                         Top Agreements Revenue Distribution
                       </p>
                       <p className="text-sm text-muted-foreground mt-2">
@@ -455,20 +455,20 @@ const PerformanceTracking = () => {
                 <div 
                   key={item.id} 
                   className={`p-4 border rounded-lg ${
-                    item.type === 'risk' ? 'border-red-200 bg-red-50' : 'border-green-200 bg-green-50'
+                    item.type === 'risk' ? 'border-destructive/20 bg-destructive/10' : 'border-success/20 bg-success/10'
                   }`}
                 >
                   <div className="flex justify-between">
                     <div className="flex items-center">
                       {item.type === 'risk' ? (
-                        <AlertTriangle className="h-5 w-5 text-red-500 mr-2" />
+                        <AlertTriangle className="h-5 w-5 text-destructive mr-2" />
                       ) : (
-                        <TrendingUp className="h-5 w-5 text-green-500 mr-2" />
+                        <TrendingUp className="h-5 w-5 text-success mr-2" />
                       )}
                       <h4 className="font-medium">{item.title}</h4>
                     </div>
                     <span className={`text-sm ${
-                      item.type === 'risk' ? 'text-red-700' : 'text-green-700'
+                      item.type === 'risk' ? 'text-destructive' : 'text-success'
                     }`}>
                       {item.impact}
                     </span>
@@ -478,7 +478,7 @@ const PerformanceTracking = () => {
                     <Button 
                       size="sm" 
                       variant={item.type === 'risk' ? "destructive" : "default"}
-                      className={item.type === 'opportunity' ? "bg-green-600 hover:bg-green-700" : ""}
+                      className={item.type === 'opportunity' ? "bg-success hover:bg-success" : ""}
                       onClick={() => {
                         let actionMsg = "";
                         switch(item.action) {

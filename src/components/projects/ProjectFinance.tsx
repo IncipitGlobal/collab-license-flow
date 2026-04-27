@@ -190,28 +190,28 @@ const ProjectFinance: React.FC<ProjectFinanceProps> = ({ projectId }) => {
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
-                  <div className="flex justify-between items-center p-3 bg-gray-50 rounded-md">
+                  <div className="flex justify-between items-center p-3 bg-muted/40 rounded-md">
                     <div>
-                      <p className="text-sm text-gray-500">Total Budget</p>
+                      <p className="text-sm text-foreground">Total Budget</p>
                       <p className="text-xl font-bold">$100,000</p>
                     </div>
                     <Coins size={24} className="text-brand-purple" />
                   </div>
                   
-                  <div className="flex justify-between items-center p-3 bg-gray-50 rounded-md">
+                  <div className="flex justify-between items-center p-3 bg-muted/40 rounded-md">
                     <div>
-                      <p className="text-sm text-gray-500">Spent</p>
+                      <p className="text-sm text-foreground">Spent</p>
                       <p className="text-xl font-bold">$65,000</p>
                     </div>
-                    <Badge variant="outline" className="bg-amber-100 text-amber-800 border-amber-200">65%</Badge>
+                    <Badge variant="outline" className="bg-warning/10 text-warning border-warning/20">65%</Badge>
                   </div>
                   
-                  <div className="flex justify-between items-center p-3 bg-gray-50 rounded-md">
+                  <div className="flex justify-between items-center p-3 bg-muted/40 rounded-md">
                     <div>
-                      <p className="text-sm text-gray-500">Remaining</p>
+                      <p className="text-sm text-foreground">Remaining</p>
                       <p className="text-xl font-bold">$35,000</p>
                     </div>
-                    <Badge variant="outline" className="bg-green-100 text-green-800 border-green-200">35%</Badge>
+                    <Badge variant="outline" className="bg-success/10 text-success border-success/20">35%</Badge>
                   </div>
                   
                   <Button 
@@ -260,9 +260,9 @@ const ProjectFinance: React.FC<ProjectFinanceProps> = ({ projectId }) => {
                       <TableCell>${invoice.amount.toLocaleString()}</TableCell>
                       <TableCell>
                         <Badge className={
-                          invoice.status === 'paid' ? "bg-green-100 text-green-800 border-green-200" : 
-                          invoice.status === 'overdue' ? "bg-red-100 text-red-800 border-red-200" :
-                          "bg-yellow-100 text-yellow-800 border-yellow-200"
+                          invoice.status === 'paid' ? "bg-success/10 text-success border-success/20" : 
+                          invoice.status === 'overdue' ? "bg-destructive/10 text-destructive border-destructive/20" :
+                          "bg-warning/10 text-warning border-warning/20"
                         }>
                           {invoice.status.charAt(0).toUpperCase() + invoice.status.slice(1)}
                         </Badge>
@@ -294,17 +294,17 @@ const ProjectFinance: React.FC<ProjectFinanceProps> = ({ projectId }) => {
             <CardContent>
               <div className="space-y-4">
                 {paymentMilestones.map((milestone) => (
-                  <div key={milestone.id} className="flex items-center justify-between p-4 bg-gray-50 rounded-md">
+                  <div key={milestone.id} className="flex items-center justify-between p-4 bg-muted/40 rounded-md">
                     <div className="flex items-center gap-3">
-                      <div className={`w-3 h-3 rounded-full ${milestone.status === 'completed' ? 'bg-green-500' : 'bg-amber-500'}`}></div>
+                      <div className={`w-3 h-3 rounded-full ${milestone.status === 'completed' ? 'bg-success' : 'bg-warning'}`}></div>
                       <div>
                         <p className="font-medium">{milestone.title}</p>
-                        <p className="text-sm text-gray-500">Due: {new Date(milestone.dueDate).toLocaleDateString()}</p>
+                        <p className="text-sm text-foreground">Due: {new Date(milestone.dueDate).toLocaleDateString()}</p>
                       </div>
                     </div>
                     <div className="flex items-center gap-4">
                       <p className="font-bold">${milestone.amount.toLocaleString()}</p>
-                      <Badge className={milestone.status === 'completed' ? "bg-green-100 text-green-800" : "bg-amber-100 text-amber-800"}>
+                      <Badge className={milestone.status === 'completed' ? "bg-success/10 text-success" : "bg-warning/10 text-warning"}>
                         {milestone.status === 'completed' ? 'Completed' : 'Pending'}
                       </Badge>
                     </div>
@@ -390,8 +390,8 @@ const ProjectFinance: React.FC<ProjectFinanceProps> = ({ projectId }) => {
                     </div>
                   </div>
 
-                  <div className="bg-blue-50 p-4 rounded-lg">
-                    <h4 className="font-medium mb-2 text-blue-800">Quick Actions</h4>
+                  <div className="bg-info/10 p-4 rounded-lg">
+                    <h4 className="font-medium mb-2 text-info">Quick Actions</h4>
                     <div className="space-y-2">
                       <Button 
                         variant="outline" 
@@ -414,9 +414,9 @@ const ProjectFinance: React.FC<ProjectFinanceProps> = ({ projectId }) => {
                     </div>
                   </div>
 
-                  <div className="bg-green-50 p-4 rounded-lg">
-                    <h4 className="font-medium mb-2 text-green-800">Performance Insights</h4>
-                    <div className="text-sm text-green-700 space-y-1">
+                  <div className="bg-success/10 p-4 rounded-lg">
+                    <h4 className="font-medium mb-2 text-success">Performance Insights</h4>
+                    <div className="text-sm text-success space-y-1">
                       <p>• Tier 3+ generates 65% of total royalties</p>
                       <p>• Current structure optimizes for volume growth</p>
                       <p>• Estimated annual growth: 12%</p>

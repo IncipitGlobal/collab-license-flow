@@ -159,11 +159,11 @@ export const AmendmentEngine: React.FC<StepProps> = ({ data, updateData }) => {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'active': return 'bg-green-100 text-green-800';
-      case 'paused': return 'bg-yellow-100 text-yellow-800';
-      case 'completed': return 'bg-blue-100 text-blue-800';
-      case 'pending-approval': return 'bg-orange-100 text-orange-800';
-      default: return 'bg-gray-100 text-gray-800';
+      case 'active': return 'bg-success/10 text-success';
+      case 'paused': return 'bg-warning/10 text-warning';
+      case 'completed': return 'bg-info/10 text-info';
+      case 'pending-approval': return 'bg-warning/10 text-warning';
+      default: return 'bg-muted/40 text-foreground';
     }
   };
 
@@ -182,7 +182,7 @@ export const AmendmentEngine: React.FC<StepProps> = ({ data, updateData }) => {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Settings className="w-5 h-5 text-purple-600" />
+            <Settings className="w-5 h-5 text-primary" />
             Smart Amendment Engine
           </CardTitle>
           <p className="text-sm text-muted-foreground">
@@ -207,7 +207,7 @@ export const AmendmentEngine: React.FC<StepProps> = ({ data, updateData }) => {
                   </p>
                 </div>
                 <Button 
-                  className="bg-purple-600 hover:bg-purple-700"
+                  className="bg-primary hover:bg-primary"
                   onClick={() => setShowCreateTriggerModal(true)}
                 >
                   <Zap className="w-4 h-4 mr-2" />
@@ -221,7 +221,7 @@ export const AmendmentEngine: React.FC<StepProps> = ({ data, updateData }) => {
                     <CardContent className="pt-6">
                       <div className="flex items-start justify-between">
                         <div className="flex items-start gap-3 flex-1">
-                          <div className="p-2 rounded-lg bg-gray-100">
+                          <div className="p-2 rounded-lg bg-muted/40">
                             {getTypeIcon(trigger.type)}
                           </div>
                           <div className="flex-1">
@@ -241,19 +241,19 @@ export const AmendmentEngine: React.FC<StepProps> = ({ data, updateData }) => {
                             
                             <div className="grid grid-cols-2 gap-4 text-xs">
                               <div>
-                                <span className="font-medium text-gray-600">Condition:</span>
-                                <div className="text-blue-600 font-mono">{trigger.condition}</div>
+                                <span className="font-medium text-foreground">Condition:</span>
+                                <div className="text-info font-mono">{trigger.condition}</div>
                               </div>
                               <div>
-                                <span className="font-medium text-gray-600">Action:</span>
-                                <div className="text-green-600">{trigger.action}</div>
+                                <span className="font-medium text-foreground">Action:</span>
+                                <div className="text-success">{trigger.action}</div>
                               </div>
                               <div>
-                                <span className="font-medium text-gray-600">Last Triggered:</span>
+                                <span className="font-medium text-foreground">Last Triggered:</span>
                                 <div>{trigger.lastTriggered}</div>
                               </div>
                               <div>
-                                <span className="font-medium text-gray-600">Trigger Count:</span>
+                                <span className="font-medium text-foreground">Trigger Count:</span>
                                 <div>{trigger.triggerCount} times</div>
                               </div>
                             </div>
@@ -294,13 +294,13 @@ export const AmendmentEngine: React.FC<StepProps> = ({ data, updateData }) => {
               </div>
 
               {/* Trigger Usage Guide */}
-              <Card className="bg-blue-50 border-blue-200">
+              <Card className="bg-info/10 border-info/20">
                 <CardContent className="pt-6">
                   <div className="flex items-start gap-3">
-                    <Activity className="w-6 h-6 text-blue-600 mt-1" />
+                    <Activity className="w-6 h-6 text-info mt-1" />
                     <div>
-                      <h3 className="font-medium text-blue-900 mb-2">How to Get the Most from Amendment Triggers</h3>
-                      <div className="space-y-3 text-sm text-blue-800">
+                      <h3 className="font-medium text-info mb-2">How to Get the Most from Amendment Triggers</h3>
+                      <div className="space-y-3 text-sm text-info">
                         <div>
                           <strong>Pause/Run Strategy:</strong>
                           <p>• <strong>Run:</strong> Activates trigger monitoring - conditions are continuously checked</p>
@@ -358,8 +358,8 @@ export const AmendmentEngine: React.FC<StepProps> = ({ data, updateData }) => {
                     <CardContent className="pt-6">
                       <div className="flex items-start justify-between">
                         <div className="flex items-start gap-3 flex-1">
-                          <div className="p-2 rounded-lg bg-purple-100">
-                            <FileText className="w-4 h-4 text-purple-600" />
+                          <div className="p-2 rounded-lg bg-primary/10">
+                            <FileText className="w-4 h-4 text-primary" />
                           </div>
                           <div className="flex-1">
                             <div className="flex items-center gap-2 mb-2">
@@ -376,21 +376,21 @@ export const AmendmentEngine: React.FC<StepProps> = ({ data, updateData }) => {
                             
                             <div className="grid grid-cols-3 gap-4 text-xs">
                               <div>
-                                <span className="font-medium text-gray-600">Triggered By:</span>
-                                <div className="text-blue-600">{amendment.triggeredBy}</div>
+                                <span className="font-medium text-foreground">Triggered By:</span>
+                                <div className="text-info">{amendment.triggeredBy}</div>
                               </div>
                               <div>
-                                <span className="font-medium text-gray-600">Execution Time:</span>
+                                <span className="font-medium text-foreground">Execution Time:</span>
                                 <div>{amendment.executionTime}</div>
                               </div>
                               <div>
-                                <span className="font-medium text-gray-600">Impact:</span>
-                                <div className="text-green-600">{amendment.impact}</div>
+                                <span className="font-medium text-foreground">Impact:</span>
+                                <div className="text-success">{amendment.impact}</div>
                               </div>
                             </div>
                             
                             <div className="mt-2 pt-2 border-t">
-                              <span className="font-medium text-gray-600 text-xs">Affected Parties:</span>
+                              <span className="font-medium text-foreground text-xs">Affected Parties:</span>
                               <div className="flex gap-1 mt-1">
                                 {amendment.affectedParties.map((party, idx) => (
                                   <Badge key={idx} variant="secondary" className="text-xs">
@@ -433,7 +433,7 @@ export const AmendmentEngine: React.FC<StepProps> = ({ data, updateData }) => {
                 <Card>
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
-                      <Brain className="w-5 h-5 text-purple-600" />
+                      <Brain className="w-5 h-5 text-primary" />
                       AI Enhancement Settings
                     </CardTitle>
                   </CardHeader>
@@ -480,7 +480,7 @@ export const AmendmentEngine: React.FC<StepProps> = ({ data, updateData }) => {
                 <Card>
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
-                      <Settings className="w-5 h-5 text-blue-600" />
+                      <Settings className="w-5 h-5 text-info" />
                       Engine Configuration
                     </CardTitle>
                   </CardHeader>
@@ -533,7 +533,7 @@ export const AmendmentEngine: React.FC<StepProps> = ({ data, updateData }) => {
                 <Card>
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
-                      <Bell className="w-5 h-5 text-orange-600" />
+                      <Bell className="w-5 h-5 text-warning" />
                       Notification Preferences
                     </CardTitle>
                   </CardHeader>
@@ -577,7 +577,7 @@ export const AmendmentEngine: React.FC<StepProps> = ({ data, updateData }) => {
                 <Card>
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
-                      <Lock className="w-5 h-5 text-red-600" />
+                      <Lock className="w-5 h-5 text-destructive" />
                       Security & Access Control
                     </CardTitle>
                   </CardHeader>
@@ -617,7 +617,7 @@ export const AmendmentEngine: React.FC<StepProps> = ({ data, updateData }) => {
                 <Card>
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
-                      <Database className="w-5 h-5 text-green-600" />
+                      <Database className="w-5 h-5 text-success" />
                       Data Management
                     </CardTitle>
                   </CardHeader>
@@ -657,7 +657,7 @@ export const AmendmentEngine: React.FC<StepProps> = ({ data, updateData }) => {
                 <Card>
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
-                      <Workflow className="w-5 h-5 text-indigo-600" />
+                      <Workflow className="w-5 h-5 text-info" />
                       Integration & Workflow
                     </CardTitle>
                   </CardHeader>
@@ -756,33 +756,33 @@ export const AmendmentEngine: React.FC<StepProps> = ({ data, updateData }) => {
             <CardContent>
               <div className="space-y-4">
                 <div className="flex items-center gap-4">
-                  <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
-                    <CheckCircle className="w-4 h-4 text-green-600" />
+                  <div className="w-8 h-8 bg-success/10 rounded-full flex items-center justify-center">
+                    <CheckCircle className="w-4 h-4 text-success" />
                   </div>
                   <div className="flex-1">
                     <h4 className="font-medium">Trigger Activated</h4>
                     <p className="text-sm text-muted-foreground">Revenue threshold exceeded - trigger fired</p>
-                    <span className="text-xs text-gray-500">2024-06-10 14:23:45</span>
+                    <span className="text-xs text-foreground">2024-06-10 14:23:45</span>
                   </div>
                 </div>
                 <div className="flex items-center gap-4">
-                  <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
-                    <Activity className="w-4 h-4 text-blue-600" />
+                  <div className="w-8 h-8 bg-info/10 rounded-full flex items-center justify-center">
+                    <Activity className="w-4 h-4 text-info" />
                   </div>
                   <div className="flex-1">
                     <h4 className="font-medium">Amendment Generated</h4>
                     <p className="text-sm text-muted-foreground">Contract amendment created automatically</p>
-                    <span className="text-xs text-gray-500">2024-06-10 14:24:12</span>
+                    <span className="text-xs text-foreground">2024-06-10 14:24:12</span>
                   </div>
                 </div>
                 <div className="flex items-center gap-4">
-                  <div className="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center">
-                    <FileText className="w-4 h-4 text-purple-600" />
+                  <div className="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center">
+                    <FileText className="w-4 h-4 text-primary" />
                   </div>
                   <div className="flex-1">
                     <h4 className="font-medium">Amendment Executed</h4>
                     <p className="text-sm text-muted-foreground">Royalty rate updated in system</p>
-                    <span className="text-xs text-gray-500">2024-06-10 14:25:33</span>
+                    <span className="text-xs text-foreground">2024-06-10 14:25:33</span>
                   </div>
                 </div>
                 <div className="flex gap-2 pt-4">
@@ -807,29 +807,29 @@ export const AmendmentEngine: React.FC<StepProps> = ({ data, updateData }) => {
               <div className="space-y-4">
                 <div className="grid grid-cols-2 gap-4 text-sm">
                   <div>
-                    <span className="font-medium text-gray-600">Amendment ID:</span>
+                    <span className="font-medium text-foreground">Amendment ID:</span>
                     <div>AMD-001</div>
                   </div>
                   <div>
-                    <span className="font-medium text-gray-600">Type:</span>
+                    <span className="font-medium text-foreground">Type:</span>
                     <div>Automatic</div>
                   </div>
                   <div>
-                    <span className="font-medium text-gray-600">Status:</span>
-                    <Badge className="bg-green-100 text-green-800 ml-2">Completed</Badge>
+                    <span className="font-medium text-foreground">Status:</span>
+                    <Badge className="bg-success/10 text-success ml-2">Completed</Badge>
                   </div>
                   <div>
-                    <span className="font-medium text-gray-600">Execution Time:</span>
+                    <span className="font-medium text-foreground">Execution Time:</span>
                     <div>2 minutes</div>
                   </div>
                 </div>
                 <div>
-                  <span className="font-medium text-gray-600">Description:</span>
+                  <span className="font-medium text-foreground">Description:</span>
                   <p className="text-sm mt-1">Royalty rate increased from 15% to 17% due to revenue exceeding $500K threshold in North America territory.</p>
                 </div>
                 <div>
-                  <span className="font-medium text-gray-600">Business Impact:</span>
-                  <p className="text-sm mt-1 text-green-600">Estimated revenue increase of $12,000 annually</p>
+                  <span className="font-medium text-foreground">Business Impact:</span>
+                  <p className="text-sm mt-1 text-success">Estimated revenue increase of $12,000 annually</p>
                 </div>
                 <div className="flex gap-2 pt-4">
                   <Button variant="outline" className="flex-1" onClick={() => setShowDetailsModal(false)}>

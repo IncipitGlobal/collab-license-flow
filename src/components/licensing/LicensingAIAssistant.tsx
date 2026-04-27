@@ -156,28 +156,28 @@ Best regards,
       id: 'email',
       title: 'Email Assistant',
       icon: <Mail size={24} className="text-white" />,
-      color: 'bg-indigo-500',
+      color: 'bg-info',
       description: 'Generate professional emails for licensing proposals, updates, and negotiations'
     },
     {
       id: 'agreement',
       title: 'Smart Agreement Drafting',
       icon: <BrainCircuit size={24} className="text-white" />,
-      color: 'bg-rose-500',
+      color: 'bg-destructive',
       description: 'Get AI-suggested clauses and auto-fill terms based on your IP data'
     },
     {
       id: 'budget',
       title: 'Budget Insights',
       icon: <BarChart size={24} className="text-white" />,
-      color: 'bg-emerald-500',
+      color: 'bg-success',
       description: 'Predict budget overages and get AI recommendations on cost optimization'
     },
     {
       id: 'chat',
       title: 'Progress Assistant',
       icon: <MessageSquare size={24} className="text-white" />,
-      color: 'bg-sky-500',
+      color: 'bg-info',
       description: 'Get AI-powered recommendations on next steps based on project status'
     }
   ];
@@ -309,7 +309,7 @@ Best regards,
                 key={feature.id} 
                 onClick={() => handleFeatureClick(feature.id)}
                 className={`p-4 rounded-lg border cursor-pointer transition-all ${
-                  activeFeature === feature.id ? 'border-brand-purple bg-brand-light-purple/10' : 'hover:bg-gray-50'
+                  activeFeature === feature.id ? 'border-brand-purple bg-brand-light-purple/10' : 'hover:bg-muted/40'
                 }`}
               >
                 <div className="flex flex-col items-center text-center gap-3">
@@ -318,7 +318,7 @@ Best regards,
                   </div>
                   <div>
                     <h3 className="font-medium text-lg mb-2">{feature.title}</h3>
-                    <p className="text-sm text-gray-500">{feature.description}</p>
+                    <p className="text-sm text-foreground">{feature.description}</p>
                   </div>
                   <Button 
                     className="w-full bg-brand-purple hover:bg-brand-dark-purple mt-3"
@@ -351,7 +351,7 @@ Best regards,
                   {emailTemplates.map((template) => (
                     <div 
                       key={template.id} 
-                      className={`p-3 border rounded-lg cursor-pointer hover:bg-gray-50 transition-colors ${
+                      className={`p-3 border rounded-lg cursor-pointer hover:bg-muted/40 transition-colors ${
                         selectedTemplate === template.name ? 'border-brand-purple bg-brand-light-purple/5' : ''
                       }`}
                       onClick={() => handleSelectTemplate(template)}
@@ -361,9 +361,9 @@ Best regards,
                           <Mail size={16} className="text-brand-purple" />
                           <span className="font-medium">{template.name}</span>
                         </div>
-                        <ChevronRight size={16} className="text-gray-400" />
+                        <ChevronRight size={16} className="text-muted-foreground" />
                       </div>
-                      <p className="text-sm text-gray-500 mt-1 ml-6">{template.description}</p>
+                      <p className="text-sm text-foreground mt-1 ml-6">{template.description}</p>
                     </div>
                   ))}
                 </div>
@@ -375,10 +375,10 @@ Best regards,
                       <div className="flex items-center justify-between">
                         <div>
                           <div className="flex items-center gap-2">
-                            <Clock size={16} className="text-gray-500" />
+                            <Clock size={16} className="text-foreground" />
                             <span className="font-medium">Quarterly Update</span>
                           </div>
-                          <p className="text-sm text-gray-500 ml-6 mt-1">Used 2 days ago</p>
+                          <p className="text-sm text-foreground ml-6 mt-1">Used 2 days ago</p>
                         </div>
                         <Button variant="ghost" size="sm" onClick={() => {
                           setEmailSubject("Quarterly Update");
@@ -395,10 +395,10 @@ Best regards,
                       <div className="flex items-center justify-between">
                         <div>
                           <div className="flex items-center gap-2">
-                            <Clock size={16} className="text-gray-500" />
+                            <Clock size={16} className="text-foreground" />
                             <span className="font-medium">Partnership Proposal</span>
                           </div>
-                          <p className="text-sm text-gray-500 ml-6 mt-1">Used 5 days ago</p>
+                          <p className="text-sm text-foreground ml-6 mt-1">Used 5 days ago</p>
                         </div>
                         <Button variant="ghost" size="sm" onClick={() => {
                           setEmailSubject("Partnership Proposal");
@@ -459,7 +459,7 @@ Best regards,
                 {emailPreview && (
                   <div className="mt-6">
                     <h3 className="font-medium mb-2">Generated Email</h3>
-                    <div className="border rounded-lg p-4 bg-gray-50">
+                    <div className="border rounded-lg p-4 bg-muted/40">
                       <div className="flex justify-between items-center mb-3">
                         <h4 className="font-medium">Subject: {emailSubject}</h4>
                         <div className="flex gap-1">
@@ -506,16 +506,16 @@ Best regards,
                   {['Sports Brand Licensing', 'Character Licensing for Toys', 'Music Distribution Rights'].map((agreement, idx) => (
                     <div 
                       key={idx} 
-                      className="p-3 border rounded-lg cursor-pointer hover:bg-gray-50 transition-colors"
+                      className="p-3 border rounded-lg cursor-pointer hover:bg-muted/40 transition-colors"
                     >
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
                           <FileText size={16} className="text-brand-purple" />
                           <span className="font-medium">{agreement}</span>
                         </div>
-                        <ChevronRight size={16} className="text-gray-400" />
+                        <ChevronRight size={16} className="text-muted-foreground" />
                       </div>
-                      <p className="text-sm text-gray-500 mt-1 ml-6">
+                      <p className="text-sm text-foreground mt-1 ml-6">
                         {idx === 0 ? 'Active' : idx === 1 ? 'In Review' : 'Draft'}
                       </p>
                     </div>
@@ -529,14 +529,14 @@ Best regards,
                       <div key={item.id} className="p-3 border rounded-lg">
                         <div className="flex items-start gap-2">
                           <div className="mt-0.5">
-                            <Lightbulb size={16} className="text-amber-500" />
+                            <Lightbulb size={16} className="text-warning" />
                           </div>
                           <div>
                             <div className="flex items-center gap-2">
                               <span className="font-medium">{item.title}</span>
                               <Badge variant="outline" className="text-xs">{item.type}</Badge>
                             </div>
-                            <p className="text-sm text-gray-500 mt-1">For: {item.agreement}</p>
+                            <p className="text-sm text-foreground mt-1">For: {item.agreement}</p>
                           </div>
                         </div>
                       </div>
@@ -590,7 +590,7 @@ Best regards,
                     <h3 className="font-medium mb-3">Generated Clauses</h3>
                     <div className="space-y-3">
                       {generatedClauses.map((clause, index) => (
-                        <div key={index} className="p-4 border rounded-lg bg-gray-50">
+                        <div key={index} className="p-4 border rounded-lg bg-muted/40">
                           <div className="flex justify-between">
                             <div className="flex-1">
                               <div className="markdown-content" dangerouslySetInnerHTML={{ __html: clause.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
@@ -630,16 +630,16 @@ Best regards,
                 <div className="mt-6">
                   <h3 className="font-medium mb-3">Recent Suggestions</h3>
                   <div className="space-y-3">
-                    <div className="p-3 border rounded-lg bg-gray-50">
+                    <div className="p-3 border rounded-lg bg-muted/40">
                       <h4 className="font-medium flex items-center">
-                        <CheckCircle size={16} className="text-green-500 mr-2" />
+                        <CheckCircle size={16} className="text-success mr-2" />
                         Exclusivity Clause
                       </h4>
                       <p className="text-sm mt-1 ml-6">Added to Sports Brand Licensing</p>
                     </div>
-                    <div className="p-3 border rounded-lg bg-gray-50">
+                    <div className="p-3 border rounded-lg bg-muted/40">
                       <h4 className="font-medium flex items-center">
-                        <CheckCircle size={16} className="text-green-500 mr-2" />
+                        <CheckCircle size={16} className="text-success mr-2" />
                         Payment Terms
                       </h4>
                       <p className="text-sm mt-1 ml-6">Added to Music Distribution Rights</p>
@@ -666,15 +666,15 @@ Best regards,
                   {insightItems.map((item) => (
                     <div key={item.id} className="p-3 border rounded-lg">
                       <div className="flex items-start gap-2">
-                        <div className={`p-1 rounded-full ${item.impact === 'positive' ? 'bg-green-100' : 'bg-red-100'}`}>
+                        <div className={`p-1 rounded-full ${item.impact === 'positive' ? 'bg-success/10' : 'bg-destructive/10'}`}>
                           {item.impact === 'positive' ? 
-                            <ArrowRight size={14} className="text-green-600 transform rotate-45" /> : 
-                            <ArrowRight size={14} className="text-red-600 transform -rotate-45" />
+                            <ArrowRight size={14} className="text-success transform rotate-45" /> : 
+                            <ArrowRight size={14} className="text-destructive transform -rotate-45" />
                           }
                         </div>
                         <div>
                           <span className="font-medium">{item.title}</span>
-                          <p className="text-sm text-gray-500 mt-1">{item.description}</p>
+                          <p className="text-sm text-foreground mt-1">{item.description}</p>
                         </div>
                       </div>
                     </div>
@@ -747,10 +747,10 @@ Best regards,
                 <div className="mt-6">
                   <h3 className="font-medium mb-3">Recent Analyses</h3>
                   <div className="space-y-3">
-                    <div className="p-3 border rounded-lg bg-gray-50 flex justify-between items-center">
+                    <div className="p-3 border rounded-lg bg-muted/40 flex justify-between items-center">
                       <div>
                         <h4 className="font-medium">Sports Brand Financial Projection</h4>
-                        <p className="text-sm text-gray-500">Generated on May 15, 2025</p>
+                        <p className="text-sm text-foreground">Generated on May 15, 2025</p>
                       </div>
                       <Button variant="outline" size="sm" onClick={() => {
                         toast({
@@ -759,10 +759,10 @@ Best regards,
                         });
                       }}>View</Button>
                     </div>
-                    <div className="p-3 border rounded-lg bg-gray-50 flex justify-between items-center">
+                    <div className="p-3 border rounded-lg bg-muted/40 flex justify-between items-center">
                       <div>
                         <h4 className="font-medium">Character Licensing ROI Analysis</h4>
-                        <p className="text-sm text-gray-500">Generated on May 10, 2025</p>
+                        <p className="text-sm text-foreground">Generated on May 10, 2025</p>
                       </div>
                       <Button variant="outline" size="sm" onClick={() => {
                         toast({
@@ -791,50 +791,50 @@ Best regards,
                 <div className="mb-6">
                   <h3 className="font-medium mb-3">Active Projects</h3>
                   <div className="space-y-2">
-                    <div className="p-3 border rounded-lg cursor-pointer hover:bg-gray-50">
+                    <div className="p-3 border rounded-lg cursor-pointer hover:bg-muted/40">
                       <h4 className="font-medium flex items-center">
                         <FileText size={16} className="text-brand-purple mr-2" />
                         Sports Brand Licensing
                       </h4>
                       <div className="ml-6 mt-1">
                         <div className="flex justify-between text-sm">
-                          <span className="text-gray-500">Progress:</span>
-                          <span className="text-gray-700">75%</span>
+                          <span className="text-foreground">Progress:</span>
+                          <span className="text-foreground">75%</span>
                         </div>
-                        <div className="w-full bg-gray-200 rounded-full h-1.5 mt-1">
-                          <div className="bg-green-500 h-1.5 rounded-full" style={{width: '75%'}}></div>
+                        <div className="w-full bg-muted rounded-full h-1.5 mt-1">
+                          <div className="bg-success h-1.5 rounded-full" style={{width: '75%'}}></div>
                         </div>
                       </div>
                     </div>
                     
-                    <div className="p-3 border rounded-lg cursor-pointer hover:bg-gray-50">
+                    <div className="p-3 border rounded-lg cursor-pointer hover:bg-muted/40">
                       <h4 className="font-medium flex items-center">
                         <FileText size={16} className="text-brand-purple mr-2" />
                         Character Licensing for Toys
                       </h4>
                       <div className="ml-6 mt-1">
                         <div className="flex justify-between text-sm">
-                          <span className="text-gray-500">Progress:</span>
-                          <span className="text-gray-700">40%</span>
+                          <span className="text-foreground">Progress:</span>
+                          <span className="text-foreground">40%</span>
                         </div>
-                        <div className="w-full bg-gray-200 rounded-full h-1.5 mt-1">
-                          <div className="bg-amber-500 h-1.5 rounded-full" style={{width: '40%'}}></div>
+                        <div className="w-full bg-muted rounded-full h-1.5 mt-1">
+                          <div className="bg-warning h-1.5 rounded-full" style={{width: '40%'}}></div>
                         </div>
                       </div>
                     </div>
                     
-                    <div className="p-3 border rounded-lg cursor-pointer hover:bg-gray-50">
+                    <div className="p-3 border rounded-lg cursor-pointer hover:bg-muted/40">
                       <h4 className="font-medium flex items-center">
                         <FileText size={16} className="text-brand-purple mr-2" />
                         Music Distribution Rights
                       </h4>
                       <div className="ml-6 mt-1">
                         <div className="flex justify-between text-sm">
-                          <span className="text-gray-500">Progress:</span>
-                          <span className="text-gray-700">20%</span>
+                          <span className="text-foreground">Progress:</span>
+                          <span className="text-foreground">20%</span>
                         </div>
-                        <div className="w-full bg-gray-200 rounded-full h-1.5 mt-1">
-                          <div className="bg-red-500 h-1.5 rounded-full" style={{width: '20%'}}></div>
+                        <div className="w-full bg-muted rounded-full h-1.5 mt-1">
+                          <div className="bg-destructive h-1.5 rounded-full" style={{width: '20%'}}></div>
                         </div>
                       </div>
                     </div>
@@ -901,32 +901,32 @@ Best regards,
                 <div className="mt-6">
                   <h3 className="font-medium mb-3">Recent Recommendations</h3>
                   <div className="space-y-3">
-                    <div className="p-4 border rounded-lg bg-gray-50">
+                    <div className="p-4 border rounded-lg bg-muted/40">
                       <div className="flex justify-between items-start">
                         <div>
                           <h4 className="font-medium">Sports Brand Licensing - Next Steps</h4>
-                          <p className="text-sm text-gray-500 mt-1">Generated on May 18, 2025</p>
+                          <p className="text-sm text-foreground mt-1">Generated on May 18, 2025</p>
                         </div>
-                        <Badge className="bg-green-100 text-green-800 hover:bg-green-200">75% Complete</Badge>
+                        <Badge className="bg-success/10 text-success hover:bg-success/15">75% Complete</Badge>
                       </div>
                       <div className="mt-3 space-y-2">
                         <div className="flex items-center">
-                          <CheckCircle size={16} className="text-green-500 mr-2" />
+                          <CheckCircle size={16} className="text-success mr-2" />
                           <p className="text-sm">Initial draft of licensing agreement completed</p>
                         </div>
                         <div className="flex items-center">
-                          <CheckCircle size={16} className="text-green-500 mr-2" />
+                          <CheckCircle size={16} className="text-success mr-2" />
                           <p className="text-sm">Royalty structure defined and approved</p>
                         </div>
                         <div className="flex items-start">
                           <div className="mt-0.5">
-                            <CheckCircle size={16} className="text-amber-500 mr-2" />
+                            <CheckCircle size={16} className="text-warning mr-2" />
                           </div>
                           <p className="text-sm"><span className="font-medium">Next action:</span> Schedule final review meeting with stakeholders (Target: June 1, 2025)</p>
                         </div>
                         <div className="flex items-start">
                           <div className="mt-0.5">
-                            <CheckCircle size={16} className="text-gray-300 mr-2" />
+                            <CheckCircle size={16} className="text-muted-foreground mr-2" />
                           </div>
                           <p className="text-sm">Finalize territory restrictions and approval processes</p>
                         </div>
@@ -952,12 +952,12 @@ Best regards,
         </CardHeader>
         <CardContent>
           <div className="space-y-4">
-            <div className="p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+            <div className="p-4 bg-muted/40 rounded-lg hover:bg-muted/40 transition-colors">
               <div className="flex items-center gap-2 mb-2">
                 <Mail size={16} className="text-brand-purple" />
                 <p className="font-medium">Follow-up Email: Sports Brand Licensing</p>
               </div>
-              <p className="text-sm text-gray-500 mb-3">Generated on May 18, 2025</p>
+              <p className="text-sm text-foreground mb-3">Generated on May 18, 2025</p>
               <div className="flex gap-2">
                 <Button 
                   variant="outline" 
@@ -998,12 +998,12 @@ Best regards,
               </div>
             </div>
             
-            <div className="p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+            <div className="p-4 bg-muted/40 rounded-lg hover:bg-muted/40 transition-colors">
               <div className="flex items-center gap-2 mb-2">
                 <BrainCircuit size={16} className="text-brand-purple" />
                 <p className="font-medium">Clause Suggestions: Distribution Agreement</p>
               </div>
-              <p className="text-sm text-gray-500 mb-3">Generated on May 16, 2025</p>
+              <p className="text-sm text-foreground mb-3">Generated on May 16, 2025</p>
               <div className="flex gap-2">
                 <Button 
                   variant="outline" 
@@ -1044,12 +1044,12 @@ Best regards,
               </div>
             </div>
             
-            <div className="p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+            <div className="p-4 bg-muted/40 rounded-lg hover:bg-muted/40 transition-colors">
               <div className="flex items-center gap-2 mb-2">
                 <BarChart size={16} className="text-brand-purple" />
                 <p className="font-medium">Budget Analysis: Q2 2025 Licensing Projections</p>
               </div>
-              <p className="text-sm text-gray-500 mb-3">Generated on May 14, 2025</p>
+              <p className="text-sm text-foreground mb-3">Generated on May 14, 2025</p>
               <div className="flex gap-2">
                 <Button 
                   variant="outline" 
