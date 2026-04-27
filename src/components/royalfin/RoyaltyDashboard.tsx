@@ -121,8 +121,8 @@ const RoyaltyDashboard = () => {
           <CardContent>
             <div className="text-2xl font-bold">$275,550</div>
             <div className="text-xs text-muted-foreground mt-1 flex items-center">
-              <ArrowUp className="mr-1 h-4 w-4 text-green-500" />
-              <span className="text-green-500 font-medium">12.5%</span>
+              <ArrowUp className="mr-1 h-4 w-4 text-success" />
+              <span className="text-success font-medium">12.5%</span>
               <span className="ml-1">from previous year</span>
             </div>
           </CardContent>
@@ -136,8 +136,8 @@ const RoyaltyDashboard = () => {
           <CardContent>
             <div className="text-2xl font-bold">23</div>
             <div className="text-xs text-muted-foreground mt-1 flex items-center">
-              <ArrowUp className="mr-1 h-4 w-4 text-green-500" />
-              <span className="text-green-500 font-medium">3</span>
+              <ArrowUp className="mr-1 h-4 w-4 text-success" />
+              <span className="text-success font-medium">3</span>
               <span className="ml-1">new this quarter</span>
             </div>
           </CardContent>
@@ -164,8 +164,8 @@ const RoyaltyDashboard = () => {
           <CardContent>
             <div className="text-2xl font-bold">99.8%</div>
             <div className="text-xs text-muted-foreground mt-1 flex items-center">
-              <ArrowUp className="mr-1 h-4 w-4 text-green-500" />
-              <span className="text-green-500 font-medium">0.3%</span>
+              <ArrowUp className="mr-1 h-4 w-4 text-success" />
+              <span className="text-success font-medium">0.3%</span>
               <span className="ml-1">from previous quarter</span>
             </div>
           </CardContent>
@@ -213,8 +213,8 @@ const RoyaltyDashboard = () => {
                       <TableCell>
                         <span className={`px-2 py-1 rounded text-xs ${
                           agreement.status === "Active" 
-                            ? "bg-green-100 text-green-800" 
-                            : "bg-yellow-100 text-yellow-800"
+                            ? "bg-success/10 text-success" 
+                            : "bg-warning/10 text-warning"
                         }`}>
                           {agreement.status}
                         </span>
@@ -222,9 +222,9 @@ const RoyaltyDashboard = () => {
                       <TableCell>{agreement.lastStatement}</TableCell>
                       <TableCell className="font-medium">{agreement.ytdEarnings}</TableCell>
                       <TableCell>
-                        {agreement.trend === "up" && <ArrowUp className="text-green-500 h-4 w-4" />}
-                        {agreement.trend === "down" && <ArrowDown className="text-red-500 h-4 w-4" />}
-                        {agreement.trend === "neutral" && <span className="text-gray-500">—</span>}
+                        {agreement.trend === "up" && <ArrowUp className="text-success h-4 w-4" />}
+                        {agreement.trend === "down" && <ArrowDown className="text-destructive h-4 w-4" />}
+                        {agreement.trend === "neutral" && <span className="text-foreground">—</span>}
                       </TableCell>
                     </TableRow>
                   ))}
@@ -267,8 +267,8 @@ const RoyaltyDashboard = () => {
                       <TableCell>
                         <span className={`px-2 py-1 rounded text-xs ${
                           payment.status === "Processing" 
-                            ? "bg-blue-100 text-blue-800" 
-                            : "bg-gray-100 text-gray-800"
+                            ? "bg-info/10 text-info" 
+                            : "bg-muted/40 text-foreground"
                         }`}>
                           {payment.status}
                         </span>
@@ -294,10 +294,10 @@ const RoyaltyDashboard = () => {
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
-                <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                <div className="flex items-center justify-between p-4 bg-muted/40 rounded-lg">
                   <div>
                     <div className="font-medium">Q2 2025 Sports Apparel</div>
-                    <div className="text-sm text-gray-500">Generated May 1, 2025</div>
+                    <div className="text-sm text-foreground">Generated May 1, 2025</div>
                   </div>
                   <Button variant="outline" size="sm" onClick={() => handleViewStatement("Q2 2025 Sports Apparel")}>
                     <Eye className="mr-2 h-4 w-4" />
@@ -305,10 +305,10 @@ const RoyaltyDashboard = () => {
                   </Button>
                 </div>
                 
-                <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                <div className="flex items-center justify-between p-4 bg-muted/40 rounded-lg">
                   <div>
                     <div className="font-medium">Q2 2025 Digital Content</div>
-                    <div className="text-sm text-gray-500">Generated May 1, 2025</div>
+                    <div className="text-sm text-foreground">Generated May 1, 2025</div>
                   </div>
                   <Button variant="outline" size="sm" onClick={() => handleViewStatement("Q2 2025 Digital Content")}>
                     <Eye className="mr-2 h-4 w-4" />
@@ -316,10 +316,10 @@ const RoyaltyDashboard = () => {
                   </Button>
                 </div>
                 
-                <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                <div className="flex items-center justify-between p-4 bg-muted/40 rounded-lg">
                   <div>
                     <div className="font-medium">Q2 2025 Character Merchandise</div>
-                    <div className="text-sm text-gray-500">Generated May 1, 2025</div>
+                    <div className="text-sm text-foreground">Generated May 1, 2025</div>
                   </div>
                   <Button variant="outline" size="sm" onClick={() => handleViewStatement("Q2 2025 Character Merchandise")}>
                     <Eye className="mr-2 h-4 w-4" />

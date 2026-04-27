@@ -124,7 +124,7 @@ export const TriggerCreationModal: React.FC<TriggerCreationModalProps> = ({ isOp
       <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Zap className="w-5 h-5 text-blue-600" />
+            <Zap className="w-5 h-5 text-info" />
             Create New Amendment Trigger
           </DialogTitle>
         </DialogHeader>
@@ -156,8 +156,8 @@ export const TriggerCreationModal: React.FC<TriggerCreationModalProps> = ({ isOp
                         key={category.id}
                         className={`p-3 border rounded-lg cursor-pointer transition-all ${
                           triggerData.category === category.id
-                            ? 'border-blue-500 bg-blue-50'
-                            : 'border-gray-200 hover:border-gray-300'
+                            ? 'border-info/40 bg-info/10'
+                            : 'border-border hover:border-border'
                         }`}
                         onClick={() => setTriggerData(prev => ({ ...prev, category: category.id }))}
                       >
@@ -198,9 +198,9 @@ export const TriggerCreationModal: React.FC<TriggerCreationModalProps> = ({ isOp
                   />
                 </div>
 
-                <div className="p-4 bg-blue-50 rounded-lg">
-                  <h4 className="font-medium text-blue-900 mb-2">AI Recommendation</h4>
-                  <p className="text-sm text-blue-700">
+                <div className="p-4 bg-info/10 rounded-lg">
+                  <h4 className="font-medium text-info mb-2">AI Recommendation</h4>
+                  <p className="text-sm text-info">
                     Based on your agreement type, we recommend setting up financial performance triggers first, 
                     followed by compliance monitoring triggers for optimal automation.
                   </p>
@@ -340,7 +340,7 @@ export const TriggerCreationModal: React.FC<TriggerCreationModalProps> = ({ isOp
           <Button variant="outline" onClick={onClose}>
             Cancel
           </Button>
-          <Button onClick={handleSave} className="bg-blue-600 hover:bg-blue-700">
+          <Button onClick={handleSave} className="bg-info hover:bg-info">
             <Plus className="w-4 h-4 mr-2" />
             Create Trigger
           </Button>

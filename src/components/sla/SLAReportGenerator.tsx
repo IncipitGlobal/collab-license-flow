@@ -242,9 +242,9 @@ export const SLAReportGenerator: React.FC = () => {
 
   const getSeverityColor = (severity: string) => {
     switch (severity) {
-      case 'critical': return 'bg-red-500/10 text-red-600';
-      case 'material': return 'bg-yellow-500/10 text-yellow-600';
-      default: return 'bg-blue-500/10 text-blue-600';
+      case 'critical': return 'bg-destructive/10 text-destructive';
+      case 'material': return 'bg-warning/10 text-warning';
+      default: return 'bg-info/10 text-info';
     }
   };
 
@@ -371,11 +371,11 @@ export const SLAReportGenerator: React.FC = () => {
                     <div className="text-sm text-muted-foreground">Total Violations</div>
                   </Card>
                   <Card className="p-4 text-center">
-                    <div className="text-3xl font-bold text-green-600">{reportData.summary.resolvedViolations}</div>
+                    <div className="text-3xl font-bold text-success">{reportData.summary.resolvedViolations}</div>
                     <div className="text-sm text-muted-foreground">Resolved</div>
                   </Card>
                   <Card className="p-4 text-center">
-                    <div className="text-3xl font-bold text-yellow-600">{reportData.summary.pendingViolations}</div>
+                    <div className="text-3xl font-bold text-warning">{reportData.summary.pendingViolations}</div>
                     <div className="text-sm text-muted-foreground">Pending</div>
                   </Card>
                   <Card className="p-4 text-center">
@@ -397,9 +397,9 @@ export const SLAReportGenerator: React.FC = () => {
                         <div className="flex items-start justify-between">
                           <div className="flex items-start gap-3">
                             {violation.is_resolved ? (
-                              <CheckCircle className="h-5 w-5 text-green-500 mt-0.5" />
+                              <CheckCircle className="h-5 w-5 text-success mt-0.5" />
                             ) : (
-                              <AlertTriangle className="h-5 w-5 text-yellow-500 mt-0.5" />
+                              <AlertTriangle className="h-5 w-5 text-warning mt-0.5" />
                             )}
                             <div>
                               <div className="flex items-center gap-2">
@@ -459,7 +459,7 @@ export const SLAReportGenerator: React.FC = () => {
                       <Card key={escalation.id} className="p-3">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-3">
-                            <TrendingUp className="h-5 w-5 text-orange-500" />
+                            <TrendingUp className="h-5 w-5 text-warning" />
                             <div>
                               <p className="font-medium">Level {escalation.escalation_level}</p>
                               <p className="text-sm text-muted-foreground">{escalation.escalated_to}</p>

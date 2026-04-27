@@ -274,7 +274,7 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
             <Button 
               variant="ghost" 
               size="sm" 
-              className="gap-2 text-gray-500"
+              className="gap-2 text-foreground"
               onClick={handleBackToRepository}
             >
               <ArrowLeft size={16} />
@@ -289,7 +289,7 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
               </div>
               <div>
                 <h1 className="text-2xl font-bold">{documentName}</h1>
-                <p className="text-sm text-gray-500">Last edited 10 minutes ago</p>
+                <p className="text-sm text-foreground">Last edited 10 minutes ago</p>
               </div>
             </div>
 
@@ -307,7 +307,7 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
                         </AvatarFallback>
                       </Avatar>
                       {collaborator.status === 'active' && (
-                        <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-green-500 rounded-full border-2 border-white" />
+                        <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-success rounded-full border-2 border-white" />
                       )}
                     </div>
                   ))}
@@ -410,7 +410,7 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
                   >
                     <Users size={14} />
                     <span className="hidden sm:inline">Share</span>
-                    <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-1 bg-gray-800 text-white text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+                    <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-1 bg-muted text-white text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
                       Share via link, email, or social media
                     </div>
                   </Button>
@@ -574,29 +574,29 @@ NOW, THEREFORE, in consideration of the mutual covenants and agreements set fort
                 <div className="prose max-w-none">
                   <div className="text-center mb-8">
                     <h1 className="text-2xl font-bold mb-2">{documentName}</h1>
-                    <p className="text-gray-600">Generated on {new Date().toLocaleDateString()}</p>
+                    <p className="text-foreground">Generated on {new Date().toLocaleDateString()}</p>
                   </div>
                   <div className="whitespace-pre-wrap font-mono text-sm leading-relaxed">
                     {documentContent}
                   </div>
                   
                   {/* Digital Signature Section */}
-                  <div className="mt-12 pt-8 border-t-2 border-gray-300">
+                  <div className="mt-12 pt-8 border-t-2 border-border">
                     <h2 className="text-xl font-bold mb-6">Digital Signatures</h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                      <div className="border-2 border-dashed border-gray-300 p-6 rounded-lg text-center">
-                        <p className="font-medium text-gray-700 mb-2">Party A Signature</p>
-                        <div className="h-20 bg-gray-50 rounded border mb-3 flex items-center justify-center text-gray-400">
+                      <div className="border-2 border-dashed border-border p-6 rounded-lg text-center">
+                        <p className="font-medium text-foreground mb-2">Party A Signature</p>
+                        <div className="h-20 bg-muted/40 rounded border mb-3 flex items-center justify-center text-muted-foreground">
                           Awaiting Signature
                         </div>
-                        <p className="text-sm text-gray-500">Date: _______________</p>
+                        <p className="text-sm text-foreground">Date: _______________</p>
                       </div>
-                      <div className="border-2 border-dashed border-gray-300 p-6 rounded-lg text-center">
-                        <p className="font-medium text-gray-700 mb-2">Party B Signature</p>
-                        <div className="h-20 bg-gray-50 rounded border mb-3 flex items-center justify-center text-gray-400">
+                      <div className="border-2 border-dashed border-border p-6 rounded-lg text-center">
+                        <p className="font-medium text-foreground mb-2">Party B Signature</p>
+                        <div className="h-20 bg-muted/40 rounded border mb-3 flex items-center justify-center text-muted-foreground">
                           Awaiting Signature
                         </div>
-                        <p className="text-sm text-gray-500">Date: _______________</p>
+                        <p className="text-sm text-foreground">Date: _______________</p>
                       </div>
                     </div>
                     <div className="mt-6 text-center">

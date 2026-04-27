@@ -149,14 +149,14 @@ export const QuickActionsModal: React.FC<QuickActionsModalProps> = ({
             <config.icon size={20} className="text-brand-purple" />
             {config.title}
           </DialogTitle>
-          <p className="text-sm text-gray-600">{config.description}</p>
+          <p className="text-sm text-foreground">{config.description}</p>
         </DialogHeader>
 
         <div className="space-y-4">
           {/* Project Context */}
-          <div className="bg-gray-50 p-3 rounded-lg">
-            <p className="text-sm text-gray-600">Project:</p>
-            <p className="font-medium text-gray-900">{projectTitle}</p>
+          <div className="bg-muted/40 p-3 rounded-lg">
+            <p className="text-sm text-foreground">Project:</p>
+            <p className="font-medium text-foreground">{projectTitle}</p>
           </div>
 
           {action === 'agreement' && (
@@ -221,7 +221,7 @@ export const QuickActionsModal: React.FC<QuickActionsModalProps> = ({
                   rows={4}
                 />
               </div>
-              <div className="flex items-center gap-2 text-sm text-gray-600">
+              <div className="flex items-center gap-2 text-sm text-foreground">
                 <Users size={16} />
                 <span>Will be sent to all project team members</span>
               </div>
@@ -264,9 +264,9 @@ export const QuickActionsModal: React.FC<QuickActionsModalProps> = ({
 
           {action === 'upload' && (
             <>
-              <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
-                <Upload size={32} className="mx-auto text-gray-400 mb-2" />
-                <p className="text-sm text-gray-600 mb-2">Drop files here or click to browse</p>
+              <div className="border-2 border-dashed border-border rounded-lg p-6 text-center">
+                <Upload size={32} className="mx-auto text-muted-foreground mb-2" />
+                <p className="text-sm text-foreground mb-2">Drop files here or click to browse</p>
                 <Button variant="outline" size="sm">
                   <Paperclip size={16} className="mr-2" />
                   Choose Files
@@ -334,19 +334,19 @@ export const QuickActionsModal: React.FC<QuickActionsModalProps> = ({
                   <SelectContent>
                     <SelectItem value="low">
                       <div className="flex items-center gap-2">
-                        <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                        <div className="w-2 h-2 bg-success rounded-full"></div>
                         Low Priority
                       </div>
                     </SelectItem>
                     <SelectItem value="medium">
                       <div className="flex items-center gap-2">
-                        <div className="w-2 h-2 bg-yellow-500 rounded-full"></div>
+                        <div className="w-2 h-2 bg-warning rounded-full"></div>
                         Medium Priority
                       </div>
                     </SelectItem>
                     <SelectItem value="high">
                       <div className="flex items-center gap-2">
-                        <div className="w-2 h-2 bg-red-500 rounded-full"></div>
+                        <div className="w-2 h-2 bg-destructive rounded-full"></div>
                         High Priority
                       </div>
                     </SelectItem>

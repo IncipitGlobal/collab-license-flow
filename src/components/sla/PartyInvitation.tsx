@@ -174,18 +174,18 @@ export const PartyInvitation: React.FC<PartyInvitationProps> = ({ draftId, onInv
 
   const getStatusIcon = (status: string) => {
     switch (status) {
-      case 'accepted': return <CheckCircle className="h-4 w-4 text-green-500" />;
+      case 'accepted': return <CheckCircle className="h-4 w-4 text-success" />;
       case 'declined': return <XCircle className="h-4 w-4 text-destructive" />;
-      default: return <Clock className="h-4 w-4 text-yellow-500" />;
+      default: return <Clock className="h-4 w-4 text-warning" />;
     }
   };
 
   const getRoleBadgeColor = (role: string) => {
     switch (role) {
       case 'owner': return 'bg-primary/10 text-primary';
-      case 'editor': return 'bg-blue-500/10 text-blue-600';
-      case 'reviewer': return 'bg-yellow-500/10 text-yellow-600';
-      case 'signer': return 'bg-green-500/10 text-green-600';
+      case 'editor': return 'bg-info/10 text-info';
+      case 'reviewer': return 'bg-warning/10 text-warning';
+      case 'signer': return 'bg-success/10 text-success';
       default: return 'bg-muted text-muted-foreground';
     }
   };

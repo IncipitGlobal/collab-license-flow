@@ -81,7 +81,7 @@ export const ReportingAudit: React.FC<ReportingAuditProps> = ({
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <BarChart3 className="w-5 h-5 text-blue-600" />
+            <BarChart3 className="w-5 h-5 text-info" />
             Key Performance Indicators (KPIs)
           </CardTitle>
           <p className="text-sm text-muted-foreground">
@@ -130,7 +130,7 @@ export const ReportingAudit: React.FC<ReportingAuditProps> = ({
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Calendar className="w-5 h-5 text-green-600" />
+            <Calendar className="w-5 h-5 text-success" />
             Audit Frequency & Schedule
           </CardTitle>
         </CardHeader>
@@ -183,7 +183,7 @@ export const ReportingAudit: React.FC<ReportingAuditProps> = ({
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <FileText className="w-5 h-5 text-purple-600" />
+            <FileText className="w-5 h-5 text-primary" />
             Evidence Types & Documentation
           </CardTitle>
           <p className="text-sm text-muted-foreground">
@@ -230,13 +230,13 @@ export const ReportingAudit: React.FC<ReportingAuditProps> = ({
 
       {/* Summary */}
       {((data.kpiList && data.kpiList.length > 0) || data.auditFrequency) && (
-        <Card className="bg-green-50 border-green-200">
+        <Card className="bg-success/10 border-success/20">
           <CardContent className="pt-6">
             <div className="flex items-center gap-2 mb-2">
-              <CheckCircle className="w-5 h-5 text-green-600" />
-              <span className="font-medium text-green-900">Reporting & Audit Configuration</span>
+              <CheckCircle className="w-5 h-5 text-success" />
+              <span className="font-medium text-success">Reporting & Audit Configuration</span>
             </div>
-            <div className="text-sm text-green-700 space-y-1">
+            <div className="text-sm text-success space-y-1">
               <p>• {data.kpiList?.length || 0} KPIs configured for tracking</p>
               <p>• Audit frequency: {data.auditFrequency || 'Not set'}</p>
               <p>• {data.evidenceTypes?.length || 0} evidence types required</p>

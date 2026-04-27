@@ -136,7 +136,7 @@ const ProjectTeam: React.FC<ProjectTeamProps> = ({ team, onInvite }) => {
         <CardContent>
           <div className="space-y-4">
             {team.map((member) => (
-              <div key={member.id} className="flex items-center justify-between p-3 rounded-md hover:bg-gray-50">
+              <div key={member.id} className="flex items-center justify-between p-3 rounded-md hover:bg-muted/40">
                 <div className="flex items-center gap-3">
                   <Avatar>
                     <AvatarFallback className="bg-brand-light-purple text-brand-dark-purple">
@@ -145,7 +145,7 @@ const ProjectTeam: React.FC<ProjectTeamProps> = ({ team, onInvite }) => {
                   </Avatar>
                   <div>
                     <p className="font-medium">{member.name}</p>
-                    <p className="text-sm text-gray-500">{member.role}</p>
+                    <p className="text-sm text-foreground">{member.role}</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
@@ -172,7 +172,7 @@ const ProjectTeam: React.FC<ProjectTeamProps> = ({ team, onInvite }) => {
                         Assign Task
                       </DropdownMenuItem>
                       <DropdownMenuItem 
-                        className="text-red-500" 
+                        className="text-destructive" 
                         onClick={() => handleRemoveMember(member.id, member.name)}
                       >
                         Remove
@@ -200,18 +200,18 @@ const ProjectTeam: React.FC<ProjectTeamProps> = ({ team, onInvite }) => {
         <CardContent>
           <div className="space-y-4">
             {serviceProviders.map((provider) => (
-              <div key={provider.id} className="flex items-center justify-between p-3 rounded-md hover:bg-gray-50">
+              <div key={provider.id} className="flex items-center justify-between p-3 rounded-md hover:bg-muted/40">
                 <div className="flex items-center gap-3">
                   <Avatar>
-                    <AvatarFallback className="bg-gray-200 text-gray-600">
+                    <AvatarFallback className="bg-muted text-foreground">
                       {provider.avatar}
                     </AvatarFallback>
                   </Avatar>
                   <div>
                     <p className="font-medium">{provider.name}</p>
                     <div className="flex items-center gap-1">
-                      <p className="text-sm text-gray-500">{provider.role}</p>
-                      <span className="text-gray-300">•</span>
+                      <p className="text-sm text-foreground">{provider.role}</p>
+                      <span className="text-muted-foreground">•</span>
                       <Badge variant="outline" className="text-xs font-normal">{provider.company}</Badge>
                     </div>
                   </div>
@@ -273,7 +273,7 @@ const ProjectTeam: React.FC<ProjectTeamProps> = ({ team, onInvite }) => {
                         Share Documents
                       </DropdownMenuItem>
                       <DropdownMenuItem 
-                        className="text-red-500"
+                        className="text-destructive"
                         onClick={() => {
                           toast({
                             title: "Remove Provider",
@@ -290,10 +290,10 @@ const ProjectTeam: React.FC<ProjectTeamProps> = ({ team, onInvite }) => {
               </div>
             ))}
             
-            <div className="bg-gray-50 border border-dashed border-gray-300 rounded-md p-4 text-center">
-              <UserPlus className="mx-auto text-gray-400 mb-2" size={24} />
-              <p className="font-medium text-gray-600">Add Service Provider</p>
-              <p className="text-xs text-gray-500 mb-2">Connect with external partners</p>
+            <div className="bg-muted/40 border border-dashed border-border rounded-md p-4 text-center">
+              <UserPlus className="mx-auto text-muted-foreground mb-2" size={24} />
+              <p className="font-medium text-foreground">Add Service Provider</p>
+              <p className="text-xs text-foreground mb-2">Connect with external partners</p>
               <Button variant="outline" size="sm">
                 Browse Directory
               </Button>
@@ -315,7 +315,7 @@ const ProjectTeam: React.FC<ProjectTeamProps> = ({ team, onInvite }) => {
               { avatar: "MK", name: "Mike Kim", action: "scheduled a team review meeting", time: "May 17, 2025 at 2:00 PM" },
               { avatar: "DS", name: "David Smith", action: "shared legal feedback on contract terms", time: "May 16, 2025 at 11:20 AM" },
             ].map((activity, i) => (
-              <div key={i} className="flex items-start gap-3 pb-4 border-b border-gray-100 last:border-0">
+              <div key={i} className="flex items-start gap-3 pb-4 border-b border-border last:border-0">
                 <Avatar className="w-8 h-8">
                   <AvatarFallback className="text-xs bg-brand-light-purple text-brand-dark-purple">
                     {activity.avatar}
@@ -324,8 +324,8 @@ const ProjectTeam: React.FC<ProjectTeamProps> = ({ team, onInvite }) => {
                 <div className="flex-grow">
                   <p className="text-sm"><span className="font-medium">{activity.name}</span> {activity.action}</p>
                   <div className="flex items-center gap-2 mt-1">
-                    <CalendarClock size={12} className="text-gray-400" />
-                    <p className="text-xs text-gray-500">{activity.time}</p>
+                    <CalendarClock size={12} className="text-muted-foreground" />
+                    <p className="text-xs text-foreground">{activity.time}</p>
                   </div>
                 </div>
               </div>

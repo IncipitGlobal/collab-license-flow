@@ -34,7 +34,7 @@ export const ScenarioSimulationResults: React.FC<ScenarioResultsProps> = ({
     return (
       <Card className="text-center py-12">
         <CardContent>
-          <Activity className="w-16 h-16 text-blue-500 mx-auto mb-4 animate-pulse" />
+          <Activity className="w-16 h-16 text-info mx-auto mb-4 animate-pulse" />
           <h3 className="text-lg font-medium mb-2">Running Analysis...</h3>
           <p className="text-muted-foreground mb-4">
             Processing {scenario?.name} scenario with your parameters
@@ -104,29 +104,29 @@ export const ScenarioSimulationResults: React.FC<ScenarioResultsProps> = ({
   return (
     <div className="space-y-6">
       {/* Results Summary */}
-      <Card className="bg-gradient-to-r from-green-50 to-blue-50 border-green-200">
+      <Card className="bg-gradient-to-r from-success to-info border-success/20">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Target className="w-5 h-5 text-green-600" />
+            <Target className="w-5 h-5 text-success" />
             Simulation Results Summary
           </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div className="text-center">
-              <div className="text-2xl font-bold text-green-600">{results.summary.potentialIncrease}</div>
+              <div className="text-2xl font-bold text-success">{results.summary.potentialIncrease}</div>
               <div className="text-sm text-muted-foreground">Potential Increase</div>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-bold text-blue-600">{results.summary.estimatedRevenue}</div>
+              <div className="text-2xl font-bold text-info">{results.summary.estimatedRevenue}</div>
               <div className="text-sm text-muted-foreground">Estimated Revenue</div>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-bold text-purple-600">{results.summary.confidenceLevel}</div>
+              <div className="text-2xl font-bold text-primary">{results.summary.confidenceLevel}</div>
               <div className="text-sm text-muted-foreground">Confidence Level</div>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-bold text-orange-600">{results.summary.implementationTime}</div>
+              <div className="text-2xl font-bold text-warning">{results.summary.implementationTime}</div>
               <div className="text-sm text-muted-foreground">Implementation</div>
             </div>
           </div>
@@ -137,7 +137,7 @@ export const ScenarioSimulationResults: React.FC<ScenarioResultsProps> = ({
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <CheckCircle className="w-5 h-5 text-blue-600" />
+            <CheckCircle className="w-5 h-5 text-info" />
             AI Recommendations
           </CardTitle>
         </CardHeader>
@@ -147,7 +147,7 @@ export const ScenarioSimulationResults: React.FC<ScenarioResultsProps> = ({
               <div key={index} className="flex items-center justify-between p-4 border rounded-lg">
                 <div className="flex-1">
                   <h4 className="font-medium">{rec.action}</h4>
-                  <p className="text-sm text-green-600 font-medium">{rec.impact}</p>
+                  <p className="text-sm text-success font-medium">{rec.impact}</p>
                 </div>
                 <Badge variant={rec.confidence === 'High' ? 'default' : 'secondary'}>
                   {rec.confidence} Confidence
@@ -162,7 +162,7 @@ export const ScenarioSimulationResults: React.FC<ScenarioResultsProps> = ({
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <AlertTriangle className="w-5 h-5 text-orange-600" />
+            <AlertTriangle className="w-5 h-5 text-warning" />
             Risk Assessment
           </CardTitle>
         </CardHeader>
@@ -189,7 +189,7 @@ export const ScenarioSimulationResults: React.FC<ScenarioResultsProps> = ({
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <BarChart3 className="w-5 h-5 text-purple-600" />
+            <BarChart3 className="w-5 h-5 text-primary" />
             Performance Comparison
           </CardTitle>
         </CardHeader>
@@ -205,7 +205,7 @@ export const ScenarioSimulationResults: React.FC<ScenarioResultsProps> = ({
             <div className="space-y-2">
               <div className="flex justify-between text-sm">
                 <span>Projected Performance</span>
-                <span className="text-green-600">+{results.summary.potentialIncrease}</span>
+                <span className="text-success">+{results.summary.potentialIncrease}</span>
               </div>
               <Progress value={100 + parseInt(results.summary.potentialIncrease)} className="h-2" />
             </div>
@@ -215,7 +215,7 @@ export const ScenarioSimulationResults: React.FC<ScenarioResultsProps> = ({
 
       {onComplete && (
         <div className="flex justify-center pt-4">
-          <Button onClick={onComplete} className="bg-green-600 hover:bg-green-700">
+          <Button onClick={onComplete} className="bg-success hover:bg-success">
             <CheckCircle className="w-4 h-4 mr-2" />
             Complete Analysis
           </Button>

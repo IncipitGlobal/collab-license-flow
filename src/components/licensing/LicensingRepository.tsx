@@ -104,15 +104,15 @@ const LicensingRepository = () => {
   };
 
   const getFileIcon = (type: string) => {
-    let bgColor = 'bg-blue-100';
-    let textColor = 'text-blue-500';
+    let bgColor = 'bg-info/10';
+    let textColor = 'text-info';
     
     if (type === 'XLSX') {
-      bgColor = 'bg-green-100';
-      textColor = 'text-green-500';
+      bgColor = 'bg-success/10';
+      textColor = 'text-success';
     } else if (type === 'DOCX') {
-      bgColor = 'bg-purple-100';
-      textColor = 'text-purple-500';
+      bgColor = 'bg-primary/10';
+      textColor = 'text-primary';
     }
     
     return <div className={`${bgColor} p-2 rounded-lg`}>
@@ -145,7 +145,7 @@ const LicensingRepository = () => {
           </div>
           <div className="mt-4">
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={18} />
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground" size={18} />
               <Input placeholder="Search documents..." className="pl-10" />
             </div>
           </div>
@@ -165,13 +165,13 @@ const LicensingRepository = () => {
                   <button
                     key={folder.id}
                     onClick={() => setActiveFolder(folder.id === activeFolder ? null : folder.id)}
-                    className={`text-left p-4 rounded-lg border ${folder.id === activeFolder ? 'border-brand-purple bg-brand-light-purple/10' : 'hover:bg-gray-50'} transition-colors`}
+                    className={`text-left p-4 rounded-lg border ${folder.id === activeFolder ? 'border-brand-purple bg-brand-light-purple/10' : 'hover:bg-muted/40'} transition-colors`}
                   >
                     <div className="flex items-center gap-3">
                       {getFolderIcon(folder.icon)}
                       <div>
                         <p className="font-medium">{folder.name}</p>
-                        <p className="text-sm text-gray-500">{folder.count} items</p>
+                        <p className="text-sm text-foreground">{folder.count} items</p>
                       </div>
                     </div>
                   </button>
@@ -193,13 +193,13 @@ const LicensingRepository = () => {
                     {filteredDocuments.map((doc) => (
                       <div 
                         key={doc.id}
-                        className="flex items-center justify-between p-3 border rounded-lg hover:bg-gray-50"
+                        className="flex items-center justify-between p-3 border rounded-lg hover:bg-muted/40"
                       >
                         <div className="flex items-center gap-3">
                           {getFileIcon(doc.type)}
                           <div>
                             <p className="font-medium">{doc.name}</p>
-                            <div className="flex items-center text-xs text-gray-500 gap-2">
+                            <div className="flex items-center text-xs text-foreground gap-2">
                               <span>{doc.type}</span>
                               <span>•</span>
                               <span>{doc.size}</span>
@@ -231,13 +231,13 @@ const LicensingRepository = () => {
                 {documents.map((doc) => (
                   <div 
                     key={doc.id}
-                    className="flex items-center justify-between p-3 border rounded-lg hover:bg-gray-50"
+                    className="flex items-center justify-between p-3 border rounded-lg hover:bg-muted/40"
                   >
                     <div className="flex items-center gap-3">
                       {getFileIcon(doc.type)}
                       <div>
                         <p className="font-medium">{doc.name}</p>
-                        <div className="flex items-center text-xs text-gray-500 gap-2">
+                        <div className="flex items-center text-xs text-foreground gap-2">
                           <span>{doc.type}</span>
                           <span>•</span>
                           <span>{doc.size}</span>
@@ -268,13 +268,13 @@ const LicensingRepository = () => {
                   {documents.slice(0, 4).map((doc) => (
                     <div 
                       key={doc.id}
-                      className="flex items-center justify-between p-3 border rounded-lg hover:bg-gray-50"
+                      className="flex items-center justify-between p-3 border rounded-lg hover:bg-muted/40"
                     >
                       <div className="flex items-center gap-3">
                         {getFileIcon(doc.type)}
                         <div>
                           <p className="font-medium">{doc.name}</p>
-                          <div className="flex items-center text-xs text-gray-500 gap-2">
+                          <div className="flex items-center text-xs text-foreground gap-2">
                             <span>{doc.type}</span>
                             <span>•</span>
                             <span>{doc.size}</span>
@@ -306,16 +306,16 @@ const LicensingRepository = () => {
                   {documents.filter(doc => doc.starred).map((doc) => (
                     <div 
                       key={doc.id}
-                      className="flex items-center justify-between p-3 border rounded-lg hover:bg-gray-50"
+                      className="flex items-center justify-between p-3 border rounded-lg hover:bg-muted/40"
                     >
                       <div className="flex items-center gap-3">
                         {getFileIcon(doc.type)}
                         <div>
                           <div className="flex items-center gap-2">
                             <p className="font-medium">{doc.name}</p>
-                            <Badge className="bg-yellow-100 text-yellow-800 text-xs">Starred</Badge>
+                            <Badge className="bg-warning/10 text-warning text-xs">Starred</Badge>
                           </div>
-                          <div className="flex items-center text-xs text-gray-500 gap-2">
+                          <div className="flex items-center text-xs text-foreground gap-2">
                             <span>{doc.type}</span>
                             <span>•</span>
                             <span>{doc.size}</span>

@@ -104,14 +104,14 @@ const RoyalFinPaymentProcess = () => {
           {[1, 2, 3, 4].map((s) => (
             <React.Fragment key={s}>
               <div 
-                className={`flex flex-col items-center ${s <= step ? 'text-brand-purple' : 'text-gray-400'}`}
+                className={`flex flex-col items-center ${s <= step ? 'text-brand-purple' : 'text-muted-foreground'}`}
               >
                 <div className={`h-10 w-10 rounded-full flex items-center justify-center ${
                   s < step 
                     ? 'bg-brand-purple text-white' 
                     : s === step 
                     ? 'bg-brand-dark-purple text-white border-2 border-brand-dark-purple' 
-                    : 'bg-gray-100 border-2 border-gray-200 text-gray-400'
+                    : 'bg-muted/40 border-2 border-border text-muted-foreground'
                 }`}>
                   {s < step ? <Check size={18} /> : s}
                 </div>
@@ -123,7 +123,7 @@ const RoyalFinPaymentProcess = () => {
                 </span>
               </div>
               {s < 4 && (
-                <div className={`h-1 flex-1 mx-2 ${s < step ? 'bg-brand-purple' : 'bg-gray-200'}`}></div>
+                <div className={`h-1 flex-1 mx-2 ${s < step ? 'bg-brand-purple' : 'bg-muted'}`}></div>
               )}
             </React.Fragment>
           ))}
@@ -146,7 +146,7 @@ const RoyalFinPaymentProcess = () => {
           </Button>
           <div>
             <h1 className="text-2xl font-bold">Process Royalty Payment</h1>
-            <p className="text-gray-500">Review, verify, and process payment for {paymentData.agreement}</p>
+            <p className="text-foreground">Review, verify, and process payment for {paymentData.agreement}</p>
           </div>
         </div>
         
@@ -174,19 +174,19 @@ const RoyalFinPaymentProcess = () => {
                 <div>
                   <h3 className="font-medium text-brand-purple mb-1">Payment Information</h3>
                   <div className="grid grid-cols-2 gap-2">
-                    <div className="text-gray-500">Payment ID:</div>
+                    <div className="text-foreground">Payment ID:</div>
                     <div className="font-medium">{paymentData.id}</div>
                   </div>
                   <div className="grid grid-cols-2 gap-2">
-                    <div className="text-gray-500">Period:</div>
+                    <div className="text-foreground">Period:</div>
                     <div className="font-medium">{paymentData.period}</div>
                   </div>
                   <div className="grid grid-cols-2 gap-2">
-                    <div className="text-gray-500">Due Date:</div>
+                    <div className="text-foreground">Due Date:</div>
                     <div className="font-medium">{paymentData.dueDate}</div>
                   </div>
                   <div className="grid grid-cols-2 gap-2">
-                    <div className="text-gray-500">Amount:</div>
+                    <div className="text-foreground">Amount:</div>
                     <div className="font-medium text-lg text-brand-purple">{paymentData.amount}</div>
                   </div>
                 </div>
@@ -196,15 +196,15 @@ const RoyalFinPaymentProcess = () => {
                 <div>
                   <h3 className="font-medium text-brand-purple mb-1">Recipient Details</h3>
                   <div className="grid grid-cols-2 gap-2">
-                    <div className="text-gray-500">Recipient:</div>
+                    <div className="text-foreground">Recipient:</div>
                     <div className="font-medium">{paymentData.recipient}</div>
                   </div>
                   <div className="grid grid-cols-2 gap-2">
-                    <div className="text-gray-500">Agreement:</div>
+                    <div className="text-foreground">Agreement:</div>
                     <div className="font-medium">{paymentData.agreement}</div>
                   </div>
                   <div className="grid grid-cols-2 gap-2">
-                    <div className="text-gray-500">Account Type:</div>
+                    <div className="text-foreground">Account Type:</div>
                     <div className="font-medium">Business</div>
                   </div>
                 </div>
@@ -231,7 +231,7 @@ const RoyalFinPaymentProcess = () => {
                 </FormItem>
                 
                 {paymentMethod === 'wire' && (
-                  <div className="space-y-3 p-3 bg-gray-50 rounded-md">
+                  <div className="space-y-3 p-3 bg-muted/40 rounded-md">
                     <FormItem>
                       <FormLabel>Bank Name</FormLabel>
                       <FormControl>
@@ -256,7 +256,7 @@ const RoyalFinPaymentProcess = () => {
                 )}
                 
                 {paymentMethod === 'ach' && (
-                  <div className="space-y-3 p-3 bg-gray-50 rounded-md">
+                  <div className="space-y-3 p-3 bg-muted/40 rounded-md">
                     <FormItem>
                       <FormLabel>Bank Name</FormLabel>
                       <FormControl>
@@ -281,7 +281,7 @@ const RoyalFinPaymentProcess = () => {
                 )}
                 
                 {paymentMethod === 'check' && (
-                  <div className="space-y-3 p-3 bg-gray-50 rounded-md">
+                  <div className="space-y-3 p-3 bg-muted/40 rounded-md">
                     <FormItem>
                       <FormLabel>Mailing Address</FormLabel>
                       <FormControl>
@@ -351,7 +351,7 @@ const RoyalFinPaymentProcess = () => {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
-            <Card className="bg-gray-50 border-t-4 border-brand-purple">
+            <Card className="bg-muted/40 border-t-4 border-brand-purple">
               <CardHeader>
                 <div className="flex justify-between items-center">
                   <CardTitle className="text-lg">Payment Calculation Summary</CardTitle>
@@ -374,7 +374,7 @@ const RoyalFinPaymentProcess = () => {
                     </TableRow>
                     <TableRow>
                       <TableCell className="font-medium">Deductions</TableCell>
-                      <TableCell className="text-right text-red-600">-{paymentData.calculation.deductions}</TableCell>
+                      <TableCell className="text-right text-destructive">-{paymentData.calculation.deductions}</TableCell>
                     </TableRow>
                     <TableRow className="border-t-2">
                       <TableCell className="font-bold text-lg">Total Payment Amount</TableCell>
@@ -383,7 +383,7 @@ const RoyalFinPaymentProcess = () => {
                   </TableBody>
                 </Table>
               </CardContent>
-              <CardFooter className="bg-gray-100 justify-end">
+              <CardFooter className="bg-muted/40 justify-end">
                 <Button variant="outline" size="sm">
                   <Download className="mr-2 h-4 w-4" />
                   Download Statement
@@ -396,19 +396,19 @@ const RoyalFinPaymentProcess = () => {
                 <h3 className="font-medium text-brand-purple">Transaction Details</h3>
                 <div className="space-y-2">
                   <div className="grid grid-cols-2 gap-2">
-                    <div className="text-gray-500">Transaction Type:</div>
+                    <div className="text-foreground">Transaction Type:</div>
                     <div className="font-medium">Royalty Payment</div>
                   </div>
                   <div className="grid grid-cols-2 gap-2">
-                    <div className="text-gray-500">Payment Method:</div>
+                    <div className="text-foreground">Payment Method:</div>
                     <div className="font-medium capitalize">{paymentMethod}</div>
                   </div>
                   <div className="grid grid-cols-2 gap-2">
-                    <div className="text-gray-500">Processing Date:</div>
+                    <div className="text-foreground">Processing Date:</div>
                     <div className="font-medium">May 20, 2025</div>
                   </div>
                   <div className="grid grid-cols-2 gap-2">
-                    <div className="text-gray-500">Currency:</div>
+                    <div className="text-foreground">Currency:</div>
                     <div className="font-medium">USD</div>
                   </div>
                 </div>
@@ -418,20 +418,20 @@ const RoyalFinPaymentProcess = () => {
                 <h3 className="font-medium text-brand-purple">Verification</h3>
                 <div className="space-y-3">
                   <div className="flex items-center">
-                    <Check className="h-5 w-5 text-green-500 mr-2" />
+                    <Check className="h-5 w-5 text-success mr-2" />
                     <span>Calculation verified against agreement terms</span>
                   </div>
                   <div className="flex items-center">
-                    <Check className="h-5 w-5 text-green-500 mr-2" />
+                    <Check className="h-5 w-5 text-success mr-2" />
                     <span>Payment amount matches statement</span>
                   </div>
                   <div className="flex items-center">
-                    <Check className="h-5 w-5 text-green-500 mr-2" />
+                    <Check className="h-5 w-5 text-success mr-2" />
                     <span>Recipient information verified</span>
                   </div>
                   <div className="flex items-center">
-                    <X className="h-5 w-5 text-amber-500 mr-2" />
-                    <span className="text-amber-800">Approval signature required</span>
+                    <X className="h-5 w-5 text-warning mr-2" />
+                    <span className="text-warning">Approval signature required</span>
                   </div>
                 </div>
               </div>
@@ -477,40 +477,40 @@ const RoyalFinPaymentProcess = () => {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
-            <div className="bg-gray-50 border p-4 rounded-md">
+            <div className="bg-muted/40 border p-4 rounded-md">
               <div className="flex justify-between items-center mb-4">
                 <div className="flex items-center">
-                  <CircleDashed className="text-amber-500 animate-spin mr-2 h-5 w-5" />
+                  <CircleDashed className="text-warning animate-spin mr-2 h-5 w-5" />
                   <span className="font-medium">Payment Processing</span>
                 </div>
-                <span className="text-amber-500 text-sm">In Progress</span>
+                <span className="text-warning text-sm">In Progress</span>
               </div>
               
               <ul className="space-y-3">
-                <li className="flex items-center text-green-600">
+                <li className="flex items-center text-success">
                   <CheckCircle className="h-5 w-5 mr-2" />
                   <span>Payment request submitted</span>
                 </li>
-                <li className="flex items-center text-green-600">
+                <li className="flex items-center text-success">
                   <CheckCircle className="h-5 w-5 mr-2" />
                   <span>Payment authorization verified</span>
                 </li>
                 <li className="flex items-center">
-                  <CircleDashed className="text-amber-500 animate-spin h-5 w-5 mr-2" />
+                  <CircleDashed className="text-warning animate-spin h-5 w-5 mr-2" />
                   <span>Processing payment via {paymentMethod === 'wire' ? 'Wire Transfer' : paymentMethod === 'ach' ? 'ACH' : 'Check'}</span>
                 </li>
-                <li className="flex items-center text-gray-400">
+                <li className="flex items-center text-muted-foreground">
                   <CircleDashed className="h-5 w-5 mr-2" />
                   <span>Updating payment records</span>
                 </li>
-                <li className="flex items-center text-gray-400">
+                <li className="flex items-center text-muted-foreground">
                   <CircleDashed className="h-5 w-5 mr-2" />
                   <span>Generating payment confirmation</span>
                 </li>
               </ul>
               
               <div className="mt-4 border-t pt-4">
-                <p className="text-sm text-gray-500">
+                <p className="text-sm text-foreground">
                   Payment processing typically takes 1-2 minutes. Please do not close this page.
                 </p>
               </div>
@@ -550,8 +550,8 @@ const RoyalFinPaymentProcess = () => {
       {step === 4 && (
         <Card className="mb-6">
           <CardHeader className="text-center pb-2">
-            <div className="mx-auto mb-4 h-16 w-16 rounded-full bg-green-100 flex items-center justify-center">
-              <CheckCircle className="h-10 w-10 text-green-600" />
+            <div className="mx-auto mb-4 h-16 w-16 rounded-full bg-success/10 flex items-center justify-center">
+              <CheckCircle className="h-10 w-10 text-success" />
             </div>
             <CardTitle className="text-xl">Payment Completed Successfully</CardTitle>
             <CardDescription>
@@ -559,24 +559,24 @@ const RoyalFinPaymentProcess = () => {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
-            <div className="bg-gray-50 border rounded-md p-6">
+            <div className="bg-muted/40 border rounded-md p-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-3">
                   <h3 className="font-medium text-brand-purple">Payment Summary</h3>
                   <div className="grid grid-cols-2 gap-2 text-sm">
-                    <div className="text-gray-500">Payment ID:</div>
+                    <div className="text-foreground">Payment ID:</div>
                     <div className="font-medium">{paymentData.id}</div>
                   </div>
                   <div className="grid grid-cols-2 gap-2 text-sm">
-                    <div className="text-gray-500">Amount:</div>
+                    <div className="text-foreground">Amount:</div>
                     <div className="font-medium">{paymentData.amount}</div>
                   </div>
                   <div className="grid grid-cols-2 gap-2 text-sm">
-                    <div className="text-gray-500">Date:</div>
+                    <div className="text-foreground">Date:</div>
                     <div className="font-medium">May 20, 2025</div>
                   </div>
                   <div className="grid grid-cols-2 gap-2 text-sm">
-                    <div className="text-gray-500">Method:</div>
+                    <div className="text-foreground">Method:</div>
                     <div className="font-medium capitalize">{paymentMethod}</div>
                   </div>
                 </div>
@@ -584,19 +584,19 @@ const RoyalFinPaymentProcess = () => {
                 <div className="space-y-3">
                   <h3 className="font-medium text-brand-purple">Recipient Details</h3>
                   <div className="grid grid-cols-2 gap-2 text-sm">
-                    <div className="text-gray-500">Recipient:</div>
+                    <div className="text-foreground">Recipient:</div>
                     <div className="font-medium">{paymentData.recipient}</div>
                   </div>
                   <div className="grid grid-cols-2 gap-2 text-sm">
-                    <div className="text-gray-500">Agreement:</div>
+                    <div className="text-foreground">Agreement:</div>
                     <div className="font-medium">{paymentData.agreement}</div>
                   </div>
                   <div className="grid grid-cols-2 gap-2 text-sm">
-                    <div className="text-gray-500">Period:</div>
+                    <div className="text-foreground">Period:</div>
                     <div className="font-medium">{paymentData.period}</div>
                   </div>
                   <div className="grid grid-cols-2 gap-2 text-sm">
-                    <div className="text-gray-500">Reference:</div>
+                    <div className="text-foreground">Reference:</div>
                     <div className="font-medium">RF-04152025-001</div>
                   </div>
                 </div>
@@ -606,15 +606,15 @@ const RoyalFinPaymentProcess = () => {
                 <h3 className="font-medium text-brand-purple mb-2">Next Steps</h3>
                 <ul className="space-y-2 text-sm">
                   <li className="flex items-center">
-                    <Check className="h-4 w-4 text-green-500 mr-2" />
+                    <Check className="h-4 w-4 text-success mr-2" />
                     <span>Payment records have been updated automatically</span>
                   </li>
                   <li className="flex items-center">
-                    <Check className="h-4 w-4 text-green-500 mr-2" />
+                    <Check className="h-4 w-4 text-success mr-2" />
                     <span>Email notification has been sent to the recipient</span>
                   </li>
                   <li className="flex items-center">
-                    <Check className="h-4 w-4 text-green-500 mr-2" />
+                    <Check className="h-4 w-4 text-success mr-2" />
                     <span>Transaction records have been updated in the system</span>
                   </li>
                 </ul>

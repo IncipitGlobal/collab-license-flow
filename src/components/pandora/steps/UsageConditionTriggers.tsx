@@ -131,7 +131,7 @@ export const UsageConditionTriggers: React.FC<UsageConditionTriggersProps> = ({ 
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Zap className="w-5 h-5 text-yellow-600" />
+            <Zap className="w-5 h-5 text-warning" />
             Usage Condition Triggers
           </CardTitle>
           <p className="text-sm text-muted-foreground">
@@ -230,10 +230,10 @@ export const UsageConditionTriggers: React.FC<UsageConditionTriggersProps> = ({ 
                           <div className="flex items-start justify-between">
                             <div className="space-y-2">
                               <div className="flex items-center gap-2">
-                                <Target className="w-4 h-4 text-blue-600" />
+                                <Target className="w-4 h-4 text-info" />
                                 <span className="font-medium">{trigger.milestone}</span>
                               </div>
-                              <div className="text-sm text-gray-600 space-y-1">
+                              <div className="text-sm text-foreground space-y-1">
                                 <p><span className="font-medium">Trigger:</span> {trigger.trigger}</p>
                                 <p><span className="font-medium">Action:</span> {trigger.action}</p>
                               </div>
@@ -334,11 +334,11 @@ export const UsageConditionTriggers: React.FC<UsageConditionTriggersProps> = ({ 
                           <div className="flex items-start justify-between">
                             <div className="space-y-2">
                               <div className="flex items-center gap-2">
-                                <TrendingUp className="w-4 h-4 text-green-600" />
+                                <TrendingUp className="w-4 h-4 text-success" />
                                 <span className="font-medium">{trigger.metric}</span>
                                 <Badge variant="outline">≥ {trigger.threshold.toLocaleString()}</Badge>
                               </div>
-                              <div className="text-sm text-gray-600">
+                              <div className="text-sm text-foreground">
                                 <p><span className="font-medium">Action:</span> {trigger.action}</p>
                               </div>
                             </div>
@@ -355,12 +355,12 @@ export const UsageConditionTriggers: React.FC<UsageConditionTriggersProps> = ({ 
                     </div>
                   )}
 
-                  <div className="p-4 bg-yellow-50 rounded-lg">
+                  <div className="p-4 bg-warning/10 rounded-lg">
                     <div className="flex items-center gap-2 mb-2">
-                      <Settings className="w-4 h-4 text-yellow-600" />
-                      <span className="font-medium text-yellow-900">AI Monitoring Integration</span>
+                      <Settings className="w-4 h-4 text-warning" />
+                      <span className="font-medium text-warning">AI Monitoring Integration</span>
                     </div>
-                    <p className="text-sm text-yellow-700">
+                    <p className="text-sm text-warning">
                       Performance triggers are monitored in real-time by AI systems that automatically 
                       evaluate metrics and execute contract modifications when thresholds are met.
                     </p>
@@ -373,24 +373,24 @@ export const UsageConditionTriggers: React.FC<UsageConditionTriggersProps> = ({ 
       </Card>
 
       {/* Summary Card */}
-      <Card className="bg-yellow-50 border-yellow-200">
+      <Card className="bg-warning/10 border-warning/20">
         <CardContent className="pt-6">
           <div className="flex items-center gap-2 mb-2">
-            <Zap className="w-5 h-5 text-yellow-600" />
-            <span className="font-medium text-yellow-900">Trigger Configuration Summary</span>
+            <Zap className="w-5 h-5 text-warning" />
+            <span className="font-medium text-warning">Trigger Configuration Summary</span>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
             <div>
               <span className="font-medium">Milestone Triggers:</span>
-              <p className="text-yellow-700">{data.milestoneBasedTriggers?.length || 0} configured</p>
+              <p className="text-warning">{data.milestoneBasedTriggers?.length || 0} configured</p>
             </div>
             <div>
               <span className="font-medium">Performance Triggers:</span>
-              <p className="text-yellow-700">{data.performanceTriggers?.length || 0} configured</p>
+              <p className="text-warning">{data.performanceTriggers?.length || 0} configured</p>
             </div>
           </div>
           {(data.milestoneBasedTriggers?.length || 0) + (data.performanceTriggers?.length || 0) > 0 && (
-            <div className="mt-2 p-2 bg-yellow-100 rounded text-xs text-yellow-800">
+            <div className="mt-2 p-2 bg-warning/10 rounded text-xs text-warning">
               Smart contract automation will monitor and execute these triggers automatically
             </div>
           )}

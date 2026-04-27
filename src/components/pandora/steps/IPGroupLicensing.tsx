@@ -131,7 +131,7 @@ export const IPGroupLicensing: React.FC<IPGroupLicensingProps> = ({ data, update
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Package className="w-5 h-5 text-purple-600" />
+            <Package className="w-5 h-5 text-primary" />
             IP Group Licensing Templates
           </CardTitle>
           <p className="text-sm text-muted-foreground">
@@ -178,14 +178,14 @@ export const IPGroupLicensing: React.FC<IPGroupLicensingProps> = ({ data, update
                       ))}
                     </div>
                   ) : (
-                    <div className="p-4 text-center text-gray-500 border rounded-lg border-dashed">
+                    <div className="p-4 text-center text-foreground border rounded-lg border-dashed">
                       <Package className="w-8 h-8 mx-auto mb-2 opacity-50" />
                       <p>No assets available</p>
                       <p className="text-sm">Add assets in Step 3 first</p>
                     </div>
                   )}
                   {selectedAssets.length > 0 && (
-                    <div className="text-sm text-green-600">
+                    <div className="text-sm text-success">
                       {selectedAssets.length} asset(s) selected
                     </div>
                   )}
@@ -285,8 +285,8 @@ export const IPGroupLicensing: React.FC<IPGroupLicensingProps> = ({ data, update
                     <div key={template.id} className="p-4 border rounded-lg">
                       <div className="flex items-start justify-between mb-4">
                         <div className="flex items-center gap-3">
-                          <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
-                            <Layers className="w-6 h-6 text-purple-600" />
+                          <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
+                            <Layers className="w-6 h-6 text-primary" />
                           </div>
                           <div>
                             <div className="font-medium">{template.templateName}</div>
@@ -323,13 +323,13 @@ export const IPGroupLicensing: React.FC<IPGroupLicensingProps> = ({ data, update
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                         <div>
                           <div className="font-medium">Assets in Bundle</div>
-                          <div className="text-gray-600">
+                          <div className="text-foreground">
                             {template.assetBundle.length > 0 ? template.assetBundle.join(', ') : 'No assets'}
                           </div>
                         </div>
                         <div>
                           <div className="font-medium">Base Terms</div>
-                          <div className="text-gray-600">
+                          <div className="text-foreground">
                             {typeof template.baseTerms === 'object' && template.baseTerms.royaltyRate 
                               ? `${template.baseTerms.royaltyRate}% royalty`
                               : 'No base terms set'}
@@ -357,7 +357,7 @@ export const IPGroupLicensing: React.FC<IPGroupLicensingProps> = ({ data, update
                   ))}
                 </div>
               ) : (
-                <div className="text-center py-8 text-gray-500">
+                <div className="text-center py-8 text-foreground">
                   <Package className="w-12 h-12 mx-auto mb-3 opacity-50" />
                   <p>No group templates created yet</p>
                   <p className="text-sm">Create your first template to get started</p>
@@ -374,8 +374,8 @@ export const IPGroupLicensing: React.FC<IPGroupLicensingProps> = ({ data, update
                   </p>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  <div className="p-4 border-2 border-dashed border-gray-300 rounded-lg text-center">
-                    <Settings className="w-12 h-12 mx-auto text-gray-400 mb-4" />
+                  <div className="p-4 border-2 border-dashed border-border rounded-lg text-center">
+                    <Settings className="w-12 h-12 mx-auto text-muted-foreground mb-4" />
                     <h3 className="text-lg font-medium mb-2">Bulk Apply Templates</h3>
                     <p className="text-muted-foreground mb-4">
                       Select a template to apply its terms to multiple assets
@@ -388,7 +388,7 @@ export const IPGroupLicensing: React.FC<IPGroupLicensingProps> = ({ data, update
                             <div className="flex items-center justify-between">
                               <div>
                                 <div className="font-medium">{template.templateName}</div>
-                                <div className="text-sm text-gray-600">
+                                <div className="text-sm text-foreground">
                                   {template.assetBundle.length} assets
                                 </div>
                               </div>
@@ -404,7 +404,7 @@ export const IPGroupLicensing: React.FC<IPGroupLicensingProps> = ({ data, update
                         ))}
                       </div>
                     ) : (
-                      <div className="text-gray-500">
+                      <div className="text-foreground">
                         <p>No templates available for bulk operations</p>
                         <p className="text-sm">Create templates first to use bulk operations</p>
                       </div>
@@ -418,26 +418,26 @@ export const IPGroupLicensing: React.FC<IPGroupLicensingProps> = ({ data, update
       </Card>
 
       {data.groupTemplates && data.groupTemplates.length > 0 && (
-        <Card className="bg-purple-50 border-purple-200">
+        <Card className="bg-primary/10 border-primary/20">
           <CardContent className="pt-6">
             <div className="flex items-center gap-2 mb-2">
-              <Package className="w-5 h-5 text-purple-600" />
-              <span className="font-medium text-purple-900">Group Licensing Summary</span>
+              <Package className="w-5 h-5 text-primary" />
+              <span className="font-medium text-primary">Group Licensing Summary</span>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
               <div>
                 <span className="font-medium">Templates Created:</span>
-                <p className="text-purple-700">{data.groupTemplates.length}</p>
+                <p className="text-primary">{data.groupTemplates.length}</p>
               </div>
               <div>
                 <span className="font-medium">Total Assets in Bundles:</span>
-                <p className="text-purple-700">
+                <p className="text-primary">
                   {data.groupTemplates.reduce((sum, template) => sum + template.assetBundle.length, 0)}
                 </p>
               </div>
               <div>
                 <span className="font-medium">Bulk Operations:</span>
-                <p className="text-purple-700">Ready</p>
+                <p className="text-primary">Ready</p>
               </div>
             </div>
           </CardContent>

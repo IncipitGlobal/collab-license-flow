@@ -49,24 +49,24 @@ const ProjectMilestones = () => {
   const getStatusIcon = (status: string) => {
     switch(status) {
       case 'completed':
-        return <CheckCircle size={20} className="text-green-500" />;
+        return <CheckCircle size={20} className="text-success" />;
       case 'inProgress':
-        return <Clock size={20} className="text-amber-500" />;
+        return <Clock size={20} className="text-warning" />;
       case 'atRisk':
-        return <AlertTriangle size={20} className="text-red-500" />;
+        return <AlertTriangle size={20} className="text-destructive" />;
       default:
-        return <div className="w-5 h-5 rounded-full border-2 border-gray-300"></div>;
+        return <div className="w-5 h-5 rounded-full border-2 border-border"></div>;
     }
   };
   
   const getLineClass = (status: string) => {
     switch(status) {
       case 'completed':
-        return 'bg-green-500';
+        return 'bg-success';
       case 'inProgress':
-        return 'bg-amber-500';
+        return 'bg-warning';
       default:
-        return 'bg-gray-200';
+        return 'bg-muted';
     }
   };
 
@@ -88,27 +88,27 @@ const ProjectMilestones = () => {
           <div className="flex-1">
             <div className="flex justify-between items-start mb-1">
               <h3 className="font-medium text-lg">{milestone.title}</h3>
-              <span className="text-sm text-gray-500">{milestone.date}</span>
+              <span className="text-sm text-foreground">{milestone.date}</span>
             </div>
-            <p className="text-sm text-gray-500 mb-2">{milestone.description}</p>
+            <p className="text-sm text-foreground mb-2">{milestone.description}</p>
             
             {/* Progress bar */}
-            <div className="bg-gray-100 h-2 rounded-full overflow-hidden">
+            <div className="bg-muted/40 h-2 rounded-full overflow-hidden">
               <div 
                 className={`h-full rounded-full ${
                   milestone.status === 'completed' 
-                    ? 'bg-green-500' 
+                    ? 'bg-success' 
                     : milestone.status === 'inProgress' 
-                      ? 'bg-amber-500' 
+                      ? 'bg-warning' 
                       : milestone.status === 'atRisk'
-                        ? 'bg-red-500'
-                        : 'bg-gray-300'
+                        ? 'bg-destructive'
+                        : 'bg-muted'
                 }`}
                 style={{ width: `${milestone.progress}%` }}
               ></div>
             </div>
             <div className="flex justify-end mt-1">
-              <span className="text-xs text-gray-500">{milestone.progress}%</span>
+              <span className="text-xs text-foreground">{milestone.progress}%</span>
             </div>
           </div>
         </div>

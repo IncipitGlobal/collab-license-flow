@@ -80,7 +80,7 @@ export const PaymentTerms: React.FC<PaymentTermsProps> = ({ data, updateData }) 
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <CreditCard className="w-5 h-5 text-blue-600" />
+            <CreditCard className="w-5 h-5 text-info" />
             Payment Terms & Banking Details
           </CardTitle>
           <p className="text-sm text-muted-foreground">
@@ -167,7 +167,7 @@ export const PaymentTerms: React.FC<PaymentTermsProps> = ({ data, updateData }) 
           <Card>
             <CardHeader>
               <CardTitle className="text-lg flex items-center gap-2">
-                <Building2 className="w-5 h-5 text-green-600" />
+                <Building2 className="w-5 h-5 text-success" />
                 Banking Payment Methods
               </CardTitle>
             </CardHeader>
@@ -272,11 +272,11 @@ export const PaymentTerms: React.FC<PaymentTermsProps> = ({ data, updateData }) 
                         <div className="flex items-center justify-between">
                           <div className="space-y-1">
                             <div className="flex items-center gap-2">
-                              <Building2 className="w-4 h-4 text-blue-600" />
+                              <Building2 className="w-4 h-4 text-info" />
                               <span className="font-medium">{bankName}</span>
                               <Badge variant="outline">{currency}</Badge>
                             </div>
-                            <div className="text-sm text-gray-600">
+                            <div className="text-sm text-foreground">
                               SWIFT: {swiftCode} • Type: {type.replace('-', ' ')}
                             </div>
                           </div>
@@ -327,24 +327,24 @@ export const PaymentTerms: React.FC<PaymentTermsProps> = ({ data, updateData }) 
 
       {/* Summary Card */}
       {data.paymentFrequency && data.currency && (
-        <Card className="bg-blue-50 border-blue-200">
+        <Card className="bg-info/10 border-info/20">
           <CardContent className="pt-6">
             <div className="flex items-center gap-2 mb-2">
-              <CheckCircle className="w-5 h-5 text-blue-600" />
-              <span className="font-medium text-blue-900">Payment Terms Summary</span>
+              <CheckCircle className="w-5 h-5 text-info" />
+              <span className="font-medium text-info">Payment Terms Summary</span>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
               <div>
                 <span className="font-medium">Frequency:</span>
-                <p className="text-blue-700 capitalize">{data.paymentFrequency}</p>
+                <p className="text-info capitalize">{data.paymentFrequency}</p>
               </div>
               <div>
                 <span className="font-medium">Currency:</span>
-                <p className="text-blue-700">{data.currency}</p>
+                <p className="text-info">{data.currency}</p>
               </div>
               <div>
                 <span className="font-medium">Payment Methods:</span>
-                <p className="text-blue-700">{data.paymentMethods?.length || 0} configured</p>
+                <p className="text-info">{data.paymentMethods?.length || 0} configured</p>
               </div>
             </div>
           </CardContent>

@@ -100,11 +100,11 @@ const ContractRepository = () => {
   const getStatusBadge = (status: string) => {
     switch (status) {
       case 'Active':
-        return <Badge className="bg-green-100 text-green-800 hover:bg-green-200">{status}</Badge>;
+        return <Badge className="bg-success/10 text-success hover:bg-success/15">{status}</Badge>;
       case 'In Review':
-        return <Badge className="bg-amber-100 text-amber-800 hover:bg-amber-200">{status}</Badge>;
+        return <Badge className="bg-warning/10 text-warning hover:bg-warning/15">{status}</Badge>;
       case 'Draft':
-        return <Badge className="bg-gray-100 text-gray-800 hover:bg-gray-200">{status}</Badge>;
+        return <Badge className="bg-muted/40 text-foreground hover:bg-muted">{status}</Badge>;
       default:
         return <Badge>{status}</Badge>;
     }
@@ -133,7 +133,7 @@ const ContractRepository = () => {
       <div className="flex justify-between items-center mb-6">
         <div>
           <h1 className="text-2xl font-bold">Contract Repository</h1>
-          <p className="text-gray-500">Manage all your contracts in one place</p>
+          <p className="text-foreground">Manage all your contracts in one place</p>
         </div>
         <div className="flex gap-2">
           <Button variant="outline">
@@ -179,7 +179,7 @@ const ContractRepository = () => {
             <CardContent className="pt-6">
               <div className="flex flex-col sm:flex-row gap-4">
                 <div className="flex flex-1 relative">
-                  <FileSearch className="absolute left-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-500" />
+                  <FileSearch className="absolute left-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-foreground" />
                   <Input 
                     placeholder="Search contracts..." 
                     className="flex-1 pl-8"
@@ -210,22 +210,22 @@ const ContractRepository = () => {
                     <div className="rounded-md border">
                       <table className="w-full">
                         <thead>
-                          <tr className="border-b bg-gray-50">
-                            <th className="p-3 text-left text-sm font-medium text-gray-500">Title</th>
-                            <th className="p-3 text-left text-sm font-medium text-gray-500">Category</th>
-                            <th className="p-3 text-left text-sm font-medium text-gray-500">Client</th>
-                            <th className="p-3 text-left text-sm font-medium text-gray-500">Status</th>
-                            <th className="p-3 text-left text-sm font-medium text-gray-500">Created</th>
-                            <th className="p-3 text-left text-sm font-medium text-gray-500">Expires</th>
-                            <th className="p-3 text-left text-sm font-medium text-gray-500">Actions</th>
+                          <tr className="border-b bg-muted/40">
+                            <th className="p-3 text-left text-sm font-medium text-foreground">Title</th>
+                            <th className="p-3 text-left text-sm font-medium text-foreground">Category</th>
+                            <th className="p-3 text-left text-sm font-medium text-foreground">Client</th>
+                            <th className="p-3 text-left text-sm font-medium text-foreground">Status</th>
+                            <th className="p-3 text-left text-sm font-medium text-foreground">Created</th>
+                            <th className="p-3 text-left text-sm font-medium text-foreground">Expires</th>
+                            <th className="p-3 text-left text-sm font-medium text-foreground">Actions</th>
                           </tr>
                         </thead>
                         <tbody>
                           {filteredContracts.map(contract => (
-                            <tr key={contract.id} className="border-b hover:bg-gray-50">
+                            <tr key={contract.id} className="border-b hover:bg-muted/40">
                               <td className="p-3 text-sm font-medium">
                                 <div className="flex items-center">
-                                  <FileText size={16} className="mr-2 text-gray-500" />
+                                  <FileText size={16} className="mr-2 text-foreground" />
                                   {contract.title}
                                 </div>
                               </td>
@@ -243,7 +243,7 @@ const ContractRepository = () => {
                           ))}
                           {filteredContracts.length === 0 && (
                             <tr>
-                              <td colSpan={7} className="p-6 text-center text-gray-500">
+                              <td colSpan={7} className="p-6 text-center text-foreground">
                                 No contracts found matching your search.
                               </td>
                             </tr>
@@ -260,7 +260,7 @@ const ContractRepository = () => {
               <Card>
                 <CardContent className="pt-6">
                   <div className="h-[500px] flex items-center justify-center">
-                    <p className="text-gray-500">Active contracts will be shown here.</p>
+                    <p className="text-foreground">Active contracts will be shown here.</p>
                   </div>
                 </CardContent>
               </Card>
@@ -270,7 +270,7 @@ const ContractRepository = () => {
               <Card>
                 <CardContent className="pt-6">
                   <div className="h-[500px] flex items-center justify-center">
-                    <p className="text-gray-500">Draft contracts will be shown here.</p>
+                    <p className="text-foreground">Draft contracts will be shown here.</p>
                   </div>
                 </CardContent>
               </Card>
@@ -280,7 +280,7 @@ const ContractRepository = () => {
               <Card>
                 <CardContent className="pt-6">
                   <div className="h-[500px] flex items-center justify-center">
-                    <p className="text-gray-500">Contracts in review will be shown here.</p>
+                    <p className="text-foreground">Contracts in review will be shown here.</p>
                   </div>
                 </CardContent>
               </Card>

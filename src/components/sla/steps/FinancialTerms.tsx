@@ -68,7 +68,7 @@ export const FinancialTerms: React.FC<FinancialTermsProps> = ({ data, updateData
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <DollarSign className="w-5 h-5 text-blue-600" />
+            <DollarSign className="w-5 h-5 text-info" />
             Base Royalty Configuration
           </CardTitle>
         </CardHeader>
@@ -169,14 +169,14 @@ export const FinancialTerms: React.FC<FinancialTermsProps> = ({ data, updateData
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <TrendingUp className="w-5 h-5 text-green-600" />
+            <TrendingUp className="w-5 h-5 text-success" />
             Tiered Royalty Structure
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="flex items-start gap-2 p-3 bg-blue-50 border border-blue-200 rounded-lg">
-            <Info className="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" />
-            <p className="text-sm text-blue-700">
+          <div className="flex items-start gap-2 p-3 bg-info/10 border border-info/20 rounded-lg">
+            <Info className="w-4 h-4 text-info mt-0.5 flex-shrink-0" />
+            <p className="text-sm text-info">
               Define different royalty rates based on revenue thresholds. Higher volumes can have different rates.
             </p>
           </div>
@@ -246,27 +246,27 @@ export const FinancialTerms: React.FC<FinancialTermsProps> = ({ data, updateData
 
           {/* Example Calculation */}
           {example && (
-            <div className="mt-4 p-4 bg-green-50 border border-green-200 rounded-lg">
+            <div className="mt-4 p-4 bg-success/10 border border-success/20 rounded-lg">
               <Label className="flex items-center gap-2 mb-2">
-                <Calculator className="w-4 h-4 text-green-600" />
+                <Calculator className="w-4 h-4 text-success" />
                 Example Calculation
               </Label>
               <div className="grid grid-cols-3 gap-3 text-sm">
                 <div>
                   <p className="text-muted-foreground">Revenue</p>
-                  <p className="font-bold text-green-700">
+                  <p className="font-bold text-success">
                     {example.revenue.toLocaleString()} {data.currency || 'USD'}
                   </p>
                 </div>
                 <div>
                   <p className="text-muted-foreground">Royalty Due</p>
-                  <p className="font-bold text-green-700">
+                  <p className="font-bold text-success">
                     {example.royalty.toLocaleString()} {data.currency || 'USD'}
                   </p>
                 </div>
                 <div>
                   <p className="text-muted-foreground">Effective Rate</p>
-                  <p className="font-bold text-green-700">
+                  <p className="font-bold text-success">
                     {example.rate.toFixed(2)}%
                   </p>
                 </div>
@@ -278,13 +278,13 @@ export const FinancialTerms: React.FC<FinancialTermsProps> = ({ data, updateData
 
       {/* Validation Summary */}
       {data.royaltyRate && data.currency && (
-        <Card className="bg-green-50 border-green-200">
+        <Card className="bg-success/10 border-success/20">
           <CardContent className="pt-6">
-            <div className="flex items-center gap-2 text-green-700">
+            <div className="flex items-center gap-2 text-success">
               <CheckCircle className="w-5 h-5" />
               <span className="font-medium">Financial Terms Complete</span>
             </div>
-            <div className="text-sm text-green-600 mt-2 space-y-1">
+            <div className="text-sm text-success mt-2 space-y-1">
               <p>✓ Base royalty rate: {data.royaltyRate}%</p>
               <p>✓ Currency: {data.currency}</p>
               {data.minimumGuarantee && <p>✓ Minimum guarantee: {data.minimumGuarantee.toLocaleString()} {data.currency}</p>}

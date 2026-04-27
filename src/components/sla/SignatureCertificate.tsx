@@ -161,11 +161,11 @@ export function SignatureCertificate({ draft, signatures, onGenerate }: Signatur
 
   return (
     <>
-      <Card className="border-green-500/30 bg-green-500/5">
+      <Card className="border-success/40 bg-success/5">
         <CardHeader className="pb-3">
           <div className="flex items-center justify-between">
             <div>
-              <CardTitle className="flex items-center gap-2 text-green-600">
+              <CardTitle className="flex items-center gap-2 text-success">
                 <Shield className="h-5 w-5" />
                 Signature Certificate
               </CardTitle>
@@ -175,7 +175,7 @@ export function SignatureCertificate({ draft, signatures, onGenerate }: Signatur
             </div>
             <Button 
               variant="outline" 
-              className="border-green-500 text-green-600 hover:bg-green-500/10"
+              className="border-success/40 text-success hover:bg-success/10"
               onClick={() => setShowPreview(true)}
             >
               <FileText className="h-4 w-4 mr-2" />
@@ -194,7 +194,7 @@ export function SignatureCertificate({ draft, signatures, onGenerate }: Signatur
             </DialogDescription>
           </DialogHeader>
 
-          <div className="bg-white dark:bg-gray-900 border rounded-lg p-6 space-y-6">
+          <div className="bg-white dark:bg-muted border rounded-lg p-6 space-y-6">
             {/* Header */}
             <div className="text-center border-b pb-4">
               <h2 className="text-xl font-bold">Certificate of Digital Signatures</h2>
@@ -244,7 +244,7 @@ export function SignatureCertificate({ draft, signatures, onGenerate }: Signatur
                           className="h-10 max-w-[100px] object-contain"
                         />
                       )}
-                      <CheckCircle2 className="h-5 w-5 text-green-500" />
+                      <CheckCircle2 className="h-5 w-5 text-success" />
                     </div>
                   </div>
                 </div>

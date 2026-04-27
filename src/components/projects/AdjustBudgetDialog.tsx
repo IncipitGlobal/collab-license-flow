@@ -107,14 +107,14 @@ const AdjustBudgetDialog: React.FC<AdjustBudgetDialogProps> = ({ open, onOpenCha
                       </div>
                       <div className="text-sm">
                         <div className="text-muted-foreground">Current: ${item.current.toLocaleString()}</div>
-                        <div className={`font-medium ${item.proposed > item.current ? 'text-red-600' : item.proposed < item.current ? 'text-green-600' : 'text-gray-600'}`}>
+                        <div className={`font-medium ${item.proposed > item.current ? 'text-destructive' : item.proposed < item.current ? 'text-success' : 'text-foreground'}`}>
                           {item.proposed > item.current ? '+' : ''}${(item.proposed - item.current).toLocaleString()}
                         </div>
                       </div>
                     </div>
                     
                     {item.spent > item.proposed && (
-                      <div className="mt-2 flex items-center gap-2 text-sm text-red-600 bg-red-50 p-2 rounded">
+                      <div className="mt-2 flex items-center gap-2 text-sm text-destructive bg-destructive/10 p-2 rounded">
                         <AlertTriangle className="h-4 w-4" />
                         Budget insufficient - already spent ${item.spent.toLocaleString()}
                       </div>
@@ -124,7 +124,7 @@ const AdjustBudgetDialog: React.FC<AdjustBudgetDialogProps> = ({ open, onOpenCha
               ))}
             </div>
 
-            <Card className="bg-gray-50">
+            <Card className="bg-muted/40">
               <CardContent className="p-4">
                 <div className="grid grid-cols-3 gap-4 text-center">
                   <div>
@@ -137,7 +137,7 @@ const AdjustBudgetDialog: React.FC<AdjustBudgetDialogProps> = ({ open, onOpenCha
                   </div>
                   <div>
                     <div className="text-sm text-muted-foreground">Difference</div>
-                    <div className={`text-lg font-bold ${difference > 0 ? 'text-red-600' : difference < 0 ? 'text-green-600' : 'text-gray-600'}`}>
+                    <div className={`text-lg font-bold ${difference > 0 ? 'text-destructive' : difference < 0 ? 'text-success' : 'text-foreground'}`}>
                       {difference > 0 ? '+' : ''}${difference.toLocaleString()}
                     </div>
                   </div>
@@ -162,9 +162,9 @@ const AdjustBudgetDialog: React.FC<AdjustBudgetDialogProps> = ({ open, onOpenCha
                             <span>{item.category}</span>
                             <span>{utilization.toFixed(1)}%</span>
                           </div>
-                          <div className="w-full bg-gray-200 rounded-full h-2 mt-1">
+                          <div className="w-full bg-muted rounded-full h-2 mt-1">
                             <div 
-                              className={`h-2 rounded-full ${utilization > 100 ? 'bg-red-500' : utilization > 80 ? 'bg-yellow-500' : 'bg-green-500'}`}
+                              className={`h-2 rounded-full ${utilization > 100 ? 'bg-destructive' : utilization > 80 ? 'bg-warning' : 'bg-success'}`}
                               style={{ width: `${Math.min(utilization, 100)}%` }}
                             ></div>
                           </div>
@@ -211,13 +211,13 @@ const AdjustBudgetDialog: React.FC<AdjustBudgetDialogProps> = ({ open, onOpenCha
               </CardHeader>
               <CardContent>
                 <div className="space-y-2 text-sm">
-                  <div className="p-3 bg-blue-50 rounded-md">
+                  <div className="p-3 bg-info/10 rounded-md">
                     <strong>Marketing Overspend:</strong> Marketing category has exceeded budget by $3,000. Consider reallocating funds or adjusting scope.
                   </div>
-                  <div className="p-3 bg-green-50 rounded-md">
+                  <div className="p-3 bg-success/10 rounded-md">
                     <strong>Distribution Savings:</strong> Distribution is under budget by $5,000. This surplus could be reallocated to marketing.
                   </div>
-                  <div className="p-3 bg-yellow-50 rounded-md">
+                  <div className="p-3 bg-warning/10 rounded-md">
                     <strong>Production Alert:</strong> Production spending is close to budget limit. Monitor closely to avoid overrun.
                   </div>
                 </div>

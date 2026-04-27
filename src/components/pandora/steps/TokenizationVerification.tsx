@@ -97,7 +97,7 @@ export const TokenizationVerification: React.FC<TokenizationVerificationProps> =
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Shield className="w-5 h-5 text-blue-600" />
+            <Shield className="w-5 h-5 text-info" />
             Digital Verification & Certificate Generation
           </CardTitle>
           <p className="text-sm text-muted-foreground">
@@ -112,7 +112,7 @@ export const TokenizationVerification: React.FC<TokenizationVerificationProps> =
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <Card className="p-4">
                 <div className="flex items-center gap-3">
-                  <Database className="w-5 h-5 text-green-600" />
+                  <Database className="w-5 h-5 text-success" />
                   <div>
                     <div className="font-medium">Assets Verified</div>
                     <div className="text-sm text-muted-foreground">
@@ -124,7 +124,7 @@ export const TokenizationVerification: React.FC<TokenizationVerificationProps> =
 
               <Card className="p-4">
                 <div className="flex items-center gap-3">
-                  <Link className="w-5 h-5 text-blue-600" />
+                  <Link className="w-5 h-5 text-info" />
                   <div>
                     <div className="font-medium">Registry Integration</div>
                     <div className="text-sm text-muted-foreground">
@@ -143,7 +143,7 @@ export const TokenizationVerification: React.FC<TokenizationVerificationProps> =
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="flex items-center justify-between p-4 border rounded-lg">
                 <div className="flex items-center gap-3">
-                  <FileSignature className="w-5 h-5 text-green-600" />
+                  <FileSignature className="w-5 h-5 text-success" />
                   <div>
                     <span className="font-medium">Digital Signature</span>
                     <p className="text-sm text-muted-foreground">Cryptographic proof of authenticity</p>
@@ -157,7 +157,7 @@ export const TokenizationVerification: React.FC<TokenizationVerificationProps> =
 
               <div className="flex items-center justify-between p-4 border rounded-lg">
                 <div className="flex items-center gap-3">
-                  <Clock className="w-5 h-5 text-blue-600" />
+                  <Clock className="w-5 h-5 text-info" />
                   <div>
                     <span className="font-medium">Timestamp Verification</span>
                     <p className="text-sm text-muted-foreground">Immutable creation timestamp</p>
@@ -211,7 +211,7 @@ export const TokenizationVerification: React.FC<TokenizationVerificationProps> =
               <Button 
                 onClick={handleDigitalVerification}
                 disabled={isVerifying || !data.tokenizationData?.verificationLevel}
-                className="bg-blue-600 hover:bg-blue-700"
+                className="bg-info hover:bg-info"
               >
                 {isVerifying ? 'Verifying...' : 'Generate Digital Verification'}
               </Button>
@@ -230,9 +230,9 @@ export const TokenizationVerification: React.FC<TokenizationVerificationProps> =
 
           {/* Verification Results */}
           {data.tokenizationData?.verificationId && (
-            <Card className="bg-green-50 border-green-200">
+            <Card className="bg-success/10 border-success/20">
               <CardHeader>
-                <CardTitle className="text-green-800 flex items-center gap-2">
+                <CardTitle className="text-success flex items-center gap-2">
                   <CheckCircle className="w-5 h-5" />
                   Digital Verification Complete
                 </CardTitle>
@@ -271,7 +271,7 @@ export const TokenizationVerification: React.FC<TokenizationVerificationProps> =
                 <div className="space-y-2">
                   <Label>Verification Status</Label>
                   <div className="flex items-center gap-2">
-                    <Badge variant="secondary" className="bg-green-100 text-green-800">
+                    <Badge variant="secondary" className="bg-success/10 text-success">
                       <CheckCircle className="w-3 h-3 mr-1" />
                       Verified & Sealed
                     </Badge>
@@ -369,13 +369,13 @@ export const TokenizationVerification: React.FC<TokenizationVerificationProps> =
           </div>
 
           {/* Integration Notice */}
-          <Card className="bg-blue-50 border-blue-200">
+          <Card className="bg-info/10 border-info/20">
             <CardContent className="pt-6">
               <div className="flex items-start gap-3">
-                <Database className="w-5 h-5 text-blue-600 mt-0.5" />
+                <Database className="w-5 h-5 text-info mt-0.5" />
                 <div>
-                  <h3 className="font-medium text-blue-900">IGL Nexus Integration</h3>
-                  <p className="text-sm text-blue-700 mt-1">
+                  <h3 className="font-medium text-info">IGL Nexus Integration</h3>
+                  <p className="text-sm text-info mt-1">
                     Your agreement verification is automatically synchronized with IGL Nexus registry for 
                     cross-platform compatibility and enhanced security.
                   </p>

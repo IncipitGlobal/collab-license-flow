@@ -107,7 +107,7 @@ export const IPAssetManagement: React.FC<IPAssetManagementProps> = ({
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <FileImage className="w-5 h-5 text-blue-600" />
+            <FileImage className="w-5 h-5 text-info" />
             Tokenized IP Asset
           </CardTitle>
         </CardHeader>
@@ -133,7 +133,7 @@ export const IPAssetManagement: React.FC<IPAssetManagementProps> = ({
                 {data.tokenizedIPPhoto ? 'Change IP Photo' : 'Upload IP Photo (≤ 1MB)'}
               </Button>
               {data.tokenizedIPPhoto && (
-                <div className="mt-2 flex items-center gap-2 text-sm text-green-600">
+                <div className="mt-2 flex items-center gap-2 text-sm text-success">
                   <CheckCircle className="w-4 h-4" />
                   {data.tokenizedIPPhoto.name} uploaded
                 </div>
@@ -170,7 +170,7 @@ export const IPAssetManagement: React.FC<IPAssetManagementProps> = ({
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Shield className="w-5 h-5 text-green-600" />
+            <Shield className="w-5 h-5 text-success" />
             IP Certificate Verification
           </CardTitle>
         </CardHeader>
@@ -245,8 +245,8 @@ export const IPAssetManagement: React.FC<IPAssetManagementProps> = ({
               <div className="space-y-2">
                 <Label className="text-sm">Uploaded Documents:</Label>
                 {data.chainOfTitle.map((file, index) => (
-                  <div key={index} className="flex items-center gap-2 text-sm bg-gray-50 p-2 rounded">
-                    <CheckCircle className="w-4 h-4 text-green-600" />
+                  <div key={index} className="flex items-center gap-2 text-sm bg-muted/40 p-2 rounded">
+                    <CheckCircle className="w-4 h-4 text-success" />
                     {file.name}
                   </div>
                 ))}
@@ -276,10 +276,10 @@ export const IPAssetManagement: React.FC<IPAssetManagementProps> = ({
           </div>
           
           {data.usageRights && data.usageRights.length > 0 && (
-            <div className="mt-4 p-3 bg-blue-50 rounded-lg">
+            <div className="mt-4 p-3 bg-info/10 rounded-lg">
               <div className="flex items-center gap-2 mb-2">
-                <CheckCircle className="w-4 h-4 text-blue-600" />
-                <span className="font-medium text-blue-700">Selected Rights</span>
+                <CheckCircle className="w-4 h-4 text-info" />
+                <span className="font-medium text-info">Selected Rights</span>
               </div>
               <div className="flex flex-wrap gap-1">
                 {data.usageRights.map((right) => (
@@ -295,13 +295,13 @@ export const IPAssetManagement: React.FC<IPAssetManagementProps> = ({
 
       {/* Validation Status */}
       {data.tokenizedIPPhoto && data.tokenizedIPHash && data.ipCertificateId && data.ipType && (
-        <Card className="bg-green-50 border-green-200">
+        <Card className="bg-success/10 border-success/20">
           <CardContent className="pt-6">
-            <div className="flex items-center gap-2 text-green-700">
+            <div className="flex items-center gap-2 text-success">
               <CheckCircle className="w-5 h-5" />
               <span className="font-medium">IP Asset Management Complete</span>
             </div>
-            <p className="text-sm text-green-600 mt-1">
+            <p className="text-sm text-success mt-1">
               All required IP assets have been uploaded and verified.
             </p>
           </CardContent>

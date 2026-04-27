@@ -162,7 +162,7 @@ export const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ data, 
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Activity className="w-5 h-5 text-blue-600" />
+            <Activity className="w-5 h-5 text-info" />
             Post-Signature Monitoring Setup
           </CardTitle>
         </CardHeader>
@@ -185,10 +185,10 @@ export const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ data, 
           </div>
 
           {/* Manual Condition Check Button */}
-          <div className="flex items-center gap-3 p-4 border rounded-lg bg-blue-50 border-blue-200">
+          <div className="flex items-center gap-3 p-4 border rounded-lg bg-info/10 border-info/20">
             <div className="flex-1">
-              <Label className="text-sm font-medium text-blue-900">Manual Compliance Check</Label>
-              <p className="text-xs text-blue-700 mt-1">
+              <Label className="text-sm font-medium text-info">Manual Compliance Check</Label>
+              <p className="text-xs text-info mt-1">
                 Trigger an immediate SLA compliance check on all active conditions
               </p>
             </div>
@@ -353,7 +353,7 @@ export const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ data, 
             <CardHeader>
               <div className="flex items-center justify-between">
                 <CardTitle className="flex items-center gap-2">
-                  <BarChart3 className="w-5 h-5 text-green-600" />
+                  <BarChart3 className="w-5 h-5 text-success" />
                   Key Performance Indicators
                 </CardTitle>
                 <Button variant="outline" size="sm" onClick={simulateCurrentValues}>
@@ -434,7 +434,7 @@ export const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ data, 
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Bell className="w-5 h-5 text-orange-600" />
+                <Bell className="w-5 h-5 text-warning" />
                 Alert Configuration
               </CardTitle>
             </CardHeader>
@@ -446,12 +446,12 @@ export const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ data, 
               {Object.keys(alerts).length > 0 && (
                 <div className="space-y-2">
                   {Object.entries(alerts).map(([metric, threshold]) => (
-                    <Card key={metric} className="bg-orange-50 border-orange-200">
+                    <Card key={metric} className="bg-warning/10 border-warning/20">
                       <CardContent className="pt-4">
                         <div className="flex items-center justify-between">
                           <div>
                             <Label className="font-medium">{metric}</Label>
-                            <p className="text-xs text-orange-600">
+                            <p className="text-xs text-warning">
                               Alert when value {'<'} {threshold}
                             </p>
                           </div>
@@ -500,11 +500,11 @@ export const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ data, 
               <CardHeader>
                 <div className="flex items-center justify-between">
                   <CardTitle className="flex items-center gap-2">
-                    <Activity className="w-5 h-5 text-blue-600" />
+                    <Activity className="w-5 h-5 text-info" />
                     Live Condition Status
                   </CardTitle>
                   <Badge variant="outline" className="gap-1">
-                    <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+                    <div className="w-2 h-2 rounded-full bg-success animate-pulse" />
                     Live
                   </Badge>
                 </div>
@@ -542,16 +542,16 @@ export const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ data, 
           )}
 
           {(kpis.length > 0 || Object.keys(alerts).length > 0) && (
-            <Card className="bg-green-50 border-green-200">
+            <Card className="bg-success/10 border-success/20">
               <CardContent className="pt-6">
-                <div className="flex items-center gap-2 text-green-700">
+                <div className="flex items-center gap-2 text-success">
                   <CheckCircle className="w-5 h-5" />
                   <span className="font-medium">
                     Monitoring dashboard configured ({kpis.length} KPIs, {Object.keys(alerts).length} alerts)
                   </span>
                 </div>
                 {agreementId && (
-                  <p className="text-xs text-green-600 mt-2">
+                  <p className="text-xs text-success mt-2">
                     ✓ Live monitoring active • Real-time notifications enabled
                   </p>
                 )}

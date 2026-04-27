@@ -45,17 +45,17 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
         <DialogHeader className="p-6 pb-4 border-b">
           <div className="flex items-start justify-between">
             <div className="flex items-center gap-3 flex-1">
-              <div className="p-3 bg-blue-100 rounded-lg">
-                <FileText size={24} className="text-blue-600" />
+              <div className="p-3 bg-info/10 rounded-lg">
+                <FileText size={24} className="text-info" />
               </div>
               <div className="flex-1">
-                <DialogTitle className="text-xl font-semibold text-gray-900 mb-2">
+                <DialogTitle className="text-xl font-semibold text-foreground mb-2">
                   {template.name}
                 </DialogTitle>
-                <p className="text-sm text-gray-600 mb-3">
+                <p className="text-sm text-foreground mb-3">
                   {template.description}
                 </p>
-                <div className="flex items-center gap-3 text-xs text-gray-500">
+                <div className="flex items-center gap-3 text-xs text-foreground">
                   <div className="flex items-center gap-1">
                     <Clock size={12} />
                     Last updated: {template.lastUpdated}
@@ -86,7 +86,7 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
         <div className="flex-1 overflow-hidden">
           <ScrollArea className="h-[60vh] p-6">
             <div className="prose max-w-none">
-              <div className="whitespace-pre-wrap font-mono text-sm leading-relaxed text-gray-800">
+              <div className="whitespace-pre-wrap font-mono text-sm leading-relaxed text-foreground">
                 {template.content}
               </div>
             </div>
@@ -94,9 +94,9 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
         </div>
 
         {/* Footer with improved button layout */}
-        <div className="border-t bg-gray-50 p-4">
+        <div className="border-t bg-muted/40 p-4">
           <div className="flex items-center justify-between gap-4">
-            <div className="text-sm text-gray-600">
+            <div className="text-sm text-foreground">
               Ready to use this template for your agreement?
             </div>
             <div className="flex items-center gap-2">
@@ -104,7 +104,7 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
                 variant="outline"
                 size="sm"
                 onClick={() => onCopyTemplate(template)}
-                className="gap-2 hover:bg-gray-100"
+                className="gap-2 hover:bg-muted/40"
               >
                 <Copy size={14} />
                 Copy Template
@@ -113,7 +113,7 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
                 variant="outline"
                 size="sm"
                 onClick={() => onDownloadTemplate(template)}
-                className="gap-2 hover:bg-gray-100"
+                className="gap-2 hover:bg-muted/40"
               >
                 <Download size={14} />
                 Download

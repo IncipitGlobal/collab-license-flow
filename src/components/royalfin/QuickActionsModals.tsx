@@ -351,22 +351,22 @@ export const QuickActionsModals: React.FC<QuickActionsModalsProps> = ({ activeMo
           <CardContent className="pt-4">
             <h4 className="font-medium mb-3">Revenue Impact Analysis</h4>
             <div className="grid grid-cols-3 gap-4 text-center">
-              <div className="p-3 bg-green-50 rounded-lg">
-                <TrendingUp className="h-6 w-6 mx-auto mb-1 text-green-600" />
+              <div className="p-3 bg-success/10 rounded-lg">
+                <TrendingUp className="h-6 w-6 mx-auto mb-1 text-success" />
                 <div className="text-sm font-medium">Projected Royalties</div>
-                <div className="text-lg font-bold text-green-600">
+                <div className="text-lg font-bold text-success">
                   ${revenueData.amount ? (parseFloat(revenueData.amount.replace(/[^0-9.]/g, '')) * 0.08).toFixed(0) : '0'}
                 </div>
               </div>
-              <div className="p-3 bg-blue-50 rounded-lg">
-                <BarChart3 className="h-6 w-6 mx-auto mb-1 text-blue-600" />
+              <div className="p-3 bg-info/10 rounded-lg">
+                <BarChart3 className="h-6 w-6 mx-auto mb-1 text-info" />
                 <div className="text-sm font-medium">Monthly Growth</div>
-                <div className="text-lg font-bold text-blue-600">+12.5%</div>
+                <div className="text-lg font-bold text-info">+12.5%</div>
               </div>
-              <div className="p-3 bg-purple-50 rounded-lg">
-                <CheckCircle className="h-6 w-6 mx-auto mb-1 text-purple-600" />
+              <div className="p-3 bg-primary/10 rounded-lg">
+                <CheckCircle className="h-6 w-6 mx-auto mb-1 text-primary" />
                 <div className="text-sm font-medium">Compliance</div>
-                <div className="text-lg font-bold text-purple-600">✓ Good</div>
+                <div className="text-lg font-bold text-primary">✓ Good</div>
               </div>
             </div>
           </CardContent>
@@ -518,34 +518,34 @@ export const QuickActionsModals: React.FC<QuickActionsModalsProps> = ({ activeMo
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <Card>
               <CardContent className="pt-4 text-center">
-                <DollarSign className="h-6 w-6 mx-auto mb-2 text-green-600" />
+                <DollarSign className="h-6 w-6 mx-auto mb-2 text-success" />
                 <div className="text-2xl font-bold">$742,580</div>
                 <div className="text-sm text-muted-foreground">YTD Royalties</div>
-                <Badge variant="outline" className="mt-1 text-green-600">+12.4%</Badge>
+                <Badge variant="outline" className="mt-1 text-success">+12.4%</Badge>
               </CardContent>
             </Card>
             <Card>
               <CardContent className="pt-4 text-center">
-                <Building2 className="h-6 w-6 mx-auto mb-2 text-blue-600" />
+                <Building2 className="h-6 w-6 mx-auto mb-2 text-info" />
                 <div className="text-2xl font-bold">23</div>
                 <div className="text-sm text-muted-foreground">Active Agreements</div>
-                <Badge variant="outline" className="mt-1 text-blue-600">+3 new</Badge>
+                <Badge variant="outline" className="mt-1 text-info">+3 new</Badge>
               </CardContent>
             </Card>
             <Card>
               <CardContent className="pt-4 text-center">
-                <TrendingUp className="h-6 w-6 mx-auto mb-2 text-purple-600" />
+                <TrendingUp className="h-6 w-6 mx-auto mb-2 text-primary" />
                 <div className="text-2xl font-bold">18</div>
                 <div className="text-sm text-muted-foreground">Avg. Collection Days</div>
-                <Badge variant="outline" className="mt-1 text-green-600">-3 days</Badge>
+                <Badge variant="outline" className="mt-1 text-success">-3 days</Badge>
               </CardContent>
             </Card>
             <Card>
               <CardContent className="pt-4 text-center">
-                <CheckCircle className="h-6 w-6 mx-auto mb-2 text-orange-600" />
+                <CheckCircle className="h-6 w-6 mx-auto mb-2 text-warning" />
                 <div className="text-2xl font-bold">99.8%</div>
                 <div className="text-sm text-muted-foreground">Accuracy Rate</div>
-                <Badge variant="outline" className="mt-1 text-green-600">+0.3%</Badge>
+                <Badge variant="outline" className="mt-1 text-success">+0.3%</Badge>
               </CardContent>
             </Card>
           </div>
@@ -566,7 +566,7 @@ export const QuickActionsModals: React.FC<QuickActionsModalsProps> = ({ activeMo
                       <span className="font-medium">{item.name}</span>
                       <div className="text-right">
                         <div className="font-bold">{item.revenue}</div>
-                        <div className="text-sm text-green-600">{item.growth}</div>
+                        <div className="text-sm text-success">{item.growth}</div>
                       </div>
                     </div>
                   ))}
@@ -598,15 +598,15 @@ export const QuickActionsModals: React.FC<QuickActionsModalsProps> = ({ activeMo
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
                 <div>
-                  <div className="text-lg font-bold text-green-600">+12.4%</div>
+                  <div className="text-lg font-bold text-success">+12.4%</div>
                   <div className="text-sm text-muted-foreground">YoY Growth</div>
                 </div>
                 <div>
-                  <div className="text-lg font-bold text-blue-600">$62K</div>
+                  <div className="text-lg font-bold text-info">$62K</div>
                   <div className="text-sm text-muted-foreground">Monthly Average</div>
                 </div>
                 <div>
-                  <div className="text-lg font-bold text-purple-600">Q2</div>
+                  <div className="text-lg font-bold text-primary">Q2</div>
                   <div className="text-sm text-muted-foreground">Best Quarter</div>
                 </div>
               </div>
@@ -651,25 +651,25 @@ export const QuickActionsModals: React.FC<QuickActionsModalsProps> = ({ activeMo
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between p-3 bg-green-50 rounded">
+                  <div className="flex items-center justify-between p-3 bg-success/10 rounded">
                     <div>
                       <div className="font-medium">Overall Risk</div>
                       <div className="text-sm text-muted-foreground">Portfolio health score</div>
                     </div>
-                    <Badge className="bg-green-100 text-green-800">Low Risk</Badge>
+                    <Badge className="bg-success/10 text-success">Low Risk</Badge>
                   </div>
                   <div className="space-y-2">
                     <div className="flex justify-between text-sm">
                       <span>Payment Compliance</span>
-                      <span className="text-green-600">98.5%</span>
+                      <span className="text-success">98.5%</span>
                     </div>
                     <div className="flex justify-between text-sm">
                       <span>Contract Renewals</span>
-                      <span className="text-yellow-600">2 expiring</span>
+                      <span className="text-warning">2 expiring</span>
                     </div>
                     <div className="flex justify-between text-sm">
                       <span>Market Exposure</span>
-                      <span className="text-green-600">Diversified</span>
+                      <span className="text-success">Diversified</span>
                     </div>
                   </div>
                 </div>

@@ -85,12 +85,12 @@ const BudgetAnalyzer: React.FC<BudgetAnalyzerProps> = ({ projectId }) => {
           <CardContent>
             <div className="space-y-4">
               {budgetVarianceData.map((item, i) => (
-                <div key={i} className="flex items-center justify-between p-3 bg-gray-50 rounded-md">
+                <div key={i} className="flex items-center justify-between p-3 bg-muted/40 rounded-md">
                   <div>
                     <p className="font-medium">{item.category}</p>
                     <div className="flex items-center gap-1 text-sm">
                       <span>${item.proposed.toLocaleString()}</span>
-                      <span className="text-gray-400 mx-1">→</span>
+                      <span className="text-muted-foreground mx-1">→</span>
                       <span>${item.actual.toLocaleString()}</span>
                     </div>
                   </div>
@@ -98,8 +98,8 @@ const BudgetAnalyzer: React.FC<BudgetAnalyzerProps> = ({ projectId }) => {
                     <Badge 
                       className={
                         item.variance < 0 
-                          ? "bg-green-100 text-green-800" 
-                          : "bg-amber-100 text-amber-800"
+                          ? "bg-success/10 text-success" 
+                          : "bg-warning/10 text-warning"
                       }
                     >
                       {item.variance < 0 ? (
@@ -125,24 +125,24 @@ const BudgetAnalyzer: React.FC<BudgetAnalyzerProps> = ({ projectId }) => {
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {optimizations.map((opt, i) => (
-              <div key={i} className="p-4 bg-gray-50 rounded-md">
+              <div key={i} className="p-4 bg-muted/40 rounded-md">
                 <div className="flex justify-between items-start">
                   <h3 className="font-medium text-lg">{opt.title}</h3>
                   <Badge 
                     className={
                       opt.impact === 'high' 
-                        ? "bg-green-100 text-green-800" 
+                        ? "bg-success/10 text-success" 
                         : opt.impact === 'medium'
-                          ? "bg-amber-100 text-amber-800"
-                          : "bg-blue-100 text-blue-800"
+                          ? "bg-warning/10 text-warning"
+                          : "bg-info/10 text-info"
                     }
                   >
                     {opt.impact}
                   </Badge>
                 </div>
-                <p className="mt-2 text-gray-600 text-sm">{opt.description}</p>
+                <p className="mt-2 text-foreground text-sm">{opt.description}</p>
                 <div className="mt-4 flex items-center justify-between">
-                  <span className="text-gray-500 text-sm">Potential Savings</span>
+                  <span className="text-foreground text-sm">Potential Savings</span>
                   <span className="font-bold text-brand-purple">{opt.savingsEstimate}</span>
                 </div>
               </div>

@@ -190,9 +190,9 @@ const ProjectDetails = () => {
           <div>
             <div className="flex items-center gap-2 mb-2">
               <h1 className="text-2xl font-bold">{project.title}</h1>
-              <Badge className="bg-amber-100 text-amber-800">{project.status}</Badge>
+              <Badge className="bg-warning/10 text-warning">{project.status}</Badge>
             </div>
-            <p className="text-gray-500">{project.description}</p>
+            <p className="text-foreground">{project.description}</p>
           </div>
           
           <div className="flex gap-2">
@@ -261,7 +261,7 @@ const ProjectDetails = () => {
         </div>
         
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="bg-gray-100 p-1 mb-4 rounded-md">
+          <TabsList className="bg-muted/40 p-1 mb-4 rounded-md">
             <TabsTrigger value="overview">Overview</TabsTrigger>
             <TabsTrigger value="team">Team</TabsTrigger>
             <TabsTrigger value="documents">Documents</TabsTrigger>
@@ -299,13 +299,13 @@ const ProjectDetails = () => {
                       {[1, 2, 3].map((i) => {
                         const member = normalizedTeam.length > 0 ? normalizedTeam[(i - 1) % normalizedTeam.length] : { name: 'Team Member', avatar: 'TM' };
                         return (
-                          <div key={i} className="flex gap-3 pb-4 border-b border-gray-100">
+                          <div key={i} className="flex gap-3 pb-4 border-b border-border">
                             <Avatar className="w-8 h-8">
                               <AvatarFallback>{member.avatar}</AvatarFallback>
                             </Avatar>
                             <div>
                               <p className="text-sm"><span className="font-medium">{member.name}</span> updated the <span className="text-brand-purple">Distribution Agreement</span></p>
-                              <p className="text-xs text-gray-500">{i} hour{i > 1 ? 's' : ''} ago</p>
+                              <p className="text-xs text-foreground">{i} hour{i > 1 ? 's' : ''} ago</p>
                             </div>
                           </div>
                         );
@@ -324,7 +324,7 @@ const ProjectDetails = () => {
                   <CardContent>
                     <div className="space-y-3">
                       {normalizedTeam.map((member) => (
-                        <div key={member.id} className="flex items-center justify-between gap-2 p-2 rounded-md hover:bg-gray-50">
+                        <div key={member.id} className="flex items-center justify-between gap-2 p-2 rounded-md hover:bg-muted/40">
                           <div className="flex items-center gap-2">
                             <Avatar>
                               <AvatarFallback className="bg-brand-light-purple text-brand-dark-purple">
@@ -333,7 +333,7 @@ const ProjectDetails = () => {
                             </Avatar>
                             <div>
                               <p className="font-medium text-sm">{member.name}</p>
-                              <p className="text-xs text-gray-500">{member.role}</p>
+                              <p className="text-xs text-foreground">{member.role}</p>
                             </div>
                           </div>
                           <TeamMemberActions member={member} />
@@ -357,35 +357,35 @@ const ProjectDetails = () => {
                     <div className="space-y-2">
                       <Button 
                         variant="outline" 
-                        className="w-full justify-start hover:bg-gray-50"
+                        className="w-full justify-start hover:bg-muted/40"
                         onClick={() => handleQuickAction('agreement')}
                       >
                         <FileText size={16} className="mr-2" /> Create Agreement
                       </Button>
                       <Button 
                         variant="outline" 
-                        className="w-full justify-start hover:bg-gray-50"
+                        className="w-full justify-start hover:bg-muted/40"
                         onClick={() => handleQuickAction('message')}
                       >
                         <MessageSquare size={16} className="mr-2" /> Send Message
                       </Button>
                       <Button 
                         variant="outline" 
-                        className="w-full justify-start hover:bg-gray-50"
+                        className="w-full justify-start hover:bg-muted/40"
                         onClick={() => handleQuickAction('email')}
                       >
                         <Mail size={16} className="mr-2" /> Send Email
                       </Button>
                       <Button 
                         variant="outline" 
-                        className="w-full justify-start hover:bg-gray-50"
+                        className="w-full justify-start hover:bg-muted/40"
                         onClick={() => handleQuickAction('upload')}
                       >
                         <File size={16} className="mr-2" /> Upload Document
                       </Button>
                       <Button 
                         variant="outline" 
-                        className="w-full justify-start hover:bg-gray-50"
+                        className="w-full justify-start hover:bg-muted/40"
                         onClick={() => handleQuickAction('reminder')}
                       >
                         <BellRing size={16} className="mr-2" /> Set Reminder
@@ -453,7 +453,7 @@ const ProjectDetails = () => {
                       ].map((doc, i) => (
                         <div 
                           key={i} 
-                          className="flex justify-between items-center p-3 rounded-md bg-gray-50 hover:bg-gray-100 cursor-pointer"
+                          className="flex justify-between items-center p-3 rounded-md bg-muted/40 hover:bg-muted/40 cursor-pointer"
                           onClick={() => {
                             toast({
                               title: "Opening Document",
@@ -465,7 +465,7 @@ const ProjectDetails = () => {
                             <FileText className="text-brand-purple" size={20} />
                             <div>
                               <p className="font-medium">{doc.name}</p>
-                              <div className="flex items-center gap-2 text-xs text-gray-500">
+                              <div className="flex items-center gap-2 text-xs text-foreground">
                                 <Badge variant="outline" className="text-xs">{doc.type}</Badge>
                                 <span>Updated {doc.date}</span>
                               </div>
@@ -521,16 +521,16 @@ const ProjectDetails = () => {
                     { task: "Legal review pending", date: "May 28, 2025", delay: "3 days" },
                     { task: "Contract approval needed", date: "May 27, 2025", delay: "5 days" }
                   ].map((delayed, i) => (
-                    <div key={i} className="flex items-center justify-between p-3 bg-red-50 rounded-md">
+                    <div key={i} className="flex items-center justify-between p-3 bg-destructive/10 rounded-md">
                       <div className="flex items-center gap-3">
-                        <X className="text-red-500" size={20} />
+                        <X className="text-destructive" size={20} />
                         <div>
                           <p className="font-medium text-sm">{delayed.task}</p>
-                          <p className="text-xs text-gray-500">Original due: {delayed.date}</p>
+                          <p className="text-xs text-foreground">Original due: {delayed.date}</p>
                         </div>
                       </div>
                       <div className="flex items-center gap-2">
-                        <Badge className="bg-red-100 text-red-800 border-red-200">Delayed by {delayed.delay}</Badge>
+                        <Badge className="bg-destructive/10 text-destructive border-destructive/20">Delayed by {delayed.delay}</Badge>
                         <Button 
                           size="sm" 
                           variant="outline"
@@ -598,7 +598,7 @@ const ProjectDetails = () => {
                 <CardContent>
                   <div className="space-y-3">
                     {normalizedTeam.map((member) => (
-                      <div key={member.id} className="flex items-center justify-between p-3 rounded-lg bg-gray-50">
+                      <div key={member.id} className="flex items-center justify-between p-3 rounded-lg bg-muted/40">
                         <div className="flex items-center gap-3">
                           <Avatar>
                             <AvatarFallback className="bg-brand-light-purple text-brand-dark-purple">
@@ -607,7 +607,7 @@ const ProjectDetails = () => {
                           </Avatar>
                           <div>
                             <p className="font-medium">{member.name}</p>
-                            <p className="text-sm text-gray-500">{member.role}</p>
+                            <p className="text-sm text-foreground">{member.role}</p>
                           </div>
                         </div>
                         <div className="flex gap-2">

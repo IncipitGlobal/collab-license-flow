@@ -135,7 +135,7 @@ export const TokenizationVerification: React.FC<TokenizationVerificationProps> =
                     </div>
                   </CardContent>
                 </Card>
-                <div className="flex items-center gap-2 text-green-600 text-sm">
+                <div className="flex items-center gap-2 text-success text-sm">
                   <CheckCircle className="w-4 h-4" />
                   <span>Hash generated successfully</span>
                 </div>
@@ -166,9 +166,9 @@ export const TokenizationVerification: React.FC<TokenizationVerificationProps> =
                 Generate Verification Certificate
               </Button>
             ) : (
-              <Card className="bg-green-50 dark:bg-green-950 border-green-200 dark:border-green-800">
+              <Card className="bg-success/10 dark:bg-success border-success/20 dark:border-success/40">
                 <CardContent className="pt-4">
-                  <div className="flex items-center gap-2 text-green-700 dark:text-green-400 mb-3">
+                  <div className="flex items-center gap-2 text-success dark:text-success mb-3">
                     <CheckCircle className="w-5 h-5" />
                     <span className="font-medium">Certificate Generated</span>
                   </div>
@@ -235,7 +235,7 @@ export const TokenizationVerification: React.FC<TokenizationVerificationProps> =
                             <p className="text-xs text-muted-foreground">{party?.role}</p>
                           </div>
                           {sig.signature ? (
-                            <Badge className="bg-green-500">
+                            <Badge className="bg-success">
                               <CheckCircle className="w-3 h-3 mr-1" />
                               Signed
                             </Badge>

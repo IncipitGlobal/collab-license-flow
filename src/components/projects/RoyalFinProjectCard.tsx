@@ -48,7 +48,7 @@ const RoyalFinProjectCard = ({ projectId, projectName }: RoyalFinProjectCardProp
             </CardTitle>
             <CardDescription>RoyalFin integration for {projectName}</CardDescription>
           </div>
-          <Badge className="bg-green-100 text-green-800 border-green-200">
+          <Badge className="bg-success/10 text-success border-success/20">
             {financialData.status}
           </Badge>
         </div>
@@ -56,35 +56,35 @@ const RoyalFinProjectCard = ({ projectId, projectName }: RoyalFinProjectCardProp
       <CardContent>
         <div className="space-y-4">
           <div className="grid grid-cols-2 gap-4">
-            <div className="p-3 bg-gray-50 rounded-md">
-              <div className="text-gray-500 text-sm">Total Revenue</div>
+            <div className="p-3 bg-muted/40 rounded-md">
+              <div className="text-foreground text-sm">Total Revenue</div>
               <div className="text-lg font-bold">{financialData.totalRevenue}</div>
             </div>
-            <div className="p-3 bg-gray-50 rounded-md">
-              <div className="text-gray-500 text-sm">Royalties</div>
+            <div className="p-3 bg-muted/40 rounded-md">
+              <div className="text-foreground text-sm">Royalties</div>
               <div className="flex items-center">
                 <span className="text-lg font-bold">{financialData.royalties}</span>
-                <span className="ml-2 text-xs text-green-600">{financialData.royaltyPercentage}</span>
+                <span className="ml-2 text-xs text-success">{financialData.royaltyPercentage}</span>
               </div>
             </div>
           </div>
           
           {financialData.alerts > 0 && (
-            <div className="flex items-center p-3 bg-amber-50 rounded-md border border-amber-200">
-              <AlertTriangle className="h-5 w-5 text-amber-600 mr-2" />
+            <div className="flex items-center p-3 bg-warning/10 rounded-md border border-warning/20">
+              <AlertTriangle className="h-5 w-5 text-warning mr-2" />
               <div>
                 <div className="font-medium">Attention Required</div>
-                <div className="text-sm text-amber-800">{financialData.alerts} financial items need review</div>
+                <div className="text-sm text-warning">{financialData.alerts} financial items need review</div>
               </div>
             </div>
           )}
           
-          <div className="flex items-center justify-between p-3 bg-gray-50 rounded-md">
+          <div className="flex items-center justify-between p-3 bg-muted/40 rounded-md">
             <div className="flex items-center">
-              <FileText className="h-5 w-5 text-gray-500 mr-2" />
+              <FileText className="h-5 w-5 text-foreground mr-2" />
               <div>
                 <div className="font-medium">{financialData.agreementCount} Active Agreements</div>
-                <div className="text-sm text-gray-500">Next payment due in 15 days</div>
+                <div className="text-sm text-foreground">Next payment due in 15 days</div>
               </div>
             </div>
           </div>
