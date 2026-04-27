@@ -132,7 +132,7 @@ export const EnhancedAIAdvisor: React.FC<EnhancedAIAdvisorProps> = ({ project })
           <Card className="bg-muted/50">
             <CardContent className="p-4">
               <div className="flex items-center gap-2 mb-2">
-                <DollarSign className="h-4 w-4 text-green-600" />
+                <DollarSign className="h-4 w-4 text-success" />
                 <span className="text-sm font-medium">Suggested Rate</span>
               </div>
               <p className="text-2xl font-bold text-primary">{royalty.suggested_rate}</p>
@@ -141,7 +141,7 @@ export const EnhancedAIAdvisor: React.FC<EnhancedAIAdvisorProps> = ({ project })
           <Card className="bg-muted/50">
             <CardContent className="p-4">
               <div className="flex items-center gap-2 mb-2">
-                <Target className="h-4 w-4 text-blue-600" />
+                <Target className="h-4 w-4 text-info" />
                 <span className="text-sm font-medium">Min Guarantee</span>
               </div>
               <p className="text-2xl font-bold text-primary">{royalty.minimum_guarantee}</p>
@@ -183,16 +183,16 @@ export const EnhancedAIAdvisor: React.FC<EnhancedAIAdvisorProps> = ({ project })
             <ul className="space-y-1">
               {campaign.key_milestones.map((milestone: string, i: number) => (
                 <li key={i} className="flex items-center gap-2 text-sm">
-                  <CheckCircle className="h-3 w-3 text-green-600" />
+                  <CheckCircle className="h-3 w-3 text-success" />
                   {milestone}
                 </li>
               ))}
             </ul>
           </div>
         )}
-        <div className="p-4 bg-green-50 dark:bg-green-950/30 rounded-lg">
-          <h4 className="font-medium mb-1 text-green-700 dark:text-green-400">Estimated ROI</h4>
-          <p className="text-lg font-bold text-green-600">{campaign.estimated_roi}</p>
+        <div className="p-4 bg-success/10 dark:bg-success/30 rounded-lg">
+          <h4 className="font-medium mb-1 text-success dark:text-success">Estimated ROI</h4>
+          <p className="text-lg font-bold text-success">{campaign.estimated_roi}</p>
         </div>
         {renderFeedbackButton('campaign_strategy')}
       </div>
@@ -218,8 +218,8 @@ export const EnhancedAIAdvisor: React.FC<EnhancedAIAdvisorProps> = ({ project })
           </div>
         )}
         {territory.expansion_opportunities && (
-          <div className="p-4 bg-blue-50 dark:bg-blue-950/30 rounded-lg">
-            <h4 className="font-medium mb-2 text-blue-700 dark:text-blue-400">Expansion Opportunities</h4>
+          <div className="p-4 bg-info/10 dark:bg-info/30 rounded-lg">
+            <h4 className="font-medium mb-2 text-info dark:text-info">Expansion Opportunities</h4>
             <div className="flex flex-wrap gap-2">
               {territory.expansion_opportunities.map((opp: string, i: number) => (
                 <Badge key={i} variant="secondary">{opp}</Badge>
@@ -228,13 +228,13 @@ export const EnhancedAIAdvisor: React.FC<EnhancedAIAdvisorProps> = ({ project })
           </div>
         )}
         {territory.market_risks && (
-          <div className="p-4 bg-amber-50 dark:bg-amber-950/30 rounded-lg">
-            <h4 className="font-medium mb-2 text-amber-700 dark:text-amber-400 flex items-center gap-2">
+          <div className="p-4 bg-warning/10 dark:bg-warning/30 rounded-lg">
+            <h4 className="font-medium mb-2 text-warning dark:text-warning flex items-center gap-2">
               <AlertTriangle className="h-4 w-4" /> Market Risks
             </h4>
             <ul className="space-y-1">
               {territory.market_risks.map((risk: string, i: number) => (
-                <li key={i} className="text-sm text-amber-600 dark:text-amber-400">• {risk}</li>
+                <li key={i} className="text-sm text-warning dark:text-warning">• {risk}</li>
               ))}
             </ul>
           </div>
@@ -267,11 +267,11 @@ export const EnhancedAIAdvisor: React.FC<EnhancedAIAdvisorProps> = ({ project })
           </div>
         )}
         {partner.red_flags && (
-          <div className="p-4 bg-red-50 dark:bg-red-950/30 rounded-lg">
-            <h4 className="font-medium mb-2 text-red-700 dark:text-red-400">Red Flags to Watch</h4>
+          <div className="p-4 bg-destructive/10 dark:bg-destructive/30 rounded-lg">
+            <h4 className="font-medium mb-2 text-destructive dark:text-destructive">Red Flags to Watch</h4>
             <ul className="space-y-1">
               {partner.red_flags.map((flag: string, i: number) => (
-                <li key={i} className="text-sm text-red-600 dark:text-red-400">• {flag}</li>
+                <li key={i} className="text-sm text-destructive dark:text-destructive">• {flag}</li>
               ))}
             </ul>
           </div>
@@ -286,9 +286,9 @@ export const EnhancedAIAdvisor: React.FC<EnhancedAIAdvisorProps> = ({ project })
     if (!risk) return null;
 
     const riskColor = {
-      low: 'text-green-600 bg-green-100 dark:bg-green-950',
-      medium: 'text-amber-600 bg-amber-100 dark:bg-amber-950',
-      high: 'text-red-600 bg-red-100 dark:bg-red-950'
+      low: 'text-success bg-success/10 dark:bg-success',
+      medium: 'text-warning bg-warning/10 dark:bg-warning',
+      high: 'text-destructive bg-destructive/10 dark:bg-destructive'
     };
 
     return (
@@ -303,7 +303,7 @@ export const EnhancedAIAdvisor: React.FC<EnhancedAIAdvisorProps> = ({ project })
             <ul className="space-y-1">
               {risk.key_risks.map((r: string, i: number) => (
                 <li key={i} className="flex items-center gap-2 text-sm">
-                  <AlertTriangle className="h-3 w-3 text-amber-500" />
+                  <AlertTriangle className="h-3 w-3 text-warning" />
                   {r}
                 </li>
               ))}
@@ -316,7 +316,7 @@ export const EnhancedAIAdvisor: React.FC<EnhancedAIAdvisorProps> = ({ project })
             <ul className="space-y-1">
               {risk.mitigation_strategies.map((s: string, i: number) => (
                 <li key={i} className="flex items-center gap-2 text-sm">
-                  <CheckCircle className="h-3 w-3 text-green-500" />
+                  <CheckCircle className="h-3 w-3 text-success" />
                   {s}
                 </li>
               ))}
@@ -402,11 +402,11 @@ export const EnhancedAIAdvisor: React.FC<EnhancedAIAdvisorProps> = ({ project })
           {Number(stats.totalRecommendations) > 0 && (
             <div className="ml-auto flex items-center gap-4 text-sm">
               <div className="flex items-center gap-1">
-                <Star className="h-4 w-4 text-yellow-500" />
+                <Star className="h-4 w-4 text-warning" />
                 <span>{stats.averageRating}/5</span>
               </div>
               <div className="flex items-center gap-1">
-                <ThumbsUp className="h-4 w-4 text-green-500" />
+                <ThumbsUp className="h-4 w-4 text-success" />
                 <span>{stats.applicationRate}% applied</span>
               </div>
             </div>

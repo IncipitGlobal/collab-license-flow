@@ -35,26 +35,26 @@ const Tasks = () => {
   const getStatusColor = (status: string) => {
     switch (status) {
       case "Completed":
-        return "bg-green-100 text-green-800 hover:bg-green-200";
+        return "bg-success/10 text-success hover:bg-success/15";
       case "In Progress":
-        return "bg-blue-100 text-blue-800 hover:bg-blue-200";
+        return "bg-info/10 text-info hover:bg-info/15";
       case "Pending":
-        return "bg-amber-100 text-amber-800 hover:bg-amber-200";
+        return "bg-warning/10 text-warning hover:bg-warning/15";
       default:
-        return "bg-gray-100 text-gray-800 hover:bg-gray-200";
+        return "bg-muted/40 text-foreground hover:bg-muted";
     }
   };
 
   const getCategoryColor = (category: string) => {
     switch (category) {
       case "Legal":
-        return "bg-purple-100 text-purple-800 hover:bg-purple-200";
+        return "bg-primary/10 text-primary hover:bg-primary/15";
       case "Design":
-        return "bg-pink-100 text-pink-800 hover:bg-pink-200";
+        return "bg-destructive/10 text-destructive hover:bg-destructive/15";
       case "Finance":
-        return "bg-emerald-100 text-emerald-800 hover:bg-emerald-200";
+        return "bg-success/10 text-success hover:bg-success/15";
       default:
-        return "bg-gray-100 text-gray-800 hover:bg-gray-200";
+        return "bg-muted/40 text-foreground hover:bg-muted";
     }
   };
 
@@ -63,7 +63,7 @@ const Tasks = () => {
       <div className="flex items-center justify-between mb-4">
         <h2 className="text-xl font-semibold">Tasks</h2>
         <button>
-          <MoreHorizontal className="h-5 w-5 text-gray-500" />
+          <MoreHorizontal className="h-5 w-5 text-foreground" />
         </button>
       </div>
       
@@ -72,9 +72,9 @@ const Tasks = () => {
       {tasks.length > 0 ? (
         <div className="space-y-3">
           {tasks.map((task) => (
-            <div key={task.id} className="flex items-start p-2 border border-gray-100 rounded-md">
+            <div key={task.id} className="flex items-start p-2 border border-border rounded-md">
               <div className="mr-2 mt-1">
-                <CheckCircle className="h-5 w-5 text-gray-300" />
+                <CheckCircle className="h-5 w-5 text-muted-foreground" />
               </div>
               <div className="flex-1">
                 <p className="font-medium text-sm">{task.title}</p>
@@ -93,7 +93,7 @@ const Tasks = () => {
                         {task.assignee.initials}
                       </AvatarFallback>
                     </Avatar>
-                    <div className="flex items-center text-xs text-gray-500">
+                    <div className="flex items-center text-xs text-foreground">
                       <Clock size={12} className="mr-1" />
                       <span>{task.dueDate}</span>
                     </div>
@@ -105,7 +105,7 @@ const Tasks = () => {
         </div>
       ) : (
         <div className="h-40 flex items-center justify-center">
-          <p className="text-gray-500">No tasks found</p>
+          <p className="text-foreground">No tasks found</p>
         </div>
       )}
     </div>

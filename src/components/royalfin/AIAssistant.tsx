@@ -159,20 +159,20 @@ const AIAssistant = () => {
 
   const getSeverityColor = (severity: string) => {
     switch (severity) {
-      case 'high': return 'text-red-600 bg-red-50 border-red-200';
-      case 'medium': return 'text-amber-600 bg-amber-50 border-amber-200';
-      case 'low': return 'text-blue-600 bg-blue-50 border-blue-200';
-      default: return 'text-gray-600 bg-gray-50 border-gray-200';
+      case 'high': return 'text-destructive bg-destructive/10 border-destructive/20';
+      case 'medium': return 'text-warning bg-warning/10 border-warning/20';
+      case 'low': return 'text-info bg-info/10 border-info/20';
+      default: return 'text-foreground bg-muted/40 border-border';
     }
   };
 
   const getCategoryIcon = (category: string) => {
     switch (category) {
-      case 'royalty': return <BarChart3 className="h-4 w-4 text-purple-500" />;
-      case 'contract': return <AlertCircle className="h-4 w-4 text-blue-500" />;
-      case 'payment': return <Calendar className="h-4 w-4 text-green-500" />;
-      case 'audit': return <AlertTriangle className="h-4 w-4 text-amber-500" />;
-      default: return <Lightbulb className="h-4 w-4 text-gray-500" />;
+      case 'royalty': return <BarChart3 className="h-4 w-4 text-primary" />;
+      case 'contract': return <AlertCircle className="h-4 w-4 text-info" />;
+      case 'payment': return <Calendar className="h-4 w-4 text-success" />;
+      case 'audit': return <AlertTriangle className="h-4 w-4 text-warning" />;
+      default: return <Lightbulb className="h-4 w-4 text-foreground" />;
     }
   };
 
@@ -182,7 +182,7 @@ const AIAssistant = () => {
       <div className="fixed bottom-6 right-6 z-50">
         <Button
           onClick={toggleAssistant}
-          className={`rounded-full w-16 h-16 shadow-lg flex items-center justify-center ${isOpen ? "bg-red-500 hover:bg-red-600" : "bg-brand-purple hover:bg-brand-dark-purple"}`}
+          className={`rounded-full w-16 h-16 shadow-lg flex items-center justify-center ${isOpen ? "bg-destructive hover:bg-destructive" : "bg-brand-purple hover:bg-brand-dark-purple"}`}
         >
           {isOpen ? <X size={24} /> : <MessageSquare size={24} />}
         </Button>
@@ -190,14 +190,14 @@ const AIAssistant = () => {
 
       {/* Assistant Panel */}
       {isOpen && (
-        <div className="fixed bottom-24 right-6 w-96 bg-white rounded-lg shadow-xl border border-gray-200 z-50 flex flex-col overflow-hidden">
+        <div className="fixed bottom-24 right-6 w-96 bg-white rounded-lg shadow-xl border border-border z-50 flex flex-col overflow-hidden">
           <div className="bg-brand-purple text-white p-4 flex justify-between items-center">
             <h3 className="font-medium">RoyalFin AI Assistant</h3>
             <div className="flex space-x-2">
-              <button onClick={toggleVoice} className="p-1 hover:bg-purple-600 rounded">
+              <button onClick={toggleVoice} className="p-1 hover:bg-primary rounded">
                 {isListening ? <Mic size={18} /> : <MicOff size={18} />}
               </button>
-              <button onClick={toggleAssistant} className="p-1 hover:bg-purple-600 rounded">
+              <button onClick={toggleAssistant} className="p-1 hover:bg-primary rounded">
                 <X size={18} />
               </button>
             </div>
@@ -206,19 +206,19 @@ const AIAssistant = () => {
           <div className="flex border-b">
             <button 
               onClick={() => setActiveTab('alerts')} 
-              className={`flex-1 py-2 px-4 text-sm font-medium ${activeTab === 'alerts' ? 'border-b-2 border-brand-purple text-brand-purple' : 'text-gray-500'}`}
+              className={`flex-1 py-2 px-4 text-sm font-medium ${activeTab === 'alerts' ? 'border-b-2 border-brand-purple text-brand-purple' : 'text-foreground'}`}
             >
               Alerts
             </button>
             <button 
               onClick={() => setActiveTab('recommendations')} 
-              className={`flex-1 py-2 px-4 text-sm font-medium ${activeTab === 'recommendations' ? 'border-b-2 border-brand-purple text-brand-purple' : 'text-gray-500'}`}
+              className={`flex-1 py-2 px-4 text-sm font-medium ${activeTab === 'recommendations' ? 'border-b-2 border-brand-purple text-brand-purple' : 'text-foreground'}`}
             >
               Insights
             </button>
             <button 
               onClick={() => setActiveTab('chat')} 
-              className={`flex-1 py-2 px-4 text-sm font-medium ${activeTab === 'chat' ? 'border-b-2 border-brand-purple text-brand-purple' : 'text-gray-500'}`}
+              className={`flex-1 py-2 px-4 text-sm font-medium ${activeTab === 'chat' ? 'border-b-2 border-brand-purple text-brand-purple' : 'text-foreground'}`}
             >
               Chat
             </button>
@@ -235,9 +235,9 @@ const AIAssistant = () => {
                     <div className="flex justify-between items-start">
                       <h4 className="font-medium text-sm">{alert.title}</h4>
                       <span className={`text-xs px-2 py-1 rounded-full ${
-                        alert.severity === 'high' ? 'bg-red-100 text-red-800' : 
-                        alert.severity === 'medium' ? 'bg-amber-100 text-amber-800' : 
-                        'bg-blue-100 text-blue-800'
+                        alert.severity === 'high' ? 'bg-destructive/10 text-destructive' : 
+                        alert.severity === 'medium' ? 'bg-warning/10 text-warning' : 
+                        'bg-info/10 text-info'
                       }`}>
                         {alert.severity.charAt(0).toUpperCase() + alert.severity.slice(1)}
                       </span>
@@ -273,7 +273,7 @@ const AIAssistant = () => {
                       <div className="flex-1">
                         <h4 className="font-medium text-sm">{rec.title}</h4>
                         <p className="text-sm mt-1">{rec.description}</p>
-                        <div className="flex items-center mt-2 text-xs text-green-600 bg-green-50 px-2 py-1 rounded w-fit">
+                        <div className="flex items-center mt-2 text-xs text-success bg-success/10 px-2 py-1 rounded w-fit">
                           <ChevronUp size={12} className="mr-1" />
                           <span>{rec.impact}</span>
                         </div>
@@ -304,7 +304,7 @@ const AIAssistant = () => {
                         className={`max-w-[80%] p-3 rounded-lg ${
                           msg.role === 'user' 
                             ? 'bg-brand-purple text-white' 
-                            : 'bg-gray-100 text-gray-800'
+                            : 'bg-muted/40 text-foreground'
                         }`}
                       >
                         <p className="text-sm">{msg.content}</p>

@@ -153,21 +153,21 @@ const SmartRecommendations = () => {
   
   const getCategoryIcon = (category: string) => {
     switch (category) {
-      case 'royalty': return <BarChart3 size={20} className="text-purple-500" />;
-      case 'contract': return <FileText size={20} className="text-blue-500" />;
-      case 'payment': return <Calendar size={20} className="text-green-500" />;
-      case 'audit': return <AlertCircle size={20} className="text-amber-500" />;
-      case 'forecast': return <TrendingUp size={20} className="text-indigo-500" />;
-      default: return <Lightbulb size={20} className="text-gray-500" />;
+      case 'royalty': return <BarChart3 size={20} className="text-primary" />;
+      case 'contract': return <FileText size={20} className="text-info" />;
+      case 'payment': return <Calendar size={20} className="text-success" />;
+      case 'audit': return <AlertCircle size={20} className="text-warning" />;
+      case 'forecast': return <TrendingUp size={20} className="text-info" />;
+      default: return <Lightbulb size={20} className="text-foreground" />;
     }
   };
   
   const getPriorityColor = (priority: string) => {
     switch (priority) {
-      case 'high': return 'bg-red-100 text-red-800 border-red-200';
-      case 'medium': return 'bg-amber-100 text-amber-800 border-amber-200';
-      case 'low': return 'bg-blue-100 text-blue-800 border-blue-200';
-      default: return 'bg-gray-100 text-gray-800 border-gray-200';
+      case 'high': return 'bg-destructive/10 text-destructive border-destructive/20';
+      case 'medium': return 'bg-warning/10 text-warning border-warning/20';
+      case 'low': return 'bg-info/10 text-info border-info/20';
+      default: return 'bg-muted/40 text-foreground border-border';
     }
   };
   
@@ -176,7 +176,7 @@ const SmartRecommendations = () => {
       <div className="flex justify-between items-center mb-6">
         <div>
           <h2 className="text-xl font-semibold">Smart Recommendations</h2>
-          <p className="text-gray-500">AI-powered insights to optimize your royalty business</p>
+          <p className="text-foreground">AI-powered insights to optimize your royalty business</p>
         </div>
       </div>
       
@@ -239,11 +239,11 @@ const SmartRecommendations = () => {
               <div className="flex justify-between items-start">
                 <div className="flex items-start gap-2">
                   <div className={`p-2 rounded-lg ${
-                    recommendation.category === 'royalty' ? 'bg-purple-100' :
-                    recommendation.category === 'contract' ? 'bg-blue-100' :
-                    recommendation.category === 'payment' ? 'bg-green-100' :
-                    recommendation.category === 'audit' ? 'bg-amber-100' :
-                    'bg-indigo-100'
+                    recommendation.category === 'royalty' ? 'bg-primary/10' :
+                    recommendation.category === 'contract' ? 'bg-info/10' :
+                    recommendation.category === 'payment' ? 'bg-success/10' :
+                    recommendation.category === 'audit' ? 'bg-warning/10' :
+                    'bg-info/10'
                   }`}>
                     {getCategoryIcon(recommendation.category)}
                   </div>
@@ -260,14 +260,14 @@ const SmartRecommendations = () => {
               </div>
             </CardHeader>
             <CardContent>
-              <p className="text-gray-600">{recommendation.description}</p>
+              <p className="text-foreground">{recommendation.description}</p>
               
               <div className="mt-4 flex flex-col sm:flex-row justify-between">
                 <div className="mt-4 sm:mt-0">
                   {recommendation.agreements && (
                     <div className="mt-2">
-                      <p className="text-sm font-medium text-gray-500">Affected Agreements:</p>
-                      <ul className="list-disc list-inside text-sm text-gray-600 mt-1">
+                      <p className="text-sm font-medium text-foreground">Affected Agreements:</p>
+                      <ul className="list-disc list-inside text-sm text-foreground mt-1">
                         {recommendation.agreements.map((agreement, idx) => (
                           <li key={idx}>{agreement}</li>
                         ))}
@@ -278,15 +278,15 @@ const SmartRecommendations = () => {
                 
                 <div className="mt-4 sm:mt-0">
                   <div className="flex flex-col items-end">
-                    <div className="flex items-center gap-1 text-sm text-gray-500">
+                    <div className="flex items-center gap-1 text-sm text-foreground">
                       <span>{recommendation.impact.text}:</span>
-                      <span className={`font-bold ${recommendation.impact.positive ? 'text-green-600' : 'text-red-600'}`}>
+                      <span className={`font-bold ${recommendation.impact.positive ? 'text-success' : 'text-destructive'}`}>
                         {recommendation.impact.value}
                       </span>
                     </div>
                     
                     {recommendation.timeToImplement && (
-                      <div className="text-sm text-gray-500 mt-1">
+                      <div className="text-sm text-foreground mt-1">
                         Implementation time: {recommendation.timeToImplement}
                       </div>
                     )}
@@ -294,7 +294,7 @@ const SmartRecommendations = () => {
                 </div>
               </div>
             </CardContent>
-            <CardFooter className="bg-gray-50 flex justify-end">
+            <CardFooter className="bg-muted/40 flex justify-end">
               <Button 
                 variant="outline" 
                 className="mr-2"
@@ -314,10 +314,10 @@ const SmartRecommendations = () => {
       </div>
       
       {filteredRecommendations.length === 0 && (
-        <div className="text-center p-8 border rounded-lg bg-gray-50">
-          <Lightbulb className="mx-auto h-12 w-12 text-gray-300" />
+        <div className="text-center p-8 border rounded-lg bg-muted/40">
+          <Lightbulb className="mx-auto h-12 w-12 text-muted-foreground" />
           <h3 className="mt-4 text-lg font-medium">No recommendations found</h3>
-          <p className="mt-2 text-gray-500">
+          <p className="mt-2 text-foreground">
             There are no recommendations for the selected category at this time.
           </p>
         </div>
@@ -337,7 +337,7 @@ const SmartRecommendations = () => {
             <div className="space-y-4">
               <div>
                 <h4 className="font-semibold text-sm mb-2">Description</h4>
-                <p className="text-gray-600">{selectedRecommendation.description}</p>
+                <p className="text-foreground">{selectedRecommendation.description}</p>
               </div>
 
               <Separator />
@@ -359,10 +359,10 @@ const SmartRecommendations = () => {
 
               <div>
                 <h4 className="font-semibold text-sm mb-2">Expected Impact</h4>
-                <div className="p-3 bg-green-50 rounded-lg">
+                <div className="p-3 bg-success/10 rounded-lg">
                   <p className="text-sm">
-                    <span className="text-gray-600">{selectedRecommendation.impact.text}:</span>{' '}
-                    <span className="font-bold text-green-600">{selectedRecommendation.impact.value}</span>
+                    <span className="text-foreground">{selectedRecommendation.impact.text}:</span>{' '}
+                    <span className="font-bold text-success">{selectedRecommendation.impact.value}</span>
                   </p>
                 </div>
               </div>
@@ -372,7 +372,7 @@ const SmartRecommendations = () => {
                   <Separator />
                   <div>
                     <h4 className="font-semibold text-sm mb-2">Affected Agreements</h4>
-                    <ul className="list-disc list-inside text-sm text-gray-600 space-y-1">
+                    <ul className="list-disc list-inside text-sm text-foreground space-y-1">
                       {selectedRecommendation.agreements.map((agreement, idx) => (
                         <li key={idx}>{agreement}</li>
                       ))}
@@ -386,19 +386,19 @@ const SmartRecommendations = () => {
                   <Separator />
                   <div>
                     <h4 className="font-semibold text-sm mb-2">Implementation Timeline</h4>
-                    <p className="text-gray-600">{selectedRecommendation.timeToImplement}</p>
+                    <p className="text-foreground">{selectedRecommendation.timeToImplement}</p>
                   </div>
                 </>
               )}
 
               <Separator />
 
-              <div className="bg-blue-50 p-4 rounded-lg">
+              <div className="bg-info/10 p-4 rounded-lg">
                 <h4 className="font-semibold text-sm mb-2 flex items-center">
-                  <Lightbulb className="h-4 w-4 mr-2 text-blue-600" />
+                  <Lightbulb className="h-4 w-4 mr-2 text-info" />
                   Next Steps
                 </h4>
-                <ol className="list-decimal list-inside text-sm text-gray-600 space-y-1">
+                <ol className="list-decimal list-inside text-sm text-foreground space-y-1">
                   <li>Review the recommendation with stakeholders</li>
                   <li>Assess potential impact on current agreements</li>
                   <li>Initiate implementation workflow</li>
@@ -439,25 +439,25 @@ const SmartRecommendations = () => {
           
           {selectedRecommendation && (
             <div className="space-y-4">
-              <div className="p-4 bg-gray-50 rounded-lg">
+              <div className="p-4 bg-muted/40 rounded-lg">
                 <h4 className="font-semibold mb-2">{selectedRecommendation.title}</h4>
-                <p className="text-sm text-gray-600">{selectedRecommendation.description}</p>
+                <p className="text-sm text-foreground">{selectedRecommendation.description}</p>
               </div>
 
-              <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+              <div className="p-4 bg-success/10 border border-success/20 rounded-lg">
                 <div className="flex items-start gap-2">
-                  <CheckCircle className="h-5 w-5 text-green-600 mt-0.5" />
+                  <CheckCircle className="h-5 w-5 text-success mt-0.5" />
                   <div>
-                    <p className="font-semibold text-green-900">Expected Impact</p>
-                    <p className="text-sm text-green-700">
+                    <p className="font-semibold text-success">Expected Impact</p>
+                    <p className="text-sm text-success">
                       {selectedRecommendation.impact.text}: <strong>{selectedRecommendation.impact.value}</strong>
                     </p>
                   </div>
                 </div>
               </div>
 
-              <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
-                <p className="text-sm text-blue-900">
+              <div className="p-4 bg-info/10 border border-info/20 rounded-lg">
+                <p className="text-sm text-info">
                   <strong>Note:</strong> Applying this recommendation will create an implementation workflow and notify relevant stakeholders. You can monitor progress from your dashboard.
                 </p>
               </div>

@@ -119,7 +119,7 @@ const insightData: Record<string, InsightType> = {
     impactScore: 8.4,
     createdAt: '2025-05-15',
     agreementId: 'RA-001',
-    icon: <Lightbulb className="h-5 w-5 text-purple-500" />,
+    icon: <Lightbulb className="h-5 w-5 text-primary" />,
     detailedDescription: `
       Based on a comprehensive analysis of the Sports Brand Inc. licensing agreement performance, our AI has identified an opportunity to optimize the royalty structure.
       
@@ -152,7 +152,7 @@ const insightData: Record<string, InsightType> = {
     impactScore: 7.2,
     createdAt: '2025-05-18',
     agreementId: 'RA-002',
-    icon: <AlertTriangle className="h-5 w-5 text-red-500" />,
+    icon: <AlertTriangle className="h-5 w-5 text-destructive" />,
     detailedDescription: `
       The AI monitoring system has detected a significant anomaly in the Q1 2025 royalty payment from Entertainment Group. The payment is 15% below the historical average for Q1 periods.
       
@@ -192,7 +192,7 @@ const insightData: Record<string, InsightType> = {
     severity: 'low',
     impactScore: 9.1,
     createdAt: '2025-05-17',
-    icon: <TrendingUp className="h-5 w-5 text-green-500" />,
+    icon: <TrendingUp className="h-5 w-5 text-success" />,
     detailedDescription: `
       Based on strong performance in Q1-Q2 2025 and current market trends, the AI has updated revenue projections for Q3-Q4 2025. The new forecast reflects an 8.2% increase over previous projections.
       
@@ -227,7 +227,7 @@ const insightData: Record<string, InsightType> = {
     impactScore: 6.8,
     createdAt: '2025-05-16',
     agreementId: 'RA-002',
-    icon: <CalendarClock className="h-5 w-5 text-amber-500" />,
+    icon: <CalendarClock className="h-5 w-5 text-warning" />,
     detailedDescription: `
       The Digital Content Distribution agreement (RA-002) is scheduled to expire on July 4, 2025, which is 45 days from today. This agreement represents approximately 25% of total royalty revenue and requires attention to ensure business continuity.
       
@@ -271,28 +271,28 @@ const RoyalFinInsight = () => {
   const getTypeColor = (type: string) => {
     switch (type) {
       case 'recommendation':
-        return 'bg-purple-100 text-purple-800 border-purple-200';
+        return 'bg-primary/10 text-primary border-primary/20';
       case 'alert':
-        return 'bg-red-100 text-red-800 border-red-200';
+        return 'bg-destructive/10 text-destructive border-destructive/20';
       case 'forecast':
-        return 'bg-green-100 text-green-800 border-green-200';
+        return 'bg-success/10 text-success border-success/20';
       case 'deadline':
-        return 'bg-amber-100 text-amber-800 border-amber-200';
+        return 'bg-warning/10 text-warning border-warning/20';
       default:
-        return 'bg-gray-100 text-gray-800 border-gray-200';
+        return 'bg-muted/40 text-foreground border-border';
     }
   };
   
   const getSeverityColor = (severity: string) => {
     switch (severity) {
       case 'low':
-        return 'bg-blue-100 text-blue-800';
+        return 'bg-info/10 text-info';
       case 'medium':
-        return 'bg-amber-100 text-amber-800';
+        return 'bg-warning/10 text-warning';
       case 'high':
-        return 'bg-red-100 text-red-800';
+        return 'bg-destructive/10 text-destructive';
       default:
-        return 'bg-gray-100 text-gray-800';
+        return 'bg-muted/40 text-foreground';
     }
   };
   
@@ -330,10 +330,10 @@ const RoyalFinInsight = () => {
   const renderRelatedAgreement = () => {
     if ('agreementId' in insight) {
       return (
-        <div className="bg-gray-50 rounded-lg p-4 flex justify-between items-center">
+        <div className="bg-muted/40 rounded-lg p-4 flex justify-between items-center">
           <div>
             <h3 className="font-medium">Related Agreement</h3>
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-foreground">
               {insight.agreementId} • 
               {insight.agreementId === 'RA-001' && ' Sports Brand Inc.'}
               {insight.agreementId === 'RA-002' && ' Digital Content Distribution'}
@@ -366,7 +366,7 @@ const RoyalFinInsight = () => {
           </RechartsBarChart>
         </ResponsiveContainer>
         <div className="text-center mt-4">
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-foreground">
             Projected increase of {formatCurrency(insight.data[1].value - insight.data[0].value)} ({((insight.data[1].value / insight.data[0].value) * 100 - 100).toFixed(1)}%) with optimized royalty structure
           </p>
         </div>
@@ -390,7 +390,7 @@ const RoyalFinInsight = () => {
           </RechartsLineChart>
         </ResponsiveContainer>
         <div className="text-center mt-4">
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-foreground">
             Q1 2025 payment shortfall: {formatCurrency(insight.data[4].expected - insight.data[4].actual)} ({((insight.data[4].actual / insight.data[4].expected) * 100 - 100).toFixed(1)}%)
           </p>
         </div>
@@ -414,7 +414,7 @@ const RoyalFinInsight = () => {
           </RechartsLineChart>
         </ResponsiveContainer>
         <div className="text-center mt-4">
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-foreground">
             Total forecast increase: {formatCurrency((insight.data[2].updated - insight.data[2].previous) + (insight.data[3].updated - insight.data[3].previous))} for Q3-Q4
           </p>
         </div>
@@ -426,15 +426,15 @@ const RoyalFinInsight = () => {
     if (insight.type !== 'deadline') return null;
     return (
       <div className="flex flex-col items-center justify-center py-8">
-        <div className="w-36 h-36 rounded-full bg-amber-50 border-8 border-amber-100 flex items-center justify-center mb-4">
+        <div className="w-36 h-36 rounded-full bg-warning/10 border-8 border-warning/20 flex items-center justify-center mb-4">
           <div className="text-center">
-            <div className="text-4xl font-bold text-amber-600">45</div>
-            <div className="text-sm text-amber-600">days remaining</div>
+            <div className="text-4xl font-bold text-warning">45</div>
+            <div className="text-sm text-warning">days remaining</div>
           </div>
         </div>
         <div className="mt-4 text-center">
-          <p className="text-gray-600">Contract expiration: <span className="font-semibold">July 4, 2025</span></p>
-          <p className="text-gray-600">Renewal notice required by: <span className="font-semibold">June 4, 2025</span></p>
+          <p className="text-foreground">Contract expiration: <span className="font-semibold">July 4, 2025</span></p>
+          <p className="text-foreground">Renewal notice required by: <span className="font-semibold">June 4, 2025</span></p>
         </div>
       </div>
     );
@@ -444,8 +444,8 @@ const RoyalFinInsight = () => {
   const renderFinancialImpact = () => {
     if (insight.type === 'recommendation') {
       return (
-        <div className="bg-purple-50 rounded-lg p-4">
-          <h3 className="font-medium text-purple-800 mb-2 flex items-center">
+        <div className="bg-primary/10 rounded-lg p-4">
+          <h3 className="font-medium text-primary mb-2 flex items-center">
             <TrendingUp className="h-4 w-4 mr-2" />
             Financial Impact
           </h3>
@@ -460,19 +460,19 @@ const RoyalFinInsight = () => {
             </div>
             <div className="flex justify-between items-center">
               <span className="text-sm">Net Annual Increase</span>
-              <span className="font-semibold text-green-600">{formatCurrency(42500)}</span>
+              <span className="font-semibold text-success">{formatCurrency(42500)}</span>
             </div>
             <div className="flex justify-between items-center">
               <span className="text-sm">5-Year Projected Impact</span>
-              <span className="font-semibold text-green-600">{formatCurrency(42500 * 5)}</span>
+              <span className="font-semibold text-success">{formatCurrency(42500 * 5)}</span>
             </div>
           </div>
         </div>
       );
     } else if (insight.type === 'alert') {
       return (
-        <div className="bg-red-50 rounded-lg p-4">
-          <h3 className="font-medium text-red-800 mb-2 flex items-center">
+        <div className="bg-destructive/10 rounded-lg p-4">
+          <h3 className="font-medium text-destructive mb-2 flex items-center">
             <AlertTriangle className="h-4 w-4 mr-2" />
             Financial Impact
           </h3>
@@ -487,11 +487,11 @@ const RoyalFinInsight = () => {
             </div>
             <div className="flex justify-between items-center">
               <span className="text-sm">Current Shortfall</span>
-              <span className="font-semibold text-red-600">{formatCurrency(5250)}</span>
+              <span className="font-semibold text-destructive">{formatCurrency(5250)}</span>
             </div>
             <div className="flex justify-between items-center">
               <span className="text-sm">Annual Impact (if trend continues)</span>
-              <span className="font-semibold text-red-600">{formatCurrency(5250 * 4)}</span>
+              <span className="font-semibold text-destructive">{formatCurrency(5250 * 4)}</span>
             </div>
           </div>
         </div>
@@ -524,7 +524,7 @@ const RoyalFinInsight = () => {
     } else if (insight.type === 'alert') {
       return (
         <>
-          <Button className="w-full bg-red-600 hover:bg-red-700 text-white" onClick={handleInvestigate}>
+          <Button className="w-full bg-destructive hover:bg-destructive text-white" onClick={handleInvestigate}>
             <AlertTriangle className="mr-2 h-4 w-4" />
             Investigate Alert
           </Button>
@@ -543,7 +543,7 @@ const RoyalFinInsight = () => {
     } else if (insight.type === 'forecast') {
       return (
         <>
-          <Button className="w-full bg-green-600 hover:bg-green-700 text-white">
+          <Button className="w-full bg-success hover:bg-success text-white">
             <CheckCircle className="mr-2 h-4 w-4" />
             Accept Forecast Update
           </Button>
@@ -562,7 +562,7 @@ const RoyalFinInsight = () => {
     } else if (insight.type === 'deadline') {
       return (
         <>
-          <Button className="w-full bg-amber-600 hover:bg-amber-700 text-white">
+          <Button className="w-full bg-warning hover:bg-warning text-white">
             <CheckCircle className="mr-2 h-4 w-4" />
             Begin Renewal Process
           </Button>
@@ -588,65 +588,65 @@ const RoyalFinInsight = () => {
       <Card>
         <CardHeader>
           <div className="flex items-center gap-2">
-            <Lightbulb className="h-5 w-5 text-amber-500" />
+            <Lightbulb className="h-5 w-5 text-warning" />
             <CardTitle>Related Resources</CardTitle>
           </div>
         </CardHeader>
         <CardContent className="space-y-4">
           {'agreementId' in insight && (
-            <div className="border rounded-lg p-4 hover:bg-gray-50 transition cursor-pointer" 
+            <div className="border rounded-lg p-4 hover:bg-muted/40 transition cursor-pointer" 
                  onClick={() => navigate(`/royalfin/details/agreement/${insight.agreementId}`)}>
               <div className="flex justify-between items-start">
                 <div>
                   <h3 className="font-medium">View Agreement Details</h3>
-                  <p className="text-sm text-gray-500 mt-1">
+                  <p className="text-sm text-foreground mt-1">
                     {insight.agreementId === 'RA-001' && 'Sports Brand Inc.'}
                     {insight.agreementId === 'RA-002' && 'Digital Content Distribution'}
                     {insight.agreementId === 'RA-003' && 'Character Merchandise'}
                   </p>
                 </div>
-                <ChevronRight className="h-4 w-4 text-gray-400" />
+                <ChevronRight className="h-4 w-4 text-muted-foreground" />
               </div>
             </div>
           )}
           
-          <div className="border rounded-lg p-4 hover:bg-gray-50 transition cursor-pointer"
+          <div className="border rounded-lg p-4 hover:bg-muted/40 transition cursor-pointer"
                onClick={() => navigate('/royalfin/analytics')}>
             <div className="flex justify-between items-start">
               <div>
                 <h3 className="font-medium">Performance Analytics</h3>
-                <p className="text-sm text-gray-500 mt-1">
+                <p className="text-sm text-foreground mt-1">
                   View detailed performance data and analytics
                 </p>
               </div>
-              <ChevronRight className="h-4 w-4 text-gray-400" />
+              <ChevronRight className="h-4 w-4 text-muted-foreground" />
             </div>
           </div>
           
-          <div className="border rounded-lg p-4 hover:bg-gray-50 transition cursor-pointer"
+          <div className="border rounded-lg p-4 hover:bg-muted/40 transition cursor-pointer"
                onClick={() => navigate('/royalty/report-generator')}>
             <div className="flex justify-between items-start">
               <div>
                 <h3 className="font-medium">Generate Report</h3>
-                <p className="text-sm text-gray-500 mt-1">
+                <p className="text-sm text-foreground mt-1">
                   Create a detailed report on this insight
                 </p>
               </div>
-              <ChevronRight className="h-4 w-4 text-gray-400" />
+              <ChevronRight className="h-4 w-4 text-muted-foreground" />
             </div>
           </div>
           
           {insight.type === 'deadline' && (
-            <div className="border rounded-lg p-4 hover:bg-gray-50 transition cursor-pointer"
+            <div className="border rounded-lg p-4 hover:bg-muted/40 transition cursor-pointer"
                  onClick={() => navigate('/agreements')}>
               <div className="flex justify-between items-start">
                 <div>
                   <h3 className="font-medium">Agreement Template Library</h3>
-                  <p className="text-sm text-gray-500 mt-1">
+                  <p className="text-sm text-foreground mt-1">
                     Access renewal templates and clauses
                   </p>
                 </div>
-                <ChevronRight className="h-4 w-4 text-gray-400" />
+                <ChevronRight className="h-4 w-4 text-muted-foreground" />
               </div>
             </div>
           )}
@@ -678,14 +678,14 @@ const RoyalFinInsight = () => {
         
         {insight.impactScore && (
           <div className="flex items-center text-sm">
-            <span className="text-gray-500 mr-2">Impact Score:</span>
+            <span className="text-foreground mr-2">Impact Score:</span>
             <span className="font-semibold">{insight.impactScore}/10</span>
           </div>
         )}
         
         {insight.createdAt && (
           <div className="flex items-center text-sm">
-            <span className="text-gray-500 mr-2">Detected:</span>
+            <span className="text-foreground mr-2">Detected:</span>
             <span>{insight.createdAt}</span>
           </div>
         )}
@@ -723,7 +723,7 @@ const RoyalFinInsight = () => {
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
-              <div className="whitespace-pre-line text-gray-700">
+              <div className="whitespace-pre-line text-foreground">
                 {insight.detailedDescription}
               </div>
               
@@ -772,7 +772,7 @@ const RoyalFinInsight = () => {
                       {index + 1}
                     </div>
                     <div>
-                      <p className="text-gray-800">{recommendation}</p>
+                      <p className="text-foreground">{recommendation}</p>
                     </div>
                   </div>
                 ))}
@@ -787,7 +787,7 @@ const RoyalFinInsight = () => {
               </CardHeader>
               <CardContent>
                 <div className="relative">
-                  <div className="absolute left-4 top-0 bottom-0 w-0.5 bg-gray-200"></div>
+                  <div className="absolute left-4 top-0 bottom-0 w-0.5 bg-muted"></div>
                   
                   <div className="space-y-6">
                     <div className="relative pl-12">
@@ -795,43 +795,43 @@ const RoyalFinInsight = () => {
                         <CheckCircle className="h-4 w-4" />
                       </div>
                       <h3 className="font-medium">Prepare Analysis</h3>
-                      <p className="text-sm text-gray-500 mt-1">
+                      <p className="text-sm text-foreground mt-1">
                         Create detailed analysis of current performance vs. projected performance with new structure.
                       </p>
-                      <span className="text-xs text-gray-500">Immediately</span>
+                      <span className="text-xs text-foreground">Immediately</span>
                     </div>
                     
                     <div className="relative pl-12">
-                      <div className="absolute left-0 w-8 h-8 rounded-full bg-gray-200 text-gray-600 flex items-center justify-center">
+                      <div className="absolute left-0 w-8 h-8 rounded-full bg-muted text-foreground flex items-center justify-center">
                         2
                       </div>
                       <h3 className="font-medium">Stakeholder Meeting</h3>
-                      <p className="text-sm text-gray-500 mt-1">
+                      <p className="text-sm text-foreground mt-1">
                         Present findings to internal stakeholders for approval.
                       </p>
-                      <span className="text-xs text-gray-500">Within 1 week</span>
+                      <span className="text-xs text-foreground">Within 1 week</span>
                     </div>
                     
                     <div className="relative pl-12">
-                      <div className="absolute left-0 w-8 h-8 rounded-full bg-gray-200 text-gray-600 flex items-center justify-center">
+                      <div className="absolute left-0 w-8 h-8 rounded-full bg-muted text-foreground flex items-center justify-center">
                         3
                       </div>
                       <h3 className="font-medium">Partner Discussion</h3>
-                      <p className="text-sm text-gray-500 mt-1">
+                      <p className="text-sm text-foreground mt-1">
                         Schedule meeting with Sports Brand Inc. to discuss amendment to agreement.
                       </p>
-                      <span className="text-xs text-gray-500">Within 2 weeks</span>
+                      <span className="text-xs text-foreground">Within 2 weeks</span>
                     </div>
                     
                     <div className="relative pl-12">
-                      <div className="absolute left-0 w-8 h-8 rounded-full bg-gray-200 text-gray-600 flex items-center justify-center">
+                      <div className="absolute left-0 w-8 h-8 rounded-full bg-muted text-foreground flex items-center justify-center">
                         4
                       </div>
                       <h3 className="font-medium">Agreement Update</h3>
-                      <p className="text-sm text-gray-500 mt-1">
+                      <p className="text-sm text-foreground mt-1">
                         Finalize and execute contract amendment with new structure.
                       </p>
-                      <span className="text-xs text-gray-500">Within 30 days</span>
+                      <span className="text-xs text-foreground">Within 30 days</span>
                     </div>
                   </div>
                 </div>
@@ -846,12 +846,12 @@ const RoyalFinInsight = () => {
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
-                  <div className="bg-red-50 rounded-lg p-4">
+                  <div className="bg-destructive/10 rounded-lg p-4">
                     <div className="flex items-start">
-                      <AlertTriangle className="h-5 w-5 text-red-500 mt-0.5 mr-2" />
+                      <AlertTriangle className="h-5 w-5 text-destructive mt-0.5 mr-2" />
                       <div>
-                        <h3 className="font-medium text-red-800">Immediate Action Required</h3>
-                        <p className="text-sm text-red-700 mt-1">
+                        <h3 className="font-medium text-destructive">Immediate Action Required</h3>
+                        <p className="text-sm text-destructive mt-1">
                           This payment anomaly should be investigated within 5 business days to prevent potential revenue loss.
                         </p>
                       </div>
@@ -862,23 +862,23 @@ const RoyalFinInsight = () => {
                     <h3 className="font-medium mb-2">Investigation Checklist</h3>
                     <ul className="space-y-2">
                       <li className="flex items-center">
-                        <div className="h-5 w-5 rounded border border-gray-300 mr-2"></div>
+                        <div className="h-5 w-5 rounded border border-border mr-2"></div>
                         <span>Request detailed Q1 sales report from Entertainment Group</span>
                       </li>
                       <li className="flex items-center">
-                        <div className="h-5 w-5 rounded border border-gray-300 mr-2"></div>
+                        <div className="h-5 w-5 rounded border border-border mr-2"></div>
                         <span>Compare reported sales with market analytics data</span>
                       </li>
                       <li className="flex items-center">
-                        <div className="h-5 w-5 rounded border border-gray-300 mr-2"></div>
+                        <div className="h-5 w-5 rounded border border-border mr-2"></div>
                         <span>Verify correct application of royalty rates</span>
                       </li>
                       <li className="flex items-center">
-                        <div className="h-5 w-5 rounded border border-gray-300 mr-2"></div>
+                        <div className="h-5 w-5 rounded border border-border mr-2"></div>
                         <span>Check for missing distribution channels in report</span>
                       </li>
                       <li className="flex items-center">
-                        <div className="h-5 w-5 rounded border border-gray-300 mr-2"></div>
+                        <div className="h-5 w-5 rounded border border-border mr-2"></div>
                         <span>Schedule call with Entertainment Group accounting team</span>
                       </li>
                     </ul>

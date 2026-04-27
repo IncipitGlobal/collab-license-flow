@@ -1143,42 +1143,42 @@ const ContractTemplates = () => {
   const getCategoryColor = (category: string) => {
     switch (category) {
       case 'employment':
-        return 'bg-blue-100 text-blue-800 border-blue-200';
+        return 'bg-info/10 text-info border-info/20';
       case 'confidentiality':
-        return 'bg-red-100 text-red-800 border-red-200';
+        return 'bg-destructive/10 text-destructive border-destructive/20';
       case 'service':
-        return 'bg-green-100 text-green-800 border-green-200';
+        return 'bg-success/10 text-success border-success/20';
       case 'supply':
-        return 'bg-orange-100 text-orange-800 border-orange-200';
+        return 'bg-warning/10 text-warning border-warning/20';
       case 'partnership':
-        return 'bg-purple-100 text-purple-800 border-purple-200';
+        return 'bg-primary/10 text-primary border-primary/20';
       case 'licensing':
-        return 'bg-indigo-100 text-indigo-800 border-indigo-200';
+        return 'bg-info/10 text-info border-info/20';
       case 'finance':
-        return 'bg-emerald-100 text-emerald-800 border-emerald-200';
+        return 'bg-success/10 text-success border-success/20';
       default:
-        return 'bg-gray-100 text-gray-800 border-gray-200';
+        return 'bg-muted/40 text-foreground border-border';
     }
   };
 
   const getCategoryIcon = (category: string) => {
     switch (category) {
       case 'employment':
-        return <UserCheck size={20} className="text-blue-600" />;
+        return <UserCheck size={20} className="text-info" />;
       case 'confidentiality':
-        return <Shield size={20} className="text-red-600" />;
+        return <Shield size={20} className="text-destructive" />;
       case 'service':
-        return <Building size={20} className="text-green-600" />;
+        return <Building size={20} className="text-success" />;
       case 'supply':
-        return <TrendingUp size={20} className="text-orange-600" />;
+        return <TrendingUp size={20} className="text-warning" />;
       case 'partnership':
-        return <Handshake size={20} className="text-purple-600" />;
+        return <Handshake size={20} className="text-primary" />;
       case 'licensing':
-        return <FileText size={20} className="text-indigo-600" />;
+        return <FileText size={20} className="text-info" />;
       case 'finance':
-        return <CreditCard size={20} className="text-emerald-600" />;
+        return <CreditCard size={20} className="text-success" />;
       default:
-        return <FileText size={20} className="text-gray-600" />;
+        return <FileText size={20} className="text-foreground" />;
     }
   };
 
@@ -1188,8 +1188,8 @@ const ContractTemplates = () => {
         <div className="flex flex-col gap-4">
           <div className="flex justify-between items-start">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900">Contract Templates</h1>
-              <p className="text-gray-600 mt-2">
+              <h1 className="text-3xl font-bold text-foreground">Contract Templates</h1>
+              <p className="text-foreground mt-2">
                 Professional contract templates for various business needs
               </p>
             </div>
@@ -1208,10 +1208,10 @@ const ContractTemplates = () => {
               <CardContent className="p-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-medium text-gray-600">Total Templates</p>
-                    <p className="text-2xl font-bold text-gray-900">{contractTemplateData.length}</p>
+                    <p className="text-sm font-medium text-foreground">Total Templates</p>
+                    <p className="text-2xl font-bold text-foreground">{contractTemplateData.length}</p>
                   </div>
-                  <FileText className="h-8 w-8 text-gray-600" />
+                  <FileText className="h-8 w-8 text-foreground" />
                 </div>
               </CardContent>
             </Card>
@@ -1221,7 +1221,7 @@ const ContractTemplates = () => {
                 <CardContent className="p-4">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm font-medium text-gray-600 capitalize">
+                      <p className="text-sm font-medium text-foreground capitalize">
                         {category === 'confidentiality' ? 'NDAs' : category}
                       </p>
                       <p className="text-2xl font-bold">{count}</p>
@@ -1238,7 +1238,7 @@ const ContractTemplates = () => {
           {/* Search */}
           <div className="flex gap-4 items-center">
             <div className="relative flex-1">
-              <Search className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
+              <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
               <Input
                 placeholder="Search contract templates by name, description, or tags..."
                 value={searchTerm}
@@ -1252,15 +1252,15 @@ const ContractTemplates = () => {
         {/* Templates Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredTemplates.map((template) => (
-            <Card key={template.id} className="hover:shadow-lg transition-shadow duration-300 border border-gray-200">
+            <Card key={template.id} className="hover:shadow-lg transition-shadow duration-300 border border-border">
               <CardHeader className="pb-4">
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="bg-gray-100 p-3 rounded-lg">
+                    <div className="bg-muted/40 p-3 rounded-lg">
                       {getCategoryIcon(template.category)}
                     </div>
                     <div className="flex-1">
-                      <CardTitle className="text-lg font-semibold text-gray-900 line-clamp-2">
+                      <CardTitle className="text-lg font-semibold text-foreground line-clamp-2">
                         {template.name}
                       </CardTitle>
                       <div className="flex items-center gap-2 mt-2">
@@ -1268,7 +1268,7 @@ const ContractTemplates = () => {
                           {template.category}
                         </Badge>
                         {template.starred && (
-                          <Star size={16} className="text-yellow-500 fill-yellow-500" />
+                          <Star size={16} className="text-warning fill-warning" />
                         )}
                       </div>
                     </div>
@@ -1277,7 +1277,7 @@ const ContractTemplates = () => {
               </CardHeader>
 
               <CardContent className="space-y-4">
-                <p className="text-sm text-gray-600 line-clamp-3">
+                <p className="text-sm text-foreground line-clamp-3">
                   {template.description}
                 </p>
 
@@ -1294,7 +1294,7 @@ const ContractTemplates = () => {
                   )}
                 </div>
 
-                <div className="flex items-center justify-between text-xs text-gray-500 pt-2 border-t">
+                <div className="flex items-center justify-between text-xs text-foreground pt-2 border-t">
                   <div className="flex items-center gap-1">
                     <Clock size={12} />
                     {template.lastUpdated}
@@ -1331,9 +1331,9 @@ const ContractTemplates = () => {
 
         {filteredTemplates.length === 0 && (
           <div className="text-center py-12">
-            <FileText size={64} className="mx-auto text-gray-300 mb-4" />
-            <h3 className="text-lg font-medium text-gray-900 mb-2">No templates found</h3>
-            <p className="text-gray-500">
+            <FileText size={64} className="mx-auto text-muted-foreground mb-4" />
+            <h3 className="text-lg font-medium text-foreground mb-2">No templates found</h3>
+            <p className="text-foreground">
               Try adjusting your search terms or browse all available templates.
             </p>
           </div>

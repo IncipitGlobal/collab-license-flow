@@ -44,7 +44,7 @@ const projectTypes: ProjectType[] = [
     description: 'Collaborative product launch with multiple brands',
     icon: <Handshake className="h-6 w-6" />,
     category: 'Collaboration',
-    color: 'bg-purple-100 text-purple-800 border-purple-200',
+    color: 'bg-primary/10 text-primary border-primary/20',
     milestones: [
       'Partner Agreement',
       'Product Design',
@@ -62,7 +62,7 @@ const projectTypes: ProjectType[] = [
     description: 'Physical or digital retail activation and promotional events',
     icon: <Store className="h-6 w-6" />,
     category: 'Events',
-    color: 'bg-blue-100 text-blue-800 border-blue-200',
+    color: 'bg-info/10 text-info border-info/20',
     milestones: [
       'Event Planning',
       'Venue Booking',
@@ -80,7 +80,7 @@ const projectTypes: ProjectType[] = [
     description: 'Intellectual property licensing and brand usage agreements',
     icon: <FileText className="h-6 w-6" />,
     category: 'Legal',
-    color: 'bg-green-100 text-green-800 border-green-200',
+    color: 'bg-success/10 text-success border-success/20',
     milestones: [
       'IP Evaluation',
       'Terms Negotiation',
@@ -98,7 +98,7 @@ const projectTypes: ProjectType[] = [
     description: 'Music rights acquisition and synchronization deals',
     icon: <Music className="h-6 w-6" />,
     category: 'Entertainment',
-    color: 'bg-orange-100 text-orange-800 border-orange-200',
+    color: 'bg-warning/10 text-warning border-warning/20',
     milestones: [
       'Music Discovery',
       'Rights Clearance',
@@ -116,7 +116,7 @@ const projectTypes: ProjectType[] = [
     description: 'Designer partnerships and fashion brand collaborations',
     icon: <Shirt className="h-6 w-6" />,
     category: 'Fashion',
-    color: 'bg-pink-100 text-pink-800 border-pink-200',
+    color: 'bg-destructive/10 text-destructive border-destructive/20',
     milestones: [
       'Designer Selection',
       'Concept Development',
@@ -134,7 +134,7 @@ const projectTypes: ProjectType[] = [
     description: 'Video game collaborations and esports partnerships',
     icon: <Gamepad2 className="h-6 w-6" />,
     category: 'Gaming',
-    color: 'bg-indigo-100 text-indigo-800 border-indigo-200',
+    color: 'bg-info/10 text-info border-info/20',
     milestones: [
       'Partner Identification',
       'Technical Integration',
@@ -152,7 +152,7 @@ const projectTypes: ProjectType[] = [
     description: 'Digital content production and creator collaborations',
     icon: <Camera className="h-6 w-6" />,
     category: 'Digital',
-    color: 'bg-teal-100 text-teal-800 border-teal-200',
+    color: 'bg-success/10 text-success border-success/20',
     milestones: [
       'Content Strategy',
       'Creator Selection',
@@ -170,7 +170,7 @@ const projectTypes: ProjectType[] = [
     description: 'Holiday and seasonal marketing campaigns',
     icon: <Calendar className="h-6 w-6" />,
     category: 'Marketing',
-    color: 'bg-yellow-100 text-yellow-800 border-yellow-200',
+    color: 'bg-warning/10 text-warning border-warning/20',
     milestones: [
       'Campaign Planning',
       'Creative Development',
@@ -189,7 +189,7 @@ const projectTypes: ProjectType[] = [
     description: 'Curate and manage immersive museum exhibitions',
     icon: <Building2 className="h-6 w-6" />,
     category: 'Museum',
-    color: 'bg-amber-100 text-amber-800 border-amber-200',
+    color: 'bg-warning/10 text-warning border-warning/20',
     milestones: [
       'Concept Development',
       'Artifact Acquisition',
@@ -207,7 +207,7 @@ const projectTypes: ProjectType[] = [
     description: 'Cross-cultural collaborations and international exchanges',
     icon: <Users className="h-6 w-6" />,
     category: 'Museum',
-    color: 'bg-amber-100 text-amber-800 border-amber-200',
+    color: 'bg-warning/10 text-warning border-warning/20',
     milestones: [
       'Partner Identification',
       'Cultural Research',
@@ -226,7 +226,7 @@ const projectTypes: ProjectType[] = [
     description: 'Design and launch unique travel experiences',
     icon: <Map className="h-6 w-6" />,
     category: 'Tourism',
-    color: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+    color: 'bg-success/10 text-success border-success/20',
     milestones: [
       'Market Research',
       'Experience Design',
@@ -244,7 +244,7 @@ const projectTypes: ProjectType[] = [
     description: 'Sustainable tourism projects with environmental focus',
     icon: <Mountain className="h-6 w-6" />,
     category: 'Tourism',
-    color: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+    color: 'bg-success/10 text-success border-success/20',
     milestones: [
       'Environmental Assessment',
       'Sustainability Planning',
@@ -263,7 +263,7 @@ const projectTypes: ProjectType[] = [
     description: 'Public art projects and interactive installations',
     icon: <Palette className="h-6 w-6" />,
     category: 'Arts',
-    color: 'bg-violet-100 text-violet-800 border-violet-200',
+    color: 'bg-primary/10 text-primary border-primary/20',
     milestones: [
       'Concept Development',
       'Site Selection',
@@ -281,7 +281,7 @@ const projectTypes: ProjectType[] = [
     description: 'Artist development programs and creative residencies',
     icon: <Brush className="h-6 w-6" />,
     category: 'Arts',
-    color: 'bg-violet-100 text-violet-800 border-violet-200',
+    color: 'bg-primary/10 text-primary border-primary/20',
     milestones: [
       'Artist Selection',
       'Residency Setup',
@@ -300,7 +300,7 @@ const projectTypes: ProjectType[] = [
     description: 'End-to-end book publishing and distribution',
     icon: <BookOpen className="h-6 w-6" />,
     category: 'Publishing',
-    color: 'bg-cyan-100 text-cyan-800 border-cyan-200',
+    color: 'bg-info/10 text-info border-info/20',
     milestones: [
       'Manuscript Review',
       'Editorial Process',
@@ -318,7 +318,7 @@ const projectTypes: ProjectType[] = [
     description: 'Digital publication creation and content strategy',
     icon: <Newspaper className="h-6 w-6" />,
     category: 'Publishing',
-    color: 'bg-cyan-100 text-cyan-800 border-cyan-200',
+    color: 'bg-info/10 text-info border-info/20',
     milestones: [
       'Content Strategy',
       'Editorial Calendar',
@@ -340,7 +340,7 @@ export const ProjectTypeSelector: React.FC<ProjectTypeSelectorProps> = ({
     <div className="space-y-4">
       <div>
         <h3 className="text-lg font-semibold mb-2">Choose Project Type</h3>
-        <p className="text-sm text-gray-600">
+        <p className="text-sm text-foreground">
           Select a project type to auto-populate relevant milestones, roles, and documents
         </p>
       </div>
@@ -352,7 +352,7 @@ export const ProjectTypeSelector: React.FC<ProjectTypeSelectorProps> = ({
             className={`cursor-pointer transition-all duration-200 hover:shadow-md ${
               selectedType === type.id 
                 ? 'ring-2 ring-brand-purple border-brand-purple bg-brand-purple/5' 
-                : 'hover:border-gray-300'
+                : 'hover:border-border'
             }`}
             onClick={() => onSelectType(type)}
           >
@@ -373,12 +373,12 @@ export const ProjectTypeSelector: React.FC<ProjectTypeSelectorProps> = ({
             <CardContent className="pt-0">
               <div className="space-y-2">
                 <div>
-                  <p className="text-xs font-medium text-gray-600 mb-1">Key Milestones:</p>
-                  <p className="text-xs text-gray-500">{type.milestones.slice(0, 3).join(', ')}...</p>
+                  <p className="text-xs font-medium text-foreground mb-1">Key Milestones:</p>
+                  <p className="text-xs text-foreground">{type.milestones.slice(0, 3).join(', ')}...</p>
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-gray-600 mb-1">Team Roles:</p>
-                  <p className="text-xs text-gray-500">{type.roles.slice(0, 2).join(', ')}...</p>
+                  <p className="text-xs font-medium text-foreground mb-1">Team Roles:</p>
+                  <p className="text-xs text-foreground">{type.roles.slice(0, 2).join(', ')}...</p>
                 </div>
               </div>
             </CardContent>

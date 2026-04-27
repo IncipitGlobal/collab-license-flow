@@ -174,52 +174,52 @@ const ProposalGeneratorPage = () => {
       case 'standard':
         return (
           <div className={baseClasses}>
-            <div className="w-full h-6 bg-gray-300 rounded mb-3"></div>
-            <div className="w-3/4 h-4 bg-gray-200 rounded mb-2"></div>
-            <div className="w-1/2 h-4 bg-gray-200 rounded mb-4"></div>
+            <div className="w-full h-6 bg-muted rounded mb-3"></div>
+            <div className="w-3/4 h-4 bg-muted rounded mb-2"></div>
+            <div className="w-1/2 h-4 bg-muted rounded mb-4"></div>
             <div className="space-y-1">
-              <div className="w-full h-3 bg-gray-100 rounded"></div>
-              <div className="w-full h-3 bg-gray-100 rounded"></div>
-              <div className="w-2/3 h-3 bg-gray-100 rounded"></div>
+              <div className="w-full h-3 bg-muted/40 rounded"></div>
+              <div className="w-full h-3 bg-muted/40 rounded"></div>
+              <div className="w-2/3 h-3 bg-muted/40 rounded"></div>
             </div>
           </div>
         );
       case 'modern':
         return (
           <div className={baseClasses}>
-            <div className="w-full h-6 bg-gradient-to-r from-purple-400 to-blue-400 rounded mb-3"></div>
-            <div className="w-3/4 h-4 bg-gray-200 rounded mb-2"></div>
-            <div className="w-1/2 h-4 bg-purple-200 rounded mb-4"></div>
+            <div className="w-full h-6 bg-gradient-to-r from-primary to-info rounded mb-3"></div>
+            <div className="w-3/4 h-4 bg-muted rounded mb-2"></div>
+            <div className="w-1/2 h-4 bg-primary/15 rounded mb-4"></div>
             <div className="space-y-1">
-              <div className="w-full h-3 bg-purple-50 rounded"></div>
-              <div className="w-full h-3 bg-blue-50 rounded"></div>
-              <div className="w-2/3 h-3 bg-purple-100 rounded"></div>
+              <div className="w-full h-3 bg-primary/10 rounded"></div>
+              <div className="w-full h-3 bg-info/10 rounded"></div>
+              <div className="w-2/3 h-3 bg-primary/10 rounded"></div>
             </div>
           </div>
         );
       case 'executive':
         return (
           <div className={baseClasses}>
-            <div className="w-3/4 h-4 bg-gray-900 rounded mb-3"></div>
-            <div className="w-1/2 h-4 bg-gray-200 rounded mb-2"></div>
-            <div className="w-2/3 h-4 bg-gray-200 rounded mb-4"></div>
+            <div className="w-3/4 h-4 bg-muted rounded mb-3"></div>
+            <div className="w-1/2 h-4 bg-muted rounded mb-2"></div>
+            <div className="w-2/3 h-4 bg-muted rounded mb-4"></div>
             <div className="space-y-2">
-              <div className="w-full h-3 bg-gray-50 rounded"></div>
-              <div className="w-full h-3 bg-gray-50 rounded"></div>
-              <div className="w-1/2 h-6 bg-gray-900 rounded"></div>
+              <div className="w-full h-3 bg-muted/40 rounded"></div>
+              <div className="w-full h-3 bg-muted/40 rounded"></div>
+              <div className="w-1/2 h-6 bg-muted rounded"></div>
             </div>
           </div>
         );
       case 'creative':
         return (
           <div className={baseClasses}>
-            <div className="w-3/4 h-4 bg-gradient-to-r from-pink-400 via-purple-400 to-indigo-400 rounded mb-3"></div>
-            <div className="w-1/2 h-4 bg-gray-200 rounded mb-2"></div>
-            <div className="w-2/3 h-4 bg-gradient-to-r from-orange-300 to-pink-300 rounded mb-4"></div>
+            <div className="w-3/4 h-4 bg-gradient-to-r from-destructive via-primary to-info rounded mb-3"></div>
+            <div className="w-1/2 h-4 bg-muted rounded mb-2"></div>
+            <div className="w-2/3 h-4 bg-gradient-to-r from-warning to-destructive rounded mb-4"></div>
             <div className="space-y-1">
-              <div className="w-full h-3 bg-gradient-to-r from-pink-100 to-purple-100 rounded"></div>
-              <div className="w-full h-3 bg-gradient-to-r from-blue-100 to-indigo-100 rounded"></div>
-              <div className="w-1/2 h-6 bg-gradient-to-r from-pink-300 to-purple-300 rounded"></div>
+              <div className="w-full h-3 bg-gradient-to-r from-destructive to-primary rounded"></div>
+              <div className="w-full h-3 bg-gradient-to-r from-info to-info rounded"></div>
+              <div className="w-1/2 h-6 bg-gradient-to-r from-destructive to-primary rounded"></div>
             </div>
           </div>
         );
@@ -642,7 +642,7 @@ const ProposalGeneratorPage = () => {
                       <h1 className={`text-3xl font-bold mb-4 ${
                         selectedTemplate.style === 'executive' ? 'text-foreground' :
                         selectedTemplate.style === 'modern' ? 'text-primary' :
-                        selectedTemplate.style === 'creative' ? 'bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent' :
+                        selectedTemplate.style === 'creative' ? 'bg-gradient-to-r from-destructive to-primary bg-clip-text text-transparent' :
                         'text-foreground'
                       }`}>
                         {proposalData.title || 'Proposal Title'}
@@ -658,7 +658,7 @@ const ProposalGeneratorPage = () => {
                       <section>
                         <h2 className={`text-xl font-semibold mb-4 ${
                           selectedTemplate.style === 'modern' ? 'text-primary' :
-                          selectedTemplate.style === 'creative' ? 'text-pink-600' :
+                          selectedTemplate.style === 'creative' ? 'text-destructive' :
                           'text-foreground'
                         }`}>
                           Project Overview
@@ -671,7 +671,7 @@ const ProposalGeneratorPage = () => {
                       <section>
                         <h2 className={`text-xl font-semibold mb-4 ${
                           selectedTemplate.style === 'modern' ? 'text-primary' :
-                          selectedTemplate.style === 'creative' ? 'text-pink-600' :
+                          selectedTemplate.style === 'creative' ? 'text-destructive' :
                           'text-foreground'
                         }`}>
                           Objectives
@@ -684,7 +684,7 @@ const ProposalGeneratorPage = () => {
                       <section>
                         <h2 className={`text-xl font-semibold mb-4 ${
                           selectedTemplate.style === 'modern' ? 'text-primary' :
-                          selectedTemplate.style === 'creative' ? 'text-pink-600' :
+                          selectedTemplate.style === 'creative' ? 'text-destructive' :
                           'text-foreground'
                         }`}>
                           Deliverables
@@ -708,7 +708,7 @@ const ProposalGeneratorPage = () => {
                       <section>
                         <h2 className={`text-xl font-semibold mb-4 ${
                           selectedTemplate.style === 'modern' ? 'text-primary' :
-                          selectedTemplate.style === 'creative' ? 'text-pink-600' :
+                          selectedTemplate.style === 'creative' ? 'text-destructive' :
                           'text-foreground'
                         }`}>
                           Terms & Conditions
