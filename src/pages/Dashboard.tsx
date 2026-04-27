@@ -46,7 +46,7 @@ const Dashboard = () => {
       title: "Projects & Licensing",
       description: "Connect projects with licensing agreements for seamless management",
       icon: <Briefcase size={24} />,
-      color: "bg-blue-500",
+      color: "bg-info",
       primaryButton: {
         label: "Go to Projects",
         path: "/projects"
@@ -60,7 +60,7 @@ const Dashboard = () => {
       title: "RoyalFin & Projects",
       description: "Track financial performance of your projects with built-in royalty management",
       icon: <DollarSign size={24} />,
-      color: "bg-purple-500",
+      color: "bg-primary",
       primaryButton: {
         label: "Go to RoyalFin",
         path: "/royalfin"
@@ -74,7 +74,7 @@ const Dashboard = () => {
       title: "Licensing & RoyalFin",
       description: "Seamlessly manage agreements and associated royalty payments in one place",
       icon: <BookOpen size={24} />,
-      color: "bg-emerald-500",
+      color: "bg-success",
       primaryButton: {
         label: "Go to Licensing",
         path: "/licensing"
