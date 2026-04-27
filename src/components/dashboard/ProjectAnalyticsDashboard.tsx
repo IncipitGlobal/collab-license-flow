@@ -106,7 +106,7 @@ export const ProjectAnalyticsDashboard: React.FC = () => {
               </div>
             </div>
             <div className="mt-4 flex items-center gap-2 text-sm">
-              <Badge variant="outline" className="bg-green-50 text-green-700">
+              <Badge variant="outline" className="bg-success/10 text-success">
                 +{completedProjects} completed
               </Badge>
             </div>
@@ -120,8 +120,8 @@ export const ProjectAnalyticsDashboard: React.FC = () => {
                 <p className="text-sm text-muted-foreground">Active Projects</p>
                 <p className="text-3xl font-bold">{activeProjects}</p>
               </div>
-              <div className="p-3 rounded-full bg-blue-100">
-                <Activity className="w-6 h-6 text-blue-600" />
+              <div className="p-3 rounded-full bg-info/10">
+                <Activity className="w-6 h-6 text-info" />
               </div>
             </div>
             <Progress value={(activeProjects / Math.max(totalProjects, 1)) * 100} className="mt-4" />
@@ -135,8 +135,8 @@ export const ProjectAnalyticsDashboard: React.FC = () => {
                 <p className="text-sm text-muted-foreground">Avg Progress</p>
                 <p className="text-3xl font-bold">{avgProgress}%</p>
               </div>
-              <div className="p-3 rounded-full bg-green-100">
-                <TrendingUp className="w-6 h-6 text-green-600" />
+              <div className="p-3 rounded-full bg-success/10">
+                <TrendingUp className="w-6 h-6 text-success" />
               </div>
             </div>
             <Progress value={avgProgress} className="mt-4" />
@@ -154,8 +154,8 @@ export const ProjectAnalyticsDashboard: React.FC = () => {
                     : 0}%
                 </p>
               </div>
-              <div className="p-3 rounded-full bg-purple-100">
-                <DollarSign className="w-6 h-6 text-purple-600" />
+              <div className="p-3 rounded-full bg-primary/10">
+                <DollarSign className="w-6 h-6 text-primary" />
               </div>
             </div>
             <p className="text-xs text-muted-foreground mt-4">
@@ -300,33 +300,33 @@ export const ProjectAnalyticsDashboard: React.FC = () => {
                 <CardDescription>Quick overview of project states</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
-                <div className="flex items-center justify-between p-3 rounded-lg bg-blue-50 border border-blue-200">
+                <div className="flex items-center justify-between p-3 rounded-lg bg-info/10 border border-info/20">
                   <div className="flex items-center gap-3">
-                    <Clock className="w-5 h-5 text-blue-600" />
+                    <Clock className="w-5 h-5 text-info" />
                     <span className="font-medium">Planning</span>
                   </div>
                   <Badge variant="secondary">{planningProjects}</Badge>
                 </div>
 
-                <div className="flex items-center justify-between p-3 rounded-lg bg-amber-50 border border-amber-200">
+                <div className="flex items-center justify-between p-3 rounded-lg bg-warning/10 border border-warning/20">
                   <div className="flex items-center gap-3">
-                    <Activity className="w-5 h-5 text-amber-600" />
+                    <Activity className="w-5 h-5 text-warning" />
                     <span className="font-medium">In Progress</span>
                   </div>
                   <Badge variant="secondary">{activeProjects}</Badge>
                 </div>
 
-                <div className="flex items-center justify-between p-3 rounded-lg bg-purple-50 border border-purple-200">
+                <div className="flex items-center justify-between p-3 rounded-lg bg-primary/10 border border-primary/20">
                   <div className="flex items-center gap-3">
-                    <AlertTriangle className="w-5 h-5 text-purple-600" />
+                    <AlertTriangle className="w-5 h-5 text-primary" />
                     <span className="font-medium">In Review</span>
                   </div>
                   <Badge variant="secondary">{projects.filter(p => p.status === 'review').length}</Badge>
                 </div>
 
-                <div className="flex items-center justify-between p-3 rounded-lg bg-green-50 border border-green-200">
+                <div className="flex items-center justify-between p-3 rounded-lg bg-success/10 border border-success/20">
                   <div className="flex items-center gap-3">
-                    <CheckCircle className="w-5 h-5 text-green-600" />
+                    <CheckCircle className="w-5 h-5 text-success" />
                     <span className="font-medium">Completed</span>
                   </div>
                   <Badge variant="secondary">{completedProjects}</Badge>

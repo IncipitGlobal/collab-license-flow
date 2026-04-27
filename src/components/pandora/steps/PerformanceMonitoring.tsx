@@ -250,7 +250,7 @@ export const PerformanceMonitoring: React.FC<StepProps> = ({ data, updateData })
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <BarChart3 className="w-5 h-5 text-blue-600" />
+            <BarChart3 className="w-5 h-5 text-info" />
             Advanced Performance Monitoring Dashboard
           </CardTitle>
           <p className="text-sm text-muted-foreground">
@@ -258,8 +258,8 @@ export const PerformanceMonitoring: React.FC<StepProps> = ({ data, updateData })
           </p>
           
           {/* Setup Progress Indicator */}
-          <div className="flex items-center gap-4 mt-4 p-4 bg-blue-50 rounded-lg">
-            <Monitor className="w-8 h-8 text-blue-600" />
+          <div className="flex items-center gap-4 mt-4 p-4 bg-info/10 rounded-lg">
+            <Monitor className="w-8 h-8 text-info" />
             <div className="flex-1">
               <h3 className="font-medium">Performance Monitoring Setup</h3>
               <p className="text-sm text-muted-foreground">
@@ -291,11 +291,11 @@ export const PerformanceMonitoring: React.FC<StepProps> = ({ data, updateData })
               />
               
               {/* Complete Dashboard Setup Call-to-Action */}
-              <Card className="border-dashed border-blue-200 bg-blue-50">
+              <Card className="border-dashed border-info/20 bg-info/10">
                 <CardContent className="pt-6">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <TrendingUp className="w-8 h-8 text-blue-600" />
+                      <TrendingUp className="w-8 h-8 text-info" />
                       <div>
                         <h3 className="font-medium">Dashboard Configuration</h3>
                         <p className="text-sm text-muted-foreground">
@@ -333,11 +333,11 @@ export const PerformanceMonitoring: React.FC<StepProps> = ({ data, updateData })
               />
               
               {/* Alerts Configuration Call-to-Action */}
-              <Card className="border-dashed border-yellow-200 bg-yellow-50">
+              <Card className="border-dashed border-warning/20 bg-warning/10">
                 <CardContent className="pt-6">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <Zap className="w-8 h-8 text-yellow-600" />
+                      <Zap className="w-8 h-8 text-warning" />
                       <div>
                         <h3 className="font-medium">Smart Alerts Setup</h3>
                         <p className="text-sm text-muted-foreground">
@@ -348,7 +348,7 @@ export const PerformanceMonitoring: React.FC<StepProps> = ({ data, updateData })
                     <Button 
                       onClick={() => setSetupProgress(prev => ({ ...prev, alertsConfigured: true }))}
                       disabled={setupProgress.alertsConfigured}
-                      className="bg-yellow-600 hover:bg-yellow-700"
+                      className="bg-warning hover:bg-warning"
                     >
                       {setupProgress.alertsConfigured ? (
                         <>
@@ -372,7 +372,7 @@ export const PerformanceMonitoring: React.FC<StepProps> = ({ data, updateData })
                     Connect external systems and data sources for comprehensive monitoring
                   </p>
                 </div>
-                <Button onClick={handleBrowseIntegrations} className="bg-purple-600 hover:bg-purple-700">
+                <Button onClick={handleBrowseIntegrations} className="bg-primary hover:bg-primary">
                   <Link className="w-4 h-4 mr-2" />
                   Browse Integrations
                 </Button>
@@ -454,11 +454,11 @@ export const PerformanceMonitoring: React.FC<StepProps> = ({ data, updateData })
               </Card>
 
               {/* Integration Setup Call-to-Action */}
-              <Card className="border-dashed border-green-200 bg-green-50">
+              <Card className="border-dashed border-success/20 bg-success/10">
                 <CardContent className="pt-6">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <Link className="w-8 h-8 text-green-600" />
+                      <Link className="w-8 h-8 text-success" />
                       <div>
                         <h3 className="font-medium">Integration Setup</h3>
                         <p className="text-sm text-muted-foreground">
@@ -469,7 +469,7 @@ export const PerformanceMonitoring: React.FC<StepProps> = ({ data, updateData })
                     <Button 
                       onClick={() => setSetupProgress(prev => ({ ...prev, integrationsConnected: true }))}
                       disabled={setupProgress.integrationsConnected}
-                      className="bg-green-600 hover:bg-green-700"
+                      className="bg-success hover:bg-success"
                     >
                       {setupProgress.integrationsConnected ? (
                         <>
@@ -494,7 +494,7 @@ export const PerformanceMonitoring: React.FC<StepProps> = ({ data, updateData })
           <div className="flex justify-end mt-6 pt-4 border-t">
             <Button 
               onClick={handleComplete} 
-              className="bg-green-600 hover:bg-green-700"
+              className="bg-success hover:bg-success"
               size="lg"
             >
               <CheckCircle className="w-5 h-5 mr-2" />
@@ -510,7 +510,7 @@ export const PerformanceMonitoring: React.FC<StepProps> = ({ data, updateData })
           <Card className="w-96">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Settings className="w-5 h-5 text-orange-600" />
+                <Settings className="w-5 h-5 text-warning" />
                 Complete Setup Required
               </CardTitle>
             </CardHeader>
@@ -523,25 +523,25 @@ export const PerformanceMonitoring: React.FC<StepProps> = ({ data, updateData })
                 <div className="space-y-2">
                   <div className="flex items-center gap-2">
                     {setupProgress.dashboardConfigured ? (
-                      <CheckCircle className="w-4 h-4 text-green-600" />
+                      <CheckCircle className="w-4 h-4 text-success" />
                     ) : (
-                      <div className="w-4 h-4 rounded-full border-2 border-gray-300" />
+                      <div className="w-4 h-4 rounded-full border-2 border-border" />
                     )}
                     <span className="text-sm">Configure Dashboard KPIs</span>
                   </div>
                   <div className="flex items-center gap-2">
                     {setupProgress.integrationsConnected ? (
-                      <CheckCircle className="w-4 h-4 text-green-600" />
+                      <CheckCircle className="w-4 h-4 text-success" />
                     ) : (
-                      <div className="w-4 h-4 rounded-full border-2 border-gray-300" />
+                      <div className="w-4 h-4 rounded-full border-2 border-border" />
                     )}
                     <span className="text-sm">Connect Key Integrations</span>
                   </div>
                   <div className="flex items-center gap-2">
                     {setupProgress.alertsConfigured ? (
-                      <CheckCircle className="w-4 h-4 text-green-600" />
+                      <CheckCircle className="w-4 h-4 text-success" />
                     ) : (
-                      <div className="w-4 h-4 rounded-full border-2 border-gray-300" />
+                      <div className="w-4 h-4 rounded-full border-2 border-border" />
                     )}
                     <span className="text-sm">Configure Smart Alerts</span>
                   </div>
@@ -577,7 +577,7 @@ export const PerformanceMonitoring: React.FC<StepProps> = ({ data, updateData })
           <Card className="w-full max-w-4xl max-h-[90vh] overflow-auto">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Link className="w-5 h-5 text-purple-600" />
+                <Link className="w-5 h-5 text-primary" />
                 Integration Marketplace
               </CardTitle>
             </CardHeader>

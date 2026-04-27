@@ -66,10 +66,10 @@ export const PaymentScheduleModal: React.FC<PaymentScheduleModalProps> = ({ open
 
   const getStatusBadge = (status: string) => {
     const variants = {
-      'Scheduled': 'bg-blue-50 text-blue-700 border-blue-200',
-      'Pending': 'bg-yellow-50 text-yellow-700 border-yellow-200',
-      'Processing': 'bg-purple-50 text-purple-700 border-purple-200',
-      'Draft': 'bg-gray-50 text-gray-700 border-gray-200'
+      'Scheduled': 'bg-info/10 text-info border-info/20',
+      'Pending': 'bg-warning/10 text-warning border-warning/20',
+      'Processing': 'bg-primary/10 text-primary border-primary/20',
+      'Draft': 'bg-muted/40 text-foreground border-border'
     };
     return <Badge variant="outline" className={variants[status as keyof typeof variants]}>{status}</Badge>;
   };
@@ -88,19 +88,19 @@ export const PaymentScheduleModal: React.FC<PaymentScheduleModalProps> = ({ open
           <div className="grid grid-cols-3 gap-4">
             <Card>
               <CardContent className="pt-6">
-                <div className="text-2xl font-bold text-blue-600">14</div>
+                <div className="text-2xl font-bold text-info">14</div>
                 <p className="text-sm text-muted-foreground mt-1">Scheduled</p>
               </CardContent>
             </Card>
             <Card>
               <CardContent className="pt-6">
-                <div className="text-2xl font-bold text-green-600">$138,410</div>
+                <div className="text-2xl font-bold text-success">$138,410</div>
                 <p className="text-sm text-muted-foreground mt-1">Total Amount</p>
               </CardContent>
             </Card>
             <Card>
               <CardContent className="pt-6">
-                <div className="text-2xl font-bold text-orange-600">7 Days</div>
+                <div className="text-2xl font-bold text-warning">7 Days</div>
                 <p className="text-sm text-muted-foreground mt-1">Next Payment</p>
               </CardContent>
             </Card>
@@ -114,8 +114,8 @@ export const PaymentScheduleModal: React.FC<PaymentScheduleModalProps> = ({ open
               <Card key={payment.id} className="p-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-4">
-                    <div className="bg-blue-50 p-2 rounded-lg">
-                      <DollarSign className="h-5 w-5 text-blue-600" />
+                    <div className="bg-info/10 p-2 rounded-lg">
+                      <DollarSign className="h-5 w-5 text-info" />
                     </div>
                     <div>
                       <p className="font-medium">{payment.recipient}</p>
@@ -201,11 +201,11 @@ export const ProcessPaymentModal: React.FC<ProcessPaymentModalProps> = ({ open, 
         </DialogHeader>
         
         <div className="space-y-4 py-4">
-          <Card className="bg-blue-50 border-blue-200">
+          <Card className="bg-info/10 border-info/20">
             <CardContent className="pt-6">
               <div className="flex justify-between items-center mb-2">
                 <span className="text-sm font-medium">Payment Amount</span>
-                <span className="text-2xl font-bold text-blue-600">$42,780.00</span>
+                <span className="text-2xl font-bold text-info">$42,780.00</span>
               </div>
               <div className="flex justify-between items-center text-sm">
                 <span className="text-muted-foreground">Recipient</span>
@@ -551,13 +551,13 @@ export const PaymentViewModal: React.FC<PaymentViewModalProps> = ({ open, onOpen
   const getStatusIcon = (status: string) => {
     switch (status) {
       case 'Completed':
-        return <CheckCircle className="h-5 w-5 text-green-600" />;
+        return <CheckCircle className="h-5 w-5 text-success" />;
       case 'Processing':
-        return <Clock className="h-5 w-5 text-blue-600" />;
+        return <Clock className="h-5 w-5 text-info" />;
       case 'Scheduled':
-        return <CalendarIcon className="h-5 w-5 text-blue-600" />;
+        return <CalendarIcon className="h-5 w-5 text-info" />;
       default:
-        return <AlertCircle className="h-5 w-5 text-yellow-600" />;
+        return <AlertCircle className="h-5 w-5 text-warning" />;
     }
   };
 
@@ -580,7 +580,7 @@ export const PaymentViewModal: React.FC<PaymentViewModalProps> = ({ open, onOpen
                   {getStatusIcon(mockPaymentDetails.status)}
                   <span className="ml-2">Payment Overview</span>
                 </span>
-                <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200">
+                <Badge variant="outline" className="bg-info/10 text-info border-info/20">
                   {mockPaymentDetails.status}
                 </Badge>
               </CardTitle>
@@ -593,7 +593,7 @@ export const PaymentViewModal: React.FC<PaymentViewModalProps> = ({ open, onOpen
                 </div>
                 <div>
                   <Label className="text-sm text-muted-foreground">Amount</Label>
-                  <p className="font-medium text-green-600 text-lg">{mockPaymentDetails.amount}</p>
+                  <p className="font-medium text-success text-lg">{mockPaymentDetails.amount}</p>
                 </div>
                 <div>
                   <Label className="text-sm text-muted-foreground">Recipient</Label>
@@ -659,14 +659,14 @@ export const PaymentViewModal: React.FC<PaymentViewModalProps> = ({ open, onOpen
                   <span>Gross Amount</span>
                   <span className="font-medium">{mockPaymentDetails.transactionDetails.grossAmount}</span>
                 </div>
-                <div className="flex justify-between text-red-600">
+                <div className="flex justify-between text-destructive">
                   <span>Processing Fee</span>
                   <span>{mockPaymentDetails.transactionDetails.processingFee}</span>
                 </div>
                 <Separator />
                 <div className="flex justify-between text-lg font-semibold">
                   <span>Net Amount</span>
-                  <span className="text-green-600">{mockPaymentDetails.transactionDetails.netAmount}</span>
+                  <span className="text-success">{mockPaymentDetails.transactionDetails.netAmount}</span>
                 </div>
                 <div className="flex justify-between text-sm text-muted-foreground">
                   <span>Reference</span>
@@ -755,7 +755,7 @@ export const PaymentActionsMenu: React.FC<PaymentActionsMenuProps> = ({
         {paymentStatus !== 'Completed' && (
           <DropdownMenuItem 
             onClick={onCancel}
-            className="text-red-600"
+            className="text-destructive"
           >
             <Trash className="mr-2 h-4 w-4" />
             Cancel Payment

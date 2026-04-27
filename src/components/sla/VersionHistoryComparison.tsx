@@ -315,19 +315,19 @@ export const VersionHistoryComparison: React.FC<VersionHistoryComparisonProps> =
                     <div key={index} className="p-4 hover:bg-muted/30 transition-colors">
                       <div className="flex items-start gap-3">
                         {diff.type === 'added' && (
-                          <Badge variant="default" className="bg-green-500/10 text-green-600 border-green-500/20">
+                          <Badge variant="default" className="bg-success/10 text-success border-success/40">
                             <Plus className="h-3 w-3 mr-1" />
                             Added
                           </Badge>
                         )}
                         {diff.type === 'removed' && (
-                          <Badge variant="default" className="bg-red-500/10 text-red-600 border-red-500/20">
+                          <Badge variant="default" className="bg-destructive/10 text-destructive border-destructive/40">
                             <Minus className="h-3 w-3 mr-1" />
                             Removed
                           </Badge>
                         )}
                         {diff.type === 'changed' && (
-                          <Badge variant="default" className="bg-amber-500/10 text-amber-600 border-amber-500/20">
+                          <Badge variant="default" className="bg-warning/10 text-warning border-warning/40">
                             <RefreshCw className="h-3 w-3 mr-1" />
                             Changed
                           </Badge>
@@ -337,16 +337,16 @@ export const VersionHistoryComparison: React.FC<VersionHistoryComparisonProps> =
                           <div className="mt-2 space-y-1">
                             {(diff.type === 'removed' || diff.type === 'changed') && (
                               <div className="flex items-start gap-2 text-sm">
-                                <span className="text-red-500 font-mono">−</span>
-                                <span className="text-muted-foreground bg-red-500/5 px-2 py-1 rounded font-mono text-xs break-all">
+                                <span className="text-destructive font-mono">−</span>
+                                <span className="text-muted-foreground bg-destructive/5 px-2 py-1 rounded font-mono text-xs break-all">
                                   {formatValue(diff.oldValue)}
                                 </span>
                               </div>
                             )}
                             {(diff.type === 'added' || diff.type === 'changed') && (
                               <div className="flex items-start gap-2 text-sm">
-                                <span className="text-green-500 font-mono">+</span>
-                                <span className="text-foreground bg-green-500/5 px-2 py-1 rounded font-mono text-xs break-all">
+                                <span className="text-success font-mono">+</span>
+                                <span className="text-foreground bg-success/5 px-2 py-1 rounded font-mono text-xs break-all">
                                   {formatValue(diff.newValue)}
                                 </span>
                               </div>

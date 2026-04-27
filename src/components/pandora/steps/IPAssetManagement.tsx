@@ -165,7 +165,7 @@ export const IPAssetManagement: React.FC<IPAssetManagementProps> = ({
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Shield className="w-5 h-5 text-green-600" />
+            <Shield className="w-5 h-5 text-success" />
             IP Asset Management via IGL Nexus
           </CardTitle>
           <p className="text-sm text-muted-foreground">
@@ -181,13 +181,13 @@ export const IPAssetManagement: React.FC<IPAssetManagementProps> = ({
 
             <TabsContent value="add-asset" className="space-y-4">
               {/* IGL Nexus Integration Notice */}
-              <Card className="bg-blue-50 border-blue-200">
+              <Card className="bg-info/10 border-info/20">
                 <CardContent className="pt-6">
                   <div className="flex items-start gap-3">
-                    <Database className="w-5 h-5 text-blue-600 mt-0.5" />
+                    <Database className="w-5 h-5 text-info mt-0.5" />
                     <div>
-                      <h3 className="font-medium text-blue-900">IGL Nexus Integration</h3>
-                      <p className="text-sm text-blue-700 mt-1">
+                      <h3 className="font-medium text-info">IGL Nexus Integration</h3>
+                      <p className="text-sm text-info mt-1">
                         Enter your IGL Nexus certificate ID to automatically retrieve asset data, hash codes, and metadata. 
                         No manual file upload required - everything is fetched from the registry.
                       </p>
@@ -215,7 +215,7 @@ export const IPAssetManagement: React.FC<IPAssetManagementProps> = ({
                       <Button
                         onClick={verifyIGLCertificate}
                         disabled={isVerifying || !newAsset.certificateId}
-                        className="bg-blue-600 hover:bg-blue-700"
+                        className="bg-info hover:bg-info"
                       >
                         {isVerifying ? (
                           <>
@@ -236,9 +236,9 @@ export const IPAssetManagement: React.FC<IPAssetManagementProps> = ({
                   </div>
 
                   {newAsset.hash && (
-                    <Card className="bg-green-50 border-green-200">
+                    <Card className="bg-success/10 border-success/20">
                       <CardHeader>
-                        <CardTitle className="text-green-800 flex items-center gap-2 text-base">
+                        <CardTitle className="text-success flex items-center gap-2 text-base">
                           <CheckCircle className="w-5 h-5" />
                           Asset Retrieved Successfully
                         </CardTitle>
@@ -277,7 +277,7 @@ export const IPAssetManagement: React.FC<IPAssetManagementProps> = ({
                             <Input
                               value={newAsset.hash}
                               readOnly
-                              className="mt-1 font-mono text-xs bg-gray-50"
+                              className="mt-1 font-mono text-xs bg-muted/40"
                             />
                           </div>
                         </div>
@@ -352,7 +352,7 @@ export const IPAssetManagement: React.FC<IPAssetManagementProps> = ({
                       {/* Optional Reference File Upload */}
                       <div className="space-y-2">
                         <Label>Optional Reference File</Label>
-                        <div className="p-4 border-2 border-dashed border-gray-300 rounded-lg text-center">
+                        <div className="p-4 border-2 border-dashed border-border rounded-lg text-center">
                           <input
                             type="file"
                             onChange={handleOptionalFileUpload}
@@ -371,7 +371,7 @@ export const IPAssetManagement: React.FC<IPAssetManagementProps> = ({
                             Optional: Attach a reference file for internal use (not required for licensing)
                           </p>
                           {newAsset.file && (
-                            <p className="text-sm text-green-600 mt-2">
+                            <p className="text-sm text-success mt-2">
                               <CheckCircle className="w-4 h-4 inline mr-1" />
                               {newAsset.file.name} attached
                             </p>
@@ -411,10 +411,10 @@ export const IPAssetManagement: React.FC<IPAssetManagementProps> = ({
                       <div key={asset.id} className="p-4 border rounded-lg">
                         <div className="flex items-start justify-between mb-4">
                           <div className="flex items-center gap-3">
-                            <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center">
+                            <div className="w-12 h-12 bg-muted/40 rounded-lg flex items-center justify-center">
                               {assetTypes.find(t => t.value === asset.type)?.icon && (
                                 React.createElement(assetTypes.find(t => t.value === asset.type)!.icon, {
-                                  className: "w-6 h-6 text-gray-600"
+                                  className: "w-6 h-6 text-foreground"
                                 })
                               )}
                             </div>
@@ -424,7 +424,7 @@ export const IPAssetManagement: React.FC<IPAssetManagementProps> = ({
                                 {asset.type} • {asset.exclusivity}
                               </div>
                               {asset.certificateId && (
-                                <div className="text-xs text-blue-600 flex items-center gap-1">
+                                <div className="text-xs text-info flex items-center gap-1">
                                   <Link className="w-3 h-3" />
                                   IGL: {asset.certificateId}
                                 </div>
@@ -446,13 +446,13 @@ export const IPAssetManagement: React.FC<IPAssetManagementProps> = ({
                         </div>
 
                         {asset.description && (
-                          <p className="text-sm text-gray-600 mb-3">{asset.description}</p>
+                          <p className="text-sm text-foreground mb-3">{asset.description}</p>
                         )}
 
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                           <div>
                             <div className="text-sm font-medium">Usage Rights</div>
-                            <div className="text-sm text-gray-600">
+                            <div className="text-sm text-foreground">
                               {asset.usageRights?.join(', ') || 'Not specified'}
                             </div>
                           </div>
@@ -468,7 +468,7 @@ export const IPAssetManagement: React.FC<IPAssetManagementProps> = ({
                           </div>
                           <div>
                             <div className="text-sm font-medium">Verified Hash</div>
-                            <div className="text-xs font-mono text-gray-500">
+                            <div className="text-xs font-mono text-foreground">
                               {asset.hash?.substring(0, 20)}...
                             </div>
                           </div>
@@ -478,7 +478,7 @@ export const IPAssetManagement: React.FC<IPAssetManagementProps> = ({
                   </div>
                 </div>
               ) : (
-                <div className="text-center py-8 text-gray-500">
+                <div className="text-center py-8 text-foreground">
                   <Database className="w-12 h-12 mx-auto mb-3 opacity-50" />
                   <p>No IP assets added yet</p>
                   <p className="text-sm">Enter an IGL Nexus certificate ID to retrieve your first asset</p>
@@ -490,13 +490,13 @@ export const IPAssetManagement: React.FC<IPAssetManagementProps> = ({
       </Card>
 
       {data.assets && data.assets.length > 0 && (
-        <Card className="bg-green-50 border-green-200">
+        <Card className="bg-success/10 border-success/20">
           <CardContent className="pt-6">
             <div className="flex items-center gap-2">
-              <CheckCircle className="w-5 h-5 text-green-600" />
-              <span className="font-medium text-green-900">IP Assets Configured</span>
+              <CheckCircle className="w-5 h-5 text-success" />
+              <span className="font-medium text-success">IP Assets Configured</span>
             </div>
-            <p className="text-sm text-green-600 mt-1">
+            <p className="text-sm text-success mt-1">
               {data.assets.length} IP asset{data.assets.length !== 1 ? 's' : ''} retrieved from IGL Nexus and ready for licensing
             </p>
           </CardContent>

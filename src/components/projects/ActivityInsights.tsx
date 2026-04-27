@@ -55,19 +55,19 @@ const ActivityInsights: React.FC<ActivityInsightsProps> = ({ projectId }) => {
 
   const getStatusColor = (status: string) => {
     switch(status) {
-      case 'good': return 'bg-green-500';
-      case 'warning': return 'bg-amber-500';
-      case 'critical': return 'bg-red-500';
-      default: return 'bg-gray-300';
+      case 'good': return 'bg-success';
+      case 'warning': return 'bg-warning';
+      case 'critical': return 'bg-destructive';
+      default: return 'bg-muted';
     }
   };
 
   const getPriorityColor = (priority: string) => {
     switch(priority) {
-      case 'high': return 'bg-red-100 text-red-800';
-      case 'medium': return 'bg-amber-100 text-amber-800';
-      case 'low': return 'bg-blue-100 text-blue-800';
-      default: return 'bg-gray-100 text-gray-800';
+      case 'high': return 'bg-destructive/10 text-destructive';
+      case 'medium': return 'bg-warning/10 text-warning';
+      case 'low': return 'bg-info/10 text-info';
+      default: return 'bg-muted/40 text-foreground';
     }
   };
 
@@ -97,8 +97,8 @@ const ActivityInsights: React.FC<ActivityInsightsProps> = ({ projectId }) => {
                       <span className="text-sm font-bold">{metric.score}/100</span>
                       <Badge 
                         className={metric.change > 0 
-                          ? "bg-green-100 text-green-800" 
-                          : "bg-amber-100 text-amber-800"}
+                          ? "bg-success/10 text-success" 
+                          : "bg-warning/10 text-warning"}
                       >
                         {metric.change > 0 ? (
                           <TrendingUp size={14} className="mr-1" />
@@ -111,7 +111,7 @@ const ActivityInsights: React.FC<ActivityInsightsProps> = ({ projectId }) => {
                   </div>
                   <CustomProgress 
                     value={metric.score} 
-                    className="h-2 bg-gray-100" 
+                    className="h-2 bg-muted/40" 
                     indicatorClassName={getStatusColor(metric.status)} 
                   />
                 </div>
@@ -128,7 +128,7 @@ const ActivityInsights: React.FC<ActivityInsightsProps> = ({ projectId }) => {
           <CardContent>
             <div className="space-y-3">
               {recommendedActions.map((action, i) => (
-                <div key={i} className="flex items-center justify-between p-3 rounded-md bg-gray-50">
+                <div key={i} className="flex items-center justify-between p-3 rounded-md bg-muted/40">
                   <div className="flex items-center gap-3">
                     <div className={`h-2 w-2 rounded-full ${getPriorityColor(action.priority).split(' ')[0].replace('bg-', 'bg-')}`}></div>
                     <span className="font-medium">{action.title}</span>
@@ -157,28 +157,28 @@ const ActivityInsights: React.FC<ActivityInsightsProps> = ({ projectId }) => {
               <div key={i} className="p-4 border rounded-md">
                 <div className="flex justify-between items-start mb-2">
                   <div className="flex items-center gap-2">
-                    <AlertTriangle size={18} className="text-amber-500" />
+                    <AlertTriangle size={18} className="text-warning" />
                     <h3 className="font-medium text-lg">{risk.title}</h3>
                   </div>
                   <Badge className={risk.impact === 'High' 
-                    ? "bg-red-100 text-red-800" 
-                    : "bg-amber-100 text-amber-800"}
+                    ? "bg-destructive/10 text-destructive" 
+                    : "bg-warning/10 text-warning"}
                   >
                     {risk.impact} Impact
                   </Badge>
                 </div>
                 
-                <p className="text-gray-600 mb-3">{risk.description}</p>
+                <p className="text-foreground mb-3">{risk.description}</p>
                 
                 <div className="mb-4">
                   <div className="flex justify-between items-center mb-1">
-                    <span className="text-sm text-gray-500">Probability</span>
+                    <span className="text-sm text-foreground">Probability</span>
                     <span className="text-sm font-medium">{risk.probabilityScore}%</span>
                   </div>
                   <CustomProgress 
                     value={risk.probabilityScore} 
-                    className="h-2 bg-gray-100" 
-                    indicatorClassName={risk.probabilityScore > 80 ? "bg-red-500" : "bg-amber-500"} 
+                    className="h-2 bg-muted/40" 
+                    indicatorClassName={risk.probabilityScore > 80 ? "bg-destructive" : "bg-warning"} 
                   />
                 </div>
                 
@@ -186,7 +186,7 @@ const ActivityInsights: React.FC<ActivityInsightsProps> = ({ projectId }) => {
                   <h4 className="font-medium mb-2">Suggested Actions:</h4>
                   <ul className="list-disc pl-5 space-y-1">
                     {risk.suggestedActions.map((action, j) => (
-                      <li key={j} className="text-sm text-gray-600">{action}</li>
+                      <li key={j} className="text-sm text-foreground">{action}</li>
                     ))}
                   </ul>
                 </div>

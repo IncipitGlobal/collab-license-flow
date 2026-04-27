@@ -122,7 +122,7 @@ export const DownstreamDistribution: React.FC<DownstreamDistributionProps> = ({ 
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <TrendingUp className="w-5 h-5 text-blue-600" />
+            <TrendingUp className="w-5 h-5 text-info" />
             Downstream Distribution Network
           </CardTitle>
           <p className="text-sm text-muted-foreground">
@@ -246,8 +246,8 @@ export const DownstreamDistribution: React.FC<DownstreamDistributionProps> = ({ 
                     <div key={distributor.id} className="p-4 border rounded-lg">
                       <div className="flex items-start justify-between mb-4">
                         <div className="flex items-center gap-3">
-                          <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
-                            <Building className="w-6 h-6 text-blue-600" />
+                          <div className="w-12 h-12 bg-info/10 rounded-lg flex items-center justify-center">
+                            <Building className="w-6 h-6 text-info" />
                           </div>
                           <div>
                             <div className="font-medium">{distributor.distributorName}</div>
@@ -274,13 +274,13 @@ export const DownstreamDistribution: React.FC<DownstreamDistributionProps> = ({ 
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                         <div>
                           <div className="font-medium">Minimum Volume</div>
-                          <div className="text-gray-600">
+                          <div className="text-foreground">
                             ${distributor.minimumVolume?.toLocaleString() || 'Not specified'}
                           </div>
                         </div>
                         <div>
                           <div className="font-medium">Contact</div>
-                          <div className="text-gray-600">
+                          <div className="text-foreground">
                             {distributor.contactInfo || 'Not provided'}
                           </div>
                         </div>
@@ -289,7 +289,7 @@ export const DownstreamDistribution: React.FC<DownstreamDistributionProps> = ({ 
                       {distributor.performanceTargets && (
                         <div className="mt-3">
                           <div className="font-medium text-sm">Performance Targets</div>
-                          <div className="text-gray-600 text-sm">
+                          <div className="text-foreground text-sm">
                             {distributor.performanceTargets}
                           </div>
                         </div>
@@ -409,7 +409,7 @@ export const DownstreamDistribution: React.FC<DownstreamDistributionProps> = ({ 
               <Card>
                 <CardHeader>
                   <CardTitle className="text-lg flex items-center gap-2">
-                    <BarChart3 className="w-5 h-5 text-green-600" />
+                    <BarChart3 className="w-5 h-5 text-success" />
                     Distribution Performance Tracking
                   </CardTitle>
                   <p className="text-sm text-muted-foreground">
@@ -418,37 +418,37 @@ export const DownstreamDistribution: React.FC<DownstreamDistributionProps> = ({ 
                 </CardHeader>
                 <CardContent className="space-y-6">
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div className="p-4 bg-blue-50 rounded-lg">
+                    <div className="p-4 bg-info/10 rounded-lg">
                       <div className="flex items-center gap-2 mb-2">
-                        <Network className="w-5 h-5 text-blue-600" />
+                        <Network className="w-5 h-5 text-info" />
                         <span className="font-medium">Network Size</span>
                       </div>
-                      <div className="text-2xl font-bold text-blue-700">
+                      <div className="text-2xl font-bold text-info">
                         {data.downstreamDistributors?.length || 0}
                       </div>
-                      <div className="text-sm text-blue-600">Active Distributors</div>
+                      <div className="text-sm text-info">Active Distributors</div>
                     </div>
 
-                    <div className="p-4 bg-green-50 rounded-lg">
+                    <div className="p-4 bg-success/10 rounded-lg">
                       <div className="flex items-center gap-2 mb-2">
-                        <Globe className="w-5 h-5 text-green-600" />
+                        <Globe className="w-5 h-5 text-success" />
                         <span className="font-medium">Coverage</span>
                       </div>
-                      <div className="text-2xl font-bold text-green-700">
+                      <div className="text-2xl font-bold text-success">
                         {new Set(data.downstreamDistributors?.map(d => d.region)).size || 0}
                       </div>
-                      <div className="text-sm text-green-600">Regions</div>
+                      <div className="text-sm text-success">Regions</div>
                     </div>
 
-                    <div className="p-4 bg-yellow-50 rounded-lg">
+                    <div className="p-4 bg-warning/10 rounded-lg">
                       <div className="flex items-center gap-2 mb-2">
-                        <Target className="w-5 h-5 text-yellow-600" />
+                        <Target className="w-5 h-5 text-warning" />
                         <span className="font-medium">Performance</span>
                       </div>
-                      <div className="text-2xl font-bold text-yellow-700">
+                      <div className="text-2xl font-bold text-warning">
                         {data.downstreamDistributors?.filter(d => d.performanceTargets).length || 0}
                       </div>
-                      <div className="text-sm text-yellow-600">With Targets</div>
+                      <div className="text-sm text-warning">With Targets</div>
                     </div>
                   </div>
 
@@ -461,7 +461,7 @@ export const DownstreamDistribution: React.FC<DownstreamDistributionProps> = ({ 
                           return (
                             <div key={region} className="flex items-center justify-between p-3 border rounded-lg">
                               <div className="flex items-center gap-2">
-                                <MapPin className="w-4 h-4 text-gray-600" />
+                                <MapPin className="w-4 h-4 text-foreground" />
                                 <span className="font-medium">{region}</span>
                               </div>
                               <div className="flex items-center gap-2">
@@ -477,7 +477,7 @@ export const DownstreamDistribution: React.FC<DownstreamDistributionProps> = ({ 
                         })}
                       </div>
                     ) : (
-                      <div className="text-center py-8 text-gray-500">
+                      <div className="text-center py-8 text-foreground">
                         <TrendingUp className="w-12 h-12 mx-auto mb-3 opacity-50" />
                         <p>No distributors configured yet</p>
                         <p className="text-sm">Add distributors to track performance</p>
@@ -493,32 +493,32 @@ export const DownstreamDistribution: React.FC<DownstreamDistributionProps> = ({ 
 
       {/* Summary */}
       {data.downstreamDistributors && data.downstreamDistributors.length > 0 && (
-        <Card className="bg-blue-50 border-blue-200">
+        <Card className="bg-info/10 border-info/20">
           <CardContent className="pt-6">
             <div className="flex items-center gap-2 mb-2">
-              <TrendingUp className="w-5 h-5 text-blue-600" />
-              <span className="font-medium text-blue-900">Distribution Network Summary</span>
+              <TrendingUp className="w-5 h-5 text-info" />
+              <span className="font-medium text-info">Distribution Network Summary</span>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-sm">
               <div>
                 <span className="font-medium">Total Distributors:</span>
-                <p className="text-blue-700">{data.downstreamDistributors.length}</p>
+                <p className="text-info">{data.downstreamDistributors.length}</p>
               </div>
               <div>
                 <span className="font-medium">Regions Covered:</span>
-                <p className="text-blue-700">
+                <p className="text-info">
                   {new Set(data.downstreamDistributors.map(d => d.region)).size}
                 </p>
               </div>
               <div>
                 <span className="font-medium">Primary Sales:</span>
-                <p className="text-blue-700">
+                <p className="text-info">
                   {data.primarySalePermissions ? 'Allowed' : 'Restricted'}
                 </p>
               </div>
               <div>
                 <span className="font-medium">Secondary Sales:</span>
-                <p className="text-blue-700">
+                <p className="text-info">
                   {data.secondarySalePermissions ? 'Allowed' : 'Restricted'}
                 </p>
               </div>

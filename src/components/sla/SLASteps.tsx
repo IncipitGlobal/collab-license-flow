@@ -43,13 +43,13 @@ export const SLASteps: React.FC<SLAStepsProps> = ({
     
     switch (status) {
       case 'completed':
-        return <CheckCircle className="w-4 h-4 text-green-600" />;
+        return <CheckCircle className="w-4 h-4 text-success" />;
       case 'error':
-        return <AlertCircle className="w-4 h-4 text-red-600" />;
+        return <AlertCircle className="w-4 h-4 text-destructive" />;
       case 'active':
-        return <Circle className="w-4 h-4 text-blue-600 fill-current" />;
+        return <Circle className="w-4 h-4 text-info fill-current" />;
       default:
-        return <Circle className="w-4 h-4 text-gray-400" />;
+        return <Circle className="w-4 h-4 text-muted-foreground" />;
     }
   };
 
@@ -67,10 +67,10 @@ export const SLASteps: React.FC<SLAStepsProps> = ({
                 key={step.id}
                 className={cn(
                   "flex items-center gap-3 p-3 rounded-lg cursor-pointer transition-colors",
-                  status === 'active' && "bg-blue-50 border border-blue-200",
-                  status === 'completed' && "bg-green-50 border border-green-200",
-                  status === 'error' && "bg-red-50 border border-red-200",
-                  status === 'pending' && "hover:bg-gray-50"
+                  status === 'active' && "bg-info/10 border border-info/20",
+                  status === 'completed' && "bg-success/10 border border-success/20",
+                  status === 'error' && "bg-destructive/10 border border-destructive/20",
+                  status === 'pending' && "hover:bg-muted/40"
                 )}
                 onClick={() => onStepClick(step.id)}
               >
@@ -82,9 +82,9 @@ export const SLASteps: React.FC<SLAStepsProps> = ({
                   <div className="flex items-center gap-2">
                     <span className={cn(
                       "text-sm font-medium",
-                      status === 'active' && "text-blue-900",
-                      status === 'completed' && "text-green-900",
-                      status === 'error' && "text-red-900"
+                      status === 'active' && "text-info",
+                      status === 'completed' && "text-success",
+                      status === 'error' && "text-destructive"
                     )}>
                       {step.id}. {step.name}
                     </span>
@@ -98,7 +98,7 @@ export const SLASteps: React.FC<SLAStepsProps> = ({
                   {hasErrors && (
                     <div className="mt-1">
                       {validationErrors[`step${step.id}`].map((error, index) => (
-                        <p key={index} className="text-xs text-red-600">
+                        <p key={index} className="text-xs text-destructive">
                           {error}
                         </p>
                       ))}

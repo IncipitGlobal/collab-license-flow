@@ -92,16 +92,16 @@ export const AmendmentTermination: React.FC<AmendmentTerminationProps> = ({ data
       {agreementId && (
         <Card className={
           agreementStatus === 'terminated' ? 'border-destructive bg-destructive/5' :
-          agreementStatus === 'breached' ? 'border-orange-500 bg-orange-50' :
-          'border-green-500 bg-green-50'
+          agreementStatus === 'breached' ? 'border-warning/40 bg-warning/10' :
+          'border-success/40 bg-success/10'
         }>
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className={`w-3 h-3 rounded-full ${
-                  agreementStatus === 'active' ? 'bg-green-500 animate-pulse' :
-                  agreementStatus === 'breached' ? 'bg-orange-500' :
-                  'bg-red-500'
+                  agreementStatus === 'active' ? 'bg-success animate-pulse' :
+                  agreementStatus === 'breached' ? 'bg-warning' :
+                  'bg-destructive'
                 }`} />
                 <div>
                   <Label className="text-sm font-medium">Agreement Status</Label>
@@ -124,7 +124,7 @@ export const AmendmentTermination: React.FC<AmendmentTerminationProps> = ({ data
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <FileEdit className="w-5 h-5 text-blue-600" />
+            <FileEdit className="w-5 h-5 text-info" />
             Amendment Procedures
           </CardTitle>
         </CardHeader>
@@ -145,8 +145,8 @@ export const AmendmentTermination: React.FC<AmendmentTerminationProps> = ({ data
             </p>
           </div>
 
-          <Card className="bg-blue-50 border-blue-200">
-            <CardContent className="pt-4 text-sm text-blue-700">
+          <Card className="bg-info/10 border-info/20">
+            <CardContent className="pt-4 text-sm text-info">
               <p className="font-medium mb-2">Best Practice:</p>
               <ul className="space-y-1 text-xs list-disc list-inside">
                 <li>Require written consent from all parties</li>
@@ -163,7 +163,7 @@ export const AmendmentTermination: React.FC<AmendmentTerminationProps> = ({ data
         <CardHeader>
           <div className="flex items-center justify-between">
             <CardTitle className="flex items-center gap-2">
-              <XCircle className="w-5 h-5 text-red-600" />
+              <XCircle className="w-5 h-5 text-destructive" />
               Termination Conditions
             </CardTitle>
             {agreementId && (
@@ -327,11 +327,11 @@ export const AmendmentTermination: React.FC<AmendmentTerminationProps> = ({ data
             </p>
           </div>
 
-          <Card className="bg-amber-50 border-amber-200">
+          <Card className="bg-warning/10 border-warning/20">
             <CardContent className="pt-4">
               <div className="flex items-start gap-2">
-                <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
-                <div className="text-sm text-amber-700">
+                <AlertTriangle className="w-5 h-5 text-warning flex-shrink-0 mt-0.5" />
+                <div className="text-sm text-warning">
                   <p className="font-medium mb-1">Important Considerations:</p>
                   <ul className="space-y-1 text-xs list-disc list-inside">
                     <li>Wind-down period for existing product inventory</li>
@@ -348,9 +348,9 @@ export const AmendmentTermination: React.FC<AmendmentTerminationProps> = ({ data
       </Card>
 
       {isComplete && (
-        <Card className="bg-green-50 border-green-200">
+        <Card className="bg-success/10 border-success/20">
           <CardContent className="pt-6">
-            <div className="flex items-center gap-2 text-green-700">
+            <div className="flex items-center gap-2 text-success">
               <CheckCircle className="w-5 h-5" />
               <span className="font-medium">
                 Amendment and termination procedures complete

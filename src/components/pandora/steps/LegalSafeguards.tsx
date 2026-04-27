@@ -76,7 +76,7 @@ export const LegalSafeguards: React.FC<LegalSafeguardsProps> = ({ data, updateDa
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Shield className="w-5 h-5 text-red-600" />
+            <Shield className="w-5 h-5 text-destructive" />
             Legal Safeguards & Risk Management
           </CardTitle>
           <p className="text-sm text-muted-foreground">
@@ -101,7 +101,7 @@ export const LegalSafeguards: React.FC<LegalSafeguardsProps> = ({ data, updateDa
                   <div className="space-y-2">
                     <Label htmlFor="liability-cap">Maximum Liability Cap ($)</Label>
                     <div className="flex items-center gap-2">
-                      <DollarSign className="w-4 h-4 text-gray-600" />
+                      <DollarSign className="w-4 h-4 text-foreground" />
                       <Input
                         id="liability-cap"
                         type="number"
@@ -111,7 +111,7 @@ export const LegalSafeguards: React.FC<LegalSafeguardsProps> = ({ data, updateDa
                         placeholder="Enter maximum liability amount"
                       />
                     </div>
-                    <p className="text-sm text-gray-600">
+                    <p className="text-sm text-foreground">
                       Maximum amount each party can be liable for damages
                     </p>
                   </div>
@@ -119,10 +119,10 @@ export const LegalSafeguards: React.FC<LegalSafeguardsProps> = ({ data, updateDa
                   <div className="flex items-center justify-between p-4 border rounded-lg">
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
-                        <AlertTriangle className="w-4 h-4 text-orange-600" />
+                        <AlertTriangle className="w-4 h-4 text-warning" />
                         <span className="font-medium">Force Majeure Clause</span>
                       </div>
-                      <p className="text-sm text-gray-600">
+                      <p className="text-sm text-foreground">
                         Protection from unforeseeable circumstances beyond control
                       </p>
                     </div>
@@ -133,12 +133,12 @@ export const LegalSafeguards: React.FC<LegalSafeguardsProps> = ({ data, updateDa
                   </div>
 
                   {data.liabilityCap && data.liabilityCap > 0 && (
-                    <div className="p-4 bg-green-50 rounded-lg">
+                    <div className="p-4 bg-success/10 rounded-lg">
                       <div className="flex items-center gap-2 mb-2">
-                        <CheckCircle className="w-4 h-4 text-green-600" />
-                        <span className="font-medium text-green-900">Liability Cap Set</span>
+                        <CheckCircle className="w-4 h-4 text-success" />
+                        <span className="font-medium text-success">Liability Cap Set</span>
                       </div>
-                      <p className="text-sm text-green-700">
+                      <p className="text-sm text-success">
                         Each party's liability is capped at ${data.liabilityCap.toLocaleString()}
                       </p>
                     </div>
@@ -162,7 +162,7 @@ export const LegalSafeguards: React.FC<LegalSafeguardsProps> = ({ data, updateDa
                           <div
                             key={term}
                             className={`p-3 border rounded-lg cursor-pointer transition-colors ${
-                              isSelected ? 'bg-blue-50 border-blue-200' : 'hover:bg-gray-50'
+                              isSelected ? 'bg-info/10 border-info/20' : 'hover:bg-muted/40'
                             }`}
                             onClick={() => {
                               const current = data.indemnificationTerms || [];
@@ -251,19 +251,19 @@ export const LegalSafeguards: React.FC<LegalSafeguardsProps> = ({ data, updateDa
                         <SelectItem value="mediation">
                           <div>
                             <div className="font-medium">Mediation</div>
-                            <div className="text-sm text-gray-600">Non-binding, facilitated negotiation</div>
+                            <div className="text-sm text-foreground">Non-binding, facilitated negotiation</div>
                           </div>
                         </SelectItem>
                         <SelectItem value="arbitration">
                           <div>
                             <div className="font-medium">Arbitration</div>
-                            <div className="text-sm text-gray-600">Binding decision by neutral arbitrator</div>
+                            <div className="text-sm text-foreground">Binding decision by neutral arbitrator</div>
                           </div>
                         </SelectItem>
                         <SelectItem value="litigation">
                           <div>
                             <div className="font-medium">Litigation</div>
-                            <div className="text-sm text-gray-600">Court proceedings and judgment</div>
+                            <div className="text-sm text-foreground">Court proceedings and judgment</div>
                           </div>
                         </SelectItem>
                       </SelectContent>
@@ -271,14 +271,14 @@ export const LegalSafeguards: React.FC<LegalSafeguardsProps> = ({ data, updateDa
                   </div>
 
                   {data.disputeResolution && (
-                    <div className="p-4 bg-blue-50 rounded-lg">
+                    <div className="p-4 bg-info/10 rounded-lg">
                       <div className="flex items-center gap-2 mb-2">
-                        <Gavel className="w-4 h-4 text-blue-600" />
-                        <span className="font-medium text-blue-900">
+                        <Gavel className="w-4 h-4 text-info" />
+                        <span className="font-medium text-info">
                           {data.disputeResolution.charAt(0).toUpperCase() + data.disputeResolution.slice(1)} Selected
                         </span>
                       </div>
-                      <p className="text-sm text-blue-700">
+                      <p className="text-sm text-info">
                         {data.disputeResolution === 'mediation' && 
                           'Disputes will be resolved through facilitated mediation before other legal proceedings.'}
                         {data.disputeResolution === 'arbitration' && 
@@ -307,7 +307,7 @@ export const LegalSafeguards: React.FC<LegalSafeguardsProps> = ({ data, updateDa
                           <div
                             key={event}
                             className={`p-3 border rounded-lg cursor-pointer transition-colors ${
-                              isSelected ? 'bg-red-50 border-red-200' : 'hover:bg-gray-50'
+                              isSelected ? 'bg-destructive/10 border-destructive/20' : 'hover:bg-muted/40'
                             }`}
                             onClick={() => {
                               const current = data.terminationEvents || [];
@@ -359,30 +359,30 @@ export const LegalSafeguards: React.FC<LegalSafeguardsProps> = ({ data, updateDa
       </Card>
 
       {/* Summary Card */}
-      <Card className="bg-red-50 border-red-200">
+      <Card className="bg-destructive/10 border-destructive/20">
         <CardContent className="pt-6">
           <div className="flex items-center gap-2 mb-2">
-            <Shield className="w-5 h-5 text-red-600" />
-            <span className="font-medium text-red-900">Legal Protection Summary</span>
+            <Shield className="w-5 h-5 text-destructive" />
+            <span className="font-medium text-destructive">Legal Protection Summary</span>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
             <div>
               <span className="font-medium">Liability Cap:</span>
-              <p className="text-red-700">
+              <p className="text-destructive">
                 {data.liabilityCap ? `$${data.liabilityCap.toLocaleString()}` : 'Not set'}
               </p>
             </div>
             <div>
               <span className="font-medium">Dispute Resolution:</span>
-              <p className="text-red-700">{data.disputeResolution || 'Not selected'}</p>
+              <p className="text-destructive">{data.disputeResolution || 'Not selected'}</p>
             </div>
             <div>
               <span className="font-medium">Indemnification Terms:</span>
-              <p className="text-red-700">{data.indemnificationTerms?.length || 0} active</p>
+              <p className="text-destructive">{data.indemnificationTerms?.length || 0} active</p>
             </div>
             <div>
               <span className="font-medium">Termination Events:</span>
-              <p className="text-red-700">{data.terminationEvents?.length || 0} defined</p>
+              <p className="text-destructive">{data.terminationEvents?.length || 0} defined</p>
             </div>
           </div>
         </CardContent>

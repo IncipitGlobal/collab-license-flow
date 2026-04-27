@@ -117,11 +117,11 @@ export const ReviewPanel: React.FC<ReviewPanelProps> = ({ documentContent, docum
   const getCommentIcon = (type: 'suggestion' | 'correction' | 'approval') => {
     switch (type) {
       case 'suggestion':
-        return <MessageSquare size={16} className="text-blue-500" />;
+        return <MessageSquare size={16} className="text-info" />;
       case 'correction':
-        return <AlertCircle size={16} className="text-amber-500" />;
+        return <AlertCircle size={16} className="text-warning" />;
       case 'approval':
-        return <ThumbsUp size={16} className="text-green-500" />;
+        return <ThumbsUp size={16} className="text-success" />;
     }
   };
   
@@ -149,14 +149,14 @@ export const ReviewPanel: React.FC<ReviewPanelProps> = ({ documentContent, docum
             {reviewStatus === 'approved' && 'Approved'}
             {reviewStatus === 'needs-changes' && 'Needs Changes'}
           </Badge>
-          <span className="text-sm text-gray-500">3 reviewers assigned</span>
+          <span className="text-sm text-foreground">3 reviewers assigned</span>
         </div>
         
         <div className="flex gap-2">
           <Button 
             size="sm"
             variant={reviewStatus === 'needs-changes' ? 'default' : 'outline'}
-            className={reviewStatus === 'needs-changes' ? 'bg-red-500 hover:bg-red-600' : ''}
+            className={reviewStatus === 'needs-changes' ? 'bg-destructive hover:bg-destructive' : ''}
             onClick={() => handleReviewStatusChange('needs-changes')}
           >
             <Flag size={14} className="mr-1" />
@@ -165,7 +165,7 @@ export const ReviewPanel: React.FC<ReviewPanelProps> = ({ documentContent, docum
           <Button 
             size="sm"
             variant={reviewStatus === 'approved' ? 'default' : 'outline'}
-            className={reviewStatus === 'approved' ? 'bg-green-500 hover:bg-green-600' : ''}
+            className={reviewStatus === 'approved' ? 'bg-success hover:bg-success' : ''}
             onClick={() => handleReviewStatusChange('approved')}
           >
             <CheckCheck size={14} className="mr-1" />
@@ -175,7 +175,7 @@ export const ReviewPanel: React.FC<ReviewPanelProps> = ({ documentContent, docum
       </div>
       
       <div className="flex flex-col md:flex-row gap-6">
-        <div className="w-full md:w-1/2 bg-gray-50 border rounded-md p-4">
+        <div className="w-full md:w-1/2 bg-muted/40 border rounded-md p-4">
           <h3 className="text-sm font-medium mb-2">Document Content</h3>
           <ScrollArea className="h-[400px]">
             <pre className="whitespace-pre-wrap text-sm p-4 bg-white border rounded-md">
@@ -191,7 +191,7 @@ export const ReviewPanel: React.FC<ReviewPanelProps> = ({ documentContent, docum
               <Button 
                 size="sm"
                 variant={commentType === 'suggestion' ? "default" : "outline"}
-                className={commentType === 'suggestion' ? "bg-blue-500 hover:bg-blue-600" : ""}
+                className={commentType === 'suggestion' ? "bg-info hover:bg-info" : ""}
                 onClick={() => setCommentType('suggestion')}
               >
                 <MessageSquare size={14} className="mr-1" />
@@ -200,7 +200,7 @@ export const ReviewPanel: React.FC<ReviewPanelProps> = ({ documentContent, docum
               <Button 
                 size="sm"
                 variant={commentType === 'correction' ? "default" : "outline"}
-                className={commentType === 'correction' ? "bg-amber-500 hover:bg-amber-600" : ""}
+                className={commentType === 'correction' ? "bg-warning hover:bg-warning" : ""}
                 onClick={() => setCommentType('correction')}
               >
                 <AlertCircle size={14} className="mr-1" />
@@ -209,7 +209,7 @@ export const ReviewPanel: React.FC<ReviewPanelProps> = ({ documentContent, docum
               <Button 
                 size="sm"
                 variant={commentType === 'approval' ? "default" : "outline"}
-                className={commentType === 'approval' ? "bg-green-500 hover:bg-green-600" : ""}
+                className={commentType === 'approval' ? "bg-success hover:bg-success" : ""}
                 onClick={() => setCommentType('approval')}
               >
                 <ThumbsUp size={14} className="mr-1" />
@@ -235,10 +235,10 @@ export const ReviewPanel: React.FC<ReviewPanelProps> = ({ documentContent, docum
             <ScrollArea className="h-[300px]">
               <div className="space-y-3">
                 {reviewComments.length === 0 ? (
-                  <p className="text-sm text-gray-500">No review comments yet</p>
+                  <p className="text-sm text-foreground">No review comments yet</p>
                 ) : (
                   reviewComments.map(comment => (
-                    <Card key={comment.id} className={`p-3 ${comment.resolved ? 'bg-gray-50' : 'bg-white'}`}>
+                    <Card key={comment.id} className={`p-3 ${comment.resolved ? 'bg-muted/40' : 'bg-white'}`}>
                       <div className="flex items-start justify-between">
                         <div className="flex items-center gap-2">
                           <Avatar className="h-6 w-6">
@@ -250,7 +250,7 @@ export const ReviewPanel: React.FC<ReviewPanelProps> = ({ documentContent, docum
                           <div>
                             <div className="flex items-center">
                               <span className="text-sm font-medium">{comment.author.name}</span>
-                              <span className="text-xs text-gray-500 ml-2">{comment.timestamp}</span>
+                              <span className="text-xs text-foreground ml-2">{comment.timestamp}</span>
                             </div>
                             <div className="flex items-center mt-0.5">
                               {getCommentIcon(comment.type)}
@@ -262,14 +262,14 @@ export const ReviewPanel: React.FC<ReviewPanelProps> = ({ documentContent, docum
                         <Button 
                           size="sm" 
                           variant="ghost"
-                          className={`h-7 px-2 ${comment.resolved ? 'text-gray-400' : 'text-green-600'}`}
+                          className={`h-7 px-2 ${comment.resolved ? 'text-muted-foreground' : 'text-success'}`}
                           onClick={() => handleResolveComment(comment.id)}
                         >
                           <CheckCircle size={16} />
                         </Button>
                       </div>
                       
-                      <p className={`text-sm mt-2 ${comment.resolved ? 'text-gray-500 line-through' : ''}`}>
+                      <p className={`text-sm mt-2 ${comment.resolved ? 'text-foreground line-through' : ''}`}>
                         {comment.content}
                       </p>
                     </Card>

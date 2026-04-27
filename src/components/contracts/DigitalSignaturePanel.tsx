@@ -182,10 +182,10 @@ const DigitalSignaturePanel: React.FC<DigitalSignaturePanelProps> = ({
 
   const getStatusColor = (status: SignatureRequest['status']) => {
     switch (status) {
-      case 'signed': return 'bg-green-100 text-green-800';
-      case 'pending': return 'bg-yellow-100 text-yellow-800';
-      case 'declined': return 'bg-red-100 text-red-800';
-      default: return 'bg-gray-100 text-gray-800';
+      case 'signed': return 'bg-success/10 text-success';
+      case 'pending': return 'bg-warning/10 text-warning';
+      case 'declined': return 'bg-destructive/10 text-destructive';
+      default: return 'bg-muted/40 text-foreground';
     }
   };
 
@@ -214,15 +214,15 @@ const DigitalSignaturePanel: React.FC<DigitalSignaturePanelProps> = ({
         <CardContent>
           <div className="grid grid-cols-3 gap-4 mb-4">
             <div className="text-center">
-              <div className="text-2xl font-bold text-green-600">{signedCount}</div>
+              <div className="text-2xl font-bold text-success">{signedCount}</div>
               <div className="text-sm text-muted-foreground">Signed</div>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-bold text-yellow-600">{pendingCount}</div>
+              <div className="text-2xl font-bold text-warning">{pendingCount}</div>
               <div className="text-sm text-muted-foreground">Pending</div>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-bold text-blue-600">{signatureRequests.length}</div>
+              <div className="text-2xl font-bold text-info">{signatureRequests.length}</div>
               <div className="text-sm text-muted-foreground">Total</div>
             </div>
           </div>
@@ -252,7 +252,7 @@ const DigitalSignaturePanel: React.FC<DigitalSignaturePanelProps> = ({
             </TabsList>
             
             <TabsContent value="draw" className="space-y-4">
-              <div className="border-2 border-dashed border-gray-300 rounded-lg p-4">
+              <div className="border-2 border-dashed border-border rounded-lg p-4">
                 <canvas
                   ref={canvasRef}
                   width={400}
@@ -284,7 +284,7 @@ const DigitalSignaturePanel: React.FC<DigitalSignaturePanelProps> = ({
                 />
               </div>
               {typedSignature && (
-                <div className="border rounded-lg p-4 bg-gray-50">
+                <div className="border rounded-lg p-4 bg-muted/40">
                   <p className="text-3xl font-script text-center">{typedSignature}</p>
                 </div>
               )}
@@ -301,7 +301,7 @@ const DigitalSignaturePanel: React.FC<DigitalSignaturePanelProps> = ({
                 />
               </div>
               {uploadedSignature && (
-                <div className="border rounded-lg p-4 bg-gray-50">
+                <div className="border rounded-lg p-4 bg-muted/40">
                   <img src={uploadedSignature} alt="Uploaded signature" className="max-h-32 mx-auto" />
                 </div>
               )}

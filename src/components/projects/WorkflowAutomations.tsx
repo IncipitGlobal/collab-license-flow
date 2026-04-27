@@ -196,11 +196,11 @@ export const WorkflowAutomations: React.FC<WorkflowAutomationsProps> = ({ projec
 
   const getCategoryColor = (category: string) => {
     switch (category) {
-      case 'Legal': return 'bg-blue-100 text-blue-800';
-      case 'Marketing': return 'bg-green-100 text-green-800';
-      case 'Project Management': return 'bg-purple-100 text-purple-800';
-      case 'Communication': return 'bg-orange-100 text-orange-800';
-      default: return 'bg-gray-100 text-gray-800';
+      case 'Legal': return 'bg-info/10 text-info';
+      case 'Marketing': return 'bg-success/10 text-success';
+      case 'Project Management': return 'bg-primary/10 text-primary';
+      case 'Communication': return 'bg-warning/10 text-warning';
+      default: return 'bg-muted/40 text-foreground';
     }
   };
 
@@ -229,7 +229,7 @@ export const WorkflowAutomations: React.FC<WorkflowAutomationsProps> = ({ projec
       <div className="flex justify-between items-center">
         <div>
           <h2 className="text-2xl font-bold">Workflow Automations</h2>
-          <p className="text-gray-600">Automate repetitive tasks and streamline your project workflows</p>
+          <p className="text-foreground">Automate repetitive tasks and streamline your project workflows</p>
         </div>
         
         <Dialog open={showCreateDialog} onOpenChange={setShowCreateDialog}>
@@ -356,7 +356,7 @@ export const WorkflowAutomations: React.FC<WorkflowAutomationsProps> = ({ projec
 
       <div className="grid gap-4">
         {automations.map((automation) => (
-          <Card key={automation.id} className="border border-gray-200">
+          <Card key={automation.id} className="border border-border">
             <CardHeader className="pb-3">
               <div className="flex items-start justify-between">
                 <div className="flex-1">
@@ -391,18 +391,18 @@ export const WorkflowAutomations: React.FC<WorkflowAutomationsProps> = ({ projec
             </CardHeader>
             <CardContent>
               <div className="flex items-center gap-4">
-                <div className="flex items-center gap-2 px-3 py-2 bg-gray-50 rounded-md">
+                <div className="flex items-center gap-2 px-3 py-2 bg-muted/40 rounded-md">
                   {getTriggerIcon(automation.trigger.type)}
                   <span className="text-sm font-medium">Trigger:</span>
-                  <span className="text-sm text-gray-600">{automation.trigger.condition}</span>
+                  <span className="text-sm text-foreground">{automation.trigger.condition}</span>
                 </div>
                 
-                <ArrowRight className="h-4 w-4 text-gray-400" />
+                <ArrowRight className="h-4 w-4 text-muted-foreground" />
                 
-                <div className="flex items-center gap-2 px-3 py-2 bg-gray-50 rounded-md">
+                <div className="flex items-center gap-2 px-3 py-2 bg-muted/40 rounded-md">
                   {getActionIcon(automation.action.type)}
                   <span className="text-sm font-medium">Action:</span>
-                  <span className="text-sm text-gray-600">{automation.action.details}</span>
+                  <span className="text-sm text-foreground">{automation.action.details}</span>
                 </div>
               </div>
             </CardContent>
@@ -413,9 +413,9 @@ export const WorkflowAutomations: React.FC<WorkflowAutomationsProps> = ({ projec
       {automations.length === 0 && (
         <Card className="text-center py-12">
           <CardContent>
-            <Zap className="h-16 w-16 text-gray-300 mx-auto mb-4" />
-            <h3 className="text-lg font-medium text-gray-900 mb-2">No Automations Yet</h3>
-            <p className="text-gray-500 mb-4">
+            <Zap className="h-16 w-16 text-muted-foreground mx-auto mb-4" />
+            <h3 className="text-lg font-medium text-foreground mb-2">No Automations Yet</h3>
+            <p className="text-foreground mb-4">
               Create your first automation to streamline repetitive tasks
             </p>
             <Button 

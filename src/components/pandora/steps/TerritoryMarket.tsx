@@ -116,7 +116,7 @@ export const TerritoryMarket: React.FC<TerritoryMarketProps> = ({
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Globe className="w-5 h-5 text-blue-600" />
+            <Globe className="w-5 h-5 text-info" />
             Territory Selection
           </CardTitle>
           <p className="text-sm text-muted-foreground">
@@ -157,7 +157,7 @@ export const TerritoryMarket: React.FC<TerritoryMarketProps> = ({
                     {data.territories.map(territory => (
                       <div key={territory} className="flex items-center justify-between p-3 border rounded-lg">
                         <div className="flex items-center gap-2">
-                          <MapPin className="w-4 h-4 text-green-600" />
+                          <MapPin className="w-4 h-4 text-success" />
                           <span className="font-medium">{territory}</span>
                         </div>
                         <Button
@@ -199,9 +199,9 @@ export const TerritoryMarket: React.FC<TerritoryMarketProps> = ({
                   <Label>Excluded Territories ({data.excludedTerritories.length})</Label>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
                     {data.excludedTerritories.map(territory => (
-                      <div key={territory} className="flex items-center justify-between p-3 border rounded-lg bg-red-50">
+                      <div key={territory} className="flex items-center justify-between p-3 border rounded-lg bg-destructive/10">
                         <div className="flex items-center gap-2">
-                          <X className="w-4 h-4 text-red-600" />
+                          <X className="w-4 h-4 text-destructive" />
                           <span className="font-medium">{territory}</span>
                         </div>
                         <Button
@@ -225,7 +225,7 @@ export const TerritoryMarket: React.FC<TerritoryMarketProps> = ({
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <CheckCircle className="w-5 h-5 text-green-600" />
+            <CheckCircle className="w-5 h-5 text-success" />
             Local Compliance Checklist
           </CardTitle>
         </CardHeader>
@@ -262,7 +262,7 @@ export const TerritoryMarket: React.FC<TerritoryMarketProps> = ({
         <CardHeader>
           <CardTitle className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Brain className="w-5 h-5 text-purple-600" />
+              <Brain className="w-5 h-5 text-primary" />
               AI Territory Intelligence
             </div>
             <Button onClick={generateAIPredictions} variant="outline">
@@ -277,7 +277,7 @@ export const TerritoryMarket: React.FC<TerritoryMarketProps> = ({
         <CardContent>
           {showAIPredictions ? (
             <div className="space-y-4">
-              <div className="grid grid-cols-1 md:grid-cols-5 gap-4 text-sm font-medium text-gray-700 border-b pb-2">
+              <div className="grid grid-cols-1 md:grid-cols-5 gap-4 text-sm font-medium text-foreground border-b pb-2">
                 <span>Territory</span>
                 <span>Success Score</span>
                 <span>Est. Revenue</span>
@@ -289,14 +289,14 @@ export const TerritoryMarket: React.FC<TerritoryMarketProps> = ({
                   <span className="font-medium">{prediction.territory}</span>
                   <div className="flex items-center gap-2">
                     <span>{prediction.score}/100</span>
-                    <div className="w-16 h-2 bg-gray-200 rounded">
+                    <div className="w-16 h-2 bg-muted rounded">
                       <div 
-                        className="h-2 bg-green-500 rounded" 
+                        className="h-2 bg-success rounded" 
                         style={{ width: `${prediction.score}%` }}
                       />
                     </div>
                   </div>
-                  <span className="text-green-600 font-medium">{prediction.revenue}</span>
+                  <span className="text-success font-medium">{prediction.revenue}</span>
                   <Badge variant={prediction.risk === 'Low' ? 'default' : prediction.risk === 'Medium' ? 'secondary' : 'destructive'}>
                     {prediction.risk}
                   </Badge>
@@ -309,7 +309,7 @@ export const TerritoryMarket: React.FC<TerritoryMarketProps> = ({
             </div>
           ) : (
             <div className="text-center py-8">
-              <BarChart3 className="w-12 h-12 mx-auto text-gray-400 mb-4" />
+              <BarChart3 className="w-12 h-12 mx-auto text-muted-foreground mb-4" />
               <p className="text-muted-foreground">Generate AI predictions to see territory performance analysis</p>
             </div>
           )}
@@ -318,13 +318,13 @@ export const TerritoryMarket: React.FC<TerritoryMarketProps> = ({
 
       {/* Summary */}
       {((data.territories && data.territories.length > 0) || (data.excludedTerritories && data.excludedTerritories.length > 0)) && (
-        <Card className="bg-blue-50 border-blue-200">
+        <Card className="bg-info/10 border-info/20">
           <CardContent className="pt-6">
             <div className="flex items-center gap-2 mb-2">
-              <CheckCircle className="w-5 h-5 text-blue-600" />
-              <span className="font-medium text-blue-900">Territory Configuration Summary</span>
+              <CheckCircle className="w-5 h-5 text-info" />
+              <span className="font-medium text-info">Territory Configuration Summary</span>
             </div>
-            <div className="text-sm text-blue-700 space-y-1">
+            <div className="text-sm text-info space-y-1">
               <p>• {data.territories?.length || 0} territories included for licensing</p>
               <p>• {data.excludedTerritories?.length || 0} territories explicitly excluded</p>
               <p>• Compliance requirements identified for all selected territories</p>
