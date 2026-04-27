@@ -150,7 +150,7 @@ const RoyalFinDashboard = () => {
       type: 'recommendation',
       title: 'Optimize royalty structure',
       description: 'Sports Brand agreement could increase returns by 12% with tiered royalty rates',
-      icon: <Lightbulb className="h-5 w-5 text-purple-500" />,
+      icon: <Lightbulb className="h-5 w-5 text-primary" />,
       action: 'View Details',
       path: '/royalfin/insights/recommendation'
     },
@@ -159,7 +159,7 @@ const RoyalFinDashboard = () => {
       type: 'alert',
       title: 'Payment anomaly detected',
       description: 'Entertainment Group Q1 payment is 15% below historical average',
-      icon: <AlertTriangle className="h-5 w-5 text-red-500" />,
+      icon: <AlertTriangle className="h-5 w-5 text-destructive" />,
       action: 'Investigate',
       path: '/royalfin/insights/alert'
     },
@@ -168,7 +168,7 @@ const RoyalFinDashboard = () => {
       type: 'forecast',
       title: 'Revenue forecast updated',
       description: 'Q3-Q4 projections increased by 8.2% based on current performance',
-      icon: <TrendingUp className="h-5 w-5 text-green-500" />,
+      icon: <TrendingUp className="h-5 w-5 text-success" />,
       action: 'View Forecast',
       path: '/royalfin/insights/forecast'
     },
@@ -177,7 +177,7 @@ const RoyalFinDashboard = () => {
       type: 'deadline',
       title: 'Contract renewal approaching',
       description: 'Digital Content Distribution agreement expires in 45 days',
-      icon: <CalendarClock className="h-5 w-5 text-amber-500" />,
+      icon: <CalendarClock className="h-5 w-5 text-warning" />,
       action: 'Begin Renewal',
       path: '/royalfin/insights/deadline'
     },
@@ -220,7 +220,7 @@ const RoyalFinDashboard = () => {
       <div className="flex justify-between items-center mb-6">
         <div>
           <h1 className="text-2xl font-bold">RoyalFin Dashboard</h1>
-          <p className="text-gray-500">Financial overview and key metrics</p>
+          <p className="text-foreground">Financial overview and key metrics</p>
         </div>
         <div className="flex gap-2">
           <Button variant="outline" onClick={handleViewCalendar}>
@@ -247,11 +247,11 @@ const RoyalFinDashboard = () => {
               <div className="text-2xl font-bold">{stat.amount}</div>
               <div className="text-xs text-muted-foreground mt-1 flex items-center">
                 {stat.trend === "up" ? (
-                  <ArrowUp className="mr-1 h-4 w-4 text-green-500" />
+                  <ArrowUp className="mr-1 h-4 w-4 text-success" />
                 ) : (
-                  <ArrowDown className="mr-1 h-4 w-4 text-red-500" />
+                  <ArrowDown className="mr-1 h-4 w-4 text-destructive" />
                 )}
-                <span className={stat.trend === "up" ? "text-green-500 font-medium" : "text-red-500 font-medium"}>
+                <span className={stat.trend === "up" ? "text-success font-medium" : "text-destructive font-medium"}>
                   {stat.percentage}
                 </span>
                 <span className="ml-1">{stat.period}</span>
@@ -278,10 +278,10 @@ const RoyalFinDashboard = () => {
               <div 
                 key={insight.id} 
                 className={`p-4 border rounded-lg cursor-pointer hover:shadow-md transition-all ${
-                  insight.type === 'recommendation' ? 'bg-purple-50 border-purple-200' : 
-                  insight.type === 'alert' ? 'bg-red-50 border-red-200' : 
-                  insight.type === 'forecast' ? 'bg-green-50 border-green-200' : 
-                  'bg-amber-50 border-amber-200'
+                  insight.type === 'recommendation' ? 'bg-primary/10 border-primary/20' : 
+                  insight.type === 'alert' ? 'bg-destructive/10 border-destructive/20' : 
+                  insight.type === 'forecast' ? 'bg-success/10 border-success/20' : 
+                  'bg-warning/10 border-warning/20'
                 }`}
                 onClick={() => handleInsightAction(insight.id)}
               >
@@ -291,7 +291,7 @@ const RoyalFinDashboard = () => {
                   </div>
                   <div>
                     <h3 className="font-medium text-sm">{insight.title}</h3>
-                    <p className="text-xs mt-1 text-gray-600">{insight.description}</p>
+                    <p className="text-xs mt-1 text-foreground">{insight.description}</p>
                   </div>
                 </div>
                 <div className="mt-3 text-right">
@@ -327,15 +327,15 @@ const RoyalFinDashboard = () => {
             <CardContent className="h-80">
               <div className="space-y-4">
                 <div className="grid grid-cols-2 gap-4">
-                  <div className="p-4 bg-blue-50 rounded-lg">
-                    <p className="text-sm text-gray-600 mb-1">Total Revenue</p>
-                    <p className="text-2xl font-bold text-blue-600">$2.45M</p>
-                    <p className="text-xs text-green-600 mt-1">↑ 8.7% vs last year</p>
+                  <div className="p-4 bg-info/10 rounded-lg">
+                    <p className="text-sm text-foreground mb-1">Total Revenue</p>
+                    <p className="text-2xl font-bold text-info">$2.45M</p>
+                    <p className="text-xs text-success mt-1">↑ 8.7% vs last year</p>
                   </div>
-                  <div className="p-4 bg-purple-50 rounded-lg">
-                    <p className="text-sm text-gray-600 mb-1">Total Royalties</p>
-                    <p className="text-2xl font-bold text-purple-600">$742K</p>
-                    <p className="text-xs text-green-600 mt-1">↑ 12.4% vs last year</p>
+                  <div className="p-4 bg-primary/10 rounded-lg">
+                    <p className="text-sm text-foreground mb-1">Total Royalties</p>
+                    <p className="text-2xl font-bold text-primary">$742K</p>
+                    <p className="text-xs text-success mt-1">↑ 12.4% vs last year</p>
                   </div>
                 </div>
                 
@@ -350,18 +350,18 @@ const RoyalFinDashboard = () => {
                     { month: 'Jun', revenue: 88, royalty: 27 }
                   ].map((data) => (
                     <div key={data.month} className="space-y-1">
-                      <div className="flex justify-between text-xs text-gray-600">
+                      <div className="flex justify-between text-xs text-foreground">
                         <span>{data.month}</span>
                         <span>Revenue: ${data.revenue}K | Royalty: ${data.royalty}K</span>
                       </div>
                       <div className="flex gap-1 h-6">
                         <div 
-                          className="bg-blue-500 rounded transition-all hover:bg-blue-600" 
+                          className="bg-info rounded transition-all hover:bg-info" 
                           style={{ width: `${data.revenue}%` }}
                           title={`Revenue: $${data.revenue}K`}
                         />
                         <div 
-                          className="bg-purple-500 rounded transition-all hover:bg-purple-600" 
+                          className="bg-primary rounded transition-all hover:bg-primary" 
                           style={{ width: `${data.royalty}%` }}
                           title={`Royalty: $${data.royalty}K`}
                         />
@@ -372,11 +372,11 @@ const RoyalFinDashboard = () => {
                 
                 <div className="flex justify-center gap-4 text-xs mt-4">
                   <div className="flex items-center gap-2">
-                    <div className="w-3 h-3 bg-blue-500 rounded" />
+                    <div className="w-3 h-3 bg-info rounded" />
                     <span>Revenue</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <div className="w-3 h-3 bg-purple-500 rounded" />
+                    <div className="w-3 h-3 bg-primary rounded" />
                     <span>Royalties</span>
                   </div>
                 </div>
@@ -418,8 +418,8 @@ const RoyalFinDashboard = () => {
                         <span 
                           className={`px-2 py-1 rounded text-xs ${
                             payment.status === 'Scheduled' 
-                              ? 'bg-blue-100 text-blue-800' 
-                              : 'bg-yellow-100 text-yellow-800'
+                              ? 'bg-info/10 text-info' 
+                              : 'bg-warning/10 text-warning'
                           }`}
                         >
                           {payment.status}
@@ -501,17 +501,17 @@ const RoyalFinDashboard = () => {
             <CardContent>
               <div className="space-y-4">
                 {[
-                  { type: 'Licensing', amount: 285000, percentage: 38, color: 'bg-blue-500' },
-                  { type: 'Publishing', amount: 225000, percentage: 30, color: 'bg-purple-500' },
-                  { type: 'Merchandising', amount: 150000, percentage: 20, color: 'bg-green-500' },
-                  { type: 'Digital Rights', amount: 82580, percentage: 12, color: 'bg-yellow-500' }
+                  { type: 'Licensing', amount: 285000, percentage: 38, color: 'bg-info' },
+                  { type: 'Publishing', amount: 225000, percentage: 30, color: 'bg-primary' },
+                  { type: 'Merchandising', amount: 150000, percentage: 20, color: 'bg-success' },
+                  { type: 'Digital Rights', amount: 82580, percentage: 12, color: 'bg-warning' }
                 ].map((item) => (
                   <div key={item.type} className="space-y-2">
                     <div className="flex justify-between text-sm">
                       <span className="font-medium">{item.type}</span>
-                      <span className="text-gray-600">${(item.amount / 1000).toFixed(0)}K ({item.percentage}%)</span>
+                      <span className="text-foreground">${(item.amount / 1000).toFixed(0)}K ({item.percentage}%)</span>
                     </div>
-                    <div className="h-3 bg-gray-100 rounded-full overflow-hidden">
+                    <div className="h-3 bg-muted/40 rounded-full overflow-hidden">
                       <div 
                         className={`h-full ${item.color} transition-all duration-500 hover:opacity-80`}
                         style={{ width: `${item.percentage}%` }}
@@ -546,16 +546,16 @@ const RoyalFinDashboard = () => {
                 {recentTransactions.map((txn) => (
                   <div 
                     key={txn.id} 
-                    className="flex items-center justify-between p-2 hover:bg-gray-50 rounded-lg cursor-pointer" 
+                    className="flex items-center justify-between p-2 hover:bg-muted/40 rounded-lg cursor-pointer" 
                     onClick={() => handleTransactionClick(txn.id)}
                   >
                     <div>
                       <p className="font-medium">{txn.description}</p>
-                      <div className="flex items-center text-sm text-gray-500">
+                      <div className="flex items-center text-sm text-foreground">
                         {txn.type === "Payment" ? (
-                          <ArrowUpRight className="mr-1 h-3 w-3 text-green-500" />
+                          <ArrowUpRight className="mr-1 h-3 w-3 text-success" />
                         ) : (
-                          <ArrowDownRight className="mr-1 h-3 w-3 text-blue-500" />
+                          <ArrowDownRight className="mr-1 h-3 w-3 text-info" />
                         )}
                         {txn.type} • {txn.date}
                       </div>

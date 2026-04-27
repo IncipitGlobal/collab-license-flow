@@ -188,7 +188,7 @@ const IPYieldHubMarketplace = () => {
           <div className={`w-12 h-12 rounded-lg bg-${data.color}-500 flex items-center justify-center text-white mb-3 group-hover:scale-110 transition-transform`}>
             <IconComponent size={24} />
           </div>
-          <CardTitle className="group-hover:text-blue-600 transition-colors">{data.title}</CardTitle>
+          <CardTitle className="group-hover:text-info transition-colors">{data.title}</CardTitle>
           <CardDescription>{data.description}</CardDescription>
         </CardHeader>
         <CardContent>
@@ -198,7 +198,7 @@ const IPYieldHubMarketplace = () => {
               <div className="grid grid-cols-2 gap-1">
                 {data.features.map((feature, idx) => (
                   <div key={idx} className="text-xs text-muted-foreground flex items-center">
-                    <div className="w-1 h-1 bg-gray-400 rounded-full mr-2" />
+                    <div className="w-1 h-1 bg-muted rounded-full mr-2" />
                     {feature}
                   </div>
                 ))}
@@ -207,19 +207,19 @@ const IPYieldHubMarketplace = () => {
             
             <div>
               <h4 className="font-medium text-sm mb-2 flex items-center">
-                <Brain className="w-3 h-3 mr-1 text-purple-500" />
+                <Brain className="w-3 h-3 mr-1 text-primary" />
                 AI Insights
               </h4>
               <div className="space-y-1">
                 {data.aiSuggestions.slice(0, 2).map((suggestion, idx) => (
-                  <div key={idx} className="text-xs p-2 bg-gray-50 rounded text-gray-600">
+                  <div key={idx} className="text-xs p-2 bg-muted/40 rounded text-foreground">
                     {suggestion}
                   </div>
                 ))}
               </div>
             </div>
 
-            <Button variant="outline" size="sm" className="w-full group-hover:bg-blue-50 group-hover:border-blue-200">
+            <Button variant="outline" size="sm" className="w-full group-hover:bg-info/10 group-hover:border-info/20">
               Explore {data.title}
               <ArrowUpRight className="w-3 h-3 ml-1" />
             </Button>
@@ -235,10 +235,10 @@ const IPYieldHubMarketplace = () => {
         <div className="flex justify-between items-center">
           <div>
             <h1 className="text-2xl font-bold">IP Yield Hub - Marketplace</h1>
-            <p className="text-gray-500">Browse and trade intellectual property assets powered by AI intelligence</p>
+            <p className="text-foreground">Browse and trade intellectual property assets powered by AI intelligence</p>
           </div>
           <div className="flex items-center gap-4">
-            <Badge variant="outline" className="text-purple-600">
+            <Badge variant="outline" className="text-primary">
               <Brain className="w-3 h-3 mr-1" />
               AI Powered
             </Badge>
@@ -258,7 +258,7 @@ const IPYieldHubMarketplace = () => {
                   <p className="text-sm text-muted-foreground">Total Assets</p>
                   <p className="text-2xl font-bold">{marketplaceStats.totalAssets.toLocaleString()}</p>
                 </div>
-                <Briefcase className="w-8 h-8 text-blue-500" />
+                <Briefcase className="w-8 h-8 text-info" />
               </div>
             </CardContent>
           </Card>
@@ -269,7 +269,7 @@ const IPYieldHubMarketplace = () => {
                   <p className="text-sm text-muted-foreground">Total Value</p>
                   <p className="text-2xl font-bold">{marketplaceStats.totalValue}</p>
                 </div>
-                <DollarSign className="w-8 h-8 text-green-500" />
+                <DollarSign className="w-8 h-8 text-success" />
               </div>
             </CardContent>
           </Card>
@@ -280,7 +280,7 @@ const IPYieldHubMarketplace = () => {
                   <p className="text-sm text-muted-foreground">Active Deals</p>
                   <p className="text-2xl font-bold">{marketplaceStats.activeDeals}</p>
                 </div>
-                <TrendingUp className="w-8 h-8 text-purple-500" />
+                <TrendingUp className="w-8 h-8 text-primary" />
               </div>
             </CardContent>
           </Card>
@@ -291,7 +291,7 @@ const IPYieldHubMarketplace = () => {
                   <p className="text-sm text-muted-foreground">Avg ROI</p>
                   <p className="text-2xl font-bold">{marketplaceStats.avgROI}</p>
                 </div>
-                <Award className="w-8 h-8 text-orange-500" />
+                <Award className="w-8 h-8 text-warning" />
               </div>
             </CardContent>
           </Card>
@@ -305,10 +305,10 @@ const IPYieldHubMarketplace = () => {
         </div>
 
         {/* AI Insights Panel */}
-        <Card className="bg-gradient-to-r from-purple-50 to-blue-50 border-purple-200">
+        <Card className="bg-gradient-to-r from-primary to-info border-primary/20">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Brain className="w-5 h-5 text-purple-600" />
+              <Brain className="w-5 h-5 text-primary" />
               AI Market Intelligence
             </CardTitle>
           </CardHeader>
@@ -376,23 +376,23 @@ const IPYieldHubMarketplace = () => {
                     <div className="space-y-4">
                       <div className="flex items-start justify-between">
                         <div>
-                          <h3 className="font-semibold group-hover:text-blue-600 transition-colors">{asset.title}</h3>
+                          <h3 className="font-semibold group-hover:text-info transition-colors">{asset.title}</h3>
                           <p className="text-sm text-muted-foreground">{asset.category}</p>
                         </div>
                         {asset.trending && (
-                          <Badge className="bg-orange-100 text-orange-800">
+                          <Badge className="bg-warning/10 text-warning">
                             <TrendingUp className="w-3 h-3 mr-1" />
                             Trending
                           </Badge>
                         )}
                       </div>
 
-                      <p className="text-sm text-gray-600">{asset.description}</p>
+                      <p className="text-sm text-foreground">{asset.description}</p>
 
                       <div className="flex items-center justify-between text-sm">
                         <div className="flex items-center gap-4">
                           <div className="flex items-center">
-                            <Star className="w-4 h-4 text-yellow-500 fill-current" />
+                            <Star className="w-4 h-4 text-warning fill-current" />
                             <span className="ml-1">{asset.rating}</span>
                           </div>
                           <div className="flex items-center text-muted-foreground">
@@ -400,14 +400,14 @@ const IPYieldHubMarketplace = () => {
                             {asset.views.toLocaleString()}
                           </div>
                         </div>
-                        <Badge variant="outline" className="text-purple-600">
+                        <Badge variant="outline" className="text-primary">
                           AI Score: {asset.aiScore}
                         </Badge>
                       </div>
 
                       <div className="flex items-center justify-between">
                         <div>
-                          <span className="text-2xl font-bold text-green-600">{asset.price}</span>
+                          <span className="text-2xl font-bold text-success">{asset.price}</span>
                           <div className="text-sm text-muted-foreground">Projected ROI: {asset.roi}</div>
                         </div>
                       </div>
@@ -469,26 +469,26 @@ const IPYieldHubMarketplace = () => {
                             <CardContent className="pt-6">
                               <h3 className="font-semibold mb-3">Global Marketplace Overview</h3>
                               <div className="grid grid-cols-2 gap-4 mb-4">
-                                <div className="text-center p-3 bg-blue-50 rounded-lg">
-                                  <div className="text-2xl font-bold text-blue-600">156</div>
+                                <div className="text-center p-3 bg-info/10 rounded-lg">
+                                  <div className="text-2xl font-bold text-info">156</div>
                                   <div className="text-sm text-muted-foreground">Countries</div>
                                 </div>
-                                <div className="text-center p-3 bg-green-50 rounded-lg">
-                                  <div className="text-2xl font-bold text-green-600">24/7</div>
+                                <div className="text-center p-3 bg-success/10 rounded-lg">
+                                  <div className="text-2xl font-bold text-success">24/7</div>
                                   <div className="text-sm text-muted-foreground">Trading</div>
                                 </div>
                               </div>
                               <div className="space-y-2">
                                 <div className="flex items-center gap-2">
-                                  <Globe className="w-4 h-4 text-blue-500" />
+                                  <Globe className="w-4 h-4 text-info" />
                                   <span className="text-sm">Access to worldwide IP markets and opportunities</span>
                                 </div>
                                 <div className="flex items-center gap-2">
-                                  <Shield className="w-4 h-4 text-green-500" />
+                                  <Shield className="w-4 h-4 text-success" />
                                   <span className="text-sm">Secure international transaction protocols</span>
                                 </div>
                                 <div className="flex items-center gap-2">
-                                  <Users className="w-4 h-4 text-purple-500" />
+                                  <Users className="w-4 h-4 text-primary" />
                                   <span className="text-sm">Connect with verified global partners</span>
                                 </div>
                               </div>
@@ -503,26 +503,26 @@ const IPYieldHubMarketplace = () => {
                             <CardContent className="pt-6">
                               <h3 className="font-semibold mb-3">Asset Trading Platform</h3>
                               <div className="grid grid-cols-2 gap-4 mb-4">
-                                <div className="text-center p-3 bg-purple-50 rounded-lg">
-                                  <div className="text-2xl font-bold text-purple-600">$2.1B</div>
+                                <div className="text-center p-3 bg-primary/10 rounded-lg">
+                                  <div className="text-2xl font-bold text-primary">$2.1B</div>
                                   <div className="text-sm text-muted-foreground">Volume</div>
                                 </div>
-                                <div className="text-center p-3 bg-orange-50 rounded-lg">
-                                  <div className="text-2xl font-bold text-orange-600">2.3min</div>
+                                <div className="text-center p-3 bg-warning/10 rounded-lg">
+                                  <div className="text-2xl font-bold text-warning">2.3min</div>
                                   <div className="text-sm text-muted-foreground">Avg Trade</div>
                                 </div>
                               </div>
                               <div className="space-y-2">
                                 <div className="flex items-center gap-2">
-                                  <Zap className="w-4 h-4 text-yellow-500" />
+                                  <Zap className="w-4 h-4 text-warning" />
                                   <span className="text-sm">Lightning-fast trade execution and settlement</span>
                                 </div>
                                 <div className="flex items-center gap-2">
-                                  <BarChart3 className="w-4 h-4 text-blue-500" />
+                                  <BarChart3 className="w-4 h-4 text-info" />
                                   <span className="text-sm">Advanced trading tools and analytics</span>
                                 </div>
                                 <div className="flex items-center gap-2">
-                                  <DollarSign className="w-4 h-4 text-green-500" />
+                                  <DollarSign className="w-4 h-4 text-success" />
                                   <span className="text-sm">Competitive pricing and low transaction fees</span>
                                 </div>
                               </div>
@@ -537,26 +537,26 @@ const IPYieldHubMarketplace = () => {
                             <CardContent className="pt-6">
                               <h3 className="font-semibold mb-3">Quick Opportunities</h3>
                               <div className="grid grid-cols-2 gap-4 mb-4">
-                                <div className="text-center p-3 bg-red-50 rounded-lg">
-                                  <div className="text-2xl font-bold text-red-600">34</div>
+                                <div className="text-center p-3 bg-destructive/10 rounded-lg">
+                                  <div className="text-2xl font-bold text-destructive">34</div>
                                   <div className="text-sm text-muted-foreground">Active</div>
                                 </div>
-                                <div className="text-center p-3 bg-blue-50 rounded-lg">
-                                  <div className="text-2xl font-bold text-blue-600">48h</div>
+                                <div className="text-center p-3 bg-info/10 rounded-lg">
+                                  <div className="text-2xl font-bold text-info">48h</div>
                                   <div className="text-sm text-muted-foreground">Avg Close</div>
                                 </div>
                               </div>
                               <div className="space-y-2">
                                 <div className="flex items-center gap-2">
-                                  <Zap className="w-4 h-4 text-yellow-500" />
+                                  <Zap className="w-4 h-4 text-warning" />
                                   <span className="text-sm">Time-sensitive high-value opportunities</span>
                                 </div>
                                 <div className="flex items-center gap-2">
-                                  <Brain className="w-4 h-4 text-purple-500" />
+                                  <Brain className="w-4 h-4 text-primary" />
                                   <span className="text-sm">AI-curated deals matching your preferences</span>
                                 </div>
                                 <div className="flex items-center gap-2">
-                                  <TrendingUp className="w-4 h-4 text-green-500" />
+                                  <TrendingUp className="w-4 h-4 text-success" />
                                   <span className="text-sm">Premium ROI potential with verified assets</span>
                                 </div>
                               </div>
@@ -571,25 +571,25 @@ const IPYieldHubMarketplace = () => {
                         <div className="grid grid-cols-2 gap-4">
                           <Card>
                             <CardContent className="pt-6 text-center">
-                              <div className="text-2xl font-bold text-blue-600">15.4K</div>
+                              <div className="text-2xl font-bold text-info">15.4K</div>
                               <div className="text-sm text-muted-foreground">Global Listings</div>
                             </CardContent>
                           </Card>
                           <Card>
                             <CardContent className="pt-6 text-center">
-                              <div className="text-2xl font-bold text-green-600">89%</div>
+                              <div className="text-2xl font-bold text-success">89%</div>
                               <div className="text-sm text-muted-foreground">Success Rate</div>
                             </CardContent>
                           </Card>
                           <Card>
                             <CardContent className="pt-6 text-center">
-                              <div className="text-2xl font-bold text-purple-600">156</div>
+                              <div className="text-2xl font-bold text-primary">156</div>
                               <div className="text-sm text-muted-foreground">Countries</div>
                             </CardContent>
                           </Card>
                           <Card>
                             <CardContent className="pt-6 text-center">
-                              <div className="text-2xl font-bold text-orange-600">$2.1B</div>
+                              <div className="text-2xl font-bold text-warning">$2.1B</div>
                               <div className="text-sm text-muted-foreground">Total Volume</div>
                             </CardContent>
                           </Card>
@@ -600,25 +600,25 @@ const IPYieldHubMarketplace = () => {
                         <div className="grid grid-cols-2 gap-4">
                           <Card>
                             <CardContent className="pt-6 text-center">
-                              <div className="text-2xl font-bold text-blue-600">2,847</div>
+                              <div className="text-2xl font-bold text-info">2,847</div>
                               <div className="text-sm text-muted-foreground">Daily Trades</div>
                             </CardContent>
                           </Card>
                           <Card>
                             <CardContent className="pt-6 text-center">
-                              <div className="text-2xl font-bold text-green-600">0.15%</div>
+                              <div className="text-2xl font-bold text-success">0.15%</div>
                               <div className="text-sm text-muted-foreground">Trading Fee</div>
                             </CardContent>
                           </Card>
                           <Card>
                             <CardContent className="pt-6 text-center">
-                              <div className="text-2xl font-bold text-purple-600">2.3min</div>
+                              <div className="text-2xl font-bold text-primary">2.3min</div>
                               <div className="text-sm text-muted-foreground">Avg Settlement</div>
                             </CardContent>
                           </Card>
                           <Card>
                             <CardContent className="pt-6 text-center">
-                              <div className="text-2xl font-bold text-orange-600">99.8%</div>
+                              <div className="text-2xl font-bold text-warning">99.8%</div>
                               <div className="text-sm text-muted-foreground">Uptime</div>
                             </CardContent>
                           </Card>
@@ -629,25 +629,25 @@ const IPYieldHubMarketplace = () => {
                         <div className="grid grid-cols-2 gap-4">
                           <Card>
                             <CardContent className="pt-6 text-center">
-                              <div className="text-2xl font-bold text-red-600">34</div>
+                              <div className="text-2xl font-bold text-destructive">34</div>
                               <div className="text-sm text-muted-foreground">Active Deals</div>
                             </CardContent>
                           </Card>
                           <Card>
                             <CardContent className="pt-6 text-center">
-                              <div className="text-2xl font-bold text-green-600">315%</div>
+                              <div className="text-2xl font-bold text-success">315%</div>
                               <div className="text-sm text-muted-foreground">Avg ROI</div>
                             </CardContent>
                           </Card>
                           <Card>
                             <CardContent className="pt-6 text-center">
-                              <div className="text-2xl font-bold text-blue-600">48h</div>
+                              <div className="text-2xl font-bold text-info">48h</div>
                               <div className="text-sm text-muted-foreground">Avg Close Time</div>
                             </CardContent>
                           </Card>
                           <Card>
                             <CardContent className="pt-6 text-center">
-                              <div className="text-2xl font-bold text-purple-600">$500K</div>
+                              <div className="text-2xl font-bold text-primary">$500K</div>
                               <div className="text-sm text-muted-foreground">Min Investment</div>
                             </CardContent>
                           </Card>
@@ -734,16 +734,16 @@ const IPYieldHubMarketplace = () => {
                         <div className="space-y-2 text-sm">
                           <div className="flex justify-between">
                             <span>Current Value:</span>
-                            <span className="font-bold text-green-600">{featuredAssets.find(a => a.id === showAssetModal)?.price}</span>
+                            <span className="font-bold text-success">{featuredAssets.find(a => a.id === showAssetModal)?.price}</span>
                           </div>
                           <div className="flex justify-between">
                             <span>Projected ROI:</span>
-                            <span className="font-bold text-blue-600">{featuredAssets.find(a => a.id === showAssetModal)?.roi}</span>
+                            <span className="font-bold text-info">{featuredAssets.find(a => a.id === showAssetModal)?.roi}</span>
                           </div>
                           <div className="flex justify-between">
                             <span>Rating:</span>
                             <div className="flex items-center">
-                              <Star className="w-4 h-4 text-yellow-500 fill-current" />
+                              <Star className="w-4 h-4 text-warning fill-current" />
                               <span className="ml-1">{featuredAssets.find(a => a.id === showAssetModal)?.rating}</span>
                             </div>
                           </div>
@@ -756,19 +756,19 @@ const IPYieldHubMarketplace = () => {
                     <div className="grid grid-cols-3 gap-4">
                       <Card>
                         <CardContent className="pt-4 text-center">
-                          <div className="text-2xl font-bold text-blue-600">847</div>
+                          <div className="text-2xl font-bold text-info">847</div>
                           <div className="text-sm text-muted-foreground">Market Interest</div>
                         </CardContent>
                       </Card>
                       <Card>
                         <CardContent className="pt-4 text-center">
-                          <div className="text-2xl font-bold text-green-600">+23%</div>
+                          <div className="text-2xl font-bold text-success">+23%</div>
                           <div className="text-sm text-muted-foreground">Growth Rate</div>
                         </CardContent>
                       </Card>
                       <Card>
                         <CardContent className="pt-4 text-center">
-                          <div className="text-2xl font-bold text-purple-600">92%</div>
+                          <div className="text-2xl font-bold text-primary">92%</div>
                           <div className="text-sm text-muted-foreground">Success Rate</div>
                         </CardContent>
                       </Card>
@@ -1051,7 +1051,7 @@ const IPYieldHubMarketplace = () => {
             <Card className="w-full max-w-3xl max-h-[90vh] overflow-auto">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <Brain className="w-5 h-5 text-purple-600" />
+                  <Brain className="w-5 h-5 text-primary" />
                   {showAIInsightModal === 'Explore gaming assets' && 'Gaming IP Assets'}
                   {showAIInsightModal === 'Review market trends' && 'Market Trends Analysis'}
                   {showAIInsightModal === 'Browse entertainment' && 'Entertainment IP Portfolio'}
@@ -1061,9 +1061,9 @@ const IPYieldHubMarketplace = () => {
                 <div className="space-y-6">
                   {showAIInsightModal === 'Explore gaming assets' && (
                     <>
-                      <div className="bg-green-50 p-4 rounded-lg border border-green-200">
-                        <h3 className="font-semibold text-green-800 mb-2">Gaming Sector Growth</h3>
-                        <p className="text-sm text-green-700">
+                      <div className="bg-success/10 p-4 rounded-lg border border-success/20">
+                        <h3 className="font-semibold text-success mb-2">Gaming Sector Growth</h3>
+                        <p className="text-sm text-success">
                           Gaming IP has shown exceptional 40% growth this quarter, driven by mobile gaming expansion and esports popularity.
                         </p>
                       </div>
@@ -1081,11 +1081,11 @@ const IPYieldHubMarketplace = () => {
                                 <h4 className="font-medium">{asset.name}</h4>
                                 <div className="flex justify-between text-sm">
                                   <span>Value:</span>
-                                  <span className="font-semibold text-green-600">{asset.value}</span>
+                                  <span className="font-semibold text-success">{asset.value}</span>
                                 </div>
                                 <div className="flex justify-between text-sm">
                                   <span>Growth:</span>
-                                  <span className="font-semibold text-blue-600">{asset.growth}</span>
+                                  <span className="font-semibold text-info">{asset.growth}</span>
                                 </div>
                                 <div className="flex justify-between text-sm">
                                   <span>Risk:</span>
@@ -1103,9 +1103,9 @@ const IPYieldHubMarketplace = () => {
                   
                   {showAIInsightModal === 'Review market trends' && (
                     <>
-                      <div className="bg-yellow-50 p-4 rounded-lg border border-yellow-200">
-                        <h3 className="font-semibold text-yellow-800 mb-2">Market Volatility Alert</h3>
-                        <p className="text-sm text-yellow-700">
+                      <div className="bg-warning/10 p-4 rounded-lg border border-warning/20">
+                        <h3 className="font-semibold text-warning mb-2">Market Volatility Alert</h3>
+                        <p className="text-sm text-warning">
                           Fashion IP experiencing seasonal fluctuations. Q4 typically shows 25% increase due to holiday licensing.
                         </p>
                       </div>
@@ -1132,9 +1132,9 @@ const IPYieldHubMarketplace = () => {
                           ))}
                         </div>
                         
-                        <div className="bg-blue-50 p-4 rounded-lg">
-                          <h4 className="font-medium text-blue-800 mb-2">Recommendations</h4>
-                          <ul className="text-sm text-blue-700 space-y-1">
+                        <div className="bg-info/10 p-4 rounded-lg">
+                          <h4 className="font-medium text-info mb-2">Recommendations</h4>
+                          <ul className="text-sm text-info space-y-1">
                             <li>• Consider timing fashion IP purchases for Q1 when prices are lower</li>
                             <li>• Gaming and Technology sectors show sustained growth patterns</li>
                             <li>• Healthcare IP emerging as new high-growth opportunity</li>
@@ -1146,9 +1146,9 @@ const IPYieldHubMarketplace = () => {
                   
                   {showAIInsightModal === 'Browse entertainment' && (
                     <>
-                      <div className="bg-purple-50 p-4 rounded-lg border border-purple-200">
-                        <h3 className="font-semibold text-purple-800 mb-2">Portfolio Diversification</h3>
-                        <p className="text-sm text-purple-700">
+                      <div className="bg-primary/10 p-4 rounded-lg border border-primary/20">
+                        <h3 className="font-semibold text-primary mb-2">Portfolio Diversification</h3>
+                        <p className="text-sm text-primary">
                           Adding entertainment IP can balance your tech-heavy portfolio and provide stable recurring revenue streams.
                         </p>
                       </div>
@@ -1169,17 +1169,17 @@ const IPYieldHubMarketplace = () => {
                                   <p className="text-sm text-muted-foreground">{asset.category} Content</p>
                                 </div>
                                 <div className="text-right">
-                                  <div className="font-semibold text-green-600">{asset.value}</div>
-                                  <div className="text-sm text-blue-600">ROI: {asset.roi}</div>
+                                  <div className="font-semibold text-success">{asset.value}</div>
+                                  <div className="text-sm text-info">ROI: {asset.roi}</div>
                                 </div>
                               </div>
                             </Card>
                           ))}
                         </div>
                         
-                        <div className="bg-green-50 p-4 rounded-lg">
-                          <h4 className="font-medium text-green-800 mb-2">Diversification Benefits</h4>
-                          <ul className="text-sm text-green-700 space-y-1">
+                        <div className="bg-success/10 p-4 rounded-lg">
+                          <h4 className="font-medium text-success mb-2">Diversification Benefits</h4>
+                          <ul className="text-sm text-success space-y-1">
                             <li>• Reduces portfolio risk through sector diversification</li>
                             <li>• Entertainment IP typically provides steady revenue streams</li>
                             <li>• Complements technology assets with creative content</li>

@@ -168,13 +168,13 @@ const IPYieldHubIPX = () => {
             <div className={`w-12 h-12 rounded-lg bg-${data.color}-500 flex items-center justify-center text-white group-hover:scale-110 transition-transform`}>
               <IconComponent size={24} />
             </div>
-            <Badge variant="outline" className="text-purple-600">
+            <Badge variant="outline" className="text-primary">
               <Brain className="w-3 h-3 mr-1" />
               AI Powered
             </Badge>
           </div>
           
-          <CardTitle className="text-xl group-hover:text-blue-600 transition-colors">
+          <CardTitle className="text-xl group-hover:text-info transition-colors">
             {data.title}
           </CardTitle>
           <CardDescription className="text-base">{data.description}</CardDescription>
@@ -185,8 +185,8 @@ const IPYieldHubIPX = () => {
           {/* Stats Grid */}
           <div className="grid grid-cols-2 gap-4">
             {Object.entries(data.stats).map(([key, value], idx) => (
-              <div key={idx} className="text-center p-3 bg-gray-50 rounded-lg">
-                <div className="text-lg font-bold text-gray-900">{value}</div>
+              <div key={idx} className="text-center p-3 bg-muted/40 rounded-lg">
+                <div className="text-lg font-bold text-foreground">{value}</div>
                 <div className="text-xs text-muted-foreground capitalize">
                   {key.replace(/([A-Z])/g, ' $1').trim()}
                 </div>
@@ -196,7 +196,7 @@ const IPYieldHubIPX = () => {
 
           {/* Features List */}
           <div className="space-y-3">
-            <h4 className="font-semibold text-sm text-gray-700">Key Features</h4>
+            <h4 className="font-semibold text-sm text-foreground">Key Features</h4>
             <div className="space-y-2">
               {data.features.slice(0, 3).map((feature, idx) => (
                 <div key={idx} className="flex items-center gap-3 text-sm">
@@ -251,10 +251,10 @@ const IPYieldHubIPX = () => {
         <div className="flex justify-between items-center">
           <div>
             <h1 className="text-3xl font-bold">IP Yield Hub - IPX</h1>
-            <p className="text-gray-500 mt-2">Advanced IP Exchange platform for modern digital assets with AI-powered insights</p>
+            <p className="text-foreground mt-2">Advanced IP Exchange platform for modern digital assets with AI-powered insights</p>
           </div>
           <div className="flex items-center gap-3">
-            <Badge variant="outline" className="text-green-600">
+            <Badge variant="outline" className="text-success">
               <Activity className="w-3 h-3 mr-1" />
               Live Data
             </Badge>
@@ -267,9 +267,9 @@ const IPYieldHubIPX = () => {
 
         {/* Platform Overview Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <Card className="bg-gradient-to-br from-blue-50 to-blue-100 border-blue-200">
+          <Card className="bg-gradient-to-br from-info to-info border-info/20">
             <CardHeader className="pb-2">
-              <div className="w-12 h-12 rounded-lg bg-blue-500 flex items-center justify-center text-white mb-3">
+              <div className="w-12 h-12 rounded-lg bg-info flex items-center justify-center text-white mb-3">
                 <Network size={24} />
               </div>
               <CardTitle>IP Exchange</CardTitle>
@@ -284,9 +284,9 @@ const IPYieldHubIPX = () => {
             </CardContent>
           </Card>
           
-          <Card className="bg-gradient-to-br from-green-50 to-green-100 border-green-200">
+          <Card className="bg-gradient-to-br from-success to-success border-success/20">
             <CardHeader className="pb-2">
-              <div className="w-12 h-12 rounded-lg bg-green-500 flex items-center justify-center text-white mb-3">
+              <div className="w-12 h-12 rounded-lg bg-success flex items-center justify-center text-white mb-3">
                 <Globe size={24} />
               </div>
               <CardTitle>Global Network</CardTitle>
@@ -301,9 +301,9 @@ const IPYieldHubIPX = () => {
             </CardContent>
           </Card>
           
-          <Card className="bg-gradient-to-br from-purple-50 to-purple-100 border-purple-200">
+          <Card className="bg-gradient-to-br from-primary to-primary border-primary/20">
             <CardHeader className="pb-2">
-              <div className="w-12 h-12 rounded-lg bg-purple-500 flex items-center justify-center text-white mb-3">
+              <div className="w-12 h-12 rounded-lg bg-primary flex items-center justify-center text-white mb-3">
                 <Zap size={24} />
               </div>
               <CardTitle>Fast Transactions</CardTitle>
@@ -337,17 +337,17 @@ const IPYieldHubIPX = () => {
         </div>
 
         {/* AI Analysis Section */}
-        <Card className="bg-gradient-to-br from-purple-50 to-blue-50 border-purple-200">
+        <Card className="bg-gradient-to-br from-primary to-info border-primary/20">
           <CardHeader>
             <div className="flex items-center justify-between">
               <div>
                 <CardTitle className="flex items-center gap-2">
-                  <Brain className="w-5 h-5 text-purple-600" />
+                  <Brain className="w-5 h-5 text-primary" />
                   AI-Powered Analysis
                 </CardTitle>
                 <CardDescription>Advanced market analysis and predictive modeling</CardDescription>
               </div>
-              <Button onClick={handleRunAIAnalysis} className="bg-purple-600 hover:bg-purple-700">
+              <Button onClick={handleRunAIAnalysis} className="bg-primary hover:bg-primary">
                 <Zap className="w-4 h-4 mr-2" />
                 Run AI Analysis
               </Button>
@@ -356,22 +356,22 @@ const IPYieldHubIPX = () => {
           <CardContent>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
               <div className="text-center p-4 bg-white/70 rounded-lg">
-                <Activity className="w-8 h-8 mx-auto mb-2 text-purple-600" />
+                <Activity className="w-8 h-8 mx-auto mb-2 text-primary" />
                 <div className="text-lg font-bold">Real-time</div>
                 <div className="text-sm text-muted-foreground">Market Monitoring</div>
               </div>
               <div className="text-center p-4 bg-white/70 rounded-lg">
-                <Target className="w-8 h-8 mx-auto mb-2 text-blue-600" />
+                <Target className="w-8 h-8 mx-auto mb-2 text-info" />
                 <div className="text-lg font-bold">94.2%</div>
                 <div className="text-sm text-muted-foreground">Prediction Accuracy</div>
               </div>
               <div className="text-center p-4 bg-white/70 rounded-lg">
-                <TrendingUp className="w-8 h-8 mx-auto mb-2 text-green-600" />
+                <TrendingUp className="w-8 h-8 mx-auto mb-2 text-success" />
                 <div className="text-lg font-bold">2,847</div>
                 <div className="text-sm text-muted-foreground">Assets Analyzed</div>
               </div>
               <div className="text-center p-4 bg-white/70 rounded-lg">
-                <Globe className="w-8 h-8 mx-auto mb-2 text-orange-600" />
+                <Globe className="w-8 h-8 mx-auto mb-2 text-warning" />
                 <div className="text-lg font-bold">156</div>
                 <div className="text-sm text-muted-foreground">Global Markets</div>
               </div>
@@ -400,8 +400,8 @@ const IPYieldHubIPX = () => {
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
               <Card className="cursor-pointer hover:shadow-md transition-all" onClick={() => handleLaunchSandbox('bull')}>
                 <CardContent className="pt-4 text-center">
-                  <TrendingUp className="w-8 h-8 mx-auto mb-2 text-green-600" />
-                  <h4 className="font-semibold text-green-700">Bull Market Scenario</h4>
+                  <TrendingUp className="w-8 h-8 mx-auto mb-2 text-success" />
+                  <h4 className="font-semibold text-success">Bull Market Scenario</h4>
                   <p className="text-sm text-muted-foreground mt-1">Optimistic market conditions</p>
                   <Button size="sm" variant="outline" className="mt-3 w-full">
                     Simulate
@@ -411,8 +411,8 @@ const IPYieldHubIPX = () => {
 
               <Card className="cursor-pointer hover:shadow-md transition-all" onClick={() => handleLaunchSandbox('bear')}>
                 <CardContent className="pt-4 text-center">
-                  <TrendingDown className="w-8 h-8 mx-auto mb-2 text-red-600" />
-                  <h4 className="font-semibold text-red-700">Bear Market Scenario</h4>
+                  <TrendingDown className="w-8 h-8 mx-auto mb-2 text-destructive" />
+                  <h4 className="font-semibold text-destructive">Bear Market Scenario</h4>
                   <p className="text-sm text-muted-foreground mt-1">Conservative market conditions</p>
                   <Button size="sm" variant="outline" className="mt-3 w-full">
                     Simulate
@@ -422,8 +422,8 @@ const IPYieldHubIPX = () => {
 
               <Card className="cursor-pointer hover:shadow-md transition-all" onClick={() => handleLaunchSandbox('competitive')}>
                 <CardContent className="pt-4 text-center">
-                  <Target className="w-8 h-8 mx-auto mb-2 text-blue-600" />
-                  <h4 className="font-semibold text-blue-700">Competitive Analysis</h4>
+                  <Target className="w-8 h-8 mx-auto mb-2 text-info" />
+                  <h4 className="font-semibold text-info">Competitive Analysis</h4>
                   <p className="text-sm text-muted-foreground mt-1">Benchmark against competitors</p>
                   <Button size="sm" variant="outline" className="mt-3 w-full">
                     Analyze
@@ -433,8 +433,8 @@ const IPYieldHubIPX = () => {
 
               <Card className="cursor-pointer hover:shadow-md transition-all" onClick={() => handleLaunchSandbox('revenue')}>
                 <CardContent className="pt-4 text-center">
-                  <DollarSign className="w-8 h-8 mx-auto mb-2 text-purple-600" />
-                  <h4 className="font-semibold text-purple-700">Revenue Projections</h4>
+                  <DollarSign className="w-8 h-8 mx-auto mb-2 text-primary" />
+                  <h4 className="font-semibold text-primary">Revenue Projections</h4>
                   <p className="text-sm text-muted-foreground mt-1">Forecast revenue potential</p>
                   <Button size="sm" variant="outline" className="mt-3 w-full">
                     Project
@@ -457,7 +457,7 @@ const IPYieldHubIPX = () => {
                 <CardDescription>Available exchange opportunities in the IPX marketplace</CardDescription>
               </div>
               <div className="flex items-center gap-2">
-                <Badge className="bg-green-100 text-green-800">34 Active</Badge>
+                <Badge className="bg-success/10 text-success">34 Active</Badge>
                 <Button variant="outline" size="sm">
                   <Eye className="w-4 h-4 mr-2" />
                   View All
@@ -476,11 +476,11 @@ const IPYieldHubIPX = () => {
                   <CardContent className="pt-4">
                     <div className="flex items-center justify-between mb-2">
                       <Badge variant="outline">{opportunity.type}</Badge>
-                      <span className="text-sm text-green-600 font-semibold">{opportunity.trend}</span>
+                      <span className="text-sm text-success font-semibold">{opportunity.trend}</span>
                     </div>
                     <h4 className="font-semibold mb-1">{opportunity.title}</h4>
                     <div className="flex items-center justify-between">
-                      <span className="text-lg font-bold text-blue-600">{opportunity.value}</span>
+                      <span className="text-lg font-bold text-info">{opportunity.value}</span>
                       <Button size="sm" variant="outline" onClick={() => handleOpportunityInquire(opportunity.title)}>
                         <MessageCircle className="w-3 h-3 mr-1" />
                         Inquire
@@ -499,7 +499,7 @@ const IPYieldHubIPX = () => {
             <Card className="w-full max-w-2xl max-h-[90vh] overflow-auto">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <Brain className="w-5 h-5 text-purple-600" />
+                  <Brain className="w-5 h-5 text-primary" />
                   {selectedCard} - Advanced Features
                 </CardTitle>
               </CardHeader>
@@ -518,13 +518,13 @@ const IPYieldHubIPX = () => {
                     <div className="grid grid-cols-2 gap-4">
                       <Card>
                         <CardContent className="pt-4 text-center">
-                          <div className="text-2xl font-bold text-blue-600">99.2%</div>
+                          <div className="text-2xl font-bold text-info">99.2%</div>
                           <div className="text-sm text-muted-foreground">Accuracy Rate</div>
                         </CardContent>
                       </Card>
                       <Card>
                         <CardContent className="pt-4 text-center">
-                          <div className="text-2xl font-bold text-green-600">24/7</div>
+                          <div className="text-2xl font-bold text-success">24/7</div>
                           <div className="text-sm text-muted-foreground">Monitoring</div>
                         </CardContent>
                       </Card>
@@ -538,80 +538,80 @@ const IPYieldHubIPX = () => {
                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                            <Card className="p-4">
                              <h4 className="font-medium mb-2 flex items-center gap-2">
-                               <Brain className="w-4 h-4 text-purple-600" />
+                               <Brain className="w-4 h-4 text-primary" />
                                AI Valuation Engine
                              </h4>
                              <div className="space-y-2 text-sm">
                                <div className="flex items-center gap-2">
-                                 <CheckCircle className="w-3 h-3 text-green-500" />
+                                 <CheckCircle className="w-3 h-3 text-success" />
                                  <span>Neural network-based pricing models</span>
                                </div>
                                <div className="flex items-center gap-2">
-                                 <CheckCircle className="w-3 h-3 text-green-500" />
+                                 <CheckCircle className="w-3 h-3 text-success" />
                                  <span>Real-time market data integration</span>
                                </div>
                                <div className="flex items-center gap-2">
-                                 <CheckCircle className="w-3 h-3 text-green-500" />
+                                 <CheckCircle className="w-3 h-3 text-success" />
                                  <span>Multi-factor risk assessment</span>
                                </div>
                              </div>
                            </Card>
                            <Card className="p-4">
                              <h4 className="font-medium mb-2 flex items-center gap-2">
-                               <BarChart3 className="w-4 h-4 text-blue-600" />
+                               <BarChart3 className="w-4 h-4 text-info" />
                                Market Analysis
                              </h4>
                              <div className="space-y-2 text-sm">
                                <div className="flex items-center gap-2">
-                                 <CheckCircle className="w-3 h-3 text-green-500" />
+                                 <CheckCircle className="w-3 h-3 text-success" />
                                  <span>Comparative market analysis</span>
                                </div>
                                <div className="flex items-center gap-2">
-                                 <CheckCircle className="w-3 h-3 text-green-500" />
+                                 <CheckCircle className="w-3 h-3 text-success" />
                                  <span>Industry trend correlation</span>
                                </div>
                                <div className="flex items-center gap-2">
-                                 <CheckCircle className="w-3 h-3 text-green-500" />
+                                 <CheckCircle className="w-3 h-3 text-success" />
                                  <span>Territory-specific valuations</span>
                                </div>
                              </div>
                            </Card>
                            <Card className="p-4">
                              <h4 className="font-medium mb-2 flex items-center gap-2">
-                               <Calculator className="w-4 h-4 text-green-600" />
+                               <Calculator className="w-4 h-4 text-success" />
                                Financial Modeling
                              </h4>
                              <div className="space-y-2 text-sm">
                                <div className="flex items-center gap-2">
-                                 <CheckCircle className="w-3 h-3 text-green-500" />
+                                 <CheckCircle className="w-3 h-3 text-success" />
                                  <span>DCF and NPV calculations</span>
                                </div>
                                <div className="flex items-center gap-2">
-                                 <CheckCircle className="w-3 h-3 text-green-500" />
+                                 <CheckCircle className="w-3 h-3 text-success" />
                                  <span>Revenue projection models</span>
                                </div>
                                <div className="flex items-center gap-2">
-                                 <CheckCircle className="w-3 h-3 text-green-500" />
+                                 <CheckCircle className="w-3 h-3 text-success" />
                                  <span>Scenario sensitivity analysis</span>
                                </div>
                              </div>
                            </Card>
                            <Card className="p-4">
                              <h4 className="font-medium mb-2 flex items-center gap-2">
-                               <Target className="w-4 h-4 text-red-600" />
+                               <Target className="w-4 h-4 text-destructive" />
                                Risk Assessment
                              </h4>
                              <div className="space-y-2 text-sm">
                                <div className="flex items-center gap-2">
-                                 <CheckCircle className="w-3 h-3 text-green-500" />
+                                 <CheckCircle className="w-3 h-3 text-success" />
                                  <span>Legal risk evaluation</span>
                                </div>
                                <div className="flex items-center gap-2">
-                                 <CheckCircle className="w-3 h-3 text-green-500" />
+                                 <CheckCircle className="w-3 h-3 text-success" />
                                  <span>Market volatility analysis</span>
                                </div>
                                <div className="flex items-center gap-2">
-                                 <CheckCircle className="w-3 h-3 text-green-500" />
+                                 <CheckCircle className="w-3 h-3 text-success" />
                                  <span>Competitive threat assessment</span>
                                </div>
                              </div>
@@ -633,7 +633,7 @@ const IPYieldHubIPX = () => {
                              'Benchmark comparison tools'
                            ].map((feature, idx) => (
                              <div key={idx} className="flex items-center gap-2">
-                               <CheckCircle className="w-4 h-4 text-green-500" />
+                               <CheckCircle className="w-4 h-4 text-success" />
                                <span className="text-sm">{feature}</span>
                              </div>
                            ))}
@@ -654,7 +654,7 @@ const IPYieldHubIPX = () => {
                              'Market timing optimization'
                            ].map((feature, idx) => (
                              <div key={idx} className="flex items-center gap-2">
-                               <CheckCircle className="w-4 h-4 text-green-500" />
+                               <CheckCircle className="w-4 h-4 text-success" />
                                <span className="text-sm">{feature}</span>
                              </div>
                            ))}
@@ -694,7 +694,7 @@ const IPYieldHubIPX = () => {
             <Card className="w-full max-w-5xl max-h-[90vh] overflow-auto">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <Play className="w-5 h-5 text-blue-600" />
+                  <Play className="w-5 h-5 text-info" />
                   {showDemoModal} - Interactive Demo
                 </CardTitle>
                 <p className="text-sm text-muted-foreground mt-2">
@@ -710,9 +710,9 @@ const IPYieldHubIPX = () => {
                   </TabsList>
                   
                   <TabsContent value="simulation" className="space-y-4 mt-4">
-                    <div className="bg-gradient-to-r from-blue-50 to-purple-50 p-6 rounded-lg border border-blue-200">
+                    <div className="bg-gradient-to-r from-info to-primary p-6 rounded-lg border border-info/20">
                       <h3 className="font-semibold mb-4 flex items-center gap-2">
-                        <Zap className="w-5 h-5 text-blue-600" />
+                        <Zap className="w-5 h-5 text-info" />
                         Live {showDemoModal} Simulation
                       </h3>
                       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -762,7 +762,7 @@ const IPYieldHubIPX = () => {
                         </div>
                         <div className="space-y-4">
                           <h4 className="font-medium mb-3 flex items-center gap-2">
-                            <Brain className="w-4 h-4 text-purple-600" />
+                            <Brain className="w-4 h-4 text-primary" />
                             AI Analysis Results
                           </h4>
                           <div className="space-y-3">
@@ -771,35 +771,35 @@ const IPYieldHubIPX = () => {
                                 <span className="text-sm font-medium">Market Score</span>
                                 <p className="text-xs text-muted-foreground">Overall market potential</p>
                               </div>
-                              <Badge className="bg-green-100 text-green-800 text-lg px-3 py-1">94/100</Badge>
+                              <Badge className="bg-success/10 text-success text-lg px-3 py-1">94/100</Badge>
                             </div>
                             <div className="flex justify-between items-center p-3 bg-white rounded-lg border">
                               <div>
                                 <span className="text-sm font-medium">Risk Assessment</span>
                                 <p className="text-xs text-muted-foreground">Investment risk level</p>
                               </div>
-                              <Badge variant="outline" className="text-green-600 border-green-200">Low Risk</Badge>
+                              <Badge variant="outline" className="text-success border-success/20">Low Risk</Badge>
                             </div>
                             <div className="flex justify-between items-center p-3 bg-white rounded-lg border">
                               <div>
                                 <span className="text-sm font-medium">ROI Projection</span>
                                 <p className="text-xs text-muted-foreground">5-year projected return</p>
                               </div>
-                              <span className="text-lg font-bold text-blue-600">340%</span>
+                              <span className="text-lg font-bold text-info">340%</span>
                             </div>
                             <div className="flex justify-between items-center p-3 bg-white rounded-lg border">
                               <div>
                                 <span className="text-sm font-medium">Confidence Level</span>
                                 <p className="text-xs text-muted-foreground">AI prediction accuracy</p>
                               </div>
-                              <span className="text-lg font-bold text-purple-600">96%</span>
+                              <span className="text-lg font-bold text-primary">96%</span>
                             </div>
                           </div>
                         </div>
                       </div>
-                      <div className="mt-6 pt-4 border-t border-blue-200">
+                      <div className="mt-6 pt-4 border-t border-info/20">
                         <Button 
-                          className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white"
+                          className="w-full bg-gradient-to-r from-info to-primary hover:from-info hover:to-primary text-white"
                           onClick={handleRunAIAnalysis}
                         >
                           <Brain className="w-4 h-4 mr-2" />
@@ -857,12 +857,12 @@ const IPYieldHubIPX = () => {
                         ].map((step, idx) => (
                           <Card key={idx} className="p-4 hover:shadow-md transition-shadow">
                             <div className="flex items-start gap-4">
-                              <div className="w-10 h-10 rounded-full bg-blue-500 text-white flex items-center justify-center font-semibold text-lg">
+                              <div className="w-10 h-10 rounded-full bg-info text-white flex items-center justify-center font-semibold text-lg">
                                 {idx + 1}
                               </div>
                               <div className="flex-1">
                                 <div className="flex items-center gap-2 mb-2">
-                                  <step.icon className="w-4 h-4 text-blue-600" />
+                                  <step.icon className="w-4 h-4 text-info" />
                                   <h4 className="font-semibold">{step.title}</h4>
                                   <Badge variant="outline" className="text-xs">
                                     <Clock className="w-3 h-3 mr-1" />
@@ -876,12 +876,12 @@ const IPYieldHubIPX = () => {
                         ))}
                       </div>
                       
-                      <div className="bg-blue-50 p-4 rounded-lg border border-blue-200">
-                        <h4 className="font-medium text-blue-800 mb-2 flex items-center gap-2">
+                      <div className="bg-info/10 p-4 rounded-lg border border-info/20">
+                        <h4 className="font-medium text-info mb-2 flex items-center gap-2">
                           <Lightbulb className="w-4 h-4" />
                           Pro Tips for Best Results
                         </h4>
-                        <ul className="text-sm text-blue-700 space-y-1">
+                        <ul className="text-sm text-info space-y-1">
                           <li>• Ensure all IP documentation is current and complete</li>
                           <li>• Include comparable market transactions for better accuracy</li>
                           <li>• Consider multiple valuation scenarios (conservative, optimistic, realistic)</li>
@@ -894,8 +894,8 @@ const IPYieldHubIPX = () => {
                   <TabsContent value="sandbox" className="space-y-4 mt-4">
                     <div className="space-y-6">
                       <div className="text-center">
-                        <div className="w-16 h-16 mx-auto bg-purple-100 rounded-full flex items-center justify-center mb-4">
-                          <Brain className="w-8 h-8 text-purple-600" />
+                        <div className="w-16 h-16 mx-auto bg-primary/10 rounded-full flex items-center justify-center mb-4">
+                          <Brain className="w-8 h-8 text-primary" />
                         </div>
                         <h3 className="font-semibold text-xl mb-2">Interactive Sandbox Environment</h3>
                         <p className="text-muted-foreground">
@@ -906,7 +906,7 @@ const IPYieldHubIPX = () => {
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <Card className="p-4">
                           <h4 className="font-semibold mb-3 flex items-center gap-2">
-                            <Target className="w-4 h-4 text-green-600" />
+                            <Target className="w-4 h-4 text-success" />
                             Scenario Testing
                           </h4>
                           <div className="space-y-3">
@@ -931,7 +931,7 @@ const IPYieldHubIPX = () => {
                         
                         <Card className="p-4">
                           <h4 className="font-semibold mb-3 flex items-center gap-2">
-                            <Calculator className="w-4 h-4 text-blue-600" />
+                            <Calculator className="w-4 h-4 text-info" />
                             Parameter Adjustment
                           </h4>
                           <div className="space-y-3">
@@ -961,30 +961,30 @@ const IPYieldHubIPX = () => {
                         </Card>
                       </div>
                       
-                      <div className="bg-gradient-to-r from-purple-50 to-blue-50 p-6 rounded-lg border border-purple-200">
+                      <div className="bg-gradient-to-r from-primary to-info p-6 rounded-lg border border-primary/20">
                         <h4 className="font-semibold mb-3 text-center">Sandbox Features</h4>
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
                           <div>
                             <div className="w-12 h-12 mx-auto bg-white rounded-full flex items-center justify-center mb-2">
-                              <Zap className="w-6 h-6 text-yellow-500" />
+                              <Zap className="w-6 h-6 text-warning" />
                             </div>
                             <p className="text-sm font-medium">Real-time Results</p>
                           </div>
                           <div>
                             <div className="w-12 h-12 mx-auto bg-white rounded-full flex items-center justify-center mb-2">
-                              <Shield className="w-6 h-6 text-green-500" />
+                              <Shield className="w-6 h-6 text-success" />
                             </div>
                             <p className="text-sm font-medium">Safe Testing</p>
                           </div>
                           <div>
                             <div className="w-12 h-12 mx-auto bg-white rounded-full flex items-center justify-center mb-2">
-                              <LineChart className="w-6 h-6 text-blue-500" />
+                              <LineChart className="w-6 h-6 text-info" />
                             </div>
                             <p className="text-sm font-medium">Visual Analytics</p>
                           </div>
                           <div>
                             <div className="w-12 h-12 mx-auto bg-white rounded-full flex items-center justify-center mb-2">
-                              <Download className="w-6 h-6 text-purple-500" />
+                              <Download className="w-6 h-6 text-primary" />
                             </div>
                             <p className="text-sm font-medium">Export Results</p>
                           </div>
@@ -992,7 +992,7 @@ const IPYieldHubIPX = () => {
                       </div>
                       
                       <div className="text-center">
-                        <Button size="lg" className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700">
+                        <Button size="lg" className="bg-gradient-to-r from-primary to-info hover:from-primary hover:to-info">
                           <Play className="w-4 h-4 mr-2" />
                           Launch Sandbox Environment
                         </Button>
@@ -1152,7 +1152,7 @@ const IPYieldHubIPX = () => {
                         </div>
                         <div className="flex justify-between">
                           <span>Status:</span>
-                          <Badge className="bg-green-100 text-green-800">Active</Badge>
+                          <Badge className="bg-success/10 text-success">Active</Badge>
                         </div>
                       </div>
                     </div>
@@ -1162,11 +1162,11 @@ const IPYieldHubIPX = () => {
                       <div className="space-y-2 text-sm">
                         <div className="flex justify-between">
                           <span>Investment Required:</span>
-                          <span className="font-bold text-green-600">$850K</span>
+                          <span className="font-bold text-success">$850K</span>
                         </div>
                         <div className="flex justify-between">
                           <span>Projected ROI:</span>
-                          <span className="font-bold text-blue-600">+225%</span>
+                          <span className="font-bold text-info">+225%</span>
                         </div>
                         <div className="flex justify-between">
                           <span>Revenue Share:</span>
@@ -1192,7 +1192,7 @@ const IPYieldHubIPX = () => {
                         'Multiple territories'
                       ].map((benefit, idx) => (
                         <div key={idx} className="flex items-center gap-2 text-sm">
-                          <CheckCircle className="w-4 h-4 text-green-500" />
+                          <CheckCircle className="w-4 h-4 text-success" />
                           <span>{benefit}</span>
                         </div>
                       ))}

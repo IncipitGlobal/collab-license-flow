@@ -75,21 +75,21 @@ export const ContractPreviewModal: React.FC<ContractPreviewModalProps> = ({
   const getCategoryColor = (category: string) => {
     switch (category) {
       case 'employment':
-        return 'bg-blue-100 text-blue-800 border-blue-200';
+        return 'bg-info/10 text-info border-info/20';
       case 'confidentiality':
-        return 'bg-red-100 text-red-800 border-red-200';
+        return 'bg-destructive/10 text-destructive border-destructive/20';
       case 'service':
-        return 'bg-green-100 text-green-800 border-green-200';
+        return 'bg-success/10 text-success border-success/20';
       case 'supply':
-        return 'bg-orange-100 text-orange-800 border-orange-200';
+        return 'bg-warning/10 text-warning border-warning/20';
       case 'partnership':
-        return 'bg-purple-100 text-purple-800 border-purple-200';
+        return 'bg-primary/10 text-primary border-primary/20';
       case 'licensing':
-        return 'bg-indigo-100 text-indigo-800 border-indigo-200';
+        return 'bg-info/10 text-info border-info/20';
       case 'finance':
-        return 'bg-emerald-100 text-emerald-800 border-emerald-200';
+        return 'bg-success/10 text-success border-success/20';
       default:
-        return 'bg-gray-100 text-gray-800 border-gray-200';
+        return 'bg-muted/40 text-foreground border-border';
     }
   };
 
@@ -99,8 +99,8 @@ export const ContractPreviewModal: React.FC<ContractPreviewModalProps> = ({
         <DialogHeader className="p-6 pb-4 border-b flex-shrink-0">
           <div className="flex items-start justify-between">
             <div className="flex items-center gap-3">
-              <div className="bg-blue-100 p-3 rounded-lg">
-                <FileText size={24} className="text-blue-600" />
+              <div className="bg-info/10 p-3 rounded-lg">
+                <FileText size={24} className="text-info" />
               </div>
               <div>
                 <DialogTitle className="text-xl">{template.name}</DialogTitle>
@@ -123,7 +123,7 @@ export const ContractPreviewModal: React.FC<ContractPreviewModalProps> = ({
         </DialogHeader>
 
         <div className="flex flex-col flex-1 min-h-0 p-6 pt-4">
-          <div className="flex items-center justify-between text-sm text-gray-500 bg-gray-50 p-3 rounded-lg mb-4 flex-shrink-0">
+          <div className="flex items-center justify-between text-sm text-foreground bg-muted/40 p-3 rounded-lg mb-4 flex-shrink-0">
             <div className="flex items-center gap-4">
               <div className="flex items-center gap-1">
                 <Clock size={14} />
@@ -139,7 +139,7 @@ export const ContractPreviewModal: React.FC<ContractPreviewModalProps> = ({
           <ScrollArea className="flex-1 border rounded-lg bg-white">
             <div className="p-6">
               <div className="prose max-w-none">
-                <pre className="whitespace-pre-wrap font-mono text-sm leading-relaxed text-gray-800">
+                <pre className="whitespace-pre-wrap font-mono text-sm leading-relaxed text-foreground">
                   {template.content}
                 </pre>
               </div>
@@ -147,7 +147,7 @@ export const ContractPreviewModal: React.FC<ContractPreviewModalProps> = ({
           </ScrollArea>
         </div>
 
-        <div className="flex gap-3 justify-end p-6 pt-4 border-t bg-gray-50 flex-shrink-0">
+        <div className="flex gap-3 justify-end p-6 pt-4 border-t bg-muted/40 flex-shrink-0">
           <Button
             variant="outline"
             onClick={handleCopyTemplate}
