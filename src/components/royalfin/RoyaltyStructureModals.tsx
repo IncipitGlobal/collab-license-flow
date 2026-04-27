@@ -139,7 +139,7 @@ export const CreateStructureModal = ({ open, onOpenChange }: CreateStructureModa
                   value={formData.baseRate}
                   onChange={(e) => setFormData({ ...formData, baseRate: e.target.value })}
                 />
-                <Percent className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+                <Percent className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               </div>
             </div>
           ) : (

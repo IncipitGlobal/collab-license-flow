@@ -808,7 +808,7 @@ export const StatementViewModal: React.FC<StatementViewModalProps> = ({ open, on
                 </div>
                 <div>
                   <Label className="text-sm text-muted-foreground">Total Sales</Label>
-                  <p className="font-medium text-green-600">{mockStatementData.totalSales}</p>
+                  <p className="font-medium text-success">{mockStatementData.totalSales}</p>
                 </div>
                 <div>
                   <Label className="text-sm text-muted-foreground">Royalty Rate</Label>
@@ -816,7 +816,7 @@ export const StatementViewModal: React.FC<StatementViewModalProps> = ({ open, on
                 </div>
                 <div>
                   <Label className="text-sm text-muted-foreground">Net Royalty</Label>
-                  <p className="font-medium text-blue-600">{mockStatementData.netRoyalty}</p>
+                  <p className="font-medium text-info">{mockStatementData.netRoyalty}</p>
                 </div>
               </div>
             </CardContent>
@@ -833,14 +833,14 @@ export const StatementViewModal: React.FC<StatementViewModalProps> = ({ open, on
                   <span>Gross Royalty</span>
                   <span className="font-medium">{mockStatementData.grossRoyalty}</span>
                 </div>
-                <div className="flex justify-between text-red-600">
+                <div className="flex justify-between text-destructive">
                   <span>Less: Deductions</span>
                   <span>-{mockStatementData.deductions}</span>
                 </div>
                 <Separator />
                 <div className="flex justify-between text-lg font-semibold">
                   <span>Net Royalty Payable</span>
-                  <span className="text-green-600">{mockStatementData.netRoyalty}</span>
+                  <span className="text-success">{mockStatementData.netRoyalty}</span>
                 </div>
               </div>
             </CardContent>
@@ -869,7 +869,7 @@ export const StatementViewModal: React.FC<StatementViewModalProps> = ({ open, on
                     </div>
                     <div>
                       <Label className="text-sm text-muted-foreground">Total Sales</Label>
-                      <p className="font-medium text-green-600">{transaction.totalSales}</p>
+                      <p className="font-medium text-success">{transaction.totalSales}</p>
                     </div>
                   </div>
                 ))}
@@ -890,7 +890,7 @@ export const StatementViewModal: React.FC<StatementViewModalProps> = ({ open, on
                 </div>
                 <div>
                   <Label className="text-sm text-muted-foreground">Payment Status</Label>
-                  <Badge variant="outline" className="text-orange-600">Pending</Badge>
+                  <Badge variant="outline" className="text-warning">Pending</Badge>
                 </div>
               </div>
             </CardContent>

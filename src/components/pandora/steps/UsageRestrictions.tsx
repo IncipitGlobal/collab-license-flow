@@ -47,7 +47,7 @@ export const UsageRestrictions: React.FC<UsageRestrictionsProps> = ({ data, upda
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <AlertTriangle className="w-5 h-5 text-orange-600" />
+            <AlertTriangle className="w-5 h-5 text-warning" />
             Usage Restrictions & Resale Rights
           </CardTitle>
           <p className="text-sm text-muted-foreground">
@@ -257,24 +257,24 @@ export const UsageRestrictions: React.FC<UsageRestrictionsProps> = ({ data, upda
 
       {/* Summary */}
       {((data.territories && data.territories.length > 0) || (data.excludedTerritories && data.excludedTerritories.length > 0)) && (
-        <Card className="bg-orange-50 border-orange-200">
+        <Card className="bg-warning/10 border-warning/20">
           <CardContent className="pt-6">
             <div className="flex items-center gap-2 mb-2">
-              <AlertTriangle className="w-5 h-5 text-orange-600" />
-              <span className="font-medium text-orange-900">Usage Restrictions Summary</span>
+              <AlertTriangle className="w-5 h-5 text-warning" />
+              <span className="font-medium text-warning">Usage Restrictions Summary</span>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
               <div>
                 <span className="font-medium">Allowed Territories:</span>
-                <p className="text-orange-700">{data.territories?.length || 0}</p>
+                <p className="text-warning">{data.territories?.length || 0}</p>
               </div>
               <div>
                 <span className="font-medium">Excluded Territories:</span>
-                <p className="text-orange-700">{data.excludedTerritories?.length || 0}</p>
+                <p className="text-warning">{data.excludedTerritories?.length || 0}</p>
               </div>
               <div>
                 <span className="font-medium">Resale Rights:</span>
-                <p className="text-orange-700">
+                <p className="text-warning">
                   {data.secondarySalePermissions ? 'Allowed' : 'Restricted'}
                 </p>
               </div>

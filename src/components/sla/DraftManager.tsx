@@ -51,9 +51,9 @@ export const DraftManager: React.FC<DraftManagerProps> = ({ currentData, onLoadD
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'draft': return 'bg-muted text-muted-foreground';
-      case 'review': return 'bg-yellow-500/10 text-yellow-600';
-      case 'pending_signatures': return 'bg-blue-500/10 text-blue-600';
-      case 'finalized': return 'bg-green-500/10 text-green-600';
+      case 'review': return 'bg-warning/10 text-warning';
+      case 'pending_signatures': return 'bg-info/10 text-info';
+      case 'finalized': return 'bg-success/10 text-success';
       default: return 'bg-muted text-muted-foreground';
     }
   };

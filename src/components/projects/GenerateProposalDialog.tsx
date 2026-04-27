@@ -148,8 +148,8 @@ const GenerateProposalDialog: React.FC<GenerateProposalDialogProps> = ({ open, o
         ) : (
           <div className="py-4">
             <div className="flex flex-col items-center justify-center gap-4 py-8">
-              <div className="h-16 w-16 rounded-full bg-green-100 flex items-center justify-center">
-                <CheckCircle className="h-8 w-8 text-green-600" />
+              <div className="h-16 w-16 rounded-full bg-success/10 flex items-center justify-center">
+                <CheckCircle className="h-8 w-8 text-success" />
               </div>
               <h3 className="text-xl font-semibold">Proposal Ready!</h3>
               <p className="text-center text-muted-foreground">

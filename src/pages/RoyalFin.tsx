@@ -49,35 +49,35 @@ const RoyalFin = () => {
       title: "Royalty Management",
       description: "Setup and manage complex royalty structures with automatic calculations",
       icon: <Coins size={24} />,
-      color: "bg-indigo-500",
+      color: "bg-info",
       action: () => setActiveTab('royalty')
     },
     {
       title: "Financial Operations",
       description: "Manage invoices, payments, multi-currency operations, and financial forecasts",
       icon: <DollarSign size={24} />,
-      color: "bg-emerald-500",
+      color: "bg-success",
       action: () => setActiveTab('financial')
     },
     {
       title: "Sales & Revenue",
       description: "Track performance across channels, regions, and product categories",
       icon: <BarChart size={24} />,
-      color: "bg-amber-500",
+      color: "bg-warning",
       action: () => setActiveTab('sales')
     },
     {
       title: "Reports & Analytics",
       description: "Customizable dashboards and reports for comprehensive insights",
       icon: <FileText size={24} />,
-      color: "bg-blue-500",
+      color: "bg-info",
       action: () => setActiveTab('reports')
     },
     {
       title: "Compliance & Audit",
       description: "Ensure financial compliance with audit trails and document management",
       icon: <BookOpen size={24} />,
-      color: "bg-purple-500",
+      color: "bg-primary",
       action: () => setActiveTab('compliance')
     }
   ];
@@ -133,14 +133,14 @@ const RoyalFin = () => {
       title: "Link to Projects",
       description: "Connect royalty agreements with specific projects",
       icon: <Briefcase size={20} />,
-      color: "bg-blue-500",
+      color: "bg-info",
       action: () => navigate('/projects')
     },
     {
       title: "Link to Licensing",
       description: "Associate with licensing agreements and contracts",
       icon: <FileSearch size={20} />,
-      color: "bg-purple-500",
+      color: "bg-primary",
       action: () => navigate('/licensing')
     }
   ];
@@ -150,7 +150,7 @@ const RoyalFin = () => {
       <div className="flex justify-between items-center mb-6">
         <div>
           <h1 className="text-2xl font-bold">RoyalFin</h1>
-          <p className="text-gray-500">Royalty, Accounting, and Financial Management</p>
+          <p className="text-foreground">Royalty, Accounting, and Financial Management</p>
         </div>
         <div className="flex space-x-2">
           <Button variant="outline" onClick={() => navigate('/licensing')}>
@@ -186,7 +186,7 @@ const RoyalFin = () => {
                   <CardTitle>{card.title}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-sm text-gray-500">{card.description}</p>
+                  <p className="text-sm text-foreground">{card.description}</p>
                 </CardContent>
                 <CardFooter>
                   <Button 
@@ -213,7 +213,7 @@ const RoyalFin = () => {
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-sm text-gray-500">{card.description}</p>
+                  <p className="text-sm text-foreground">{card.description}</p>
                 </CardContent>
                 <CardFooter>
                   <Button 
@@ -244,7 +244,7 @@ const RoyalFin = () => {
                       </div>
                       <div className="flex-1">
                         <h3 className="font-medium">{link.title}</h3>
-                        <p className="text-sm text-gray-500">{link.description}</p>
+                        <p className="text-sm text-foreground">{link.description}</p>
                       </div>
                       <Button variant="ghost" size="sm" onClick={link.action}>
                         <ArrowRight size={16} />

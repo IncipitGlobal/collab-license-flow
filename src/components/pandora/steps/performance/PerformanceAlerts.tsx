@@ -44,9 +44,9 @@ export const PerformanceAlerts: React.FC<PerformanceAlertsProps> = ({
 
   const getSeverityIcon = (severity: string) => {
     switch (severity) {
-      case 'high': return <AlertTriangle className="w-4 h-4 text-red-600" />;
-      case 'medium': return <Clock className="w-4 h-4 text-yellow-600" />;
-      case 'low': return <CheckCircle className="w-4 h-4 text-blue-600" />;
+      case 'high': return <AlertTriangle className="w-4 h-4 text-destructive" />;
+      case 'medium': return <Clock className="w-4 h-4 text-warning" />;
+      case 'low': return <CheckCircle className="w-4 h-4 text-info" />;
       default: return <Bell className="w-4 h-4" />;
     }
   };
@@ -106,7 +106,7 @@ export const PerformanceAlerts: React.FC<PerformanceAlertsProps> = ({
         {filteredAlerts.length === 0 ? (
           <Card className="border-dashed">
             <CardContent className="flex flex-col items-center justify-center py-8">
-              <CheckCircle className="w-12 h-12 text-green-600 mb-4" />
+              <CheckCircle className="w-12 h-12 text-success mb-4" />
               <h3 className="font-medium mb-2">All Clear!</h3>
               <p className="text-sm text-muted-foreground text-center">
                 No active alerts at this time. Your agreement is performing well.

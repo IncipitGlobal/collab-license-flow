@@ -5,7 +5,7 @@
  * to a consistent semantic Tailwind class set built on the design tokens
  * defined in src/index.css and tailwind.config.ts.
  *
- * Always use these helpers instead of hardcoding bg-green-100 / text-amber-700 etc.
+ * Always use these helpers instead of hardcoding bg-success/10 / text-warning etc.
  */
 
 export type ProjectStage =

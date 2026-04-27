@@ -68,7 +68,7 @@ const SidebarAccordion = ({ icon, text, active = false, isNew = false, children 
       </button>
       
       {isOpen && (
-        <div className="ml-7 mt-1 space-y-1 border-l-2 border-gray-100 pl-4">
+        <div className="ml-7 mt-1 space-y-1 border-l-2 border-border pl-4">
           {children}
         </div>
       )}
@@ -92,8 +92,8 @@ const Sidebar = () => {
   const isInIPYieldHubSection = currentPath.includes('/ipyieldhub');
 
   return (
-    <aside className="w-64 h-screen bg-white border-r border-gray-200">
-      <div className="h-16 flex items-center px-6 border-b border-gray-200">
+    <aside className="w-64 h-screen bg-white border-r border-border">
+      <div className="h-16 flex items-center px-6 border-b border-border">
         <h1 className="text-xl font-bold">Incipit</h1>
       </div>
       
@@ -170,7 +170,7 @@ const Sidebar = () => {
           <Link to="/royalfin/analytics" className={`sidebar-item py-1.5 flex items-center ${currentPath === '/royalfin/analytics' ? 'text-primary font-medium' : ''}`}>
             <div className="flex items-center">
               Analytics & Insights
-              <span className="ml-2 px-1.5 py-0.5 rounded text-[10px] bg-purple-100 text-purple-700">AI</span>
+              <span className="ml-2 px-1.5 py-0.5 rounded text-[10px] bg-primary/10 text-primary">AI</span>
             </div>
           </Link>
           <Link to="/royalfin/reports/generate" className={`sidebar-item py-1.5 ${currentPath === '/royalfin/reports/generate' ? 'text-primary font-medium' : ''}`}>
@@ -188,7 +188,7 @@ const Sidebar = () => {
           <Link to="/royalfin/smart-agreement" className={`sidebar-item py-1.5 flex items-center ${currentPath === '/royalfin/smart-agreement' ? 'text-primary font-medium' : ''}`}>
             <div className="flex items-center">
               Smart Agreement
-              <span className="ml-2 px-1.5 py-0.5 rounded text-[10px] bg-green-100 text-green-700">NEW</span>
+              <span className="ml-2 px-1.5 py-0.5 rounded text-[10px] bg-success/10 text-success">NEW</span>
             </div>
           </Link>
         </SidebarAccordion>
@@ -218,7 +218,7 @@ const Sidebar = () => {
         />
       </nav>
       
-      <div className="absolute bottom-0 w-64 border-t border-gray-200">
+      <div className="absolute bottom-0 w-64 border-t border-border">
         <div className="p-4 space-y-1.5">
           {/* User-related links */}
           <SidebarItem 

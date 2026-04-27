@@ -208,7 +208,7 @@ export const WebhookConfiguration: React.FC = () => {
                           {webhook.webhook_type}
                         </Badge>
                         {webhook.is_active ? (
-                          <Badge variant="default" className="bg-green-600">
+                          <Badge variant="default" className="bg-success">
                             <CheckCircle className="w-3 h-3 mr-1" />
                             Active
                           </Badge>

@@ -30,7 +30,7 @@ const ActiveProjects = () => {
       <div className="flex items-center justify-between mb-4">
         <h2 className="text-xl font-semibold">Active Projects</h2>
         <button>
-          <MoreHorizontal className="h-5 w-5 text-gray-500" />
+          <MoreHorizontal className="h-5 w-5 text-foreground" />
         </button>
       </div>
       
@@ -40,25 +40,25 @@ const ActiveProjects = () => {
             <div className="flex justify-between mb-2">
               <div>
                 <h3 className="font-medium">{project.name}</h3>
-                <p className="text-sm text-gray-500">
+                <p className="text-sm text-foreground">
                   {project.description}
                 </p>
               </div>
               <button>
-                <MoreHorizontal className="h-5 w-5 text-gray-500" />
+                <MoreHorizontal className="h-5 w-5 text-foreground" />
               </button>
             </div>
             
             <div className="flex items-center space-x-1 mb-2">
-              <div className="h-2 w-2 bg-gray-200 rounded-full"></div>
-              <div className="h-2 w-2 bg-gray-200 rounded-full"></div>
-              <div className="h-2 w-2 bg-gray-200 rounded-full"></div>
+              <div className="h-2 w-2 bg-muted rounded-full"></div>
+              <div className="h-2 w-2 bg-muted rounded-full"></div>
+              <div className="h-2 w-2 bg-muted rounded-full"></div>
             </div>
             
-            <CustomProgress value={project.progress} className="h-2 bg-gray-100" indicatorClassName="bg-brand-purple" />
+            <CustomProgress value={project.progress} className="h-2 bg-muted/40" indicatorClassName="bg-brand-purple" />
             
             <div className="flex justify-end mt-1">
-              <span className="text-sm text-gray-500">{project.progress}%</span>
+              <span className="text-sm text-foreground">{project.progress}%</span>
             </div>
           </div>
         ))}

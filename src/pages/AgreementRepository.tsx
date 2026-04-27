@@ -124,7 +124,7 @@ const AgreementRepository = () => {
             <CardContent className="pt-6">
               <div className="flex flex-col sm:flex-row gap-4">
                 <div className="flex flex-1 relative">
-                  <FileSearch className="absolute left-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-500" />
+                  <FileSearch className="absolute left-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-foreground" />
                   <Input 
                     placeholder="Search agreements..." 
                     className="flex-1 pl-8"

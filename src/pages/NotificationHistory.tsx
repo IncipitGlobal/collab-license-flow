@@ -93,13 +93,13 @@ const NotificationHistory = () => {
   const getIcon = (type: string) => {
     switch (type) {
       case 'success':
-        return <CheckCircle className="w-5 h-5 text-green-600" />;
+        return <CheckCircle className="w-5 h-5 text-success" />;
       case 'warning':
-        return <AlertTriangle className="w-5 h-5 text-yellow-600" />;
+        return <AlertTriangle className="w-5 h-5 text-warning" />;
       case 'error':
-        return <AlertTriangle className="w-5 h-5 text-red-600" />;
+        return <AlertTriangle className="w-5 h-5 text-destructive" />;
       default:
-        return <Info className="w-5 h-5 text-blue-600" />;
+        return <Info className="w-5 h-5 text-info" />;
     }
   };
 
@@ -182,9 +182,9 @@ const NotificationHistory = () => {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm text-muted-foreground">Delivered</p>
-                  <p className="text-2xl font-bold text-green-600">{stats.delivered}</p>
+                  <p className="text-2xl font-bold text-success">{stats.delivered}</p>
                 </div>
-                <CheckCircle className="w-8 h-8 text-green-600/50" />
+                <CheckCircle className="w-8 h-8 text-success/50" />
               </div>
             </CardContent>
           </Card>
@@ -193,9 +193,9 @@ const NotificationHistory = () => {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm text-muted-foreground">Failed</p>
-                  <p className="text-2xl font-bold text-red-600">{stats.failed}</p>
+                  <p className="text-2xl font-bold text-destructive">{stats.failed}</p>
                 </div>
-                <AlertTriangle className="w-8 h-8 text-red-600/50" />
+                <AlertTriangle className="w-8 h-8 text-destructive/50" />
               </div>
             </CardContent>
           </Card>

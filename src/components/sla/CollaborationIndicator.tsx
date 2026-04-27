@@ -63,7 +63,7 @@ export const CollaborationIndicator: React.FC<CollaborationIndicatorProps> = ({
                     </AvatarFallback>
                   </Avatar>
                   <Circle 
-                    className="absolute -bottom-0.5 -right-0.5 h-3 w-3 fill-green-500 text-green-500"
+                    className="absolute -bottom-0.5 -right-0.5 h-3 w-3 fill-success text-success"
                   />
                 </div>
               </TooltipTrigger>

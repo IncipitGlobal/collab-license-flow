@@ -137,7 +137,7 @@ export const AIRecommendations: React.FC<AIRecommendationsProps> = ({
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="py-8 text-center text-gray-500 text-sm">
+          <div className="py-8 text-center text-foreground text-sm">
             <p>Add more details to your agreement to receive personalized recommendations.</p>
           </div>
         </CardContent>
@@ -164,7 +164,7 @@ export const AIRecommendations: React.FC<AIRecommendationsProps> = ({
               <div className="h-3 w-3 bg-brand-purple rounded-full"></div>
               <div className="h-3 w-3 bg-brand-purple rounded-full"></div>
             </div>
-            <p className="text-sm text-gray-500">Analyzing your agreement...</p>
+            <p className="text-sm text-foreground">Analyzing your agreement...</p>
           </div>
         ) : (
           <ScrollArea className="h-[300px]">
@@ -172,7 +172,7 @@ export const AIRecommendations: React.FC<AIRecommendationsProps> = ({
               {recommendations.map((rec) => (
                 <div 
                   key={rec.id} 
-                  className={`border rounded-md p-3 ${rec.applied ? 'bg-gray-50' : 'bg-white'}`}
+                  className={`border rounded-md p-3 ${rec.applied ? 'bg-muted/40' : 'bg-white'}`}
                 >
                   <div className="flex justify-between items-start">
                     <div className="flex items-start gap-2">
@@ -186,7 +186,7 @@ export const AIRecommendations: React.FC<AIRecommendationsProps> = ({
                             {rec.confidence}% match
                           </Badge>
                         </div>
-                        <p className="text-xs text-gray-600 mt-1">{rec.description}</p>
+                        <p className="text-xs text-foreground mt-1">{rec.description}</p>
                       </div>
                     </div>
                   </div>
@@ -206,7 +206,7 @@ export const AIRecommendations: React.FC<AIRecommendationsProps> = ({
                   )}
                   
                   {rec.applied && (
-                    <div className="mt-2 ml-6 flex items-center gap-1 text-xs text-green-600">
+                    <div className="mt-2 ml-6 flex items-center gap-1 text-xs text-success">
                       <CheckCircle size={12} />
                       <span>Applied</span>
                     </div>

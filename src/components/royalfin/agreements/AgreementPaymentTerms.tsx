@@ -184,7 +184,7 @@ const AgreementPaymentTerms: React.FC<AgreementPaymentTermsProps> = ({
                   type="checkbox"
                   checked={field.value}
                   onChange={field.onChange}
-                  className="h-4 w-4 rounded border-gray-300"
+                  className="h-4 w-4 rounded border-border"
                 />
               </FormControl>
               <div className="space-y-1 leading-none">

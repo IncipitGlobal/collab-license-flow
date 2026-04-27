@@ -112,7 +112,7 @@ const UIAudit: React.FC = () => {
         <PageHeader
           icon={<Palette className="h-6 w-6" />}
           title="UI Audit"
-          description="Find every component that still uses hardcoded Tailwind color classes (bg-red-500, text-green-700, …) instead of semantic tokens (success, warning, info, primary)."
+          description="Find every component that still uses hardcoded Tailwind color classes (bg-destructive, text-success, …) instead of semantic tokens (success, warning, info, primary)."
           actions={
             <Button variant="outline" size="sm" onClick={load} disabled={loading}>
               <RefreshCw className={cn('h-4 w-4 mr-2', loading && 'animate-spin')} />
@@ -168,7 +168,7 @@ const UIAudit: React.FC = () => {
               <div className="flex items-center gap-2">
                 <Search className="h-4 w-4 text-muted-foreground" />
                 <Input
-                  placeholder="Search file path or class name (e.g. bg-red-500)…"
+                  placeholder="Search file path or class name (e.g. bg-destructive)…"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   className="w-80 max-w-full"

@@ -66,7 +66,7 @@ export const LockableInput: React.FC<LockableInputProps> = ({
         <Textarea
           ref={inputRef as React.RefObject<HTMLTextAreaElement>}
           className={cn(
-            isLocked && 'opacity-60 cursor-not-allowed border-amber-500/50',
+            isLocked && 'opacity-60 cursor-not-allowed border-warning/40',
             className
           )}
           disabled={isDisabled}
@@ -78,7 +78,7 @@ export const LockableInput: React.FC<LockableInputProps> = ({
         <Input
           ref={inputRef as React.RefObject<HTMLInputElement>}
           className={cn(
-            isLocked && 'opacity-60 cursor-not-allowed border-amber-500/50',
+            isLocked && 'opacity-60 cursor-not-allowed border-warning/40',
             className
           )}
           disabled={isDisabled}

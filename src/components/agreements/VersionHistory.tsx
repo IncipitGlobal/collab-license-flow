@@ -129,7 +129,7 @@ export const VersionHistory = () => {
   return (
     <div>
       <div className="mb-4 flex items-center gap-2">
-        <History size={18} className="text-gray-500" />
+        <History size={18} className="text-foreground" />
         <h3 className="font-medium">Version History</h3>
       </div>
       
@@ -137,7 +137,7 @@ export const VersionHistory = () => {
         {versions.map((version, index) => (
           <div key={version.id}>
             <div className="flex items-center gap-3 mb-2">
-              <div className="w-1.5 h-1.5 bg-gray-300 rounded-full"></div>
+              <div className="w-1.5 h-1.5 bg-muted rounded-full"></div>
               <h4 className="font-medium">Version {version.version}</h4>
               <Badge className="ml-auto">
                 {version.status}
@@ -146,21 +146,21 @@ export const VersionHistory = () => {
             
             <div className="ml-7 mb-6">
               <div className="flex items-start gap-2 mb-2">
-                <Clock size={14} className="mt-1 text-gray-500" />
+                <Clock size={14} className="mt-1 text-foreground" />
                 <div>
                   <span className="text-sm">{formatDate(version.date)}</span>
                 </div>
               </div>
               
               <div className="flex items-start gap-2 mb-2">
-                <User size={14} className="mt-1 text-gray-500" />
+                <User size={14} className="mt-1 text-foreground" />
                 <div>
                   <span className="text-sm">{version.author}</span>
                 </div>
               </div>
               
               <div className="flex items-start gap-2 mb-3">
-                <FileText size={14} className="mt-1 text-gray-500" />
+                <FileText size={14} className="mt-1 text-foreground" />
                 <div className="text-sm">
                   <ul className="list-disc ml-4 space-y-1">
                     {version.changes.map((change, i) => (
@@ -171,11 +171,11 @@ export const VersionHistory = () => {
               </div>
               
               <div className="flex items-center gap-2 mb-3">
-                <div className="text-xs bg-green-50 text-green-700 px-2 py-0.5 rounded">
+                <div className="text-xs bg-success/10 text-success px-2 py-0.5 rounded">
                   +{version.diff.added} lines
                 </div>
                 {version.diff.removed > 0 && (
-                  <div className="text-xs bg-red-50 text-red-700 px-2 py-0.5 rounded">
+                  <div className="text-xs bg-destructive/10 text-destructive px-2 py-0.5 rounded">
                     -{version.diff.removed} lines
                   </div>
                 )}

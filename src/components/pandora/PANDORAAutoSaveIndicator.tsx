@@ -13,7 +13,7 @@ export const PANDORAAutoSaveIndicator: React.FC = () => {
         icon: Clock,
         text: 'Saving...',
         variant: 'secondary' as const,
-        color: 'text-yellow-600'
+        color: 'text-warning'
       };
     }
     
@@ -25,7 +25,7 @@ export const PANDORAAutoSaveIndicator: React.FC = () => {
         icon: Save,
         text: minutesAgo < 1 ? 'Saved just now' : `Saved ${minutesAgo}m ago`,
         variant: 'default' as const,
-        color: 'text-green-600'
+        color: 'text-success'
       };
     }
     
@@ -33,7 +33,7 @@ export const PANDORAAutoSaveIndicator: React.FC = () => {
       icon: AlertCircle,
       text: 'Not saved',
       variant: 'destructive' as const,
-      color: 'text-red-600'
+      color: 'text-destructive'
     };
   };
 

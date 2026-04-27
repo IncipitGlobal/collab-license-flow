@@ -192,9 +192,9 @@ export const ViolationResolution: React.FC<ViolationResolutionProps> = ({
 
   const getStatusIcon = (status: string) => {
     switch (status) {
-      case 'approved': return <CheckCircle className="w-4 h-4 text-green-600" />;
+      case 'approved': return <CheckCircle className="w-4 h-4 text-success" />;
       case 'rejected': return <XCircle className="w-4 h-4 text-destructive" />;
-      case 'in_review': return <Eye className="w-4 h-4 text-blue-600" />;
+      case 'in_review': return <Eye className="w-4 h-4 text-info" />;
       default: return <Clock className="w-4 h-4 text-muted-foreground" />;
     }
   };

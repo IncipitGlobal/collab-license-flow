@@ -367,7 +367,7 @@ const RoyaltyStructure = ({ data, updateData, onComplete }: RoyaltyStructureProp
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <DollarSign size={20} className="text-green-600" />
+              <DollarSign size={20} className="text-success" />
               Minimum Guarantee
             </CardTitle>
           </CardHeader>
@@ -437,7 +437,7 @@ const RoyaltyStructure = ({ data, updateData, onComplete }: RoyaltyStructureProp
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Calculator size={20} className="text-blue-600" />
+              <Calculator size={20} className="text-info" />
               Revenue Definition
             </CardTitle>
           </CardHeader>
@@ -477,9 +477,9 @@ const RoyaltyStructure = ({ data, updateData, onComplete }: RoyaltyStructureProp
       </div>
 
       {/* Summary Card */}
-      <Card className="bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-200">
+      <Card className="bg-gradient-to-r from-info to-info border-info/20">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-blue-700">
+          <CardTitle className="flex items-center gap-2 text-info">
             <TrendingUp size={20} />
             Royalty Structure Summary
           </CardTitle>

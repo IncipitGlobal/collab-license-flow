@@ -150,7 +150,7 @@ const ReportingAudit = ({ data, updateData, onComplete }: ReportingAuditProps) =
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <BarChart3 size={20} className="text-blue-600" />
+            <BarChart3 size={20} className="text-info" />
             Sales Reporting Requirements
           </CardTitle>
         </CardHeader>
@@ -251,7 +251,7 @@ const ReportingAudit = ({ data, updateData, onComplete }: ReportingAuditProps) =
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Search size={20} className="text-green-600" />
+            <Search size={20} className="text-success" />
             Audit Rights and Procedures
           </CardTitle>
         </CardHeader>
@@ -361,7 +361,7 @@ const ReportingAudit = ({ data, updateData, onComplete }: ReportingAuditProps) =
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Database size={20} className="text-purple-600" />
+            <Database size={20} className="text-primary" />
             Record Keeping Obligations
           </CardTitle>
         </CardHeader>
@@ -440,7 +440,7 @@ const ReportingAudit = ({ data, updateData, onComplete }: ReportingAuditProps) =
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Shield size={20} className="text-red-600" />
+            <Shield size={20} className="text-destructive" />
             Compliance and Standards
           </CardTitle>
         </CardHeader>

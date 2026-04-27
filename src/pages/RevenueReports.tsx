@@ -31,7 +31,7 @@ const RevenueReports = () => {
               Back to RoyalFin
             </Button>
             <h1 className="text-2xl font-bold">Revenue Reports</h1>
-            <p className="text-gray-500">Comprehensive revenue analysis and insights</p>
+            <p className="text-foreground">Comprehensive revenue analysis and insights</p>
           </div>
           <Button className="bg-brand-purple hover:bg-brand-dark-purple">
             <Download size={18} className="mr-2" />
@@ -49,7 +49,7 @@ const RevenueReports = () => {
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">$697,940</div>
-              <div className="text-xs text-green-500 font-medium mt-1">+7.3% from last year</div>
+              <div className="text-xs text-success font-medium mt-1">+7.3% from last year</div>
             </CardContent>
           </Card>
 
@@ -62,7 +62,7 @@ const RevenueReports = () => {
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">+7.4%</div>
-              <div className="text-xs text-gray-500 mt-1">Month-over-month average</div>
+              <div className="text-xs text-foreground mt-1">Month-over-month average</div>
             </CardContent>
           </Card>
 
@@ -75,7 +75,7 @@ const RevenueReports = () => {
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">5 Months</div>
-              <div className="text-xs text-gray-500 mt-1">Jan - May 2025</div>
+              <div className="text-xs text-foreground mt-1">Jan - May 2025</div>
             </CardContent>
           </Card>
         </div>
@@ -100,7 +100,7 @@ const RevenueReports = () => {
                   <TableRow key={index}>
                     <TableCell className="font-medium">{data.month}</TableCell>
                     <TableCell>{data.revenue}</TableCell>
-                    <TableCell className={data.growth.startsWith('+') ? 'text-green-500' : 'text-red-500'}>
+                    <TableCell className={data.growth.startsWith('+') ? 'text-success' : 'text-destructive'}>
                       {data.growth}
                     </TableCell>
                     <TableCell>{data.royalties}</TableCell>

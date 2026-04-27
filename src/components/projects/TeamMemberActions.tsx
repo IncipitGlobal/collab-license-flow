@@ -175,7 +175,7 @@ export const TeamMemberActions = ({ member }: TeamMemberActionsProps) => {
             Assign Task
           </DropdownMenuItem>
           <DropdownMenuSeparator />
-          <DropdownMenuItem onClick={() => setShowRemoveModal(true)} className="text-red-600">
+          <DropdownMenuItem onClick={() => setShowRemoveModal(true)} className="text-destructive">
             <UserMinus className="mr-2 h-4 w-4" />
             Remove
           </DropdownMenuItem>

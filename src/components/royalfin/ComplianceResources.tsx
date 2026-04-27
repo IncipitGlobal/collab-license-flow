@@ -58,7 +58,7 @@ export const ComplianceResources = () => {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center text-lg">
-            <Shield className="mr-2 h-5 w-5 text-blue-500" />
+            <Shield className="mr-2 h-5 w-5 text-info" />
             Compliance Resources
           </CardTitle>
           <CardDescription>Essential documents and templates</CardDescription>
@@ -67,12 +67,12 @@ export const ComplianceResources = () => {
           {resources.map((resource) => {
             const Icon = resource.icon;
             return (
-              <div key={resource.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+              <div key={resource.id} className="flex items-center justify-between p-3 bg-muted/40 rounded-lg">
                 <div className="flex items-center gap-3">
-                  <Icon className="h-5 w-5 text-gray-500" />
+                  <Icon className="h-5 w-5 text-foreground" />
                   <div>
                     <p className="font-medium">{resource.title}</p>
-                    <p className="text-sm text-gray-500">{resource.description}</p>
+                    <p className="text-sm text-foreground">{resource.description}</p>
                   </div>
                 </div>
                 <div className="flex gap-2">
@@ -105,8 +105,8 @@ export const ComplianceResources = () => {
               {selectedResource?.description}
             </DialogDescription>
           </DialogHeader>
-          <div className="flex-1 bg-gray-100 rounded-lg p-8 overflow-auto">
-            <div className="text-center text-gray-500">
+          <div className="flex-1 bg-muted/40 rounded-lg p-8 overflow-auto">
+            <div className="text-center text-foreground">
               <FileText className="mx-auto h-16 w-16 mb-4" />
               <p>Document preview would be displayed here</p>
               <p className="text-sm mt-2">{selectedResource?.file}</p>

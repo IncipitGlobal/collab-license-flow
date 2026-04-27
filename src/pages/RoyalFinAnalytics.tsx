@@ -123,7 +123,7 @@ const RoyalFinAnalytics = () => {
       <div className="flex justify-between items-center mb-6">
         <div>
           <h1 className="text-2xl font-bold">Analytics & Insights</h1>
-          <p className="text-gray-500">Performance tracking, predictions, and AI recommendations</p>
+          <p className="text-foreground">Performance tracking, predictions, and AI recommendations</p>
         </div>
         <div className="flex gap-2">
           <Button 

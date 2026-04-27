@@ -55,7 +55,7 @@ const KnowledgeBase = () => {
       title: 'Getting Started Guide',
       description: 'Learn the basics of our platform',
       icon: BookOpen,
-      color: 'bg-blue-500',
+      color: 'bg-info',
       topics: ['Creating your first project', 'Understanding the dashboard', 'Navigation basics']
     },
     {
@@ -63,7 +63,7 @@ const KnowledgeBase = () => {
       title: 'Licensing Management',
       description: 'Mastering licensing workflows',
       icon: FileSignature,
-      color: 'bg-purple-500',
+      color: 'bg-primary',
       topics: ['Creating licensing agreements', 'Using templates', 'Compliance tracking']
     },
     {
@@ -71,7 +71,7 @@ const KnowledgeBase = () => {
       title: 'Financial Operations',
       description: 'Managing royalties and payments',
       icon: DollarSign,
-      color: 'bg-amber-500',
+      color: 'bg-warning',
       topics: ['Royalty calculations', 'Payment processing', 'Financial reporting']
     },
     {
@@ -79,7 +79,7 @@ const KnowledgeBase = () => {
       title: 'Smart Licensing Agreements',
       description: 'Multi-party agreement workflows',
       icon: Users,
-      color: 'bg-green-500',
+      color: 'bg-success',
       topics: ['Collaborative editing', 'Approval workflows', 'Digital signatures']
     },
     {
@@ -87,7 +87,7 @@ const KnowledgeBase = () => {
       title: 'Analytics & Insights',
       description: 'Understanding your data',
       icon: BarChart3,
-      color: 'bg-indigo-500',
+      color: 'bg-info',
       topics: ['Performance metrics', 'Predictive analytics', 'Custom reports']
     },
     {
@@ -95,7 +95,7 @@ const KnowledgeBase = () => {
       title: 'Account & Settings',
       description: 'Configure your experience',
       icon: Settings,
-      color: 'bg-slate-500',
+      color: 'bg-muted',
       topics: ['Profile management', 'Notification preferences', 'Team settings']
     }
   ];

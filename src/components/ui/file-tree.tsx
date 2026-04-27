@@ -61,7 +61,7 @@ export const FileTree = ({
       <div key={item.id}>
         <div
           className={cn(
-            "flex items-center py-1 px-2 text-sm rounded-md cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800",
+            "flex items-center py-1 px-2 text-sm rounded-md cursor-pointer hover:bg-muted/40 dark:hover:bg-muted",
             "transition-colors"
           )}
           style={{ paddingLeft: `${depth * 12 + 8}px` }}
@@ -75,7 +75,7 @@ export const FileTree = ({
           }}
         >
           {isFolder && hasChildren ? (
-            <div className="mr-1 text-gray-500">
+            <div className="mr-1 text-foreground">
               {isItemExpanded ? (
                 <ChevronDown size={16} />
               ) : (
@@ -85,7 +85,7 @@ export const FileTree = ({
           ) : (
             <div className="w-4 mr-1"></div>
           )}
-          <div className="text-gray-500 mr-2">
+          <div className="text-foreground mr-2">
             {iconComponent}
           </div>
           <span>{item.name}</span>

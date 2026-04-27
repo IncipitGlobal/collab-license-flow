@@ -165,7 +165,7 @@ export const PANDORAActions: React.FC<PANDORAActionsProps> = ({ action, onClose,
 
               <div className="flex gap-3 pt-4">
                 <Button variant="outline" onClick={onClose} className="flex-1">Cancel</Button>
-                <Button onClick={handleExport} className="flex-1 bg-blue-600 hover:bg-blue-700">
+                <Button onClick={handleExport} className="flex-1 bg-info hover:bg-info">
                   <Download className="w-4 h-4 mr-2" />
                   Export Agreement
                 </Button>
@@ -243,7 +243,7 @@ export const PANDORAActions: React.FC<PANDORAActionsProps> = ({ action, onClose,
 
               <div className="flex gap-3 pt-4">
                 <Button variant="outline" onClick={onClose} className="flex-1">Cancel</Button>
-                <Button onClick={handleShare} className="flex-1 bg-green-600 hover:bg-green-700">
+                <Button onClick={handleShare} className="flex-1 bg-success hover:bg-success">
                   <Share className="w-4 h-4 mr-2" />
                   Share Agreement
                 </Button>
@@ -348,7 +348,7 @@ export const PANDORAActions: React.FC<PANDORAActionsProps> = ({ action, onClose,
 
               <div className="flex gap-3 pt-4">
                 <Button variant="outline" onClick={onClose} className="flex-1">Cancel</Button>
-                <Button onClick={handleSaveSettings} className="flex-1 bg-purple-600 hover:bg-purple-700">
+                <Button onClick={handleSaveSettings} className="flex-1 bg-primary hover:bg-primary">
                   <CheckCircle className="w-4 h-4 mr-2" />
                   Save Settings
                 </Button>

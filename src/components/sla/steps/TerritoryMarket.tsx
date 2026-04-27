@@ -110,7 +110,7 @@ export const TerritoryMarket: React.FC<TerritoryMarketProps> = ({ data, updateDa
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Globe className="w-5 h-5 text-blue-600" />
+            <Globe className="w-5 h-5 text-info" />
             Included Territories
             <Badge variant="default">
               {data.territories?.length || 0} selected
@@ -178,7 +178,7 @@ export const TerritoryMarket: React.FC<TerritoryMarketProps> = ({ data, updateDa
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <AlertTriangle className="w-5 h-5 text-red-600" />
+            <AlertTriangle className="w-5 h-5 text-destructive" />
             Excluded Territories
             <Badge variant="destructive">
               {data.excludedTerritories?.length || 0} excluded
@@ -210,7 +210,7 @@ export const TerritoryMarket: React.FC<TerritoryMarketProps> = ({ data, updateDa
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Shield className="w-5 h-5 text-green-600" />
+            <Shield className="w-5 h-5 text-success" />
             Territory-Specific Compliance Requirements
           </CardTitle>
         </CardHeader>
@@ -227,7 +227,7 @@ export const TerritoryMarket: React.FC<TerritoryMarketProps> = ({ data, updateDa
                     <ul className="space-y-2">
                       {requirements.map((req, idx) => (
                         <li key={idx} className="flex items-start gap-2 text-sm">
-                          <CheckCircle className="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" />
+                          <CheckCircle className="w-4 h-4 text-success mt-0.5 flex-shrink-0" />
                           <span className="flex-1">{req}</span>
                           <Button
                             variant="ghost"
@@ -276,13 +276,13 @@ export const TerritoryMarket: React.FC<TerritoryMarketProps> = ({ data, updateDa
 
       {/* Summary */}
       {data.territories && data.territories.length > 0 && (
-        <Card className="bg-green-50 border-green-200">
+        <Card className="bg-success/10 border-success/20">
           <CardContent className="pt-6">
-            <div className="flex items-center gap-2 text-green-700 mb-2">
+            <div className="flex items-center gap-2 text-success mb-2">
               <CheckCircle className="w-5 h-5" />
               <span className="font-medium">Territory Configuration Complete</span>
             </div>
-            <div className="text-sm text-green-600 space-y-1">
+            <div className="text-sm text-success space-y-1">
               <p>✓ {data.territories.length} territories included</p>
               <p>✓ {data.excludedTerritories?.length || 0} territories explicitly excluded</p>
               <p>✓ {Object.keys(data.complianceRequirements || {}).length} territories with compliance requirements</p>

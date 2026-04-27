@@ -205,7 +205,7 @@ export const ClauseLibrary: React.FC<ClauseLibraryProps> = ({
         
         <TabsContent value="library" className="space-y-4 pt-4">
           <div className="relative">
-            <Search className="absolute left-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-500" />
+            <Search className="absolute left-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-foreground" />
             <Input
               type="search"
               placeholder={`Search ${isContract ? 'contract' : 'agreement'} clauses...`}
@@ -236,7 +236,7 @@ export const ClauseLibrary: React.FC<ClauseLibraryProps> = ({
                               <span className="sr-only">Add</span>
                             </Button>
                           </div>
-                          <p className="text-xs text-gray-500 line-clamp-2">{clause.content}</p>
+                          <p className="text-xs text-foreground line-clamp-2">{clause.content}</p>
                         </CardContent>
                       </Card>
                     ))}
@@ -246,8 +246,8 @@ export const ClauseLibrary: React.FC<ClauseLibraryProps> = ({
               
               {filteredCategories.length === 0 && (
                 <div className="flex flex-col items-center justify-center py-8 text-center">
-                  <FileText className="h-8 w-8 text-gray-400 mb-2" />
-                  <p className="text-gray-500">No clauses found matching your search.</p>
+                  <FileText className="h-8 w-8 text-muted-foreground mb-2" />
+                  <p className="text-foreground">No clauses found matching your search.</p>
                 </div>
               )}
             </div>
@@ -263,7 +263,7 @@ export const ClauseLibrary: React.FC<ClauseLibraryProps> = ({
           <div className="flex items-center justify-between mb-4">
             <div>
               <h3 className="text-sm font-medium">AI-Generated Clauses</h3>
-              <p className="text-xs text-gray-500">Intelligent suggestions based on your document context</p>
+              <p className="text-xs text-foreground">Intelligent suggestions based on your document context</p>
             </div>
             <Button 
               onClick={generateAIClauses} 
@@ -290,13 +290,13 @@ export const ClauseLibrary: React.FC<ClauseLibraryProps> = ({
                           {clause.confidence}% match
                         </Badge>
                       </div>
-                      <p className="text-xs text-gray-700 mb-3">{clause.content}</p>
+                      <p className="text-xs text-foreground mb-3">{clause.content}</p>
                       <div className="flex justify-between items-center">
                         <div className="flex space-x-2">
                           <Button 
                             variant="ghost" 
                             size="sm"
-                            className="h-8 text-green-600"
+                            className="h-8 text-success"
                             onClick={() => handleFeedback(true, clause.title)}
                           >
                             <ThumbsUp className="h-4 w-4 mr-1" />
@@ -305,7 +305,7 @@ export const ClauseLibrary: React.FC<ClauseLibraryProps> = ({
                           <Button 
                             variant="ghost" 
                             size="sm"
-                            className="h-8 text-red-600"
+                            className="h-8 text-destructive"
                             onClick={() => handleFeedback(false, clause.title)}
                           >
                             <ThumbsDown className="h-4 w-4 mr-1" />
@@ -327,9 +327,9 @@ export const ClauseLibrary: React.FC<ClauseLibraryProps> = ({
             </ScrollArea>
           ) : (
             <div className="flex flex-col items-center justify-center py-16 text-center border rounded-lg">
-              <Sparkles className="h-10 w-10 text-gray-300 mb-2" />
-              <p className="text-gray-500 mb-1">No AI suggestions generated yet</p>
-              <p className="text-xs text-gray-400 mb-4">Click "Generate Clauses" to create custom suggestions</p>
+              <Sparkles className="h-10 w-10 text-muted-foreground mb-2" />
+              <p className="text-foreground mb-1">No AI suggestions generated yet</p>
+              <p className="text-xs text-muted-foreground mb-4">Click "Generate Clauses" to create custom suggestions</p>
               <Button 
                 onClick={generateAIClauses} 
                 className="bg-brand-purple hover:bg-brand-dark-purple"

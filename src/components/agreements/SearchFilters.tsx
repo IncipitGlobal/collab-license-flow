@@ -62,7 +62,7 @@ export const SearchFilters = ({}: SearchFiltersProps) => {
         </h3>
         <div className="flex flex-wrap gap-2">
           {tags.slice(0, 5).map((tag) => (
-            <Badge key={tag.id} variant="outline" className="cursor-pointer hover:bg-gray-100">
+            <Badge key={tag.id} variant="outline" className="cursor-pointer hover:bg-muted/40">
               {tag.label}
             </Badge>
           ))}
