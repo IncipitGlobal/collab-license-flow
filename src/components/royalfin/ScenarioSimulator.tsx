@@ -66,7 +66,14 @@ export const ScenarioSimulator: React.FC<ScenarioSimulatorProps> = ({ structure 
   const [periods, setPeriods] = useState(4);
   const [results, setResults] = useState<SimulationResult[]>([]);
   const [isSimulating, setIsSimulating] = useState(false);
-  const [aiNarrative, setAiNarrative] = useState<string | null>(null);
+  interface AiNarrative {
+    summary: string;
+    bullets: string[];
+    recommendations: string[];
+    risks: string[];
+    confidence: 'low' | 'medium' | 'high';
+  }
+  const [aiNarrative, setAiNarrative] = useState<AiNarrative | null>(null);
   const [aiLoading, setAiLoading] = useState(false);
   const [aiError, setAiError] = useState<string | null>(null);
   const { toast } = useToast();
@@ -197,16 +204,30 @@ export const ScenarioSimulator: React.FC<ScenarioSimulatorProps> = ({ structure 
       if (error) throw error;
       if (data?.error) throw new Error(data.error);
 
-      // Synthesize a short narrative from the structured response
-      const intro = `Based on a starting volume of $${salesVolume.toLocaleString()} growing at ${growthRate}% over ${periods} periods, the model projects an expected royalty around $${Math.round(weightedAverageRoyalty).toLocaleString()}.`;
-      const recs = (data.recommendations || []).slice(0, 3).map((r: string) => `• ${r}`).join('\n');
-      const risks = (data.riskFactors || []).slice(0, 2).map((r: string) => `• ${r}`).join('\n');
-      const narrative = [
-        intro,
-        recs ? `\nKey recommendations:\n${recs}` : '',
-        risks ? `\nRisk factors:\n${risks}` : '',
-      ].join('\n').trim();
-      setAiNarrative(narrative);
+      // Build structured, scannable narrative
+      const amounts = results.map(r => r.royaltyAmount);
+      const minAmt = Math.min(...amounts);
+      const maxAmt = Math.max(...amounts);
+      const spread = maxAmt - minAmt;
+      const spreadPct = weightedAverageRoyalty > 0 ? (spread / weightedAverageRoyalty) * 100 : 0;
+      const confidence: 'low' | 'medium' | 'high' =
+        spreadPct < 25 ? 'high' : spreadPct < 60 ? 'medium' : 'low';
+
+      const fmt = (n: number) => `$${Math.round(n).toLocaleString()}`;
+      const bullets: string[] = [
+        `Expected royalty: **${fmt(weightedAverageRoyalty)}** (probability-weighted)`,
+        `Range across scenarios: ${fmt(minAmt)} → ${fmt(maxAmt)} (Δ ${fmt(spread)})`,
+        `Inputs: starting volume ${fmt(salesVolume)}, ${growthRate}% growth, ${periods} periods`,
+      ];
+      const summary = `Over ${periods} periods, projections cluster around ${fmt(weightedAverageRoyalty)} with ${confidence} confidence.`;
+
+      setAiNarrative({
+        summary,
+        bullets,
+        recommendations: (data.recommendations || []).slice(0, 3),
+        risks: (data.riskFactors || []).slice(0, 3),
+        confidence,
+      });
     } catch (err: any) {
       const msg = err?.message || 'Failed to generate narrative';
       setAiError(msg);
