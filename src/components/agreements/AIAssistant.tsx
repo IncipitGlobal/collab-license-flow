@@ -93,7 +93,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ documentType = 'agreem
             <div className="h-3 w-3 bg-brand-purple rounded-full"></div>
             <div className="h-3 w-3 bg-brand-purple rounded-full"></div>
           </div>
-          <p className="text-sm text-gray-500">Analyzing document...</p>
+          <p className="text-sm text-foreground">Analyzing document...</p>
         </div>
       ) : (
         <>
@@ -108,17 +108,17 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ documentType = 'agreem
                 <div
                   key={suggestion.id}
                   className={`border rounded-md p-3 ${
-                    suggestion.applied ? 'bg-gray-50' : 'bg-white'
+                    suggestion.applied ? 'bg-muted/40' : 'bg-white'
                   }`}
                 >
                   <div className="flex justify-between items-start mb-1">
                     <div className="flex items-center gap-2">
                       {suggestion.type === 'warning' ? (
-                        <AlertTriangle size={14} className="text-amber-500" />
+                        <AlertTriangle size={14} className="text-warning" />
                       ) : suggestion.type === 'improvement' ? (
                         <Sparkles size={14} className="text-brand-purple" />
                       ) : (
-                        <CheckCircle size={14} className="text-green-500" />
+                        <CheckCircle size={14} className="text-success" />
                       )}
                       <span className="text-sm font-medium">{suggestion.title}</span>
                     </div>
@@ -126,7 +126,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ documentType = 'agreem
                       <Badge variant="outline" className="text-xs">Applied</Badge>
                     )}
                   </div>
-                  <p className="text-xs text-gray-600 ml-6">{suggestion.description}</p>
+                  <p className="text-xs text-foreground ml-6">{suggestion.description}</p>
                   {!suggestion.applied && (
                     <div className="mt-2 ml-6">
                       <Button

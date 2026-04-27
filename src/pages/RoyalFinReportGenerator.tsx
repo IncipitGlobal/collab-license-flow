@@ -32,13 +32,13 @@ const ReportTemplateCard = ({
       <CardContent className="p-6">
         <div className="mb-4">
           <div className="flex items-center mb-1">
-            <FileText className="text-blue-500 mr-2" size={20} />
+            <FileText className="text-info mr-2" size={20} />
             <h3 className="text-lg font-semibold">{title}</h3>
           </div>
-          <p className="text-sm text-gray-500">Type: {type} | Frequency: {frequency}</p>
+          <p className="text-sm text-foreground">Type: {type} | Frequency: {frequency}</p>
         </div>
         
-        <p className="text-sm text-gray-500 mb-4">Last Generated: {lastGenerated}</p>
+        <p className="text-sm text-foreground mb-4">Last Generated: {lastGenerated}</p>
         
         <div className="flex space-x-2">
           <Button variant="outline" onClick={onSchedule}>
@@ -137,7 +137,7 @@ const RoyalFinReportGenerator = () => {
       <div className="flex justify-between items-center mb-6">
         <div>
           <h1 className="text-2xl font-bold">Report Generator</h1>
-          <p className="text-gray-500">Generate and schedule financial and royalty reports</p>
+          <p className="text-foreground">Generate and schedule financial and royalty reports</p>
         </div>
       </div>
       
@@ -171,7 +171,7 @@ const RoyalFinReportGenerator = () => {
               <CardDescription>Access your previously generated reports</CardDescription>
             </CardHeader>
             <CardContent className="text-center py-12">
-              <p className="text-gray-500">No saved reports yet. Generate a report to see it here.</p>
+              <p className="text-foreground">No saved reports yet. Generate a report to see it here.</p>
             </CardContent>
           </Card>
         </TabsContent>
@@ -183,7 +183,7 @@ const RoyalFinReportGenerator = () => {
               <CardDescription>Manage your scheduled report generation</CardDescription>
             </CardHeader>
             <CardContent className="text-center py-12">
-              <p className="text-gray-500">No scheduled reports yet. Schedule a report to see it here.</p>
+              <p className="text-foreground">No scheduled reports yet. Schedule a report to see it here.</p>
             </CardContent>
           </Card>
         </TabsContent>
@@ -220,7 +220,7 @@ const RoyalFinReportGenerator = () => {
               <Label htmlFor="startDate">Start Date</Label>
               <div className="flex items-center">
                 <Input id="startDate" type="date" className="flex-1" />
-                <Calendar className="ml-2 text-gray-400" size={20} />
+                <Calendar className="ml-2 text-muted-foreground" size={20} />
               </div>
             </div>
             
@@ -255,9 +255,9 @@ const RoyalFinReportGenerator = () => {
       {generatingReport && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
           <div className="bg-white p-6 rounded-lg shadow-lg text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-4 border-t-brand-purple border-gray-200 mx-auto mb-4"></div>
+            <div className="animate-spin rounded-full h-12 w-12 border-4 border-t-brand-purple border-border mx-auto mb-4"></div>
             <h3 className="text-lg font-medium mb-1">Generating Report</h3>
-            <p className="text-gray-500">Please wait while we compile your report...</p>
+            <p className="text-foreground">Please wait while we compile your report...</p>
           </div>
         </div>
       )}

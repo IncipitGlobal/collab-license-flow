@@ -18,7 +18,7 @@ export const PerformanceCompliance: React.FC<PerformanceComplianceProps> = ({ da
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Target className="w-5 h-5 text-blue-600" />
+            <Target className="w-5 h-5 text-info" />
             Performance Standards & KPIs
           </CardTitle>
         </CardHeader>
@@ -39,9 +39,9 @@ export const PerformanceCompliance: React.FC<PerformanceComplianceProps> = ({ da
       </Card>
 
       {data.qualityStandards && data.materialBreachDefinition && (
-        <Card className="bg-green-50 border-green-200">
+        <Card className="bg-success/10 border-success/20">
           <CardContent className="pt-6">
-            <div className="flex items-center gap-2 text-green-700">
+            <div className="flex items-center gap-2 text-success">
               <CheckCircle className="w-5 h-5" />
               <span className="font-medium">Performance Standards Complete</span>
             </div>

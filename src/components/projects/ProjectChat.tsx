@@ -109,7 +109,7 @@ const ProjectChat: React.FC<ProjectChatProps> = ({ projectId, team }) => {
         <CardContent className="p-4">
           <TabsContent value="chat" className="mt-0">
             <div className="flex flex-col h-[400px]">
-              <div className="flex-grow overflow-y-auto p-4 space-y-4 bg-gray-50 rounded-md mb-4">
+              <div className="flex-grow overflow-y-auto p-4 space-y-4 bg-muted/40 rounded-md mb-4">
                 {messages.map((message) => (
                   <div 
                     key={message.id} 
@@ -132,7 +132,7 @@ const ProjectChat: React.FC<ProjectChatProps> = ({ projectId, team }) => {
                           {message.content}
                         </div>
                         <div 
-                          className={`text-xs text-gray-500 ${
+                          className={`text-xs text-foreground ${
                             message.isCurrentUser ? 'text-right' : 'text-left'
                           }`}
                         >
@@ -160,9 +160,9 @@ const ProjectChat: React.FC<ProjectChatProps> = ({ projectId, team }) => {
           
           <TabsContent value="email" className="mt-0">
             <div className="text-center p-6">
-              <Mail size={48} className="mx-auto mb-2 text-gray-300" />
+              <Mail size={48} className="mx-auto mb-2 text-muted-foreground" />
               <h3 className="text-lg font-medium mb-1">Email Communication</h3>
-              <p className="text-gray-500 mb-4">Compose and view project related emails</p>
+              <p className="text-foreground mb-4">Compose and view project related emails</p>
               <Button className="bg-brand-purple hover:bg-brand-dark-purple">
                 Compose Email
               </Button>
@@ -171,9 +171,9 @@ const ProjectChat: React.FC<ProjectChatProps> = ({ projectId, team }) => {
           
           <TabsContent value="calls" className="mt-0">
             <div className="text-center p-6">
-              <Phone size={48} className="mx-auto mb-2 text-gray-300" />
+              <Phone size={48} className="mx-auto mb-2 text-muted-foreground" />
               <h3 className="text-lg font-medium mb-1">Call History & Scheduling</h3>
-              <p className="text-gray-500 mb-4">Schedule and join calls with project team</p>
+              <p className="text-foreground mb-4">Schedule and join calls with project team</p>
               <Button className="bg-brand-purple hover:bg-brand-dark-purple">
                 Schedule Call
               </Button>
@@ -189,7 +189,7 @@ const ProjectChat: React.FC<ProjectChatProps> = ({ projectId, team }) => {
         <CardContent>
           <div className="space-y-3">
             {team.map((member) => (
-              <div key={member.id} className="flex items-center gap-2 p-2 rounded-md hover:bg-gray-50">
+              <div key={member.id} className="flex items-center gap-2 p-2 rounded-md hover:bg-muted/40">
                 <Avatar>
                   <AvatarFallback className="bg-brand-light-purple text-brand-dark-purple">
                     {member.avatar}
@@ -197,7 +197,7 @@ const ProjectChat: React.FC<ProjectChatProps> = ({ projectId, team }) => {
                 </Avatar>
                 <div className="flex-grow">
                   <p className="font-medium text-sm">{member.name}</p>
-                  <p className="text-xs text-gray-500">{member.role}</p>
+                  <p className="text-xs text-foreground">{member.role}</p>
                 </div>
                 <Button size="icon" variant="ghost" className="h-8 w-8">
                   <MessageSquare size={14} />

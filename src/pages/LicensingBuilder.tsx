@@ -218,7 +218,7 @@ Date:                                                      Date:`;
       <div className="flex justify-between items-center mb-6 flex-wrap gap-4">
         <div>
           <h1 className="text-2xl font-bold">Licensing Agreement Builder</h1>
-          <p className="text-gray-500">Create a custom licensing agreement step by step</p>
+          <p className="text-foreground">Create a custom licensing agreement step by step</p>
         </div>
         <div className="flex gap-2">
           <Button 
@@ -257,7 +257,7 @@ Date:                                                      Date:`;
                 <TabsList className="grid grid-cols-4 mb-4">
                   <TabsTrigger value="basic" disabled={formStep > 1 && !stepCompleted(1)}>
                     <div className="flex items-center">
-                      <div className="h-5 w-5 rounded-full bg-gray-200 flex items-center justify-center mr-2">
+                      <div className="h-5 w-5 rounded-full bg-muted flex items-center justify-center mr-2">
                         <span className="text-xs">{stepCompleted(1) ? '✓' : '1'}</span>
                       </div>
                       <span className="hidden sm:inline">Basic</span>
@@ -265,7 +265,7 @@ Date:                                                      Date:`;
                   </TabsTrigger>
                   <TabsTrigger value="territory" disabled={formStep > 2 && !stepCompleted(2)}>
                     <div className="flex items-center">
-                      <div className="h-5 w-5 rounded-full bg-gray-200 flex items-center justify-center mr-2">
+                      <div className="h-5 w-5 rounded-full bg-muted flex items-center justify-center mr-2">
                         <span className="text-xs">{stepCompleted(2) ? '✓' : '2'}</span>
                       </div>
                       <span className="hidden sm:inline">Territory</span>
@@ -273,7 +273,7 @@ Date:                                                      Date:`;
                   </TabsTrigger>
                   <TabsTrigger value="royalties" disabled={formStep > 3 && !stepCompleted(3)}>
                     <div className="flex items-center">
-                      <div className="h-5 w-5 rounded-full bg-gray-200 flex items-center justify-center mr-2">
+                      <div className="h-5 w-5 rounded-full bg-muted flex items-center justify-center mr-2">
                         <span className="text-xs">{stepCompleted(3) ? '✓' : '3'}</span>
                       </div>
                       <span className="hidden sm:inline">Royalties</span>
@@ -281,7 +281,7 @@ Date:                                                      Date:`;
                   </TabsTrigger>
                   <TabsTrigger value="review" disabled={!stepCompleted(1) || !stepCompleted(2) || !stepCompleted(3)}>
                     <div className="flex items-center">
-                      <div className="h-5 w-5 rounded-full bg-gray-200 flex items-center justify-center mr-2">
+                      <div className="h-5 w-5 rounded-full bg-muted flex items-center justify-center mr-2">
                         <span className="text-xs">4</span>
                       </div>
                       <span className="hidden sm:inline">Review</span>
@@ -359,7 +359,7 @@ Date:                                                      Date:`;
                           <SelectItem value="sole">Sole</SelectItem>
                         </SelectContent>
                       </Select>
-                      <p className="text-xs text-gray-500 mt-1">
+                      <p className="text-xs text-foreground mt-1">
                         An exclusive license grants rights solely to the licensee, while a non-exclusive license allows the licensor to grant similar rights to others.
                       </p>
                     </div>
@@ -378,10 +378,10 @@ Date:                                                      Date:`;
                   <TabsContent value="territory" className="space-y-4">
                     <div className="mb-6">
                       <div className="flex items-center gap-2 mb-2">
-                        <MapPin size={18} className="text-gray-500" />
+                        <MapPin size={18} className="text-foreground" />
                         <Label htmlFor="territory" className="text-lg font-medium">Territory</Label>
                       </div>
-                      <p className="text-sm text-gray-500 mb-4">Define the geographic scope of the license</p>
+                      <p className="text-sm text-foreground mb-4">Define the geographic scope of the license</p>
                       
                       <div className="space-y-4">
                         <Select 
@@ -418,10 +418,10 @@ Date:                                                      Date:`;
                     
                     <div className="mt-6">
                       <div className="flex items-center gap-2 mb-2">
-                        <Calendar size={18} className="text-gray-500" />
+                        <Calendar size={18} className="text-foreground" />
                         <Label htmlFor="term" className="text-lg font-medium">Term</Label>
                       </div>
-                      <p className="text-sm text-gray-500 mb-4">Define the duration of the license</p>
+                      <p className="text-sm text-foreground mb-4">Define the duration of the license</p>
                       
                       <div className="space-y-4">
                         <div className="grid grid-cols-2 gap-4">
@@ -479,10 +479,10 @@ Date:                                                      Date:`;
                   <TabsContent value="royalties" className="space-y-4">
                     <div className="mb-6">
                       <div className="flex items-center gap-2 mb-2">
-                        <DollarSign size={18} className="text-gray-500" />
+                        <DollarSign size={18} className="text-foreground" />
                         <Label htmlFor="royaltyStructure" className="text-lg font-medium">Royalty Structure</Label>
                       </div>
-                      <p className="text-sm text-gray-500 mb-4">Define how payments will be calculated</p>
+                      <p className="text-sm text-foreground mb-4">Define how payments will be calculated</p>
                       
                       <div className="space-y-4">
                         <Select 
@@ -525,7 +525,7 @@ Date:                                                      Date:`;
                             value={formData.minimumGuarantee}
                             onChange={(e) => handleInputChange('minimumGuarantee', e.target.value)}
                           />
-                          <p className="text-xs text-gray-500 mt-1">
+                          <p className="text-xs text-foreground mt-1">
                             A minimum guarantee is a non-refundable upfront payment that ensures the licensor receives a minimum amount regardless of actual sales.
                           </p>
                         </div>
@@ -536,7 +536,7 @@ Date:                                                      Date:`;
                     
                     <div className="mt-6">
                       <div className="flex items-center gap-2 mb-2">
-                        <Shield size={18} className="text-gray-500" />
+                        <Shield size={18} className="text-foreground" />
                         <Label htmlFor="additionalTerms" className="text-lg font-medium">Additional Terms</Label>
                       </div>
                       <Textarea 
@@ -551,65 +551,65 @@ Date:                                                      Date:`;
                   
                   <TabsContent value="review" className="space-y-4">
                     <div className="space-y-6">
-                      <div className="bg-gray-50 p-4 rounded-md">
+                      <div className="bg-muted/40 p-4 rounded-md">
                         <h3 className="font-medium mb-2">Basic Information</h3>
                         <div className="space-y-2">
                           <div className="flex justify-between">
-                            <span className="text-sm text-gray-500">Agreement Name:</span>
+                            <span className="text-sm text-foreground">Agreement Name:</span>
                             <span className="text-sm font-medium">{formData.agreementName}</span>
                           </div>
                           <div className="flex justify-between">
-                            <span className="text-sm text-gray-500">Licensor:</span>
+                            <span className="text-sm text-foreground">Licensor:</span>
                             <span className="text-sm font-medium">{formData.licensorName}</span>
                           </div>
                           <div className="flex justify-between">
-                            <span className="text-sm text-gray-500">Licensee:</span>
+                            <span className="text-sm text-foreground">Licensee:</span>
                             <span className="text-sm font-medium">{formData.licenseeName}</span>
                           </div>
                           <div className="flex justify-between">
-                            <span className="text-sm text-gray-500">Exclusivity:</span>
+                            <span className="text-sm text-foreground">Exclusivity:</span>
                             <span className="text-sm font-medium">{formData.exclusivity}</span>
                           </div>
                         </div>
                       </div>
                       
-                      <div className="bg-gray-50 p-4 rounded-md">
+                      <div className="bg-muted/40 p-4 rounded-md">
                         <h3 className="font-medium mb-2">Territory & Term</h3>
                         <div className="space-y-2">
                           <div className="flex justify-between">
-                            <span className="text-sm text-gray-500">Territory:</span>
+                            <span className="text-sm text-foreground">Territory:</span>
                             <span className="text-sm font-medium">
                               {formData.territory === 'custom' ? formData.customTerritory : formData.territory}
                             </span>
                           </div>
                           <div className="flex justify-between">
-                            <span className="text-sm text-gray-500">Duration:</span>
+                            <span className="text-sm text-foreground">Duration:</span>
                             <span className="text-sm font-medium">
                               {formData.termYears} years, {formData.termMonths} months
                             </span>
                           </div>
                           <div className="flex justify-between">
-                            <span className="text-sm text-gray-500">Start Date:</span>
+                            <span className="text-sm text-foreground">Start Date:</span>
                             <span className="text-sm font-medium">{formData.startDate || "Not specified"}</span>
                           </div>
                         </div>
                       </div>
                       
-                      <div className="bg-gray-50 p-4 rounded-md">
+                      <div className="bg-muted/40 p-4 rounded-md">
                         <h3 className="font-medium mb-2">Royalties & Payment</h3>
                         <div className="space-y-2">
                           <div className="flex justify-between">
-                            <span className="text-sm text-gray-500">Royalty Structure:</span>
+                            <span className="text-sm text-foreground">Royalty Structure:</span>
                             <span className="text-sm font-medium">{formData.royaltyStructure}</span>
                           </div>
                           {formData.royaltyStructure === 'percentage' && (
                             <div className="flex justify-between">
-                              <span className="text-sm text-gray-500">Royalty Percentage:</span>
+                              <span className="text-sm text-foreground">Royalty Percentage:</span>
                               <span className="text-sm font-medium">{formData.royaltyPercentage}%</span>
                             </div>
                           )}
                           <div className="flex justify-between">
-                            <span className="text-sm text-gray-500">Minimum Guarantee:</span>
+                            <span className="text-sm text-foreground">Minimum Guarantee:</span>
                             <span className="text-sm font-medium">
                               {formData.minimumGuarantee ? `$${formData.minimumGuarantee}` : "None"}
                             </span>

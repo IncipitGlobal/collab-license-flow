@@ -182,7 +182,7 @@ export const CollaborativeEditor: React.FC<EditorProps> = ({
             />
           </CardContent>
           <CardFooter className="justify-between flex-wrap gap-2">
-            <div className="flex items-center gap-2 text-sm text-gray-500">
+            <div className="flex items-center gap-2 text-sm text-foreground">
               <Clock size={14} />
               Last edited 5 minutes ago
             </div>
@@ -233,7 +233,7 @@ export const CollaborativeEditor: React.FC<EditorProps> = ({
                       {comments.map(comment => (
                         <div 
                           key={comment.id} 
-                          className={`border rounded-md p-3 ${comment.resolved ? 'bg-gray-50 opacity-70' : 'bg-white'}`}
+                          className={`border rounded-md p-3 ${comment.resolved ? 'bg-muted/40 opacity-70' : 'bg-white'}`}
                         >
                           <div className="flex justify-between items-start mb-2">
                             <div className="flex items-center gap-2">
@@ -249,12 +249,12 @@ export const CollaborativeEditor: React.FC<EditorProps> = ({
                               className="h-6 w-6 p-0"
                               onClick={() => toggleResolveComment(comment.id)}
                             >
-                              <Check className={`h-4 w-4 ${comment.resolved ? 'text-green-500' : 'text-gray-400'}`} />
+                              <Check className={`h-4 w-4 ${comment.resolved ? 'text-success' : 'text-muted-foreground'}`} />
                             </Button>
                           </div>
                           <p className="text-sm">{comment.text}</p>
                           <div className="flex justify-between items-center mt-2">
-                            <span className="text-xs text-gray-500">{comment.timestamp}</span>
+                            <span className="text-xs text-foreground">{comment.timestamp}</span>
                             {comment.resolved && <Badge variant="outline" className="text-xs">Resolved</Badge>}
                           </div>
                         </div>
@@ -267,7 +267,7 @@ export const CollaborativeEditor: React.FC<EditorProps> = ({
                 <ScrollArea className="h-[450px]">
                   <div className="space-y-4">
                     {[1, 2, 3, 4].map((i) => (
-                      <div key={i} className="flex gap-3 pb-4 border-b border-gray-100">
+                      <div key={i} className="flex gap-3 pb-4 border-b border-border">
                         <Avatar className="h-8 w-8">
                           <AvatarImage src={`https://source.unsplash.com/random/200x200?sig=${i}`} />
                           <AvatarFallback>{i % 2 === 0 ? 'JS' : 'JD'}</AvatarFallback>
@@ -276,7 +276,7 @@ export const CollaborativeEditor: React.FC<EditorProps> = ({
                           <p className="text-sm font-medium">
                             {i % 2 === 0 ? 'Jane Smith' : 'John Doe'}
                             {' '}
-                            <span className="font-normal text-gray-500">
+                            <span className="font-normal text-foreground">
                               {i === 1 
                                 ? 'edited section 3.2' 
                                 : i === 2 
@@ -286,7 +286,7 @@ export const CollaborativeEditor: React.FC<EditorProps> = ({
                                     : 'created the document'}
                             </span>
                           </p>
-                          <p className="text-xs text-gray-500">
+                          <p className="text-xs text-foreground">
                             {i === 1 
                               ? '10 minutes ago' 
                               : i === 2 

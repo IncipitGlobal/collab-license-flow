@@ -185,7 +185,7 @@ const PerformanceStandards = ({ data, updateData, onComplete }: PerformanceStand
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Target size={20} className="text-blue-600" />
+            <Target size={20} className="text-info" />
             Minimum Performance Requirements
           </CardTitle>
         </CardHeader>
@@ -231,7 +231,7 @@ const PerformanceStandards = ({ data, updateData, onComplete }: PerformanceStand
                       {target.mandatory ? "Mandatory" : "Optional"}
                     </Badge>
                     <span className="font-medium">{target.name}</span>
-                    <span className="text-gray-600">
+                    <span className="text-foreground">
                       {target.target} {target.unit} {target.period}
                     </span>
                   </div>
@@ -300,7 +300,7 @@ const PerformanceStandards = ({ data, updateData, onComplete }: PerformanceStand
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Award size={20} className="text-green-600" />
+            <Award size={20} className="text-success" />
             Quality and Brand Standards
           </CardTitle>
         </CardHeader>
@@ -379,7 +379,7 @@ const PerformanceStandards = ({ data, updateData, onComplete }: PerformanceStand
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <TrendingUp size={20} className="text-purple-600" />
+            <TrendingUp size={20} className="text-primary" />
             Territory-specific Obligations
           </CardTitle>
         </CardHeader>
@@ -420,7 +420,7 @@ const PerformanceStandards = ({ data, updateData, onComplete }: PerformanceStand
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <AlertTriangle size={20} className="text-red-600" />
+            <AlertTriangle size={20} className="text-destructive" />
             Remedies and Enforcement
           </CardTitle>
         </CardHeader>

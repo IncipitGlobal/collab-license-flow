@@ -26,7 +26,7 @@ interface MenuTabsProps {
 
 const MenuTabs = ({ tabs, activeTab, onChange }: MenuTabsProps) => {
   return (
-    <div className="flex border-b border-gray-200 mb-6 overflow-x-auto">
+    <div className="flex border-b border-border mb-6 overflow-x-auto">
       {tabs.map((tab) => (
         <MenuTab 
           key={tab}

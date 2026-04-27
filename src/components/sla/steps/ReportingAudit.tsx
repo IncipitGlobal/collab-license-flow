@@ -27,7 +27,7 @@ export const ReportingAudit: React.FC<ReportingAuditProps> = ({ data, updateData
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <FileText className="w-5 h-5 text-blue-600" />
+            <FileText className="w-5 h-5 text-info" />
             Reporting Requirements
           </CardTitle>
         </CardHeader>
@@ -62,7 +62,7 @@ export const ReportingAudit: React.FC<ReportingAuditProps> = ({ data, updateData
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Shield className="w-5 h-5 text-green-600" />
+            <Shield className="w-5 h-5 text-success" />
             Audit Rights
           </CardTitle>
         </CardHeader>
@@ -75,9 +75,9 @@ export const ReportingAudit: React.FC<ReportingAuditProps> = ({ data, updateData
       </Card>
 
       {data.reportingFrequency && (
-        <Card className="bg-green-50 border-green-200">
+        <Card className="bg-success/10 border-success/20">
           <CardContent className="pt-6">
-            <div className="flex items-center gap-2 text-green-700">
+            <div className="flex items-center gap-2 text-success">
               <CheckCircle className="w-5 h-5" />
               <span className="font-medium">Reporting Complete</span>
             </div>

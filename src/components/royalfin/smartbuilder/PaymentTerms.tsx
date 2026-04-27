@@ -105,7 +105,7 @@ const PaymentTerms = ({ data, updateData, onComplete }: PaymentTermsProps) => {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Calendar size={20} className="text-blue-600" />
+            <Calendar size={20} className="text-info" />
             Payment Schedule
           </CardTitle>
         </CardHeader>
@@ -134,7 +134,7 @@ const PaymentTerms = ({ data, updateData, onComplete }: PaymentTermsProps) => {
                 <Label htmlFor="annually">Annually</Label>
               </div>
             </RadioGroup>
-            <p className="text-sm text-gray-500 mt-2">
+            <p className="text-sm text-foreground mt-2">
               {getPaymentScheduleDescription(paymentTerms.paymentSchedule)}
             </p>
           </div>
@@ -171,7 +171,7 @@ const PaymentTerms = ({ data, updateData, onComplete }: PaymentTermsProps) => {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <CreditCard size={20} className="text-green-600" />
+            <CreditCard size={20} className="text-success" />
             Payment Methods and Processing
           </CardTitle>
         </CardHeader>
@@ -238,7 +238,7 @@ const PaymentTerms = ({ data, updateData, onComplete }: PaymentTermsProps) => {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <AlertTriangle size={20} className="text-red-600" />
+            <AlertTriangle size={20} className="text-destructive" />
             Late Payment Penalties
           </CardTitle>
         </CardHeader>
@@ -293,7 +293,7 @@ const PaymentTerms = ({ data, updateData, onComplete }: PaymentTermsProps) => {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <DollarSign size={20} className="text-purple-600" />
+            <DollarSign size={20} className="text-primary" />
             Escrow and Security
           </CardTitle>
         </CardHeader>
@@ -326,7 +326,7 @@ const PaymentTerms = ({ data, updateData, onComplete }: PaymentTermsProps) => {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Clock size={20} className="text-indigo-600" />
+            <Clock size={20} className="text-info" />
             Audit and Verification Rights
           </CardTitle>
         </CardHeader>

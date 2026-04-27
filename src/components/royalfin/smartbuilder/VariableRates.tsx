@@ -119,7 +119,7 @@ const VariableRates = ({ data, updateData, onComplete }: VariableRatesProps) => 
         <CardHeader>
           <div className="flex items-center justify-between">
             <CardTitle className="flex items-center gap-2">
-              <TrendingUp size={20} className="text-blue-600" />
+              <TrendingUp size={20} className="text-info" />
               Performance-Based Tiers
             </CardTitle>
             <Switch
@@ -200,7 +200,7 @@ const VariableRates = ({ data, updateData, onComplete }: VariableRatesProps) => 
                             size="icon"
                             onClick={() => removePerformanceTier(tier.id)}
                           >
-                            <Trash size={16} className="text-red-500" />
+                            <Trash size={16} className="text-destructive" />
                           </Button>
                         </div>
                       </div>
@@ -230,7 +230,7 @@ const VariableRates = ({ data, updateData, onComplete }: VariableRatesProps) => 
         <CardHeader>
           <div className="flex items-center justify-between">
             <CardTitle className="flex items-center gap-2">
-              <Globe size={20} className="text-green-600" />
+              <Globe size={20} className="text-success" />
               Geographic Expansion Triggers
             </CardTitle>
             <Switch
@@ -304,7 +304,7 @@ const VariableRates = ({ data, updateData, onComplete }: VariableRatesProps) => 
                             size="icon"
                             onClick={() => removeExpansionTrigger(trigger.id)}
                           >
-                            <Trash size={16} className="text-red-500" />
+                            <Trash size={16} className="text-destructive" />
                           </Button>
                         </div>
                       </div>

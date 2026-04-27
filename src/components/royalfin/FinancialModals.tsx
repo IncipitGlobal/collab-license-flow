@@ -393,12 +393,12 @@ export const ImportSalesDataModal = ({ open, onOpenChange }: ImportSalesDataModa
 
           <div className="space-y-2">
             <Label>Upload File</Label>
-            <div className="border-2 border-dashed rounded-lg p-8 text-center hover:bg-gray-50 cursor-pointer">
-              <Upload className="mx-auto h-12 w-12 text-gray-400" />
-              <p className="mt-2 text-sm text-gray-600">
+            <div className="border-2 border-dashed rounded-lg p-8 text-center hover:bg-muted/40 cursor-pointer">
+              <Upload className="mx-auto h-12 w-12 text-muted-foreground" />
+              <p className="mt-2 text-sm text-foreground">
                 Click to upload or drag and drop
               </p>
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-foreground">
                 CSV, XLSX, or JSON (max. 10MB)
               </p>
             </div>

@@ -238,8 +238,8 @@ export const InteractiveSandboxModal: React.FC<InteractiveSandboxModalProps> = (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <Card>
             <CardContent className="pt-4 text-center">
-              <DollarSign className="h-8 w-8 mx-auto mb-2 text-green-600" />
-              <div className="text-2xl font-bold text-green-600">
+              <DollarSign className="h-8 w-8 mx-auto mb-2 text-success" />
+              <div className="text-2xl font-bold text-success">
                 ${results.projectedReturn.toLocaleString()}
               </div>
               <div className="text-sm text-muted-foreground">Projected Return</div>
@@ -248,7 +248,7 @@ export const InteractiveSandboxModal: React.FC<InteractiveSandboxModalProps> = (
 
           <Card>
             <CardContent className="pt-4 text-center">
-              <Activity className="h-8 w-8 mx-auto mb-2 text-blue-600" />
+              <Activity className="h-8 w-8 mx-auto mb-2 text-info" />
               <div className="text-2xl font-bold">{results.riskScore}/10</div>
               <div className="text-sm text-muted-foreground">Risk Score</div>
             </CardContent>
@@ -256,7 +256,7 @@ export const InteractiveSandboxModal: React.FC<InteractiveSandboxModalProps> = (
 
           <Card>
             <CardContent className="pt-4 text-center">
-              <CheckCircle className="h-8 w-8 mx-auto mb-2 text-purple-600" />
+              <CheckCircle className="h-8 w-8 mx-auto mb-2 text-primary" />
               <div className="text-2xl font-bold">{results.confidenceLevel}%</div>
               <div className="text-sm text-muted-foreground">Confidence</div>
             </CardContent>
@@ -285,7 +285,7 @@ export const InteractiveSandboxModal: React.FC<InteractiveSandboxModalProps> = (
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-muted-foreground">ROI</span>
-                <span className="font-medium text-green-600">
+                <span className="font-medium text-success">
                   {((results.projectedReturn / sandboxConfig.investmentAmount) * 100).toFixed(1)}%
                 </span>
               </div>
@@ -302,7 +302,7 @@ export const InteractiveSandboxModal: React.FC<InteractiveSandboxModalProps> = (
                   <span className="text-sm">Market Risk</span>
                   <div className="flex items-center gap-2">
                     <div className="w-20 h-2 bg-muted rounded">
-                      <div className="h-full bg-yellow-500 rounded" style={{ width: '60%' }} />
+                      <div className="h-full bg-warning rounded" style={{ width: '60%' }} />
                     </div>
                     <span className="text-sm">Medium</span>
                   </div>
@@ -311,7 +311,7 @@ export const InteractiveSandboxModal: React.FC<InteractiveSandboxModalProps> = (
                   <span className="text-sm">Liquidity Risk</span>
                   <div className="flex items-center gap-2">
                     <div className="w-20 h-2 bg-muted rounded">
-                      <div className="h-full bg-green-500 rounded" style={{ width: '80%' }} />
+                      <div className="h-full bg-success rounded" style={{ width: '80%' }} />
                     </div>
                     <span className="text-sm">Low</span>
                   </div>
@@ -320,7 +320,7 @@ export const InteractiveSandboxModal: React.FC<InteractiveSandboxModalProps> = (
                   <span className="text-sm">Technology Risk</span>
                   <div className="flex items-center gap-2">
                     <div className="w-20 h-2 bg-muted rounded">
-                      <div className="h-full bg-red-500 rounded" style={{ width: '40%' }} />
+                      <div className="h-full bg-destructive rounded" style={{ width: '40%' }} />
                     </div>
                     <span className="text-sm">High</span>
                   </div>
@@ -415,14 +415,14 @@ export const InteractiveSandboxModal: React.FC<InteractiveSandboxModalProps> = (
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <Brain className="h-5 w-5 text-purple-600" />
+                  <Brain className="h-5 w-5 text-primary" />
                   AI-Powered Market Analysis
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 {isRunning ? (
                   <div className="text-center py-8">
-                    <RefreshCw className="h-12 w-12 mx-auto mb-4 text-purple-600 animate-spin" />
+                    <RefreshCw className="h-12 w-12 mx-auto mb-4 text-primary animate-spin" />
                     <h4 className="text-lg font-semibold mb-2">Analyzing Market Conditions</h4>
                     <p className="text-muted-foreground">
                       Our AI is processing {sandboxConfig.assetType} market data and running {scenarios[activeScenario as keyof typeof scenarios].name.toLowerCase()}...

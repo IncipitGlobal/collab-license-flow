@@ -46,7 +46,7 @@ export const DocumentPreview: React.FC<DocumentPreviewProps> = ({ content, docum
       
       <div className="flex justify-between items-center mt-4 mb-2">
         <div className="text-sm font-medium">
-          <span className="text-gray-500">Format:</span> PDF
+          <span className="text-foreground">Format:</span> PDF
         </div>
         <div className="flex gap-2">
           <Button variant="outline" size="sm" onClick={handleDownload} className="h-8">

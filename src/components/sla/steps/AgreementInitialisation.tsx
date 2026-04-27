@@ -43,7 +43,7 @@ export const AgreementInitialisation: React.FC<AgreementInitialisationProps> = (
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <FileText className="w-5 h-5 text-blue-600" />
+            <FileText className="w-5 h-5 text-info" />
             Agreement Configuration
           </CardTitle>
         </CardHeader>
@@ -99,7 +99,7 @@ export const AgreementInitialisation: React.FC<AgreementInitialisationProps> = (
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Calendar className="w-5 h-5 text-green-600" />
+            <Calendar className="w-5 h-5 text-success" />
             Timeline & Duration
           </CardTitle>
         </CardHeader>
@@ -149,7 +149,7 @@ export const AgreementInitialisation: React.FC<AgreementInitialisationProps> = (
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <AlertCircle className="w-5 h-5 text-purple-600" />
+            <AlertCircle className="w-5 h-5 text-primary" />
             Licensing Description & Conditions
           </CardTitle>
         </CardHeader>
@@ -191,13 +191,13 @@ export const AgreementInitialisation: React.FC<AgreementInitialisationProps> = (
 
       {/* Validation Summary */}
       {data.agreementType && data.agreementTitle && data.effectiveDate && data.terminationDate && data.licensingDescription && (
-        <Card className="bg-green-50 border-green-200">
+        <Card className="bg-success/10 border-success/20">
           <CardContent className="pt-6">
-            <div className="flex items-center gap-2 text-green-700">
+            <div className="flex items-center gap-2 text-success">
               <AlertCircle className="w-5 h-5" />
               <span className="font-medium">Step 1 Complete</span>
             </div>
-            <p className="text-sm text-green-600 mt-1">
+            <p className="text-sm text-success mt-1">
               All required fields are filled. You can proceed to Entity Management.
             </p>
           </CardContent>

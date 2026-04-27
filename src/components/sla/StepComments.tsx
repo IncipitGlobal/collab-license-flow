@@ -400,7 +400,7 @@ export const StepComments: React.FC<StepCommentsProps> = ({
                           variant="ghost"
                           size="sm"
                           onClick={() => handleResolveComment(comment.id, true)}
-                          className="text-xs h-7 text-green-600 hover:text-green-700"
+                          className="text-xs h-7 text-success hover:text-success"
                         >
                           <Check className="h-3 w-3 mr-1" />
                           Resolve

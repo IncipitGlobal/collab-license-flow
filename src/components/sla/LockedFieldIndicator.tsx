@@ -19,7 +19,7 @@ export const LockedFieldIndicator: React.FC<LockedFieldIndicatorProps> = ({ lock
     <TooltipProvider>
       <Tooltip>
         <TooltipTrigger asChild>
-          <div className="absolute -top-2 -right-2 z-10 flex items-center gap-1 bg-amber-500 text-white text-xs px-2 py-0.5 rounded-full shadow-sm animate-pulse">
+          <div className="absolute -top-2 -right-2 z-10 flex items-center gap-1 bg-warning text-white text-xs px-2 py-0.5 rounded-full shadow-sm animate-pulse">
             <Lock className="h-3 w-3" />
             <span>{getInitials(lockerEmail)}</span>
           </div>

@@ -87,7 +87,7 @@ const CoBrandingProvisions = ({ data, updateData, onComplete }: CoBrandingProvis
         <CardHeader>
           <div className="flex items-center justify-between">
             <CardTitle className="flex items-center gap-2">
-              <Tag size={20} className="text-purple-600" />
+              <Tag size={20} className="text-primary" />
               Co-Branded Products
             </CardTitle>
             <Switch
@@ -112,7 +112,7 @@ const CoBrandingProvisions = ({ data, updateData, onComplete }: CoBrandingProvis
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Shield size={20} className="text-blue-600" />
+                <Shield size={20} className="text-info" />
                 Co-Branding Scope
               </CardTitle>
             </CardHeader>
@@ -165,7 +165,7 @@ const CoBrandingProvisions = ({ data, updateData, onComplete }: CoBrandingProvis
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <DollarSign size={20} className="text-green-600" />
+                <DollarSign size={20} className="text-success" />
                 Co-Brand Royalty Structure
               </CardTitle>
             </CardHeader>
@@ -229,7 +229,7 @@ const CoBrandingProvisions = ({ data, updateData, onComplete }: CoBrandingProvis
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Users size={20} className="text-orange-600" />
+                <Users size={20} className="text-warning" />
                 Branding Guidelines
               </CardTitle>
             </CardHeader>

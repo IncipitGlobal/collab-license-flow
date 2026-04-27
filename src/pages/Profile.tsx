@@ -24,7 +24,7 @@ const Profile = () => {
       <div className="flex justify-between items-center mb-6">
         <div>
           <h1 className="text-2xl font-bold">My Profile</h1>
-          <p className="text-gray-500">Manage your personal information and account settings</p>
+          <p className="text-foreground">Manage your personal information and account settings</p>
         </div>
       </div>
       
@@ -44,12 +44,12 @@ const Profile = () => {
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="flex items-center space-x-4">
-                <div className="w-20 h-20 bg-gray-200 rounded-full flex items-center justify-center">
-                  <UserRound size={40} className="text-gray-400" />
+                <div className="w-20 h-20 bg-muted rounded-full flex items-center justify-center">
+                  <UserRound size={40} className="text-muted-foreground" />
                 </div>
                 <div>
                   <Button variant="outline" size="sm">Change Avatar</Button>
-                  <p className="text-sm text-gray-500 mt-1">JPG, GIF or PNG. Max size 2MB</p>
+                  <p className="text-sm text-foreground mt-1">JPG, GIF or PNG. Max size 2MB</p>
                 </div>
               </div>
               

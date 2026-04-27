@@ -30,7 +30,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
                 onClick={() => navigate('/notifications/history')}
               >
                 <Bell className="h-5 w-5" />
-                <span className="absolute top-1 right-1 block h-2 w-2 rounded-full bg-red-500" />
+                <span className="absolute top-1 right-1 block h-2 w-2 rounded-full bg-destructive" />
               </Button>
               <div className="h-8 w-8 rounded-full bg-muted flex items-center justify-center">
                 <span className="text-sm font-medium">JD</span>

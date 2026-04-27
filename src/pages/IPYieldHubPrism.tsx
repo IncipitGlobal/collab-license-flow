@@ -11,14 +11,14 @@ const IPYieldHubPrismPage = () => {
       <div className="flex justify-between items-center mb-6">
         <div>
           <h1 className="text-2xl font-bold">IP Yield Hub - Prism</h1>
-          <p className="text-gray-500">Advanced analytics and valuation tools for IP assets</p>
+          <p className="text-foreground">Advanced analytics and valuation tools for IP assets</p>
         </div>
       </div>
       
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
         <Card>
           <CardHeader className="pb-2">
-            <div className="w-12 h-12 rounded-lg bg-indigo-500 flex items-center justify-center text-white mb-3">
+            <div className="w-12 h-12 rounded-lg bg-info flex items-center justify-center text-white mb-3">
               <BarChart3 size={24} />
             </div>
             <CardTitle>Asset Valuation</CardTitle>
@@ -31,7 +31,7 @@ const IPYieldHubPrismPage = () => {
         
         <Card>
           <CardHeader className="pb-2">
-            <div className="w-12 h-12 rounded-lg bg-amber-500 flex items-center justify-center text-white mb-3">
+            <div className="w-12 h-12 rounded-lg bg-warning flex items-center justify-center text-white mb-3">
               <LineChart size={24} />
             </div>
             <CardTitle>Performance Analytics</CardTitle>
@@ -44,7 +44,7 @@ const IPYieldHubPrismPage = () => {
         
         <Card>
           <CardHeader className="pb-2">
-            <div className="w-12 h-12 rounded-lg bg-teal-500 flex items-center justify-center text-white mb-3">
+            <div className="w-12 h-12 rounded-lg bg-success flex items-center justify-center text-white mb-3">
               <Layers size={24} />
             </div>
             <CardTitle>Market Insights</CardTitle>
@@ -62,7 +62,7 @@ const IPYieldHubPrismPage = () => {
           <CardDescription>Visualize your IP portfolio performance and potential</CardDescription>
         </CardHeader>
         <CardContent>
-          <p className="text-center py-12 text-gray-500">Connect your portfolio to view performance analytics</p>
+          <p className="text-center py-12 text-foreground">Connect your portfolio to view performance analytics</p>
         </CardContent>
       </Card>
     </MainLayout>

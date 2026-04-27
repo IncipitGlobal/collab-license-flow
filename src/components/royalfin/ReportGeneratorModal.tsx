@@ -165,7 +165,7 @@ export const ReportGeneratorModal: React.FC<ReportGeneratorModalProps> = ({ open
                   <div className="flex items-center justify-between">
                     <IconComponent className="h-8 w-8 text-primary" />
                     {type.recommended && (
-                      <Badge variant="default" className="bg-green-100 text-green-800">
+                      <Badge variant="default" className="bg-success/10 text-success">
                         Recommended
                       </Badge>
                     )}
@@ -356,17 +356,17 @@ export const ReportGeneratorModal: React.FC<ReportGeneratorModalProps> = ({ open
           <div className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="text-center p-4 bg-muted/30 rounded-lg">
-                <DollarSign className="h-8 w-8 mx-auto mb-2 text-green-600" />
+                <DollarSign className="h-8 w-8 mx-auto mb-2 text-success" />
                 <div className="text-2xl font-bold">$742,580</div>
                 <div className="text-sm text-muted-foreground">Total Royalties</div>
               </div>
               <div className="text-center p-4 bg-muted/30 rounded-lg">
-                <Building2 className="h-8 w-8 mx-auto mb-2 text-blue-600" />
+                <Building2 className="h-8 w-8 mx-auto mb-2 text-info" />
                 <div className="text-2xl font-bold">23</div>
                 <div className="text-sm text-muted-foreground">Active Agreements</div>
               </div>
               <div className="text-center p-4 bg-muted/30 rounded-lg">
-                <TrendingUp className="h-8 w-8 mx-auto mb-2 text-purple-600" />
+                <TrendingUp className="h-8 w-8 mx-auto mb-2 text-primary" />
                 <div className="text-2xl font-bold">+12.4%</div>
                 <div className="text-sm text-muted-foreground">Growth Rate</div>
               </div>
@@ -410,7 +410,7 @@ export const ReportGeneratorModal: React.FC<ReportGeneratorModalProps> = ({ open
                 </div>
                 <div>
                   <span className="text-muted-foreground">Risk Score:</span>
-                  <span className="ml-2 font-medium text-green-600">Low</span>
+                  <span className="ml-2 font-medium text-success">Low</span>
                 </div>
               </div>
             </div>
@@ -420,7 +420,7 @@ export const ReportGeneratorModal: React.FC<ReportGeneratorModalProps> = ({ open
 
       <div className="flex justify-between pt-4 border-t">
         <div className="flex items-center gap-2">
-          <CheckCircle className="h-5 w-5 text-green-600" />
+          <CheckCircle className="h-5 w-5 text-success" />
           <span className="text-sm text-muted-foreground">Ready to generate</span>
         </div>
         <div className="flex gap-2">
@@ -465,7 +465,7 @@ export const ReportGeneratorModal: React.FC<ReportGeneratorModalProps> = ({ open
             <div key={step} className="flex items-center">
               <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
                 activeStep === step ? 'bg-primary text-primary-foreground' : 
-                activeStep > step ? 'bg-green-500 text-white' : 'bg-muted text-muted-foreground'
+                activeStep > step ? 'bg-success text-white' : 'bg-muted text-muted-foreground'
               }`}>
                 {activeStep > step ? <CheckCircle className="h-4 w-4" /> : step}
               </div>

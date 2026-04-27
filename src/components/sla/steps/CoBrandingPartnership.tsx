@@ -58,7 +58,7 @@ export const CoBrandingPartnership: React.FC<CoBrandingPartnershipProps> = ({ da
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-purple-600" />
+            <Sparkles className="w-5 h-5 text-primary" />
             Brand Usage Rights
           </CardTitle>
         </CardHeader>
@@ -177,9 +177,9 @@ export const CoBrandingPartnership: React.FC<CoBrandingPartnershipProps> = ({ da
       </Card>
 
       {(data.brandUsageRights && data.brandUsageRights.length > 0) && (
-        <Card className="bg-green-50 border-green-200">
+        <Card className="bg-success/10 border-success/20">
           <CardContent className="pt-6">
-            <div className="flex items-center gap-2 text-green-700">
+            <div className="flex items-center gap-2 text-success">
               <CheckCircle className="w-5 h-5" />
               <span className="font-medium">
                 Co-branding configuration complete ({data.brandUsageRights.length} usage rights defined)

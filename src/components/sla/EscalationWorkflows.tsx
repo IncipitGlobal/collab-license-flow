@@ -132,9 +132,9 @@ export const EscalationWorkflows: React.FC = () => {
 
   const getSeverityColor = (severity: string) => {
     switch (severity) {
-      case 'critical': return 'bg-red-600';
-      case 'material': return 'bg-amber-600';
-      case 'minor': return 'bg-blue-600';
+      case 'critical': return 'bg-destructive';
+      case 'material': return 'bg-warning';
+      case 'minor': return 'bg-info';
       default: return 'bg-muted';
     }
   };

@@ -33,7 +33,7 @@ export const PANDORAMainContent: React.FC<PANDORAMainContentProps> = ({
             Step {activeStep}: {currentStepData?.name}
             {currentStepData?.required && <Badge variant="destructive" className="ml-2">Required</Badge>}
             {activeStep >= 18 && (
-              <Badge variant="outline" className="ml-2 text-purple-600">
+              <Badge variant="outline" className="ml-2 text-primary">
                 Module
               </Badge>
             )}

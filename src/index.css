@@ -124,7 +124,7 @@
   }
   
   .sidebar-item {
-    @apply flex items-center gap-3 px-4 py-2 rounded-md text-gray-600 hover:bg-brand-light-purple hover:text-brand-purple transition-colors;
+    @apply flex items-center gap-3 px-4 py-2 rounded-md text-foreground hover:bg-brand-light-purple hover:text-brand-purple transition-colors;
   }
   
   .sidebar-item-active {
@@ -132,10 +132,10 @@
   }
   
   .menu-tab {
-    @apply px-4 py-2 text-gray-500 hover:text-gray-800 border-b-2 border-transparent hover:border-brand-purple transition-all;
+    @apply px-4 py-2 text-foreground hover:text-foreground border-b-2 border-transparent hover:border-brand-purple transition-all;
   }
   
   .menu-tab-active {
-    @apply text-gray-800 border-brand-purple;
+    @apply text-foreground border-brand-purple;
   }
 }

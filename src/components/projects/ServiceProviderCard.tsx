@@ -190,11 +190,11 @@ export const ServiceProviderCard = () => {
         <CardContent className="pt-0">
           <div className="space-y-2">
             {providers.map((provider) => (
-              <div key={provider.id} className="flex flex-col sm:flex-row sm:items-center gap-3 p-3 rounded-lg border border-gray-100 bg-card hover:bg-muted/50 transition-colors">
+              <div key={provider.id} className="flex flex-col sm:flex-row sm:items-center gap-3 p-3 rounded-lg border border-border bg-card hover:bg-muted/50 transition-colors">
                 {/* Provider info */}
                 <div className="flex items-center gap-3 min-w-0 flex-1">
                   <Avatar className="h-10 w-10 flex-shrink-0">
-                    <AvatarFallback className="bg-blue-100 text-blue-700">
+                    <AvatarFallback className="bg-info/10 text-info">
                       <Building2 className="h-4 w-4" />
                     </AvatarFallback>
                   </Avatar>
@@ -469,7 +469,7 @@ export const ServiceProviderCard = () => {
                 <div key={i} className="p-3 border rounded-lg flex justify-between items-center">
                   <div>
                     <p className="font-medium">{name}</p>
-                    <p className="text-sm text-gray-500">Professional Services</p>
+                    <p className="text-sm text-foreground">Professional Services</p>
                   </div>
                   <Button size="sm" variant="outline">Add</Button>
                 </div>

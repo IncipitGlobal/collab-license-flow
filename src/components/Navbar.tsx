@@ -7,21 +7,21 @@ interface NavbarProps {
 
 const Navbar: React.FC<NavbarProps> = ({ children }) => {
   return (
-    <header className="h-16 bg-white border-b border-gray-200 flex items-center px-6">
+    <header className="h-16 bg-white border-b border-border flex items-center px-6">
       <div className="flex items-center">
         {children}
       </div>
       <div className="flex-1"></div>
       <div className="flex items-center space-x-4">
         <div className="relative">
-          <button className="text-gray-500 hover:text-gray-700">
+          <button className="text-foreground hover:text-foreground">
             <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
             </svg>
           </button>
-          <span className="absolute top-0 right-0 block h-2 w-2 rounded-full bg-red-400"></span>
+          <span className="absolute top-0 right-0 block h-2 w-2 rounded-full bg-destructive/30"></span>
         </div>
-        <div className="h-8 w-8 rounded-full bg-gray-200 flex items-center justify-center">
+        <div className="h-8 w-8 rounded-full bg-muted flex items-center justify-center">
           <span className="text-sm font-medium">JD</span>
         </div>
       </div>

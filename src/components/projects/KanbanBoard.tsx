@@ -1,6 +1,10 @@
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import { useToast } from '@/hooks/use-toast';
+import { UserPlus, Tag, CalendarDays, Paperclip } from 'lucide-react';
 import { getStageStyle } from '@/lib/projectStages';
 import { cn } from '@/lib/utils';
 
@@ -19,6 +23,13 @@ interface KanbanColumn {
 }
 
 const KanbanBoard = () => {
+  const { toast } = useToast();
+
+  const quickAction = (label: string, taskTitle: string) => (e: React.MouseEvent) => {
+    e.stopPropagation();
+    toast({ title: `${label}`, description: `${label} on "${taskTitle}" — coming soon.` });
+  };
+
   const columns: KanbanColumn[] = [
     {
       id: 'backlog', title: 'Backlog', stage: 'Idea', tasks: [
@@ -49,6 +60,7 @@ const KanbanBoard = () => {
     name.split(/\s+/).map(p => p[0]).slice(0, 2).join('').toUpperCase();
 
   return (
+    <TooltipProvider delayDuration={200}>
     <div className="w-full">
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
         {columns.map((column) => {
@@ -72,7 +84,7 @@ const KanbanBoard = () => {
                     <div
                       key={task.id}
                       className={cn(
-                        "bg-card p-3 rounded-lg border border-border shadow-sm transition-shadow hover:shadow-md",
+                        "group relative bg-card p-3 rounded-lg border border-border shadow-sm transition-shadow hover:shadow-md",
                         taskStyle.accent
                       )}
                     >
@@ -90,6 +102,41 @@ const KanbanBoard = () => {
                           {taskStyle.label}
                         </span>
                       </div>
+                      {/* Quick actions: visible on hover */}
+                      <div className="mt-2 -mb-1 flex items-center gap-0.5 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
+                        <Tooltip>
+                          <TooltipTrigger asChild>
+                            <Button variant="ghost" size="icon" className="h-6 w-6 text-muted-foreground hover:text-primary" onClick={quickAction('Assign member', task.title)}>
+                              <UserPlus className="h-3.5 w-3.5" />
+                            </Button>
+                          </TooltipTrigger>
+                          <TooltipContent>Assign</TooltipContent>
+                        </Tooltip>
+                        <Tooltip>
+                          <TooltipTrigger asChild>
+                            <Button variant="ghost" size="icon" className="h-6 w-6 text-muted-foreground hover:text-primary" onClick={quickAction('Add label', task.title)}>
+                              <Tag className="h-3.5 w-3.5" />
+                            </Button>
+                          </TooltipTrigger>
+                          <TooltipContent>Label</TooltipContent>
+                        </Tooltip>
+                        <Tooltip>
+                          <TooltipTrigger asChild>
+                            <Button variant="ghost" size="icon" className="h-6 w-6 text-muted-foreground hover:text-primary" onClick={quickAction('Set deadline', task.title)}>
+                              <CalendarDays className="h-3.5 w-3.5" />
+                            </Button>
+                          </TooltipTrigger>
+                          <TooltipContent>Deadline</TooltipContent>
+                        </Tooltip>
+                        <Tooltip>
+                          <TooltipTrigger asChild>
+                            <Button variant="ghost" size="icon" className="h-6 w-6 text-muted-foreground hover:text-primary" onClick={quickAction('Attach file', task.title)}>
+                              <Paperclip className="h-3.5 w-3.5" />
+                            </Button>
+                          </TooltipTrigger>
+                          <TooltipContent>Attach</TooltipContent>
+                        </Tooltip>
+                      </div>
                     </div>
                   );
                 })}
@@ -99,6 +146,7 @@ const KanbanBoard = () => {
         })}
       </div>
     </div>
+    </TooltipProvider>
   );
 };
 

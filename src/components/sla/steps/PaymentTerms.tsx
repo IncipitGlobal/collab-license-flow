@@ -30,7 +30,7 @@ export const PaymentTerms: React.FC<PaymentTermsProps> = ({ data, updateData }) 
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Calendar className="w-5 h-5 text-blue-600" />
+            <Calendar className="w-5 h-5 text-info" />
             Payment Schedule
           </CardTitle>
         </CardHeader>
@@ -65,7 +65,7 @@ export const PaymentTerms: React.FC<PaymentTermsProps> = ({ data, updateData }) 
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <CreditCard className="w-5 h-5 text-green-600" />
+            <CreditCard className="w-5 h-5 text-success" />
             Accepted Payment Methods
           </CardTitle>
         </CardHeader>
@@ -84,7 +84,7 @@ export const PaymentTerms: React.FC<PaymentTermsProps> = ({ data, updateData }) 
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <AlertCircle className="w-5 h-5 text-red-600" />
+            <AlertCircle className="w-5 h-5 text-destructive" />
             Late Payment Penalties
           </CardTitle>
         </CardHeader>
@@ -100,9 +100,9 @@ export const PaymentTerms: React.FC<PaymentTermsProps> = ({ data, updateData }) 
       </Card>
 
       {data.paymentFrequency && data.paymentMethods && data.paymentMethods.length > 0 && (
-        <Card className="bg-green-50 border-green-200">
+        <Card className="bg-success/10 border-success/20">
           <CardContent className="pt-6">
-            <div className="flex items-center gap-2 text-green-700">
+            <div className="flex items-center gap-2 text-success">
               <CheckCircle className="w-5 h-5" />
               <span className="font-medium">Payment Terms Complete</span>
             </div>

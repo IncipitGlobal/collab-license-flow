@@ -173,7 +173,7 @@ const handleDownloadReport = (reportId: string, reportName: string) => {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div className="relative flex-1 w-full">
-          <Search className="absolute left-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-500" />
+          <Search className="absolute left-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-foreground" />
           <Input 
             placeholder="Search reports and templates..." 
             className="pl-8 w-full"
@@ -216,7 +216,7 @@ const handleDownloadReport = (reportId: string, reportName: string) => {
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-sm text-gray-500">
+                  <p className="text-sm text-foreground">
                     Last Generated: {template.lastGenerated}
                   </p>
                 </CardContent>
@@ -250,8 +250,8 @@ const handleDownloadReport = (reportId: string, reportName: string) => {
                 <CardHeader>
                   <CardTitle className="flex items-center text-lg">
                     {report.format === "PDF" ? 
-                      <FileText className="mr-2 h-5 w-5 text-red-500" /> : 
-                      <PieChart className="mr-2 h-5 w-5 text-green-500" />
+                      <FileText className="mr-2 h-5 w-5 text-destructive" /> : 
+                      <PieChart className="mr-2 h-5 w-5 text-success" />
                     }
                     {report.name}
                   </CardTitle>
@@ -260,7 +260,7 @@ const handleDownloadReport = (reportId: string, reportName: string) => {
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-sm text-gray-500">
+                  <p className="text-sm text-foreground">
                     Created: {report.created}
                   </p>
                 </CardContent>
@@ -298,13 +298,13 @@ const handleDownloadReport = (reportId: string, reportName: string) => {
             <CardContent>
               <div className="space-y-4">
                 {scheduledReports.map((report) => (
-                  <div key={report.id} className="flex flex-col md:flex-row justify-between items-start md:items-center p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                  <div key={report.id} className="flex flex-col md:flex-row justify-between items-start md:items-center p-4 bg-muted/40 rounded-lg hover:bg-muted/40 transition-colors">
                     <div>
                       <h3 className="font-medium flex items-center">
                         <Clock className="mr-2 h-4 w-4 text-brand-purple" />
                         {report.name}
                       </h3>
-                      <p className="text-sm text-gray-500 mt-1">
+                      <p className="text-sm text-foreground mt-1">
                         Recipients: {report.recipients}
                       </p>
                     </div>
@@ -312,7 +312,7 @@ const handleDownloadReport = (reportId: string, reportName: string) => {
                       <p className="text-sm">
                         Next Run: <span className="font-medium">{report.nextRun}</span>
                       </p>
-                      <p className="text-xs text-gray-500">Frequency: {report.frequency}</p>
+                      <p className="text-xs text-foreground">Frequency: {report.frequency}</p>
                     </div>
                   </div>
                 ))}

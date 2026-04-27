@@ -178,11 +178,11 @@ export const LicensingActionsMenu = ({ item, type }: LicensingActionsMenuProps) 
           {item.status === 'In Review' && (
             <>
               <DropdownMenuItem onClick={handleApprove}>
-                <CheckCircle className="mr-2 h-4 w-4 text-green-600" />
+                <CheckCircle className="mr-2 h-4 w-4 text-success" />
                 Approve
               </DropdownMenuItem>
               <DropdownMenuItem onClick={handleReject}>
-                <XCircle className="mr-2 h-4 w-4 text-red-600" />
+                <XCircle className="mr-2 h-4 w-4 text-destructive" />
                 Reject
               </DropdownMenuItem>
               <DropdownMenuSeparator />
@@ -201,7 +201,7 @@ export const LicensingActionsMenu = ({ item, type }: LicensingActionsMenuProps) 
             Archive
           </DropdownMenuItem>
           <DropdownMenuSeparator />
-          <DropdownMenuItem onClick={() => setShowDeleteModal(true)} className="text-red-600">
+          <DropdownMenuItem onClick={() => setShowDeleteModal(true)} className="text-destructive">
             <Trash2 className="mr-2 h-4 w-4" />
             Delete
           </DropdownMenuItem>

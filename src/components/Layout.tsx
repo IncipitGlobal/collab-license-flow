@@ -36,7 +36,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
   }, []);
 
   return (
-    <div className="flex h-screen bg-gray-50 overflow-hidden">
+    <div className="flex h-screen bg-muted/40 overflow-hidden">
       {/* Sidebar with transition */}
       <div 
         className={`fixed inset-y-0 left-0 z-30 transition-all duration-300 ease-in-out transform ${

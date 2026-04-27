@@ -40,7 +40,7 @@ const ReviewFinalization = ({ data, onComplete }: ReviewFinalizationProps) => {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center">
-            <Check className="mr-2 h-5 w-5 text-green-500" />
+            <Check className="mr-2 h-5 w-5 text-success" />
             Completed Sections
           </CardTitle>
         </CardHeader>
@@ -48,7 +48,7 @@ const ReviewFinalization = ({ data, onComplete }: ReviewFinalizationProps) => {
           <ul className="space-y-2">
             {data.completedSections?.map(section => (
               <li key={section} className="flex items-center text-sm">
-                <Check size={16} className="mr-2 text-green-500" />
+                <Check size={16} className="mr-2 text-success" />
                 {section.charAt(0).toUpperCase() + section.slice(1)}
               </li>
             ))}
