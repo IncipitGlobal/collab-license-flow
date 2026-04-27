@@ -17,7 +17,9 @@ import {
   ArrowRight,
   Plus,
   Minus,
-  PencilLine
+  PencilLine,
+  FileEdit,
+  ListChecks
 } from 'lucide-react';
 import { useRoyaltyVersionControl, RoyaltyVersion } from '@/hooks/useRoyaltyVersionControl';
 import { cn } from '@/lib/utils';
@@ -183,14 +185,26 @@ export const RoyaltyVersionHistory: React.FC<RoyaltyVersionHistoryProps> = ({
                         </div>
 
                         {summary.headline && (
-                          <p className="text-sm font-medium mb-1 text-foreground">{summary.headline}</p>
+                          <div className="mb-1.5 flex items-start gap-2">
+                            <FileEdit className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
+                            <p className="text-sm font-semibold text-foreground leading-snug">{summary.headline}</p>
+                            {summary.bullets.length > 0 && (
+                              <Badge
+                                variant="secondary"
+                                className="ml-auto text-[10px] flex items-center gap-1 flex-shrink-0"
+                              >
+                                <ListChecks className="h-3 w-3" />
+                                {summary.bullets.length} change{summary.bullets.length === 1 ? '' : 's'}
+                              </Badge>
+                            )}
+                          </div>
                         )}
                         {summary.bullets.length > 0 && (
-                          <ul className="text-sm text-muted-foreground space-y-0.5 mb-2">
+                          <ul className="text-sm space-y-1 mb-2 pl-6 border-l-2 border-primary/20 ml-1.5">
                             {summary.bullets.map((b, i) => (
                               <li key={i} className="flex items-start gap-2">
-                                <ArrowRight className="h-3 w-3 mt-1 flex-shrink-0 text-muted-foreground" />
-                                <span>{b}</span>
+                                <ArrowRight className="h-3 w-3 mt-1 flex-shrink-0 text-primary" />
+                                <span className="text-foreground/80">{b}</span>
                               </li>
                             ))}
                           </ul>
