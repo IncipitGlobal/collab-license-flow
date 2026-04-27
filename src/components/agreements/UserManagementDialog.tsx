@@ -81,30 +81,30 @@ export const UserManagementDialog: React.FC<UserManagementDialogProps> = ({
 
   const getPermissionIcon = (permission: string) => {
     switch (permission) {
-      case 'owner': return <Crown size={14} className="text-yellow-600" />;
-      case 'edit': return <Edit size={14} className="text-green-600" />;
-      case 'comment': return <MessageCircle size={14} className="text-blue-600" />;
-      case 'view': return <Eye size={14} className="text-gray-600" />;
-      default: return <Eye size={14} className="text-gray-600" />;
+      case 'owner': return <Crown size={14} className="text-warning" />;
+      case 'edit': return <Edit size={14} className="text-success" />;
+      case 'comment': return <MessageCircle size={14} className="text-info" />;
+      case 'view': return <Eye size={14} className="text-foreground" />;
+      default: return <Eye size={14} className="text-foreground" />;
     }
   };
 
   const getPermissionColor = (permission: string) => {
     switch (permission) {
-      case 'owner': return 'bg-yellow-100 text-yellow-800 border-yellow-200';
-      case 'edit': return 'bg-green-100 text-green-800 border-green-200';
-      case 'comment': return 'bg-blue-100 text-blue-800 border-blue-200';
-      case 'view': return 'bg-gray-100 text-gray-800 border-gray-200';
-      default: return 'bg-gray-100 text-gray-800 border-gray-200';
+      case 'owner': return 'bg-warning/10 text-warning border-warning/20';
+      case 'edit': return 'bg-success/10 text-success border-success/20';
+      case 'comment': return 'bg-info/10 text-info border-info/20';
+      case 'view': return 'bg-muted/40 text-foreground border-border';
+      default: return 'bg-muted/40 text-foreground border-border';
     }
   };
 
   const getStatusIndicator = (status: string) => {
     switch (status) {
-      case 'active': return 'bg-green-500';
-      case 'pending': return 'bg-yellow-500';
-      case 'offline': return 'bg-gray-400';
-      default: return 'bg-gray-400';
+      case 'active': return 'bg-success';
+      case 'pending': return 'bg-warning';
+      case 'offline': return 'bg-muted';
+      default: return 'bg-muted';
     }
   };
 
@@ -176,13 +176,13 @@ export const UserManagementDialog: React.FC<UserManagementDialogProps> = ({
       <DialogContent className="max-w-2xl max-h-[80vh] overflow-hidden">
         <DialogHeader>
           <DialogTitle className="text-xl">Manage Collaborators</DialogTitle>
-          <p className="text-sm text-gray-600">{documentName}</p>
+          <p className="text-sm text-foreground">{documentName}</p>
         </DialogHeader>
 
         <div className="space-y-4">
           {/* Add new user */}
-          <div className="border rounded-lg p-4 bg-gray-50">
-            <h3 className="font-medium text-gray-900 mb-3">Invite Collaborator</h3>
+          <div className="border rounded-lg p-4 bg-muted/40">
+            <h3 className="font-medium text-foreground mb-3">Invite Collaborator</h3>
             <div className="flex gap-2">
               <div className="flex-1">
                 <Input
@@ -226,7 +226,7 @@ export const UserManagementDialog: React.FC<UserManagementDialogProps> = ({
 
           {/* Search users */}
           <div className="relative">
-            <Search className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
+            <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
             <Input
               placeholder="Search collaborators..."
               value={searchTerm}
@@ -239,7 +239,7 @@ export const UserManagementDialog: React.FC<UserManagementDialogProps> = ({
           <ScrollArea className="h-[300px]">
             <div className="space-y-2">
               {filteredUsers.map((user) => (
-                <div key={user.id} className="flex items-center justify-between p-3 border rounded-lg hover:bg-gray-50">
+                <div key={user.id} className="flex items-center justify-between p-3 border rounded-lg hover:bg-muted/40">
                   <div className="flex items-center gap-3">
                     <div className="relative">
                       <Avatar className="w-10 h-10">
@@ -251,17 +251,17 @@ export const UserManagementDialog: React.FC<UserManagementDialogProps> = ({
                       <div className={`absolute -bottom-1 -right-1 w-3 h-3 rounded-full border-2 border-white ${getStatusIndicator(user.status)}`} />
                     </div>
                     <div>
-                      <p className="font-medium text-gray-900">{user.name}</p>
+                      <p className="font-medium text-foreground">{user.name}</p>
                       <div className="flex items-center gap-2">
-                        <p className="text-sm text-gray-500">{user.email}</p>
+                        <p className="text-sm text-foreground">{user.email}</p>
                         {user.status === 'pending' && (
-                          <Badge variant="outline" className="text-xs bg-yellow-50 text-yellow-700">
+                          <Badge variant="outline" className="text-xs bg-warning/10 text-warning">
                             Pending
                           </Badge>
                         )}
                       </div>
                       {user.lastActive && user.lastActive !== 'pending' && (
-                        <p className="text-xs text-gray-400">Last active: {user.lastActive}</p>
+                        <p className="text-xs text-muted-foreground">Last active: {user.lastActive}</p>
                       )}
                     </div>
                   </div>
@@ -311,7 +311,7 @@ export const UserManagementDialog: React.FC<UserManagementDialogProps> = ({
                         variant="ghost"
                         size="sm"
                         onClick={() => handleRemoveUser(user.id)}
-                        className="text-red-600 hover:text-red-700 hover:bg-red-50"
+                        className="text-destructive hover:text-destructive hover:bg-destructive/10"
                       >
                         <X size={16} />
                       </Button>
@@ -323,17 +323,17 @@ export const UserManagementDialog: React.FC<UserManagementDialogProps> = ({
           </ScrollArea>
 
           {/* Permission descriptions */}
-          <div className="text-xs text-gray-500 space-y-1 border-t pt-4">
+          <div className="text-xs text-foreground space-y-1 border-t pt-4">
             <div className="flex items-center gap-2">
-              <Edit size={12} className="text-green-600" />
+              <Edit size={12} className="text-success" />
               <span><strong>Edit:</strong> Can edit, comment, and view the document</span>
             </div>
             <div className="flex items-center gap-2">
-              <MessageCircle size={12} className="text-blue-600" />
+              <MessageCircle size={12} className="text-info" />
               <span><strong>Comment:</strong> Can add comments and view the document</span>
             </div>
             <div className="flex items-center gap-2">
-              <Eye size={12} className="text-gray-600" />
+              <Eye size={12} className="text-foreground" />
               <span><strong>View:</strong> Can only view the document</span>
             </div>
           </div>

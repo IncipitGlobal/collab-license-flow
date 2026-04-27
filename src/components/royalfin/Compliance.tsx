@@ -112,13 +112,13 @@ const Compliance = () => {
     switch (status) {
       case 'Compliant':
       case 'Completed':
-        return <Badge className="bg-green-100 text-green-800 border-green-200">{status}</Badge>;
+        return <Badge className="bg-success/10 text-success border-success/20">{status}</Badge>;
       case 'Pending Review':
       case 'In Progress':
-        return <Badge className="bg-blue-100 text-blue-800 border-blue-200">{status}</Badge>;
+        return <Badge className="bg-info/10 text-info border-info/20">{status}</Badge>;
       case 'Attention Required':
       case 'Not Started':
-        return <Badge className="bg-amber-100 text-amber-800 border-amber-200">{status}</Badge>;
+        return <Badge className="bg-warning/10 text-warning border-warning/20">{status}</Badge>;
       default:
         return <Badge>{status}</Badge>;
     }
@@ -284,9 +284,9 @@ const Compliance = () => {
                       <TableCell>{task.dueDate}</TableCell>
                       <TableCell>
                         <Badge className={`${
-                          task.priority === 'High' ? 'bg-red-100 text-red-800 border-red-200' :
-                          task.priority === 'Medium' ? 'bg-amber-100 text-amber-800 border-amber-200' :
-                          'bg-blue-100 text-blue-800 border-blue-200'
+                          task.priority === 'High' ? 'bg-destructive/10 text-destructive border-destructive/20' :
+                          task.priority === 'Medium' ? 'bg-warning/10 text-warning border-warning/20' :
+                          'bg-info/10 text-info border-info/20'
                         }`}>
                           {task.priority}
                         </Badge>
@@ -317,35 +317,35 @@ const Compliance = () => {
             </CardHeader>
             <CardContent>
               <div className="space-y-6">
-                <div className="border-l-4 border-green-500 pl-4 pb-6">
+                <div className="border-l-4 border-success/40 pl-4 pb-6">
                   <div className="flex items-center">
-                    <CheckCircle className="text-green-500 mr-2 h-5 w-5" />
+                    <CheckCircle className="text-success mr-2 h-5 w-5" />
                     <h3 className="text-lg font-medium">Q1 2025 Royalty Audit</h3>
-                    <Badge className="ml-3 bg-green-100 text-green-800 border-green-200">Completed</Badge>
+                    <Badge className="ml-3 bg-success/10 text-success border-success/20">Completed</Badge>
                   </div>
-                  <p className="text-gray-500 mt-1 text-sm">Completed on April 15, 2025 by External Auditor</p>
+                  <p className="text-foreground mt-1 text-sm">Completed on April 15, 2025 by External Auditor</p>
                   <p className="mt-2">All royalty calculations verified with no discrepancies found. Payment schedule adheres to contract terms.</p>
                   <Button variant="outline" size="sm" className="mt-3" onClick={() => setShowReportModal(true)}>View Full Report</Button>
                 </div>
                 
-                <div className="border-l-4 border-green-500 pl-4 pb-6">
+                <div className="border-l-4 border-success/40 pl-4 pb-6">
                   <div className="flex items-center">
-                    <CheckCircle className="text-green-500 mr-2 h-5 w-5" />
+                    <CheckCircle className="text-success mr-2 h-5 w-5" />
                     <h3 className="text-lg font-medium">2024 Annual Compliance Review</h3>
-                    <Badge className="ml-3 bg-green-100 text-green-800 border-green-200">Completed</Badge>
+                    <Badge className="ml-3 bg-success/10 text-success border-success/20">Completed</Badge>
                   </div>
-                  <p className="text-gray-500 mt-1 text-sm">Completed on January 20, 2025 by Compliance Team</p>
+                  <p className="text-foreground mt-1 text-sm">Completed on January 20, 2025 by Compliance Team</p>
                   <p className="mt-2">Annual review confirmed compliance with all regulatory requirements. Minor recommendations made for process improvements.</p>
                   <Button variant="outline" size="sm" className="mt-3" onClick={() => setShowReportModal(true)}>View Full Report</Button>
                 </div>
                 
-                <div className="border-l-4 border-amber-500 pl-4">
+                <div className="border-l-4 border-warning/40 pl-4">
                   <div className="flex items-center">
-                    <AlertTriangle className="text-amber-500 mr-2 h-5 w-5" />
+                    <AlertTriangle className="text-warning mr-2 h-5 w-5" />
                     <h3 className="text-lg font-medium">Q4 2024 Contract Compliance Audit</h3>
-                    <Badge className="ml-3 bg-amber-100 text-amber-800 border-amber-200">Issues Found</Badge>
+                    <Badge className="ml-3 bg-warning/10 text-warning border-warning/20">Issues Found</Badge>
                   </div>
-                  <p className="text-gray-500 mt-1 text-sm">Completed on December 10, 2024 by Legal Team</p>
+                  <p className="text-foreground mt-1 text-sm">Completed on December 10, 2024 by Legal Team</p>
                   <p className="mt-2">Audit found minor inconsistencies in contract implementation. Recommendations provided for alignment.</p>
                   <Button variant="outline" size="sm" className="mt-3" onClick={() => setShowReportModal(true)}>View Full Report</Button>
                 </div>
@@ -364,31 +364,31 @@ const Compliance = () => {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center text-lg">
-                <Clock className="mr-2 h-5 w-5 text-amber-500" />
+                <Clock className="mr-2 h-5 w-5 text-warning" />
                 Upcoming Deadlines
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="flex justify-between items-center p-3 bg-amber-50 rounded-lg">
+              <div className="flex justify-between items-center p-3 bg-warning/10 rounded-lg">
                 <div>
                   <p className="font-medium">Annual Regulatory Filing</p>
-                  <p className="text-sm text-gray-500">Due July 15, 2025</p>
+                  <p className="text-sm text-foreground">Due July 15, 2025</p>
                 </div>
-                <Badge className="bg-amber-100 text-amber-800 border-amber-200">30 days left</Badge>
+                <Badge className="bg-warning/10 text-warning border-warning/20">30 days left</Badge>
               </div>
-              <div className="flex justify-between items-center p-3 bg-red-50 rounded-lg">
+              <div className="flex justify-between items-center p-3 bg-destructive/10 rounded-lg">
                 <div>
                   <p className="font-medium">Tax Document Update</p>
-                  <p className="text-sm text-gray-500">Due June 5, 2025</p>
+                  <p className="text-sm text-foreground">Due June 5, 2025</p>
                 </div>
-                <Badge className="bg-red-100 text-red-800 border-red-200">15 days left</Badge>
+                <Badge className="bg-destructive/10 text-destructive border-destructive/20">15 days left</Badge>
               </div>
-              <div className="flex justify-between items-center p-3 bg-amber-50 rounded-lg">
+              <div className="flex justify-between items-center p-3 bg-warning/10 rounded-lg">
                 <div>
                   <p className="font-medium">Contract Review</p>
-                  <p className="text-sm text-gray-500">Due June 30, 2025</p>
+                  <p className="text-sm text-foreground">Due June 30, 2025</p>
                 </div>
-                <Badge className="bg-amber-100 text-amber-800 border-amber-200">25 days left</Badge>
+                <Badge className="bg-warning/10 text-warning border-warning/20">25 days left</Badge>
               </div>
             </CardContent>
           </Card>
@@ -398,15 +398,15 @@ const Compliance = () => {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center text-lg">
-                <AlertTriangle className="mr-2 h-5 w-5 text-red-500" />
+                <AlertTriangle className="mr-2 h-5 w-5 text-destructive" />
                 Action Items
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">{/* ... rest of action items ... */}
-                        <div className="flex items-center p-3 bg-red-50 rounded-lg">
+                        <div className="flex items-center p-3 bg-destructive/10 rounded-lg">
                           <div className="flex-1">
                             <p className="font-medium">Tax Compliance Certificate Renewal</p>
-                            <p className="text-sm text-red-600">Requires immediate attention</p>
+                            <p className="text-sm text-destructive">Requires immediate attention</p>
                           </div>
                           <Button 
                             size="sm"
@@ -420,10 +420,10 @@ const Compliance = () => {
                             Action
                           </Button>
                         </div>
-                        <div className="flex items-center p-3 bg-amber-50 rounded-lg">
+                        <div className="flex items-center p-3 bg-warning/10 rounded-lg">
                           <div className="flex-1">
                             <p className="font-medium">Rights Verification Document Review</p>
-                            <p className="text-sm text-amber-600">Pending review by legal</p>
+                            <p className="text-sm text-warning">Pending review by legal</p>
                           </div>
                           <Button 
                             variant="outline" 
@@ -438,10 +438,10 @@ const Compliance = () => {
                             Remind
                           </Button>
                         </div>
-                        <div className="flex items-center p-3 bg-green-50 rounded-lg">
+                        <div className="flex items-center p-3 bg-success/10 rounded-lg">
                           <div className="flex-1">
                             <p className="font-medium">Annual Audit Preparation</p>
-                            <p className="text-sm text-green-600">On track for completion</p>
+                            <p className="text-sm text-success">On track for completion</p>
                           </div>
                           <Button 
                             variant="outline" 
@@ -456,10 +456,10 @@ const Compliance = () => {
                             Approve
                           </Button>
                         </div>
-            <div className="flex items-center p-3 bg-green-50 rounded-lg">
+            <div className="flex items-center p-3 bg-success/10 rounded-lg">
               <div>
                 <p className="font-medium">Annual Royalty Statement Distribution</p>
-                <p className="text-sm text-green-600">Ready for approval</p>
+                <p className="text-sm text-success">Ready for approval</p>
               </div>
               <Button variant="outline" size="sm" className="ml-auto">Approve</Button>
             </div>

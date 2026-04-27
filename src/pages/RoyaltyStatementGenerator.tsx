@@ -166,21 +166,21 @@ const RoyaltyStatementGenerator = () => {
 
   const getStatusIcon = (status: string) => {
     switch (status) {
-      case 'draft': return <Clock className="h-4 w-4 text-yellow-500" />;
-      case 'pending': return <AlertCircle className="h-4 w-4 text-orange-500" />;
-      case 'sent': return <CheckCircle className="h-4 w-4 text-blue-500" />;
-      case 'paid': return <CheckCircle className="h-4 w-4 text-green-500" />;
+      case 'draft': return <Clock className="h-4 w-4 text-warning" />;
+      case 'pending': return <AlertCircle className="h-4 w-4 text-warning" />;
+      case 'sent': return <CheckCircle className="h-4 w-4 text-info" />;
+      case 'paid': return <CheckCircle className="h-4 w-4 text-success" />;
       default: return <FileText className="h-4 w-4" />;
     }
   };
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'draft': return 'bg-yellow-100 text-yellow-800';
-      case 'pending': return 'bg-orange-100 text-orange-800';
-      case 'sent': return 'bg-blue-100 text-blue-800';
-      case 'paid': return 'bg-green-100 text-green-800';
-      default: return 'bg-gray-100 text-gray-800';
+      case 'draft': return 'bg-warning/10 text-warning';
+      case 'pending': return 'bg-warning/10 text-warning';
+      case 'sent': return 'bg-info/10 text-info';
+      case 'paid': return 'bg-success/10 text-success';
+      default: return 'bg-muted/40 text-foreground';
     }
   };
 
@@ -336,11 +336,11 @@ const RoyaltyStatementGenerator = () => {
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-sm text-muted-foreground">Pending Statements</span>
-                    <span className="font-bold text-orange-600">2</span>
+                    <span className="font-bold text-warning">2</span>
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-sm text-muted-foreground">Total Q4 Revenue</span>
-                    <span className="font-bold text-green-600">$1.3M</span>
+                    <span className="font-bold text-success">$1.3M</span>
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-sm text-muted-foreground">Total Royalties Due</span>
@@ -354,21 +354,21 @@ const RoyaltyStatementGenerator = () => {
                   <CardTitle className="text-lg">AI Insights</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3">
-                  <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
+                  <div className="p-3 bg-info/10 rounded-lg border border-info/20">
                     <div className="flex items-start gap-2">
-                      <TrendingUp className="h-4 w-4 text-blue-500 mt-0.5" />
+                      <TrendingUp className="h-4 w-4 text-info mt-0.5" />
                       <div>
-                        <p className="text-sm font-medium text-blue-800">Revenue Growth</p>
-                        <p className="text-xs text-blue-700">Q4 revenue increased 23% vs Q3</p>
+                        <p className="text-sm font-medium text-info">Revenue Growth</p>
+                        <p className="text-xs text-info">Q4 revenue increased 23% vs Q3</p>
                       </div>
                     </div>
                   </div>
-                  <div className="p-3 bg-green-50 rounded-lg border border-green-200">
+                  <div className="p-3 bg-success/10 rounded-lg border border-success/20">
                     <div className="flex items-start gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-500 mt-0.5" />
+                      <CheckCircle className="h-4 w-4 text-success mt-0.5" />
                       <div>
-                        <p className="text-sm font-medium text-green-800">Payment Health</p>
-                        <p className="text-xs text-green-700">All licensees paying on time</p>
+                        <p className="text-sm font-medium text-success">Payment Health</p>
+                        <p className="text-xs text-success">All licensees paying on time</p>
                       </div>
                     </div>
                   </div>
@@ -411,7 +411,7 @@ const RoyaltyStatementGenerator = () => {
                         </p>
                       </div>
                       <div className="text-right">
-                        <p className="text-2xl font-bold text-green-600">
+                        <p className="text-2xl font-bold text-success">
                           ${statement.royaltyAmount.toLocaleString()}
                         </p>
                         <p className="text-sm text-muted-foreground">

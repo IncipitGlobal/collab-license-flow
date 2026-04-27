@@ -254,13 +254,13 @@ export default function ApprovalDashboard() {
   const getStatusBadge = (status: string) => {
     switch (status) {
       case 'approved':
-        return <Badge className="bg-green-500/20 text-green-400 border-green-500/30"><CheckCircle className="h-3 w-3 mr-1" />Approved</Badge>;
+        return <Badge className="bg-success/20 text-success border-success/40"><CheckCircle className="h-3 w-3 mr-1" />Approved</Badge>;
       case 'rejected':
-        return <Badge className="bg-red-500/20 text-red-400 border-red-500/30"><XCircle className="h-3 w-3 mr-1" />Rejected</Badge>;
+        return <Badge className="bg-destructive/20 text-destructive border-destructive/40"><XCircle className="h-3 w-3 mr-1" />Rejected</Badge>;
       case 'changes_requested':
-        return <Badge className="bg-yellow-500/20 text-yellow-400 border-yellow-500/30"><MessageSquare className="h-3 w-3 mr-1" />Changes Requested</Badge>;
+        return <Badge className="bg-warning/20 text-warning border-warning/40"><MessageSquare className="h-3 w-3 mr-1" />Changes Requested</Badge>;
       default:
-        return <Badge className="bg-blue-500/20 text-blue-400 border-blue-500/30"><Clock className="h-3 w-3 mr-1" />Pending</Badge>;
+        return <Badge className="bg-info/20 text-info border-info/40"><Clock className="h-3 w-3 mr-1" />Pending</Badge>;
     }
   };
 
@@ -273,7 +273,7 @@ export default function ApprovalDashboard() {
       <MainLayout>
         <div className="flex items-center justify-center h-[60vh]">
           <Card className="p-8 text-center">
-            <AlertCircle className="h-12 w-12 mx-auto text-yellow-500 mb-4" />
+            <AlertCircle className="h-12 w-12 mx-auto text-warning mb-4" />
             <h2 className="text-xl font-semibold mb-2">Authentication Required</h2>
             <p className="text-muted-foreground mb-4">Please sign in to view your approval dashboard.</p>
             <Button onClick={() => navigate('/auth')}>Sign In</Button>
@@ -292,7 +292,7 @@ export default function ApprovalDashboard() {
             <p className="text-muted-foreground mt-1">Manage approval requests for agreements</p>
           </div>
           <div className="flex items-center gap-3">
-            <Badge variant={isConnected ? "default" : "secondary"} className={isConnected ? "bg-green-500/20 text-green-600 border-green-500/30" : ""}>
+            <Badge variant={isConnected ? "default" : "secondary"} className={isConnected ? "bg-success/20 text-success border-success/40" : ""}>
               {isConnected ? <Wifi className="h-3 w-3 mr-1" /> : <WifiOff className="h-3 w-3 mr-1" />}
               {isConnected ? "Live" : "Offline"}
             </Badge>
@@ -308,7 +308,7 @@ export default function ApprovalDashboard() {
             <TabsTrigger value="pending" className="relative">
               Pending My Approval
               {pendingApprovals.length > 0 && (
-                <Badge className="ml-2 bg-red-500 text-white">{pendingApprovals.length}</Badge>
+                <Badge className="ml-2 bg-destructive text-white">{pendingApprovals.length}</Badge>
               )}
             </TabsTrigger>
             <TabsTrigger value="my-drafts">My Drafts Status</TabsTrigger>
@@ -331,7 +331,7 @@ export default function ApprovalDashboard() {
               </div>
             ) : pendingApprovals.length === 0 ? (
               <Card className="p-12 text-center">
-                <CheckCircle className="h-16 w-16 mx-auto text-green-500/50 mb-4" />
+                <CheckCircle className="h-16 w-16 mx-auto text-success/50 mb-4" />
                 <h3 className="text-xl font-semibold mb-2">All Caught Up!</h3>
                 <p className="text-muted-foreground">You have no pending approval requests.</p>
               </Card>
@@ -360,14 +360,14 @@ export default function ApprovalDashboard() {
                       </div>
                       <div className="w-full bg-muted rounded-full h-2">
                         <div 
-                          className="bg-green-500 h-2 rounded-full transition-all"
+                          className="bg-success h-2 rounded-full transition-all"
                           style={{ width: `${(approval.approved_count / approval.total_approvers) * 100}%` }}
                         />
                       </div>
                       <div className="flex gap-2">
                         <Button 
                           size="sm" 
-                          className="flex-1 bg-green-600 hover:bg-green-700"
+                          className="flex-1 bg-success hover:bg-success"
                           onClick={() => setActionDialog({ open: true, action: 'approve', approval })}
                         >
                           <CheckCircle className="h-4 w-4 mr-1" />
@@ -436,17 +436,17 @@ export default function ApprovalDashboard() {
                         </div>
                         <div className="flex items-center gap-2">
                           {draft.approved === draft.total && draft.total > 0 ? (
-                            <Badge className="bg-green-500/20 text-green-400 border-green-500/30">
+                            <Badge className="bg-success/20 text-success border-success/40">
                               <CheckCircle className="h-3 w-3 mr-1" />
                               Fully Approved
                             </Badge>
                           ) : draft.rejected > 0 ? (
-                            <Badge className="bg-red-500/20 text-red-400 border-red-500/30">
+                            <Badge className="bg-destructive/20 text-destructive border-destructive/40">
                               <XCircle className="h-3 w-3 mr-1" />
                               Has Rejections
                             </Badge>
                           ) : (
-                            <Badge className="bg-blue-500/20 text-blue-400 border-blue-500/30">
+                            <Badge className="bg-info/20 text-info border-info/40">
                               <Clock className="h-3 w-3 mr-1" />
                               Awaiting Approvals
                             </Badge>
@@ -464,7 +464,7 @@ export default function ApprovalDashboard() {
                     <CardContent>
                       <div className="w-full bg-muted rounded-full h-2 mb-4">
                         <div 
-                          className="bg-green-500 h-2 rounded-full transition-all"
+                          className="bg-success h-2 rounded-full transition-all"
                           style={{ width: `${draft.total > 0 ? (draft.approved / draft.total) * 100 : 0}%` }}
                         />
                       </div>
@@ -489,7 +489,7 @@ export default function ApprovalDashboard() {
                               <div className="flex items-center gap-2">
                                 {getStatusBadge(approval.status)}
                                 {approval.rejection_reason && (
-                                  <span className="text-xs text-red-400 max-w-[150px] truncate" title={approval.rejection_reason}>
+                                  <span className="text-xs text-destructive max-w-[150px] truncate" title={approval.rejection_reason}>
                                     "{approval.rejection_reason}"
                                   </span>
                                 )}
@@ -540,7 +540,7 @@ export default function ApprovalDashboard() {
               <Button 
                 onClick={handleApprovalAction}
                 disabled={processing}
-                className={actionDialog.action === 'approve' ? 'bg-green-600 hover:bg-green-700' : ''}
+                className={actionDialog.action === 'approve' ? 'bg-success hover:bg-success' : ''}
                 variant={actionDialog.action === 'reject' ? 'destructive' : 'default'}
               >
                 {processing ? (

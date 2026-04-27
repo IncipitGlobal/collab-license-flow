@@ -189,19 +189,19 @@ const PredictiveAnalytics = () => {
   
   const getConfidenceColor = (confidence: string) => {
     switch (confidence) {
-      case 'high': return 'bg-green-100 text-green-800';
-      case 'medium': return 'bg-amber-100 text-amber-800';
-      case 'low': return 'bg-red-100 text-red-800';
-      default: return 'bg-gray-100 text-gray-800';
+      case 'high': return 'bg-success/10 text-success';
+      case 'medium': return 'bg-warning/10 text-warning';
+      case 'low': return 'bg-destructive/10 text-destructive';
+      default: return 'bg-muted/40 text-foreground';
     }
   };
   
   const getImpactColor = (impact: string) => {
     switch (impact) {
-      case 'High': return 'text-purple-600';
-      case 'Medium': return 'text-blue-600';
-      case 'Low': return 'text-gray-600';
-      default: return 'text-gray-600';
+      case 'High': return 'text-primary';
+      case 'Medium': return 'text-info';
+      case 'Low': return 'text-foreground';
+      default: return 'text-foreground';
     }
   };
   
@@ -212,7 +212,7 @@ const PredictiveAnalytics = () => {
       <div className="flex justify-between items-center mb-6">
         <div>
           <h2 className="text-xl font-semibold">Predictive Analytics</h2>
-          <p className="text-gray-500">AI-powered forecast and revenue projections</p>
+          <p className="text-foreground">AI-powered forecast and revenue projections</p>
         </div>
         <div className="flex gap-2">
           <Button variant="outline">
@@ -236,8 +236,8 @@ const PredictiveAnalytics = () => {
           <CardContent>
             <div className="text-2xl font-bold">$1.47M</div>
             <div className="text-xs text-muted-foreground mt-1 flex items-center">
-              <ArrowUpRight className="mr-1 h-4 w-4 text-green-500" />
-              <span className="text-green-500 font-medium">8.2%</span>
+              <ArrowUpRight className="mr-1 h-4 w-4 text-success" />
+              <span className="text-success font-medium">8.2%</span>
               <span className="ml-1">YoY growth</span>
             </div>
           </CardContent>
@@ -252,8 +252,8 @@ const PredictiveAnalytics = () => {
           <CardContent>
             <div className="text-2xl font-bold">$493K</div>
             <div className="text-xs text-muted-foreground mt-1 flex items-center">
-              <ArrowUpRight className="mr-1 h-4 w-4 text-green-500" />
-              <span className="text-green-500 font-medium">6.9%</span>
+              <ArrowUpRight className="mr-1 h-4 w-4 text-success" />
+              <span className="text-success font-medium">6.9%</span>
               <span className="ml-1">YoY growth</span>
             </div>
           </CardContent>
@@ -268,7 +268,7 @@ const PredictiveAnalytics = () => {
           <CardContent>
             <div className="text-2xl font-bold">85%</div>
             <div className="text-xs text-muted-foreground mt-1 flex items-center">
-              <Clock className="mr-1 h-4 w-4 text-blue-500" />
+              <Clock className="mr-1 h-4 w-4 text-info" />
               <span>Based on 3 years of data</span>
             </div>
           </CardContent>
@@ -301,8 +301,8 @@ const PredictiveAnalytics = () => {
             <CardContent>
               <div className="h-64 flex items-center justify-center">
                 <div className="text-center">
-                  <BarChart3 className="mx-auto h-16 w-16 text-gray-300" />
-                  <p className="mt-4 text-gray-500">
+                  <BarChart3 className="mx-auto h-16 w-16 text-muted-foreground" />
+                  <p className="mt-4 text-foreground">
                     Quarterly Forecast Visualization
                   </p>
                   <p className="text-sm text-muted-foreground mt-2">
@@ -331,20 +331,20 @@ const PredictiveAnalytics = () => {
                         <TableCell>
                           <div className="flex items-center">
                             {quarter.trend === 'up' ? (
-                              <ArrowUpRight className="mr-1 h-4 w-4 text-green-500" />
+                              <ArrowUpRight className="mr-1 h-4 w-4 text-success" />
                             ) : (
-                              <ArrowDownRight className="mr-1 h-4 w-4 text-red-500" />
+                              <ArrowDownRight className="mr-1 h-4 w-4 text-destructive" />
                             )}
-                            <span className={quarter.trend === 'up' ? "text-green-500" : "text-red-500"}>
+                            <span className={quarter.trend === 'up' ? "text-success" : "text-destructive"}>
                               {quarter.trend === 'up' ? '+' : '-'}{Math.abs(quarter.percent)}%
                             </span>
                           </div>
                         </TableCell>
                         <TableCell>
                           <div className={`px-2 py-1 rounded text-xs bg-opacity-60 inline-block
-                            ${quarter.probability > 80 ? 'bg-green-100 text-green-800' : 
-                             quarter.probability > 70 ? 'bg-blue-100 text-blue-800' : 
-                             'bg-amber-100 text-amber-800'}
+                            ${quarter.probability > 80 ? 'bg-success/10 text-success' : 
+                             quarter.probability > 70 ? 'bg-info/10 text-info' : 
+                             'bg-warning/10 text-warning'}
                           `}>
                             {quarter.probability}%
                           </div>
@@ -382,7 +382,7 @@ const PredictiveAnalytics = () => {
                         <TableCell>{agreement.projectedValue}</TableCell>
                         <TableCell>
                           <span className={
-                            parseFloat(agreement.change) > 0 ? "text-green-600" : "text-red-600"
+                            parseFloat(agreement.change) > 0 ? "text-success" : "text-destructive"
                           }>
                             {agreement.change}
                           </span>
@@ -413,20 +413,20 @@ const PredictiveAnalytics = () => {
                   key={scenario.id}
                   className={`p-4 border rounded-lg cursor-pointer ${
                     selectedScenario === scenario.id 
-                      ? 'border-brand-purple bg-purple-50' 
-                      : 'border-gray-200 hover:bg-gray-50'
+                      ? 'border-brand-purple bg-primary/10' 
+                      : 'border-border hover:bg-muted/40'
                   }`}
                   onClick={() => setSelectedScenario(scenario.id)}
                 >
                   <div className="flex justify-between">
                     <h4 className="font-medium">{scenario.name}</h4>
                     <span className={`text-sm ${
-                      parseFloat(scenario.change) > 0 ? 'text-green-600' : 'text-red-600'
+                      parseFloat(scenario.change) > 0 ? 'text-success' : 'text-destructive'
                     }`}>
                       {scenario.change}
                     </span>
                   </div>
-                  <p className="text-sm mt-1 text-gray-500">{scenario.description}</p>
+                  <p className="text-sm mt-1 text-foreground">{scenario.description}</p>
                   <div className="flex justify-between mt-3 text-sm">
                     <span>Annual total: <strong>{scenario.yearTotal}</strong></span>
                     <span>Probability: <strong>{scenario.probability}</strong></span>
@@ -446,16 +446,16 @@ const PredictiveAnalytics = () => {
                 <div key={index} className="flex justify-between items-start pb-3 border-b last:border-0">
                   <div>
                     <h4 className="text-sm font-medium">{factor.factor}</h4>
-                    <p className="text-xs mt-1 text-gray-500">{factor.description}</p>
+                    <p className="text-xs mt-1 text-foreground">{factor.description}</p>
                   </div>
                   <div className="flex items-center">
                     <span className={`text-xs ${getImpactColor(factor.impact)} font-medium mr-2`}>
                       {factor.impact}
                     </span>
                     {factor.direction === 'up' ? (
-                      <ArrowUp size={16} className="text-green-500" />
+                      <ArrowUp size={16} className="text-success" />
                     ) : (
-                      <ArrowDown size={16} className="text-red-500" />
+                      <ArrowDown size={16} className="text-destructive" />
                     )}
                   </div>
                 </div>

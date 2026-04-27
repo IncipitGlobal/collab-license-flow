@@ -178,7 +178,7 @@ export const ComprehensiveAnalytics: React.FC<StepProps> = ({ data, updateData }
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <BarChart3 className="w-5 h-5 text-blue-600" />
+            <BarChart3 className="w-5 h-5 text-info" />
             Comprehensive Analytics & Intelligence Dashboard
           </CardTitle>
           <p className="text-sm text-muted-foreground">
@@ -253,62 +253,62 @@ export const ComprehensiveAnalytics: React.FC<StepProps> = ({ data, updateData }
 
               {/* Executive KPI Cards */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                <Card className="bg-gradient-to-r from-green-50 to-green-100 border-green-200">
+                <Card className="bg-gradient-to-r from-success to-success border-success/20">
                   <CardContent className="pt-6">
                     <div className="flex items-center justify-between">
                       <div>
-                        <p className="text-sm text-green-700 font-medium">Total Revenue</p>
+                        <p className="text-sm text-success font-medium">Total Revenue</p>
                         <div className="flex items-center gap-2 mt-1">
-                          <span className="text-2xl font-bold text-green-900">
+                          <span className="text-2xl font-bold text-success">
                             ${(executiveMetrics.totalRevenue.value / 1000000).toFixed(1)}M
                           </span>
-                          <Badge className="bg-green-200 text-green-800">
+                          <Badge className="bg-success/15 text-success">
                             <TrendingUp className="w-3 h-3 mr-1" />
                             +{executiveMetrics.totalRevenue.change}%
                           </Badge>
                         </div>
                       </div>
-                      <DollarSign className="w-8 h-8 text-green-600" />
+                      <DollarSign className="w-8 h-8 text-success" />
                     </div>
                   </CardContent>
                 </Card>
 
-                <Card className="bg-gradient-to-r from-blue-50 to-blue-100 border-blue-200">
+                <Card className="bg-gradient-to-r from-info to-info border-info/20">
                   <CardContent className="pt-6">
                     <div className="flex items-center justify-between">
                       <div>
-                        <p className="text-sm text-blue-700 font-medium">Active Territories</p>
+                        <p className="text-sm text-info font-medium">Active Territories</p>
                         <div className="flex items-center gap-2 mt-1">
-                          <span className="text-2xl font-bold text-blue-900">
+                          <span className="text-2xl font-bold text-info">
                             {executiveMetrics.totalTerritories.value}
                           </span>
-                          <Badge className="bg-blue-200 text-blue-800">
+                          <Badge className="bg-info/15 text-info">
                             <TrendingUp className="w-3 h-3 mr-1" />
                             +{executiveMetrics.totalTerritories.change}
                           </Badge>
                         </div>
                       </div>
-                      <Globe className="w-8 h-8 text-blue-600" />
+                      <Globe className="w-8 h-8 text-info" />
                     </div>
                   </CardContent>
                 </Card>
 
-                <Card className="bg-gradient-to-r from-purple-50 to-purple-100 border-purple-200">
+                <Card className="bg-gradient-to-r from-primary to-primary border-primary/20">
                   <CardContent className="pt-6">
                     <div className="flex items-center justify-between">
                       <div>
-                        <p className="text-sm text-purple-700 font-medium">Partnerships</p>
+                        <p className="text-sm text-primary font-medium">Partnerships</p>
                         <div className="flex items-center gap-2 mt-1">
-                          <span className="text-2xl font-bold text-purple-900">
+                          <span className="text-2xl font-bold text-primary">
                             {executiveMetrics.activePartnerships.value}
                           </span>
-                          <Badge className="bg-purple-200 text-purple-800">
+                          <Badge className="bg-primary/15 text-primary">
                             <TrendingUp className="w-3 h-3 mr-1" />
                             +{executiveMetrics.activePartnerships.change}
                           </Badge>
                         </div>
                       </div>
-                      <Users className="w-8 h-8 text-purple-600" />
+                      <Users className="w-8 h-8 text-primary" />
                     </div>
                   </CardContent>
                 </Card>
@@ -332,7 +332,7 @@ export const ComprehensiveAnalytics: React.FC<StepProps> = ({ data, updateData }
                           </div>
                           <div className="text-right">
                             <div className="font-semibold">${(territory.revenue / 1000).toFixed(0)}K</div>
-                            <div className="text-sm text-green-600">+{territory.growth}%</div>
+                            <div className="text-sm text-success">+{territory.growth}%</div>
                           </div>
                         </div>
                       ))}
@@ -352,12 +352,12 @@ export const ComprehensiveAnalytics: React.FC<StepProps> = ({ data, updateData }
                             <span className="font-medium">{asset.type}</span>
                             <div className="text-right">
                               <span className="font-semibold">${(asset.revenue / 1000).toFixed(0)}K</span>
-                              <span className="text-sm text-green-600 ml-2">+{asset.growth}%</span>
+                              <span className="text-sm text-success ml-2">+{asset.growth}%</span>
                             </div>
                           </div>
-                          <div className="w-full bg-gray-200 rounded-full h-2">
+                          <div className="w-full bg-muted rounded-full h-2">
                             <div 
-                              className="bg-blue-600 h-2 rounded-full" 
+                              className="bg-info h-2 rounded-full" 
                               style={{ width: `${asset.percentage}%` }}
                             />
                           </div>
@@ -380,24 +380,24 @@ export const ComprehensiveAnalytics: React.FC<StepProps> = ({ data, updateData }
                 <CardContent>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                     <div className="text-center p-4 border rounded-lg">
-                      <div className="text-2xl font-bold text-green-600">15.8%</div>
+                      <div className="text-2xl font-bold text-success">15.8%</div>
                       <div className="text-sm text-muted-foreground">Avg Royalty Rate</div>
-                      <div className="text-xs text-green-600">+3.3% vs industry</div>
+                      <div className="text-xs text-success">+3.3% vs industry</div>
                     </div>
                     <div className="text-center p-4 border rounded-lg">
-                      <div className="text-2xl font-bold text-green-600">94.2%</div>
+                      <div className="text-2xl font-bold text-success">94.2%</div>
                       <div className="text-sm text-muted-foreground">Compliance Score</div>
-                      <div className="text-xs text-green-600">+6.9% vs industry</div>
+                      <div className="text-xs text-success">+6.9% vs industry</div>
                     </div>
                     <div className="text-center p-4 border rounded-lg">
-                      <div className="text-2xl font-bold text-green-600">89.6%</div>
+                      <div className="text-2xl font-bold text-success">89.6%</div>
                       <div className="text-sm text-muted-foreground">Partner Retention</div>
-                      <div className="text-xs text-green-600">+11.4% vs industry</div>
+                      <div className="text-xs text-success">+11.4% vs industry</div>
                     </div>
                     <div className="text-center p-4 border rounded-lg">
-                      <div className="text-2xl font-bold text-green-600">32 days</div>
+                      <div className="text-2xl font-bold text-success">32 days</div>
                       <div className="text-sm text-muted-foreground">Time to Market</div>
-                      <div className="text-xs text-green-600">-13 days vs industry</div>
+                      <div className="text-xs text-success">-13 days vs industry</div>
                     </div>
                   </div>
                 </CardContent>
@@ -412,7 +412,7 @@ export const ComprehensiveAnalytics: React.FC<StepProps> = ({ data, updateData }
                     Machine learning insights and future predictions based on your data
                   </p>
                 </div>
-                <Badge variant="outline" className="text-purple-600">
+                <Badge variant="outline" className="text-primary">
                   <Brain className="w-3 h-3 mr-1" />
                   AI Powered
                 </Badge>
@@ -422,8 +422,8 @@ export const ComprehensiveAnalytics: React.FC<StepProps> = ({ data, updateData }
                 {predictiveInsights.map((insight) => (
                   <Card key={insight.id} className="relative overflow-hidden">
                     <div className={`absolute top-0 left-0 right-0 h-1 ${
-                      insight.impact === 'high' ? 'bg-red-500' : 
-                      insight.impact === 'medium' ? 'bg-yellow-500' : 'bg-green-500'
+                      insight.impact === 'high' ? 'bg-destructive' : 
+                      insight.impact === 'medium' ? 'bg-warning' : 'bg-success'
                     }`} />
                     <CardContent className="pt-6">
                       <div className="flex items-start justify-between">
@@ -443,18 +443,18 @@ export const ComprehensiveAnalytics: React.FC<StepProps> = ({ data, updateData }
                           
                           <div className="space-y-3">
                             <div>
-                              <span className="text-sm font-medium text-blue-700">Prediction:</span>
-                              <p className="text-lg font-semibold text-blue-900">{insight.prediction}</p>
+                              <span className="text-sm font-medium text-info">Prediction:</span>
+                              <p className="text-lg font-semibold text-info">{insight.prediction}</p>
                             </div>
                             
                             <div>
-                              <span className="text-sm font-medium text-gray-600">Insight:</span>
-                              <p className="text-sm text-gray-700">{insight.insight}</p>
+                              <span className="text-sm font-medium text-foreground">Insight:</span>
+                              <p className="text-sm text-foreground">{insight.insight}</p>
                             </div>
                             
                             <div>
-                              <span className="text-sm font-medium text-green-700">Recommendation:</span>
-                              <p className="text-sm text-green-800 font-medium">{insight.recommendation}</p>
+                              <span className="text-sm font-medium text-success">Recommendation:</span>
+                              <p className="text-sm text-success font-medium">{insight.recommendation}</p>
                             </div>
                           </div>
                         </div>
@@ -484,25 +484,25 @@ export const ComprehensiveAnalytics: React.FC<StepProps> = ({ data, updateData }
               </div>
 
               {/* AI Model Performance */}
-              <Card className="bg-gradient-to-r from-purple-50 to-blue-50 border-purple-200">
+              <Card className="bg-gradient-to-r from-primary to-info border-primary/20">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <Brain className="w-5 h-5 text-purple-600" />
+                    <Brain className="w-5 h-5 text-primary" />
                     AI Model Performance
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="grid grid-cols-3 gap-4 text-center">
                     <div>
-                      <div className="text-2xl font-bold text-purple-600">94.3%</div>
+                      <div className="text-2xl font-bold text-primary">94.3%</div>
                       <div className="text-sm text-muted-foreground">Prediction Accuracy</div>
                     </div>
                     <div>
-                      <div className="text-2xl font-bold text-blue-600">847</div>
+                      <div className="text-2xl font-bold text-info">847</div>
                       <div className="text-sm text-muted-foreground">Data Points Analyzed</div>
                     </div>
                     <div>
-                      <div className="text-2xl font-bold text-green-600">23</div>
+                      <div className="text-2xl font-bold text-success">23</div>
                       <div className="text-sm text-muted-foreground">Actionable Insights</div>
                     </div>
                   </div>

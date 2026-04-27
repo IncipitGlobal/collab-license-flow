@@ -421,10 +421,10 @@ export const TemplateManagement: React.FC<TemplateManagementProps> = ({ onCreate
 
   const getComplexityColor = (complexity: string) => {
     switch (complexity) {
-      case 'simple': return 'bg-green-100 text-green-800';
-      case 'intermediate': return 'bg-yellow-100 text-yellow-800';
-      case 'advanced': return 'bg-red-100 text-red-800';
-      default: return 'bg-gray-100 text-gray-800';
+      case 'simple': return 'bg-success/10 text-success';
+      case 'intermediate': return 'bg-warning/10 text-warning';
+      case 'advanced': return 'bg-destructive/10 text-destructive';
+      default: return 'bg-muted/40 text-foreground';
     }
   };
 
@@ -455,7 +455,7 @@ export const TemplateManagement: React.FC<TemplateManagementProps> = ({ onCreate
           </Button>
           <Button 
             onClick={() => setShowCreateModal(true)}
-            className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700"
+            className="bg-gradient-to-r from-primary to-info hover:from-primary hover:to-info"
           >
             <Plus className="w-4 h-4 mr-2" />
             Create Template
@@ -538,7 +538,7 @@ export const TemplateManagement: React.FC<TemplateManagementProps> = ({ onCreate
                         onClick={() => handleFavoriteToggle(template.id)}
                       >
                         {template.isFavorite ? 
-                          <Star className="w-4 h-4 text-yellow-500 fill-current" /> : 
+                          <Star className="w-4 h-4 text-warning fill-current" /> : 
                           <StarOff className="w-4 h-4 text-muted-foreground" />
                         }
                       </Button>
@@ -557,7 +557,7 @@ export const TemplateManagement: React.FC<TemplateManagementProps> = ({ onCreate
                 
                 <div className="flex items-center gap-1">
                   {template.isPublic ? 
-                    <Globe className="w-4 h-4 text-blue-500" /> : 
+                    <Globe className="w-4 h-4 text-info" /> : 
                     <Lock className="w-4 h-4 text-muted-foreground" />
                   }
                 </div>
@@ -577,7 +577,7 @@ export const TemplateManagement: React.FC<TemplateManagementProps> = ({ onCreate
                 </div>
                 <div className="text-center">
                   <div className="flex items-center justify-center gap-1">
-                    <Star className="w-3 h-3 fill-current text-yellow-500" />
+                    <Star className="w-3 h-3 fill-current text-warning" />
                     <span className="font-semibold">{template.rating}</span>
                   </div>
                   <div className="text-muted-foreground">Rating</div>
@@ -673,39 +673,39 @@ export const TemplateManagement: React.FC<TemplateManagementProps> = ({ onCreate
       </div>
 
       {/* Template Statistics Dashboard */}
-      <Card className="bg-gradient-to-r from-purple-50 to-blue-50 border-purple-200">
+      <Card className="bg-gradient-to-r from-primary to-info border-primary/20">
         <CardContent className="pt-6">
           <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 text-center">
             <div>
-              <div className="text-2xl font-bold text-purple-600">{templates.length}</div>
+              <div className="text-2xl font-bold text-primary">{templates.length}</div>
               <div className="text-sm text-muted-foreground">Total Templates</div>
             </div>
             <div>
-              <div className="text-2xl font-bold text-green-600">
+              <div className="text-2xl font-bold text-success">
                 {templates.filter(t => t.status === 'active').length}
               </div>
               <div className="text-sm text-muted-foreground">Active</div>
             </div>
             <div>
-              <div className="text-2xl font-bold text-blue-600">
+              <div className="text-2xl font-bold text-info">
                 {templates.reduce((sum, t) => sum + t.usage, 0)}
               </div>
               <div className="text-sm text-muted-foreground">Total Usage</div>
             </div>
             <div>
-              <div className="text-2xl font-bold text-yellow-600">
+              <div className="text-2xl font-bold text-warning">
                 {templates.filter(t => t.isFavorite).length}
               </div>
               <div className="text-sm text-muted-foreground">Favorites</div>
             </div>
             <div>
-              <div className="text-2xl font-bold text-orange-600">
+              <div className="text-2xl font-bold text-warning">
                 {(templates.reduce((sum, t) => sum + t.rating, 0) / templates.length).toFixed(1)}
               </div>
               <div className="text-sm text-muted-foreground">Avg Rating</div>
             </div>
             <div>
-              <div className="text-2xl font-bold text-red-600">
+              <div className="text-2xl font-bold text-destructive">
                 {templates.filter(t => t.status === 'testing').length}
               </div>
               <div className="text-sm text-muted-foreground">In Testing</div>
@@ -720,7 +720,7 @@ export const TemplateManagement: React.FC<TemplateManagementProps> = ({ onCreate
           <Card className="w-full max-w-6xl max-h-[90vh] overflow-auto">
             <CardHeader className="flex flex-row items-center justify-between">
               <CardTitle className="flex items-center gap-2">
-                <Brain className="w-5 h-5 text-purple-600" />
+                <Brain className="w-5 h-5 text-primary" />
                 Smart Template Creator
               </CardTitle>
               <Button
@@ -812,7 +812,7 @@ export const TemplateManagement: React.FC<TemplateManagementProps> = ({ onCreate
                       size="sm"
                       onClick={handleGenerateWithAI}
                       disabled={showAIAssistant}
-                      className="text-purple-600 border-purple-200 hover:bg-purple-50"
+                      className="text-primary border-primary/20 hover:bg-primary/10"
                     >
                       <Wand2 className="w-4 h-4 mr-2" />
                       {showAIAssistant ? 'Generating...' : 'Generate with AI'}
@@ -828,8 +828,8 @@ export const TemplateManagement: React.FC<TemplateManagementProps> = ({ onCreate
                   />
                   
                   {newTemplate.variables.length > 0 && (
-                    <div className="bg-green-50 p-3 rounded-lg">
-                      <h4 className="font-medium text-green-900 mb-2">
+                    <div className="bg-success/10 p-3 rounded-lg">
+                      <h4 className="font-medium text-success mb-2">
                         Detected Variables ({newTemplate.variables.length})
                       </h4>
                       <div className="flex flex-wrap gap-1">
@@ -882,7 +882,7 @@ export const TemplateManagement: React.FC<TemplateManagementProps> = ({ onCreate
                 </Button>
                 <Button
                   onClick={handleCreateTemplate}
-                  className="bg-gradient-to-r from-green-600 to-blue-600 hover:from-green-700 hover:to-blue-700"
+                  className="bg-gradient-to-r from-success to-info hover:from-success hover:to-info"
                   disabled={!newTemplate.name || !newTemplate.category || !newTemplate.description}
                 >
                   <CheckCircle className="w-4 h-4 mr-2" />
@@ -900,7 +900,7 @@ export const TemplateManagement: React.FC<TemplateManagementProps> = ({ onCreate
           <Card className="w-full max-w-6xl max-h-[90vh] overflow-auto">
             <CardHeader className="flex flex-row items-center justify-between">
               <CardTitle className="flex items-center gap-2">
-                <Edit className="w-5 h-5 text-blue-600" />
+                <Edit className="w-5 h-5 text-info" />
                 Edit Template: {selectedTemplate.name}
               </CardTitle>
               <Button
@@ -1015,7 +1015,7 @@ export const TemplateManagement: React.FC<TemplateManagementProps> = ({ onCreate
                     toast.success('Template updated successfully!');
                     setShowEditModal(false);
                   }}
-                  className="bg-gradient-to-r from-green-600 to-blue-600 hover:from-green-700 hover:to-blue-700"
+                  className="bg-gradient-to-r from-success to-info hover:from-success hover:to-info"
                 >
                   <Save className="w-4 h-4 mr-2" />
                   Save Changes
@@ -1032,18 +1032,18 @@ export const TemplateManagement: React.FC<TemplateManagementProps> = ({ onCreate
           <Card className="w-full max-w-2xl max-h-[90vh] overflow-auto">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <TestTube className="w-5 h-5 text-blue-600" />
+                <TestTube className="w-5 h-5 text-info" />
                 Test Results: {selectedTemplate.name}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className={`p-4 rounded-lg ${testResults.passed ? 'bg-green-50 border border-green-200' : 'bg-red-50 border border-red-200'}`}>
+              <div className={`p-4 rounded-lg ${testResults.passed ? 'bg-success/10 border border-success/20' : 'bg-destructive/10 border border-destructive/20'}`}>
                 <div className="flex items-center gap-2 mb-2">
                   {testResults.passed ? 
-                    <CheckCircle className="w-5 h-5 text-green-600" /> :
-                    <AlertCircle className="w-5 h-5 text-red-600" />
+                    <CheckCircle className="w-5 h-5 text-success" /> :
+                    <AlertCircle className="w-5 h-5 text-destructive" />
                   }
-                  <span className={`font-semibold ${testResults.passed ? 'text-green-800' : 'text-red-800'}`}>
+                  <span className={`font-semibold ${testResults.passed ? 'text-success' : 'text-destructive'}`}>
                     {testResults.passed ? 'All Tests Passed' : 'Tests Failed'}
                   </span>
                 </div>
@@ -1055,10 +1055,10 @@ export const TemplateManagement: React.FC<TemplateManagementProps> = ({ onCreate
 
               {testResults.issues.length > 0 && (
                 <div>
-                  <h4 className="font-semibold text-red-800 mb-2">Issues Found</h4>
+                  <h4 className="font-semibold text-destructive mb-2">Issues Found</h4>
                   <ul className="space-y-1">
                     {testResults.issues.map((issue: string, idx: number) => (
-                      <li key={idx} className="text-sm text-red-700 flex items-center gap-2">
+                      <li key={idx} className="text-sm text-destructive flex items-center gap-2">
                         <AlertCircle className="w-4 h-4" />
                         {issue}
                       </li>
@@ -1068,10 +1068,10 @@ export const TemplateManagement: React.FC<TemplateManagementProps> = ({ onCreate
               )}
 
               <div>
-                <h4 className="font-semibold text-green-800 mb-2">Recommendations</h4>
+                <h4 className="font-semibold text-success mb-2">Recommendations</h4>
                 <ul className="space-y-1">
                   {testResults.recommendations.map((rec: string, idx: number) => (
-                    <li key={idx} className="text-sm text-green-700 flex items-center gap-2">
+                    <li key={idx} className="text-sm text-success flex items-center gap-2">
                       <CheckCircle className="w-4 h-4" />
                       {rec}
                     </li>
@@ -1098,7 +1098,7 @@ export const TemplateManagement: React.FC<TemplateManagementProps> = ({ onCreate
           <Card className="w-full max-w-4xl max-h-[90vh] overflow-auto">
             <CardHeader className="flex flex-row items-center justify-between">
               <CardTitle className="flex items-center gap-2">
-                <Eye className="w-5 h-5 text-blue-600" />
+                <Eye className="w-5 h-5 text-info" />
                 Template Preview: {selectedTemplate.name}
               </CardTitle>
               <Button

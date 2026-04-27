@@ -93,10 +93,10 @@ const RoyalFinReportPreview = () => {
         <h1 className="text-2xl font-bold">Quarterly Royalty Report</h1>
       </div>
       
-      <div className="mb-6 p-4 bg-gray-50 rounded-lg flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+      <div className="mb-6 p-4 bg-muted/40 rounded-lg flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
           <h2 className="font-medium">Q2 2025 Royalty Statement</h2>
-          <p className="text-sm text-gray-500">Generated on May 20, 2025 • Covering Jan 01 - Jun 30, 2025</p>
+          <p className="text-sm text-foreground">Generated on May 20, 2025 • Covering Jan 01 - Jun 30, 2025</p>
         </div>
         <div className="flex gap-2">
           <div className="flex gap-2">
@@ -243,7 +243,7 @@ const RoyalFinReportPreview = () => {
               <div className="space-y-6">
                 <div>
                   <h3 className="text-lg font-semibold mb-3">Executive Summary</h3>
-                  <p className="text-gray-700">
+                  <p className="text-foreground">
                     This quarterly royalty statement covers the period from January 1, 2025 to June 30, 2025. 
                     Total royalties for this period amount to $328,000, representing a 18.2% increase over the 
                     same period last year. The highest performing agreement remains the Sports Brand Inc. 
@@ -256,7 +256,7 @@ const RoyalFinReportPreview = () => {
                   <div className="overflow-x-auto">
                     <table className="w-full border-collapse">
                       <thead>
-                        <tr className="bg-gray-100">
+                        <tr className="bg-muted/40">
                           <th className="border p-2 text-left">Agreement ID</th>
                           <th className="border p-2 text-left">Agreement Name</th>
                           <th className="border p-2 text-right">Base Revenue</th>
@@ -272,7 +272,7 @@ const RoyalFinReportPreview = () => {
                           <td className="border p-2 text-right">$350,000</td>
                           <td className="border p-2 text-right">8%</td>
                           <td className="border p-2 text-right">$114,800</td>
-                          <td className="border p-2 text-right text-green-600">+12.4%</td>
+                          <td className="border p-2 text-right text-success">+12.4%</td>
                         </tr>
                         <tr>
                           <td className="border p-2">RA-002</td>
@@ -280,7 +280,7 @@ const RoyalFinReportPreview = () => {
                           <td className="border p-2 text-right">$275,000</td>
                           <td className="border p-2 text-right">5-12%</td>
                           <td className="border p-2 text-right">$82,000</td>
-                          <td className="border p-2 text-right text-green-600">+8.7%</td>
+                          <td className="border p-2 text-right text-success">+8.7%</td>
                         </tr>
                         <tr>
                           <td className="border p-2">RA-003</td>
@@ -288,7 +288,7 @@ const RoyalFinReportPreview = () => {
                           <td className="border p-2 text-right">$220,000</td>
                           <td className="border p-2 text-right">$50K + 7%</td>
                           <td className="border p-2 text-right">$65,600</td>
-                          <td className="border p-2 text-right text-green-600">+15.2%</td>
+                          <td className="border p-2 text-right text-success">+15.2%</td>
                         </tr>
                         <tr>
                           <td className="border p-2">RA-004</td>
@@ -296,7 +296,7 @@ const RoyalFinReportPreview = () => {
                           <td className="border p-2 text-right">$180,000</td>
                           <td className="border p-2 text-right">15%</td>
                           <td className="border p-2 text-right">$49,200</td>
-                          <td className="border p-2 text-right text-green-600">+22.5%</td>
+                          <td className="border p-2 text-right text-success">+22.5%</td>
                         </tr>
                         <tr>
                           <td className="border p-2">Other</td>
@@ -304,13 +304,13 @@ const RoyalFinReportPreview = () => {
                           <td className="border p-2 text-right">$85,000</td>
                           <td className="border p-2 text-right">Various</td>
                           <td className="border p-2 text-right">$16,400</td>
-                          <td className="border p-2 text-right text-red-600">-2.1%</td>
+                          <td className="border p-2 text-right text-destructive">-2.1%</td>
                         </tr>
-                        <tr className="bg-gray-50 font-semibold">
+                        <tr className="bg-muted/40 font-semibold">
                           <td className="border p-2" colSpan={3}>Total</td>
                           <td className="border p-2 text-right">-</td>
                           <td className="border p-2 text-right">$328,000</td>
-                          <td className="border p-2 text-right text-green-600">+18.2%</td>
+                          <td className="border p-2 text-right text-success">+18.2%</td>
                         </tr>
                       </tbody>
                     </table>
@@ -322,7 +322,7 @@ const RoyalFinReportPreview = () => {
                   <div className="overflow-x-auto">
                     <table className="w-full border-collapse">
                       <thead>
-                        <tr className="bg-gray-100">
+                        <tr className="bg-muted/40">
                           <th className="border p-2 text-left">Region</th>
                           <th className="border p-2 text-right">Revenue</th>
                           <th className="border p-2 text-right">Royalty</th>
@@ -373,25 +373,25 @@ const RoyalFinReportPreview = () => {
             </CardHeader>
             <CardContent>
               <div className="space-y-6">
-                <div className="bg-green-50 border-l-4 border-green-500 p-4">
-                  <h3 className="text-green-800 font-medium">Performance Highlights</h3>
-                  <p className="text-green-700 mt-1">
+                <div className="bg-success/10 border-l-4 border-success/40 p-4">
+                  <h3 className="text-success font-medium">Performance Highlights</h3>
+                  <p className="text-success mt-1">
                     Overall royalty growth is 18.2% YoY, significantly outperforming industry average of 7.3%.
                     Gaming Integration (RA-004) shows the strongest growth at 22.5%.
                   </p>
                 </div>
                 
-                <div className="bg-amber-50 border-l-4 border-amber-500 p-4">
-                  <h3 className="text-amber-800 font-medium">Areas for Optimization</h3>
-                  <p className="text-amber-700 mt-1">
+                <div className="bg-warning/10 border-l-4 border-warning/40 p-4">
+                  <h3 className="text-warning font-medium">Areas for Optimization</h3>
+                  <p className="text-warning mt-1">
                     "Various Minor Agreements" category shows a decline of 2.1%. Consider consolidating these
                     agreements or renegotiating terms to improve performance.
                   </p>
                 </div>
                 
-                <div className="bg-blue-50 border-l-4 border-blue-500 p-4">
-                  <h3 className="text-blue-800 font-medium">Strategic Recommendations</h3>
-                  <ul className="text-blue-700 mt-1 list-disc list-inside space-y-1">
+                <div className="bg-info/10 border-l-4 border-info/40 p-4">
+                  <h3 className="text-info font-medium">Strategic Recommendations</h3>
+                  <ul className="text-info mt-1 list-disc list-inside space-y-1">
                     <li>
                       Consider increasing marketing investment in the Asia Pacific region, which shows 
                       strong growth potential but currently represents only 16% of total royalties.
@@ -407,9 +407,9 @@ const RoyalFinReportPreview = () => {
                   </ul>
                 </div>
                 
-                <div className="bg-purple-50 border-l-4 border-purple-500 p-4">
-                  <h3 className="text-purple-800 font-medium">Forecast</h3>
-                  <p className="text-purple-700 mt-1">
+                <div className="bg-primary/10 border-l-4 border-primary/40 p-4">
+                  <h3 className="text-primary font-medium">Forecast</h3>
+                  <p className="text-primary mt-1">
                     Based on current trends and seasonal factors, Q3-Q4 2025 royalties are projected to reach 
                     $356,000 (+8.5% from current period). Gaming Integration is expected to continue leading 
                     growth at 25-30% YoY.
