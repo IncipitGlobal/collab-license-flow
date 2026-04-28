@@ -11,6 +11,7 @@ import { PageHeader } from '@/components/shared/PageHeader';
 import { EmptyState } from '@/components/shared/EmptyState';
 import { Palette, Search, AlertTriangle, FileCode, RefreshCw, ExternalLink, CheckCircle2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { COVERAGE_STATS, PAGE_COVERAGE } from '@/lib/uiAuditCoverage';
 
 interface AuditSample {
   line: number;
@@ -164,6 +165,13 @@ const UIAudit: React.FC = () => {
         {/* Filters */}
         <Card>
           <CardHeader className="pb-3">
+            {/* (filters below) */}
+          </CardHeader>
+        </Card>
+      </div>
+    </MainLayout>
+  );
+};
             <div className="flex items-center justify-between flex-wrap gap-3">
               <div className="flex items-center gap-2">
                 <Search className="h-4 w-4 text-muted-foreground" />
