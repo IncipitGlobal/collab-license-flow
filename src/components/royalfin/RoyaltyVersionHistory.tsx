@@ -13,6 +13,7 @@ import {
   RotateCcw,
   GitCompare,
   ChevronRight,
+  ChevronDown,
   User,
   ArrowRight,
   Plus,
@@ -25,10 +26,40 @@ import { useRoyaltyVersionControl, RoyaltyVersion } from '@/hooks/useRoyaltyVers
 import { cn } from '@/lib/utils';
 
 /**
- * Render the change_summary into a richer, scannable block.
- * Splits on bullet markers (- *) or newlines, keeps a leading sentence as the title.
+ * Classify each bullet as added / removed / modified based on leading verbs and
+ * conventional prefixes ("+ ", "- ", "Added", "Removed", etc.).
  */
-function formatChangeSummary(summary: string | null): { headline: string; bullets: string[] } {
+type BulletKind = 'added' | 'removed' | 'modified';
+interface ChangeBullet {
+  kind: BulletKind;
+  text: string;
+}
+
+function classifyBullet(raw: string): ChangeBullet {
+  const trimmed = raw.trim();
+  // Strip leading bullet markers
+  const cleaned = trimmed.replace(/^[-*•+]\s*/, '');
+  const lower = cleaned.toLowerCase();
+  if (
+    trimmed.startsWith('+') ||
+    /^add(ed)?\b/.test(lower) ||
+    /^new\b/.test(lower) ||
+    /^introduc(ed|e)\b/.test(lower) ||
+    /^create(d)?\b/.test(lower)
+  ) {
+    return { kind: 'added', text: cleaned };
+  }
+  if (
+    /^[-–]/.test(trimmed) && !/^[-–]\s/.test(trimmed) === false && /removed|deleted|drop/.test(lower)
+      ? true
+      : /^remov(ed|e)\b/.test(lower) || /^delet(ed|e)\b/.test(lower) || /^drop(ped)?\b/.test(lower)
+  ) {
+    return { kind: 'removed', text: cleaned };
+  }
+  return { kind: 'modified', text: cleaned };
+}
+
+function formatChangeSummary(summary: string | null): { headline: string; bullets: ChangeBullet[] } {
   if (!summary) return { headline: '', bullets: [] };
   const lines = summary
     .split(/\r?\n|(?<=\.)\s+(?=[A-Z])/)
@@ -36,11 +67,14 @@ function formatChangeSummary(summary: string | null): { headline: string; bullet
     .filter(Boolean);
   if (lines.length <= 1) return { headline: summary.trim(), bullets: [] };
   const [headline, ...rest] = lines;
-  return {
-    headline,
-    bullets: rest.map(l => l.replace(/^[-*•]\s*/, '')),
-  };
+  return { headline, bullets: rest.map(classifyBullet) };
 }
+
+const BULLET_TONE: Record<BulletKind, { icon: typeof Plus; classes: string; label: string }> = {
+  added: { icon: Plus, classes: 'text-success border-success/30 bg-success/5', label: 'Added' },
+  removed: { icon: Minus, classes: 'text-destructive border-destructive/30 bg-destructive/5', label: 'Removed' },
+  modified: { icon: PencilLine, classes: 'text-info border-info/30 bg-info/5', label: 'Modified' },
+};
 
 function shortValue(v: any): string {
   if (v === null || v === undefined) return '∅';
@@ -73,6 +107,11 @@ export const RoyaltyVersionHistory: React.FC<RoyaltyVersionHistoryProps> = ({
   const [showCompareDialog, setShowCompareDialog] = useState(false);
   const [selectedVersions, setSelectedVersions] = useState<RoyaltyVersion[]>([]);
   const [comparisonResult, setComparisonResult] = useState<{ field: string; oldValue: any; newValue: any }[]>([]);
+  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
+
+  const toggleExpanded = (id: string) => {
+    setExpanded(prev => ({ ...prev, [id]: !prev[id] }));
+  };
 
   const handleCompare = () => {
     if (selectedVersions.length === 2) {
@@ -152,6 +191,12 @@ export const RoyaltyVersionHistory: React.FC<RoyaltyVersionHistoryProps> = ({
                 const isSelected = selectedVersions.some(v => v.id === version.id);
                 const isLatest = index === 0;
                 const summary = formatChangeSummary(version.change_summary);
+                // Auto-expand the latest by default; others collapse to save space.
+                const isOpen = expanded[version.id] ?? isLatest;
+                const counts = summary.bullets.reduce(
+                  (acc, b) => ({ ...acc, [b.kind]: (acc[b.kind] || 0) + 1 }),
+                  {} as Record<BulletKind, number>
+                );
 
                 return (
                   <div
@@ -189,24 +234,56 @@ export const RoyaltyVersionHistory: React.FC<RoyaltyVersionHistoryProps> = ({
                             <FileEdit className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
                             <p className="text-sm font-semibold text-foreground leading-snug">{summary.headline}</p>
                             {summary.bullets.length > 0 && (
-                              <Badge
-                                variant="secondary"
-                                className="ml-auto text-[10px] flex items-center gap-1 flex-shrink-0"
+                              <button
+                                type="button"
+                                onClick={(e) => { e.stopPropagation(); toggleExpanded(version.id); }}
+                                aria-expanded={isOpen}
+                                aria-label={isOpen ? 'Collapse changes' : 'Expand changes'}
+                                className="ml-auto inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded border border-border bg-muted/30 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors flex-shrink-0"
                               >
+                                {isOpen ? <ChevronDown className="h-3 w-3" /> : <ChevronRight className="h-3 w-3" />}
                                 <ListChecks className="h-3 w-3" />
                                 {summary.bullets.length} change{summary.bullets.length === 1 ? '' : 's'}
-                              </Badge>
+                              </button>
                             )}
                           </div>
                         )}
-                        {summary.bullets.length > 0 && (
-                          <ul className="text-sm space-y-1 mb-2 pl-6 border-l-2 border-primary/20 ml-1.5">
-                            {summary.bullets.map((b, i) => (
-                              <li key={i} className="flex items-start gap-2">
-                                <ArrowRight className="h-3 w-3 mt-1 flex-shrink-0 text-primary" />
-                                <span className="text-foreground/80">{b}</span>
-                              </li>
+                        {summary.bullets.length > 0 && !isOpen && (
+                          <div className="flex items-center gap-1.5 mb-2 ml-1.5">
+                            {(['added', 'removed', 'modified'] as BulletKind[]).map(k => (
+                              counts[k] ? (
+                                <span
+                                  key={k}
+                                  className={cn(
+                                    'inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded-full border',
+                                    BULLET_TONE[k].classes
+                                  )}
+                                >
+                                  {React.createElement(BULLET_TONE[k].icon, { className: 'h-2.5 w-2.5' })}
+                                  {counts[k]} {BULLET_TONE[k].label.toLowerCase()}
+                                </span>
+                              ) : null
                             ))}
+                          </div>
+                        )}
+                        {summary.bullets.length > 0 && isOpen && (
+                          <ul className="text-sm space-y-1.5 mb-2 ml-1.5">
+                            {summary.bullets.map((b, i) => {
+                              const tone = BULLET_TONE[b.kind];
+                              const Icon = tone.icon;
+                              return (
+                                <li
+                                  key={i}
+                                  className={cn(
+                                    'flex items-start gap-2 px-2 py-1 rounded border-l-2',
+                                    tone.classes
+                                  )}
+                                >
+                                  <Icon className="h-3.5 w-3.5 mt-0.5 flex-shrink-0" />
+                                  <span className="text-foreground/90 leading-snug">{b.text}</span>
+                                </li>
+                              );
+                            })}
                           </ul>
                         )}
 
