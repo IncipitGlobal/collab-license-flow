@@ -37,7 +37,6 @@ interface ChangeBullet {
 
 function classifyBullet(raw: string): ChangeBullet {
   const trimmed = raw.trim();
-  // Strip leading bullet markers
   const cleaned = trimmed.replace(/^[-*•+]\s*/, '');
   const lower = cleaned.toLowerCase();
   if (
@@ -50,9 +49,9 @@ function classifyBullet(raw: string): ChangeBullet {
     return { kind: 'added', text: cleaned };
   }
   if (
-    /^[-–]/.test(trimmed) && !/^[-–]\s/.test(trimmed) === false && /removed|deleted|drop/.test(lower)
-      ? true
-      : /^remov(ed|e)\b/.test(lower) || /^delet(ed|e)\b/.test(lower) || /^drop(ped)?\b/.test(lower)
+    /^remov(ed|e)\b/.test(lower) ||
+    /^delet(ed|e)\b/.test(lower) ||
+    /^drop(ped)?\b/.test(lower)
   ) {
     return { kind: 'removed', text: cleaned };
   }
