@@ -64,6 +64,14 @@ export const AssigneePicker: React.FC<{ task: KanbanTask; trigger: React.ReactNo
 /* ---------- Inline label picker (popover, multi-select, instant update) ---------- */
 const LABEL_COLORS = ['primary', 'success', 'warning', 'info', 'destructive'] as const;
 
+const COLOR_DOT: Record<string, string> = {
+  primary: 'bg-primary',
+  success: 'bg-success',
+  warning: 'bg-warning',
+  info: 'bg-info',
+  destructive: 'bg-destructive',
+};
+
 export const LabelPicker: React.FC<{ task: KanbanTask; trigger: React.ReactNode }> = ({ task, trigger }) => {
   const { labels, createLabel, setTaskLabels } = useKanbanTasks();
   const [open, setOpen] = useState(false);
@@ -95,7 +103,7 @@ export const LabelPicker: React.FC<{ task: KanbanTask; trigger: React.ReactNode 
             <CommandGroup heading="Your labels">
               {labels.map(l => (
                 <CommandItem key={l.id} onSelect={() => toggle(l)} value={l.name}>
-                  <span className={cn('mr-2 h-2.5 w-2.5 rounded-full', `bg-${l.color}`)} />
+                  <span className={cn('mr-2 h-2.5 w-2.5 rounded-full', COLOR_DOT[l.color] || 'bg-primary')} />
                   <span className="flex-1 truncate">{l.name}</span>
                   {selectedIds.has(l.id) && <Check className="h-4 w-4 text-primary" />}
                 </CommandItem>
@@ -112,7 +120,7 @@ export const LabelPicker: React.FC<{ task: KanbanTask; trigger: React.ReactNode 
                 aria-label={`Color ${c}`}
                 className={cn(
                   'h-5 w-5 rounded-full border-2 transition',
-                  `bg-${c}`,
+                  COLOR_DOT[c],
                   newColor === c ? 'border-foreground' : 'border-transparent'
                 )}
                 onClick={() => setNewColor(c)}
