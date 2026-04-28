@@ -8,6 +8,7 @@ import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { UserRound, Mail, Lock, Bell, Shield } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { PageHeader } from '@/components/shared/PageHeader';
 
 const Profile = () => {
   const { toast } = useToast();
@@ -21,11 +22,12 @@ const Profile = () => {
 
   return (
     <MainLayout>
-      <div className="flex justify-between items-center mb-6">
-        <div>
-          <h1 className="text-2xl font-bold">My Profile</h1>
-          <p className="text-foreground">Manage your personal information and account settings</p>
-        </div>
+      <div className="mb-6">
+        <PageHeader
+          title="My Profile"
+          description="Manage your personal information and account settings"
+          icon={<UserRound className="h-6 w-6" />}
+        />
       </div>
       
       <Tabs defaultValue="account" className="w-full">

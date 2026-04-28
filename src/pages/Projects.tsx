@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import MainLayout from '@/components/MainLayout';
 import KanbanBoard from '@/components/projects/KanbanBoard';
+import { PageHeader } from '@/components/shared/PageHeader';
 import CreateProjectDialog from '@/components/projects/CreateProjectDialog';
 import ProjectCard from '@/components/projects/ProjectCard';
 import { ProjectTypeSelector } from '@/components/projects/ProjectTypeSelector';
@@ -123,27 +124,23 @@ const Projects = () => {
   
   return (
     <MainLayout>
-      <div className="flex justify-between items-center mb-6">
-        <div>
-          <h1 className="text-2xl font-bold">Project Management Hub</h1>
-          <p className="text-muted-foreground">Manage projects with smart templates and workflow automations</p>
-        </div>
-        <div className="flex gap-2">
-          <Button 
-            variant="outline"
-            onClick={() => setShowTypeSelector(!showTypeSelector)}
-            className="gap-2"
-          >
-            <Brain size={18} />
-            Smart Templates
-          </Button>
-          <Button 
-            onClick={() => setCreateDialogOpen(true)}
-          >
-            <Plus size={18} className="mr-2" />
-            New Project
-          </Button>
-        </div>
+      <div className="mb-6">
+        <PageHeader
+          title="Project Management Hub"
+          description="Manage projects with smart templates and workflow automations"
+          actions={
+            <>
+              <Button variant="outline" onClick={() => setShowTypeSelector(!showTypeSelector)} className="gap-2">
+                <Brain size={18} />
+                Smart Templates
+              </Button>
+              <Button onClick={() => setCreateDialogOpen(true)}>
+                <Plus size={18} className="mr-2" />
+                New Project
+              </Button>
+            </>
+          }
+        />
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">

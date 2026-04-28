@@ -11,6 +11,7 @@ import { PageHeader } from '@/components/shared/PageHeader';
 import { EmptyState } from '@/components/shared/EmptyState';
 import { Palette, Search, AlertTriangle, FileCode, RefreshCw, ExternalLink, CheckCircle2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { COVERAGE_STATS, PAGE_COVERAGE } from '@/lib/uiAuditCoverage';
 
 interface AuditSample {
   line: number;
@@ -160,6 +161,32 @@ const UIAudit: React.FC = () => {
             </CardContent>
           </Card>
         </div>
+
+        {/* Shared component coverage */}
+        <Card>
+          <CardHeader className="pb-3">
+            <CardTitle className="text-sm font-medium">Shared layout coverage</CardTitle>
+            <CardDescription>
+              {COVERAGE_STATS.withHeader}/{COVERAGE_STATS.total} pages use &lt;PageHeader /&gt;.
+              Pending: {COVERAGE_STATS.missingHeader.length} pages.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <ScrollArea className="h-32">
+              <ul className="text-xs space-y-1">
+                {COVERAGE_STATS.missingHeader.map(p => (
+                  <li key={p.path} className="flex items-center justify-between gap-2 py-0.5">
+                    <code className="text-muted-foreground truncate">{p.path}</code>
+                    <Badge variant="outline" className="text-[10px]">{p.route}</Badge>
+                  </li>
+                ))}
+                {COVERAGE_STATS.missingHeader.length === 0 && (
+                  <li className="text-success">All pages adopted PageHeader ✓</li>
+                )}
+              </ul>
+            </ScrollArea>
+          </CardContent>
+        </Card>
 
         {/* Filters */}
         <Card>

@@ -32,6 +32,7 @@ import {
   CardFooter
 } from '@/components/ui/card';
 import KanbanBoard from '@/components/projects/KanbanBoard';
+import { PageHeader } from '@/components/shared/PageHeader';
 import LicensingOverview from '@/components/licensing/LicensingOverview';
 import MonetizationDashboard from '@/components/monetization/MonetizationDashboard';
 import { EnhancedAnalyticsDashboard } from '@/components/dashboard/EnhancedAnalyticsDashboard';
@@ -88,12 +89,17 @@ const Dashboard = () => {
   
   return (
     <MainLayout>
-      <div className="flex justify-between items-center mb-6">
-        <h1 className="text-2xl font-bold">Dashboard</h1>
-        <Button className="bg-primary hover:bg-primary/90">
-          <Plus size={18} className="mr-2" />
-          Add Widget
-        </Button>
+      <div className="mb-6">
+        <PageHeader
+          title="Dashboard"
+          description="Overview of your projects, analytics and licensing activity"
+          actions={
+            <Button className="bg-primary hover:bg-primary/90">
+              <Plus size={18} className="mr-2" />
+              Add Widget
+            </Button>
+          }
+        />
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full mb-6">

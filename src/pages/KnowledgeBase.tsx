@@ -27,6 +27,7 @@ import {
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import ReactMarkdown from 'react-markdown';
+import { PageHeader } from '@/components/shared/PageHeader';
 
 interface ChatMessage {
   role: 'user' | 'assistant';
@@ -173,11 +174,11 @@ const KnowledgeBase = () => {
 
   return (
     <MainLayout>
-      <div className="flex justify-between items-center mb-6">
-        <div>
-          <h1 className="text-2xl font-bold">Knowledge Base</h1>
-          <p className="text-muted-foreground">Guides, tutorials, and AI-powered help</p>
-        </div>
+      <div className="mb-6">
+        <PageHeader
+          title="Knowledge Base"
+          description="Guides, tutorials, and AI-powered help"
+        />
       </div>
       
       <Tabs defaultValue="search" className="w-full">
