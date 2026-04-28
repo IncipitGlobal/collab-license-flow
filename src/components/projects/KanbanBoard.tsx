@@ -14,6 +14,14 @@ import { cn } from '@/lib/utils';
 import { useKanbanTasks, KanbanTask } from '@/hooks/useKanbanTasks';
 import { AssigneePicker, LabelPicker, DeadlinePicker, AttachmentDialog } from './kanban/KanbanQuickActionDialogs';
 
+const LABEL_TONE: Record<string, string> = {
+  primary: 'bg-primary/15 text-primary',
+  success: 'bg-success/15 text-success',
+  warning: 'bg-warning/15 text-warning-foreground',
+  info: 'bg-info/15 text-info',
+  destructive: 'bg-destructive/15 text-destructive',
+};
+
 const COLUMNS: { id: string; title: string; stage: string }[] = [
   { id: 'idea', title: 'Backlog', stage: 'Idea' },
   { id: 'inprogress', title: 'In Progress', stage: 'In Progress' },
@@ -44,7 +52,7 @@ const TaskCard: React.FC<{ task: KanbanTask }> = ({ task }) => {
           {task.labels!.map(l => (
             <span
               key={l.id}
-              className={cn('text-[10px] px-1.5 py-0.5 rounded font-medium', `bg-${l.color}/15 text-${l.color}`)}
+              className={cn('text-[10px] px-1.5 py-0.5 rounded font-medium', LABEL_TONE[l.color] || LABEL_TONE.primary)}
             >
               {l.name}
             </span>
