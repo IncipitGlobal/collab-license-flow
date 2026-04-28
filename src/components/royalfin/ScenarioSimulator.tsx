@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { RoyaltyStructure } from '@/hooks/useRoyaltyStructures';
 import { cn } from '@/lib/utils';
+import { SafeInlineMarkdown } from '@/lib/safeInlineMarkdown';
 
 export interface ScenarioSimulatorProps {
   structure?: RoyaltyStructure;
@@ -433,12 +434,7 @@ export const ScenarioSimulator: React.FC<ScenarioSimulatorProps> = ({ structure 
                       {aiNarrative.bullets.map((b, i) => (
                         <li key={i} className="flex items-start gap-2">
                           <ArrowRight className="h-3.5 w-3.5 mt-0.5 flex-shrink-0 text-primary" />
-                          <span
-                            className="text-foreground/90"
-                            dangerouslySetInnerHTML={{
-                              __html: b.replace(/\*\*(.+?)\*\*/g, '<strong class="text-foreground">$1</strong>'),
-                            }}
-                          />
+                          <SafeInlineMarkdown className="text-foreground/90">{b}</SafeInlineMarkdown>
                         </li>
                       ))}
                     </ul>
