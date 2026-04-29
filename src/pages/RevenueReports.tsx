@@ -3,8 +3,9 @@ import { useNavigate } from 'react-router-dom';
 import MainLayout from '@/components/MainLayout';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, Download, TrendingUp, DollarSign, Calendar } from 'lucide-react';
+import { Download, TrendingUp, DollarSign, Calendar } from 'lucide-react';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import PageHeader from '@/components/shared/PageHeader';
 
 const RevenueReports = () => {
   const navigate = useNavigate();
@@ -20,24 +21,19 @@ const RevenueReports = () => {
   return (
     <MainLayout>
       <div className="space-y-6">
-        <div className="flex justify-between items-center">
-          <div>
-            <Button
-              variant="ghost"
-              onClick={() => navigate('/royalfin')}
-              className="mb-4"
-            >
-              <ArrowLeft size={18} className="mr-2" />
-              Back to RoyalFin
+        <PageHeader
+          title="Revenue Reports"
+          description="Comprehensive revenue analysis and insights"
+          icon={<TrendingUp />}
+          onBack={() => navigate('/royalfin')}
+          backLabel="Back to RoyalFin"
+          actions={
+            <Button>
+              <Download className="mr-2" />
+              Export Report
             </Button>
-            <h1 className="text-2xl font-bold">Revenue Reports</h1>
-            <p className="text-foreground">Comprehensive revenue analysis and insights</p>
-          </div>
-          <Button className="bg-brand-purple hover:bg-brand-dark-purple">
-            <Download size={18} className="mr-2" />
-            Export Report
-          </Button>
-        </div>
+          }
+        />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <Card>

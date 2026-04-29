@@ -3,9 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import MainLayout from '@/components/MainLayout';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, Calendar, DollarSign, Clock } from 'lucide-react';
+import { Calendar, DollarSign, Clock } from 'lucide-react';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
+import PageHeader from '@/components/shared/PageHeader';
 
 const PaymentSchedulePage = () => {
   const navigate = useNavigate();
@@ -61,18 +62,13 @@ const PaymentSchedulePage = () => {
   return (
     <MainLayout>
       <div className="space-y-6">
-        <div>
-          <Button
-            variant="ghost"
-            onClick={() => navigate('/royalfin')}
-            className="mb-4"
-          >
-            <ArrowLeft size={18} className="mr-2" />
-            Back to RoyalFin
-          </Button>
-          <h1 className="text-2xl font-bold">Payment Schedule</h1>
-          <p className="text-foreground">View and manage upcoming royalty payments</p>
-        </div>
+        <PageHeader
+          title="Payment Schedule"
+          description="View and manage upcoming royalty payments"
+          icon={<Calendar />}
+          onBack={() => navigate('/royalfin')}
+          backLabel="Back to RoyalFin"
+        />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <Card>

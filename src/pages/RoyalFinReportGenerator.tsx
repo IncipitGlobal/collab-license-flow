@@ -11,6 +11,7 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
 import { Calendar, CalendarClock, FileText } from 'lucide-react';
+import PageHeader from '@/components/shared/PageHeader';
 
 const ReportTemplateCard = ({ 
   title, 
@@ -134,12 +135,10 @@ const RoyalFinReportGenerator = () => {
 
   return (
     <MainLayout>
-      <div className="flex justify-between items-center mb-6">
-        <div>
-          <h1 className="text-2xl font-bold">Report Generator</h1>
-          <p className="text-foreground">Generate and schedule financial and royalty reports</p>
-        </div>
-      </div>
+      <PageHeader
+        title="Report Generator"
+        description="Generate and schedule financial and royalty reports"
+      />
       
       <Tabs defaultValue="templates" className="w-full">
         <TabsList className="mb-6">
