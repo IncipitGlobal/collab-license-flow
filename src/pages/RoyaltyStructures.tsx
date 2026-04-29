@@ -9,6 +9,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { CreateStructureModal, ViewDetailsModal, EditStructureModal } from '@/components/royalfin/RoyaltyStructureModals';
 import { RoyaltyVersionHistory } from '@/components/royalfin/RoyaltyVersionHistory';
 import { ScenarioSimulator } from '@/components/royalfin/ScenarioSimulator';
+import { PageHeader } from '@/components/shared/PageHeader';
 
 const RoyaltyStructures = () => {
   const navigate = useNavigate();
@@ -84,24 +85,18 @@ const RoyaltyStructures = () => {
   return (
     <MainLayout>
       <div className="space-y-6">
-        <div className="flex justify-between items-center">
-          <div>
-            <Button
-              variant="ghost"
-              onClick={() => navigate('/royalfin')}
-              className="mb-4"
-            >
-              <ArrowLeft size={18} className="mr-2" />
-              Back to RoyalFin
+        <PageHeader
+          title="Royalty Structures"
+          description="Manage and configure royalty calculation structures"
+          onBack={() => navigate('/royalfin')}
+          backLabel="Back to RoyalFin"
+          actions={
+            <Button className="bg-primary hover:bg-primary/90" onClick={() => setShowCreateModal(true)}>
+              <Plus size={18} className="mr-2" />
+              Create New Structure
             </Button>
-            <h1 className="text-2xl font-bold">Royalty Structures</h1>
-            <p className="text-muted-foreground">Manage and configure royalty calculation structures</p>
-          </div>
-          <Button className="bg-primary hover:bg-primary/90" onClick={() => setShowCreateModal(true)}>
-            <Plus size={18} className="mr-2" />
-            Create New Structure
-          </Button>
-        </div>
+          }
+        />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <Card>
