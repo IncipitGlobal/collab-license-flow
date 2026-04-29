@@ -19,6 +19,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { PageHeader } from '@/components/shared/PageHeader';
+import { EmptyState } from '@/components/shared/EmptyState';
 
 interface NotificationRecord {
   id: string;
@@ -125,32 +127,25 @@ const NotificationHistory = () => {
   return (
     <MainLayout>
       <div className="container mx-auto py-6 max-w-6xl">
-        <div className="flex items-center justify-between mb-6">
-          <div className="flex items-center gap-4">
-            <Button variant="ghost" onClick={() => navigate(-1)}>
-              <ArrowLeft className="w-4 h-4 mr-2" />
-              Back
-            </Button>
-            <div>
-              <h1 className="text-3xl font-bold flex items-center gap-2">
-                <Bell className="w-8 h-8" />
-                Notification History
-              </h1>
-              <p className="text-muted-foreground">
-                View all past notifications and their delivery status
-              </p>
-            </div>
-          </div>
-          <div className="flex items-center gap-2">
-            <Button variant="outline" onClick={fetchNotifications}>
-              <RefreshCw className="w-4 h-4 mr-2" />
-              Refresh
-            </Button>
-            <Button onClick={markAllAsRead} disabled={stats.unread === 0}>
-              <MailOpen className="w-4 h-4 mr-2" />
-              Mark All Read
-            </Button>
-          </div>
+        <div className="mb-6">
+          <PageHeader
+            title="Notification History"
+            description="View all past notifications and their delivery status"
+            icon={<Bell className="w-6 h-6" />}
+            onBack={() => navigate(-1)}
+            actions={
+              <>
+                <Button variant="outline" onClick={fetchNotifications}>
+                  <RefreshCw className="w-4 h-4 mr-2" />
+                  Refresh
+                </Button>
+                <Button onClick={markAllAsRead} disabled={stats.unread === 0}>
+                  <MailOpen className="w-4 h-4 mr-2" />
+                  Mark All Read
+                </Button>
+              </>
+            }
+          />
         </div>
 
         {/* Stats Cards */}
@@ -246,15 +241,15 @@ const NotificationHistory = () => {
                 <RefreshCw className="w-8 h-8 animate-spin text-muted-foreground" />
               </div>
             ) : filteredNotifications.length === 0 ? (
-              <div className="flex flex-col items-center justify-center py-12 text-center">
-                <Bell className="w-16 h-16 text-muted-foreground/30 mb-4" />
-                <p className="text-lg font-medium">No notifications found</p>
-                <p className="text-sm text-muted-foreground">
-                  {filter !== 'all' || typeFilter !== 'all' 
-                    ? 'Try adjusting your filters' 
-                    : 'You will see notifications here once they are generated'}
-                </p>
-              </div>
+              <EmptyState
+                icon={<Bell className="h-6 w-6" />}
+                title="No notifications found"
+                description={
+                  filter !== 'all' || typeFilter !== 'all'
+                    ? 'Try adjusting your filters'
+                    : 'You will see notifications here once they are generated'
+                }
+              />
             ) : (
               <ScrollArea className="h-[500px]">
                 <div className="space-y-3">
