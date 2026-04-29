@@ -55,6 +55,7 @@ import InsightDialog from '@/components/royalfin/InsightDialog';
 import { CalendarModal } from '@/components/royalfin/CalendarModal';
 import { ReportGeneratorModal } from '@/components/royalfin/ReportGeneratorModal';
 import { QuickActionsModals } from '@/components/royalfin/QuickActionsModals';
+import { PageHeader } from '@/components/shared/PageHeader';
 
 const RoyalFinDashboard = () => {
   const navigate = useNavigate();
@@ -217,21 +218,23 @@ const RoyalFinDashboard = () => {
       {/* AI Assistant component */}
       <AIAssistant />
       
-      <div className="flex justify-between items-center mb-6">
-        <div>
-          <h1 className="text-2xl font-bold">RoyalFin Dashboard</h1>
-          <p className="text-foreground">Financial overview and key metrics</p>
-        </div>
-        <div className="flex gap-2">
-          <Button variant="outline" onClick={handleViewCalendar}>
-            <Calendar className="mr-2 h-4 w-4" />
-            View Calendar
-          </Button>
-          <Button className="bg-brand-purple hover:bg-brand-dark-purple" onClick={handleGenerateReport}>
-            <FileText className="mr-2 h-4 w-4" />
-            Generate Report
-          </Button>
-        </div>
+      <div className="mb-6">
+        <PageHeader
+          title="RoyalFin Dashboard"
+          description="Financial overview and key metrics"
+          actions={
+            <>
+              <Button variant="outline" onClick={handleViewCalendar}>
+                <Calendar className="mr-2 h-4 w-4" />
+                View Calendar
+              </Button>
+              <Button className="bg-primary hover:bg-primary/90" onClick={handleGenerateReport}>
+                <FileText className="mr-2 h-4 w-4" />
+                Generate Report
+              </Button>
+            </>
+          }
+        />
       </div>
       
       {/* Key Financial Stats */}
