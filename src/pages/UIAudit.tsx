@@ -167,8 +167,9 @@ const UIAudit: React.FC = () => {
           <CardHeader className="pb-3">
             <CardTitle className="text-sm font-medium">Shared layout coverage</CardTitle>
             <CardDescription>
-              {COVERAGE_STATS.withHeader}/{COVERAGE_STATS.total} pages use &lt;PageHeader /&gt;.
-              Pending: {COVERAGE_STATS.missingHeader.length} pages.
+              {COVERAGE_STATS.converted}/{COVERAGE_STATS.inScope} in-scope pages use &lt;PageHeader /&gt;
+              ({COVERAGE_STATS.excluded} excluded by design).
+              Pending: {COVERAGE_STATS.pending} pages.
             </CardDescription>
           </CardHeader>
           <CardContent>
