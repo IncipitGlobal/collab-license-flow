@@ -13,6 +13,7 @@ import LicensingTemplates from '@/components/licensing/LicensingTemplates';
 import LicensingRepository from '@/components/licensing/LicensingRepository';
 import LicensingAIAssistant from '@/components/licensing/LicensingAIAssistant';
 import { LicensingActionsMenu } from '@/components/licensing/LicensingActionsMenu';
+import { PageHeader } from '@/components/shared/PageHeader';
 
 const Licensing = () => {
   const tabs = ['Agreements', 'Contracts', 'Templates', 'Repository', 'AI Assistant'];
@@ -219,29 +220,31 @@ const Licensing = () => {
   };
 
   return <MainLayout>
-      <div className="flex justify-between items-center mb-6">
-        <div>
-          <h1 className="text-2xl font-bold">Licensing</h1>
-          <p className="text-foreground">Manage licensing agreements, contracts, and related documents</p>
-        </div>
-        <div className="flex gap-2">
-          <Button variant="outline" onClick={() => navigate('/royalfin')}>
-            <DollarSign size={18} className="mr-2" />
-            RoyalFin
-          </Button>
-          <Link to="/agreements/editor">
-            <Button variant="outline">
-              <Plus size={18} className="mr-2" />
-              New Agreement
-            </Button>
-          </Link>
-          <Link to="/agreements/editor?type=contract">
-            <Button className="bg-brand-purple hover:bg-brand-dark-purple">
-              <Plus size={18} className="mr-2" />
-              New Contract
-            </Button>
-          </Link>
-        </div>
+      <div className="mb-6">
+        <PageHeader
+          title="Licensing"
+          description="Manage licensing agreements, contracts, and related documents"
+          actions={
+            <>
+              <Button variant="outline" onClick={() => navigate('/royalfin')}>
+                <DollarSign size={18} className="mr-2" />
+                RoyalFin
+              </Button>
+              <Link to="/agreements/editor">
+                <Button variant="outline">
+                  <Plus size={18} className="mr-2" />
+                  New Agreement
+                </Button>
+              </Link>
+              <Link to="/agreements/editor?type=contract">
+                <Button className="bg-primary hover:bg-primary/90">
+                  <Plus size={18} className="mr-2" />
+                  New Contract
+                </Button>
+              </Link>
+            </>
+          }
+        />
       </div>
 
       {/* RoyalFin Integration Section - Updated with correct links */}
