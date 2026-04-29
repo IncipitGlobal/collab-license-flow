@@ -30,6 +30,7 @@ import {
   DialogFooter
 } from '@/components/ui/dialog';
 import { Checkbox } from '@/components/ui/checkbox';
+import PageHeader from '@/components/shared/PageHeader';
 
 // Import our components
 import PerformanceTracking from '@/components/royalfin/PerformanceTracking';
@@ -120,25 +121,23 @@ const RoyalFinAnalytics = () => {
       {/* AI Assistant component */}
       <AIAssistant />
       
-      <div className="flex justify-between items-center mb-6">
-        <div>
-          <h1 className="text-2xl font-bold">Analytics & Insights</h1>
-          <p className="text-foreground">Performance tracking, predictions, and AI recommendations</p>
-        </div>
-        <div className="flex gap-2">
-          <Button 
-            variant="outline"
-            onClick={() => setShowCalculator(!showCalculator)}
-          >
-            <TrendingUp className="mr-2 h-4 w-4" />
-            AI Calculator
-          </Button>
-          <Button className="bg-brand-purple hover:bg-brand-dark-purple">
-            <Download className="mr-2 h-4 w-4" />
-            Export Reports
-          </Button>
-        </div>
-      </div>
+      <PageHeader
+        title="Analytics & Insights"
+        description="Performance tracking, predictions, and AI recommendations"
+        icon={<BarChart3 />}
+        actions={
+          <>
+            <Button variant="outline" onClick={() => setShowCalculator(!showCalculator)}>
+              <TrendingUp className="mr-2" />
+              AI Calculator
+            </Button>
+            <Button>
+              <Download className="mr-2" />
+              Export Reports
+            </Button>
+          </>
+        }
+      />
       
       {/* Date Range and Customization Controls */}
       <div className="flex justify-between items-center mb-4">

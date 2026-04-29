@@ -10,6 +10,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Checkbox } from '@/components/ui/checkbox';
 import { FileText, Download, Calendar, TrendingUp, DollarSign, BarChart3 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import PageHeader from '@/components/shared/PageHeader';
 
 const ReportsGenerator = () => {
   const navigate = useNavigate();
@@ -78,10 +79,17 @@ const ReportsGenerator = () => {
 
   return (
     <MainLayout>
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold mb-2">Report Generator</h1>
-        <p className="text-foreground">Create custom financial and compliance reports</p>
-      </div>
+      <PageHeader
+        title="Report Generator"
+        description="Create custom financial and compliance reports"
+        icon={<FileText />}
+        actions={
+          <Button onClick={handleGenerateReport}>
+            <Download className="mr-2" />
+            Generate
+          </Button>
+        }
+      />
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2">

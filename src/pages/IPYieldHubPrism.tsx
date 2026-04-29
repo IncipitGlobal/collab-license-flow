@@ -3,17 +3,18 @@ import React from 'react';
 import MainLayout from '@/components/MainLayout';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { LineChart, Layers, BarChart3 } from 'lucide-react';
+import PageHeader from '@/components/shared/PageHeader';
+import EmptyState from '@/components/shared/EmptyState';
 
 // Renamed the component to avoid naming conflicts with imports
 const IPYieldHubPrismPage = () => {
   return (
     <MainLayout>
-      <div className="flex justify-between items-center mb-6">
-        <div>
-          <h1 className="text-2xl font-bold">IP Yield Hub - Prism</h1>
-          <p className="text-foreground">Advanced analytics and valuation tools for IP assets</p>
-        </div>
-      </div>
+      <PageHeader
+        title="IP Yield Hub — Prism"
+        description="Advanced analytics and valuation tools for IP assets"
+        icon={<BarChart3 />}
+      />
       
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
         <Card>
@@ -62,7 +63,11 @@ const IPYieldHubPrismPage = () => {
           <CardDescription>Visualize your IP portfolio performance and potential</CardDescription>
         </CardHeader>
         <CardContent>
-          <p className="text-center py-12 text-foreground">Connect your portfolio to view performance analytics</p>
+          <EmptyState
+            icon={<LineChart />}
+            title="No portfolio connected"
+            description="Connect your portfolio to view performance analytics."
+          />
         </CardContent>
       </Card>
     </MainLayout>
