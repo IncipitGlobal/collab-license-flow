@@ -12,6 +12,7 @@ import { Download, FileText, Plus, Trash, Send, ArrowRight, Check, AlertCircle, 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Badge } from '@/components/ui/badge';
+import { PageHeader } from '@/components/shared/PageHeader';
 
 // Invoice Item Type
 type InvoiceItem = {
@@ -693,25 +694,25 @@ const InvoiceGenerator = () => {
 
   return (
     <MainLayout>
-      <div className="flex justify-between items-center mb-6">
-        <div>
-          <h1 className="text-2xl font-bold">Invoice Generator</h1>
-          <p className="text-foreground">Create and manage professional invoices</p>
-        </div>
-        <div className="flex gap-2">
-          {isGenerated && (
-            <>
-              <Button variant="outline" onClick={handleSendInvoice}>
-                <Send size={18} className="mr-2" />
-                Send Invoice
-              </Button>
-              <Button variant="outline" onClick={handleDownloadPDF}>
-                <Download size={18} className="mr-2" />
-                Download PDF
-              </Button>
-            </>
-          )}
-        </div>
+      <div className="mb-6">
+        <PageHeader
+          title="Invoice Generator"
+          description="Create and manage professional invoices"
+          actions={
+            isGenerated ? (
+              <>
+                <Button variant="outline" onClick={handleSendInvoice}>
+                  <Send size={18} className="mr-2" />
+                  Send Invoice
+                </Button>
+                <Button variant="outline" onClick={handleDownloadPDF}>
+                  <Download size={18} className="mr-2" />
+                  Download PDF
+                </Button>
+              </>
+            ) : null
+          }
+        />
       </div>
       
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
