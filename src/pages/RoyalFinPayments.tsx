@@ -42,6 +42,7 @@ import {
   DollarSign
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import PageHeader from '@/components/shared/PageHeader';
 import {
   PaymentScheduleModal,
   ProcessPaymentModal,
@@ -241,22 +242,23 @@ const RoyalFinPayments = () => {
   
   return (
     <MainLayout>
-      <div className="flex justify-between items-center mb-6">
-        <div>
-          <h1 className="text-2xl font-bold">Payments</h1>
-          <p className="text-foreground">Manage incoming and outgoing payments</p>
-        </div>
-        <div className="flex gap-2">
-          <Button variant="outline" onClick={() => setShowScheduleModal(true)}>
-            <Calendar className="mr-2 h-4 w-4" />
-            Payment Schedule
-          </Button>
-          <Button className="bg-brand-purple hover:bg-brand-dark-purple" onClick={() => setShowProcessModal(true)}>
-            <CreditCard className="mr-2 h-4 w-4" />
-            Process Payment
-          </Button>
-        </div>
-      </div>
+      <PageHeader
+        title="Payments"
+        description="Manage incoming and outgoing payments"
+        icon={<CreditCard />}
+        actions={
+          <>
+            <Button variant="outline" onClick={() => setShowScheduleModal(true)}>
+              <Calendar className="mr-2" />
+              Payment Schedule
+            </Button>
+            <Button onClick={() => setShowProcessModal(true)}>
+              <CreditCard className="mr-2" />
+              Process Payment
+            </Button>
+          </>
+        }
+      />
       
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
         <Card>

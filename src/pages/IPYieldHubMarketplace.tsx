@@ -232,22 +232,23 @@ const IPYieldHubMarketplace = () => {
   return (
     <MainLayout>
       <div className="space-y-6">
-        <div className="flex justify-between items-center">
-          <div>
-            <h1 className="text-2xl font-bold">IP Yield Hub - Marketplace</h1>
-            <p className="text-foreground">Browse and trade intellectual property assets powered by AI intelligence</p>
-          </div>
-          <div className="flex items-center gap-4">
-            <Badge variant="outline" className="text-primary">
-              <Brain className="w-3 h-3 mr-1" />
-              AI Powered
-            </Badge>
-            <Button onClick={() => setShowListAssetModal(true)}>
-              <Plus className="w-4 h-4 mr-2" />
-              List Asset
-            </Button>
-          </div>
-        </div>
+        <PageHeader
+          title="IP Yield Hub — Marketplace"
+          description="Browse and trade intellectual property assets powered by AI intelligence"
+          icon={<Brain />}
+          actions={
+            <>
+              <Badge variant="outline" className="text-primary">
+                <Brain className="w-3 h-3 mr-1" />
+                AI Powered
+              </Badge>
+              <Button onClick={() => setShowListAssetModal(true)}>
+                <Plus className="mr-2" />
+                List Asset
+              </Button>
+            </>
+          }
+        />
 
         {/* Marketplace Stats */}
         <div className="grid grid-cols-4 gap-4">
