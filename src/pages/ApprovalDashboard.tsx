@@ -28,6 +28,8 @@ import { useNavigate } from 'react-router-dom';
 import { useRealtimeApprovals } from '@/hooks/useRealtimeApprovals';
 import { useAuth } from '@/contexts/AuthContext';
 import { format } from 'date-fns';
+import { PageHeader } from '@/components/shared/PageHeader';
+import { EmptyState } from '@/components/shared/EmptyState';
 
 interface PendingApproval {
   id: string;
@@ -286,21 +288,23 @@ export default function ApprovalDashboard() {
   return (
     <MainLayout>
       <div className="container mx-auto py-8 px-4">
-        <div className="flex items-center justify-between mb-8">
-          <div>
-            <h1 className="text-3xl font-bold">Approval Dashboard</h1>
-            <p className="text-muted-foreground mt-1">Manage approval requests for agreements</p>
-          </div>
-          <div className="flex items-center gap-3">
-            <Badge variant={isConnected ? "default" : "secondary"} className={isConnected ? "bg-success/20 text-success border-success/40" : ""}>
-              {isConnected ? <Wifi className="h-3 w-3 mr-1" /> : <WifiOff className="h-3 w-3 mr-1" />}
-              {isConnected ? "Live" : "Offline"}
-            </Badge>
-            <Button variant="outline" onClick={fetchApprovals} disabled={loading}>
-              <RefreshCw className={`h-4 w-4 mr-2 ${loading ? 'animate-spin' : ''}`} />
-              Refresh
-            </Button>
-          </div>
+        <div className="mb-8">
+          <PageHeader
+            title="Approval Dashboard"
+            description="Manage approval requests for agreements"
+            actions={
+              <>
+                <Badge variant={isConnected ? "default" : "secondary"} className={isConnected ? "bg-success/20 text-success border-success/40" : ""}>
+                  {isConnected ? <Wifi className="h-3 w-3 mr-1" /> : <WifiOff className="h-3 w-3 mr-1" />}
+                  {isConnected ? "Live" : "Offline"}
+                </Badge>
+                <Button variant="outline" onClick={fetchApprovals} disabled={loading}>
+                  <RefreshCw className={`h-4 w-4 mr-2 ${loading ? 'animate-spin' : ''}`} />
+                  Refresh
+                </Button>
+              </>
+            }
+          />
         </div>
 
         <Tabs defaultValue="pending" className="space-y-6">
@@ -330,10 +334,12 @@ export default function ApprovalDashboard() {
                 ))}
               </div>
             ) : pendingApprovals.length === 0 ? (
-              <Card className="p-12 text-center">
-                <CheckCircle className="h-16 w-16 mx-auto text-success/50 mb-4" />
-                <h3 className="text-xl font-semibold mb-2">All Caught Up!</h3>
-                <p className="text-muted-foreground">You have no pending approval requests.</p>
+              <Card>
+                <EmptyState
+                  icon={<CheckCircle className="h-6 w-6 text-success" />}
+                  title="All caught up!"
+                  description="You have no pending approval requests."
+                />
               </Card>
             ) : (
               <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -414,10 +420,12 @@ export default function ApprovalDashboard() {
                 ))}
               </div>
             ) : myDraftsApprovals.length === 0 ? (
-              <Card className="p-12 text-center">
-                <FileText className="h-16 w-16 mx-auto text-muted-foreground/50 mb-4" />
-                <h3 className="text-xl font-semibold mb-2">No Approval Workflows</h3>
-                <p className="text-muted-foreground">You haven't initiated any approval workflows yet.</p>
+              <Card>
+                <EmptyState
+                  icon={<FileText className="h-6 w-6" />}
+                  title="No approval workflows"
+                  description="You haven't initiated any approval workflows yet."
+                />
               </Card>
             ) : (
               <div className="space-y-4">
