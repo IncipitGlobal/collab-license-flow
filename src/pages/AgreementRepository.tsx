@@ -16,6 +16,7 @@ import { AgreementList } from '@/components/agreements/AgreementList';
 import { SearchFilters } from '@/components/agreements/SearchFilters';
 import { FileTree, FileTreeItem } from '@/components/ui/file-tree';
 import { useNavigate } from 'react-router-dom';
+import { PageHeader } from '@/components/shared/PageHeader';
 
 const AgreementRepository = () => {
   const [searchQuery, setSearchQuery] = useState('');
@@ -78,18 +79,23 @@ const AgreementRepository = () => {
 
   return (
     <MainLayout>
-      <div className="flex justify-between items-center mb-6">
-        <h1 className="text-2xl font-bold">Agreement Repository</h1>
-        <div className="flex gap-2">
-          <Button variant="outline">
-            <FolderPlus size={18} className="mr-2" />
-            New Folder
-          </Button>
-          <Button className="bg-brand-purple hover:bg-brand-dark-purple" onClick={handleCreateAgreement}>
-            <Plus size={18} className="mr-2" />
-            New Agreement
-          </Button>
-        </div>
+      <div className="mb-6">
+        <PageHeader
+          title="Agreement Repository"
+          description="Browse, search and organize all your agreements"
+          actions={
+            <>
+              <Button variant="outline">
+                <FolderPlus size={18} className="mr-2" />
+                New Folder
+              </Button>
+              <Button className="bg-primary hover:bg-primary/90" onClick={handleCreateAgreement}>
+                <Plus size={18} className="mr-2" />
+                New Agreement
+              </Button>
+            </>
+          }
+        />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
