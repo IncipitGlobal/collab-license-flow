@@ -16,6 +16,8 @@ import { SearchFilters } from '@/components/agreements/SearchFilters';
 import { FileTree, FileTreeItem } from '@/components/ui/file-tree';
 import { useNavigate } from 'react-router-dom';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { PageHeader } from '@/components/shared/PageHeader';
+import { EmptyState } from '@/components/shared/EmptyState';
 
 const ContractRepository = () => {
   const [searchQuery, setSearchQuery] = useState('');
@@ -130,21 +132,23 @@ const ContractRepository = () => {
 
   return (
     <MainLayout>
-      <div className="flex justify-between items-center mb-6">
-        <div>
-          <h1 className="text-2xl font-bold">Contract Repository</h1>
-          <p className="text-foreground">Manage all your contracts in one place</p>
-        </div>
-        <div className="flex gap-2">
-          <Button variant="outline">
-            <FolderPlus size={18} className="mr-2" />
-            New Folder
-          </Button>
-          <Button className="bg-brand-purple hover:bg-brand-dark-purple" onClick={handleCreateContract}>
-            <Plus size={18} className="mr-2" />
-            New Contract
-          </Button>
-        </div>
+      <div className="mb-6">
+        <PageHeader
+          title="Contract Repository"
+          description="Manage all your contracts in one place"
+          actions={
+            <>
+              <Button variant="outline">
+                <FolderPlus size={18} className="mr-2" />
+                New Folder
+              </Button>
+              <Button className="bg-primary hover:bg-primary/90" onClick={handleCreateContract}>
+                <Plus size={18} className="mr-2" />
+                New Contract
+              </Button>
+            </>
+          }
+        />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
@@ -243,8 +247,13 @@ const ContractRepository = () => {
                           ))}
                           {filteredContracts.length === 0 && (
                             <tr>
-                              <td colSpan={7} className="p-6 text-center text-foreground">
-                                No contracts found matching your search.
+                              <td colSpan={7} className="p-0">
+                                <EmptyState
+                                  variant="compact"
+                                  icon={<FileText className="h-5 w-5" />}
+                                  title="No contracts found"
+                                  description="Try adjusting your search or filters."
+                                />
                               </td>
                             </tr>
                           )}
