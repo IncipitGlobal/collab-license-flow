@@ -38,6 +38,7 @@ import FinancialOperations from '@/components/royalfin/FinancialOperations';
 import SalesTracking from '@/components/royalfin/SalesTracking';
 import Reports from '@/components/royalfin/Reports';
 import Compliance from '@/components/royalfin/Compliance';
+import { PageHeader } from '@/components/shared/PageHeader';
 
 const RoyalFin = () => {
   const [activeTab, setActiveTab] = useState('dashboard');
@@ -147,21 +148,23 @@ const RoyalFin = () => {
 
   return (
     <MainLayout>
-      <div className="flex justify-between items-center mb-6">
-        <div>
-          <h1 className="text-2xl font-bold">RoyalFin</h1>
-          <p className="text-foreground">Royalty, Accounting, and Financial Management</p>
-        </div>
-        <div className="flex space-x-2">
-          <Button variant="outline" onClick={() => navigate('/licensing')}>
-            <LinkIcon size={18} className="mr-2" />
-            Licensing
-          </Button>
-          <Button className="bg-brand-purple hover:bg-brand-dark-purple" onClick={() => navigate('/royalfin/dashboard')}>
-            <PieChart size={18} className="mr-2" />
-            Financial Overview
-          </Button>
-        </div>
+      <div className="mb-6">
+        <PageHeader
+          title="RoyalFin"
+          description="Royalty, Accounting, and Financial Management"
+          actions={
+            <>
+              <Button variant="outline" onClick={() => navigate('/licensing')}>
+                <LinkIcon size={18} className="mr-2" />
+                Licensing
+              </Button>
+              <Button className="bg-primary hover:bg-primary/90" onClick={() => navigate('/royalfin/dashboard')}>
+                <PieChart size={18} className="mr-2" />
+                Financial Overview
+              </Button>
+            </>
+          }
+        />
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
