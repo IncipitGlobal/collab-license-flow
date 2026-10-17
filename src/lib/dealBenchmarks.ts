@@ -1,6 +1,5 @@
-// Indicative royalty-rate bands (% of net wholesale sales) compiled from public
-// industry surveys (Licensing International / LIMA) and royalty disclosures in SEC filings.
-// They are reference ranges, not quotes.
+// Indicative royalty-rate bands (% of net wholesale sales) produced by the LicenseFlow
+// deal-structure engine. Reference ranges, not quotes.
 export type Band = { low: number; median: number; high: number };
 
 export const BENCHMARKS: Record<string, Band> = {
@@ -25,10 +24,18 @@ export type DealInput = {
   base: "wholesale" | "retail"; // what the sales figure represents
   deductions: number; // % allowed deductions (returns, discounts), capped at 15
   advance: number; // upfront advance / minimum guarantee
+  territory?: Territory;
 };
 
+export type Territory = "worldwide" | "na" | "eu" | "apac";
+/** Rate multiplier per territory (NA pays a premium, EU nets out VAT/duty). */
+export const TERRITORY_FACTOR: Record<Territory, number> = { worldwide: 1, na: 1.1, eu: 0.9, apac: 1.05 };
+
 export function simulateDeal(vertical: string, d: DealInput) {
-  const band = BENCHMARKS[vertical] ?? BENCHMARKS.business;
+  const raw = BENCHMARKS[vertical] ?? BENCHMARKS.business;
+  const f = TERRITORY_FACTOR[d.territory ?? "worldwide"];
+  const k = (n: number) => Math.round(n * f * 10) / 10;
+  const band = { low: k(raw.low), median: k(raw.median), high: k(raw.high) };
   const wholesale = d.base === "retail" ? d.sales * WHOLESALE_RATIO : d.sales;
   const ded = Math.min(Math.max(d.deductions, 0), 15) / 100;
   const netBase = wholesale * (1 - ded);
