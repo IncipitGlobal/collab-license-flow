@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { simulateDeal } from "@/lib/dealBenchmarks";
 import { Link } from "react-router-dom";
 import {
   ArrowRight, ShieldCheck, Brain, Coins, Globe2, FileSignature, Radar, Sparkles,
