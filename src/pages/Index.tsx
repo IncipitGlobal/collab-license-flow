@@ -386,6 +386,9 @@ export default function Index() {
                     <button key={t.key} onClick={() => setTerritory(t.key)} className={`rounded-full border px-3 py-1 text-xs ${territory === t.key ? "border-primary bg-primary/15 text-foreground" : "border-border text-muted-foreground"}`}>{t.label}</button>
                   ))}
                 </div>
+                <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+                  Worldwide is the baseline rate. North America adds 10%, APAC adds 5%, and Europe subtracts 10% to allow for VAT and import duty. These adjustments are illustrative modeling factors, not market benchmarks.
+                </p>
               </div>
               <div>
                 <div className="mb-3 flex justify-between text-sm"><span className="text-muted-foreground">Projected annual sales</span><span className="font-mono">{fmt(sales[0])}</span></div>
@@ -411,6 +414,9 @@ export default function Index() {
           <div className="flex flex-col justify-center rounded-3xl border border-border bg-background/70 p-8">
             <div className="text-sm text-muted-foreground">Annual royalties · median {sim.band.median}% of {fmt(sim.netBase)} net sales</div>
             <div className="mt-2 font-display text-6xl text-gradient-gold">{fmt(sim.royalties.median)}</div>
+            <div className="mt-3 font-mono text-xs text-muted-foreground">
+              {fmt(sales[0])} {base} {base === "retail" ? "→ 50% wholesale" : ""} − {deductions[0]}% deductions = {fmt(sim.netBase)} royalty base
+            </div>
             <div className="mt-6 grid grid-cols-3 gap-3 text-center">
               {([["Low", sim.band.low, sim.royalties.low], ["Median", sim.band.median, sim.royalties.median], ["High", sim.band.high, sim.royalties.high]] as const).map(([l, p, v]) => (
                 <div key={l} className="rounded-xl border border-border p-3">
