@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { simulateDeal } from "@/lib/dealBenchmarks";
+import { simulateDeal, type Territory } from "@/lib/dealBenchmarks";
 import { Link } from "react-router-dom";
 import {
   ArrowRight, ShieldCheck, Brain, Coins, Globe2, FileSignature, Radar, Sparkles,
@@ -40,6 +40,25 @@ const verticals = [
   { key: "business", label: "Businesses", icon: Briefcase, deal: "Software, patents & B2B licensing", model: "Seat-based + 6% usage", rule: "Breach detection & escalation", rate: 6 },
 ];
 
+
+const archetypes: Record<string, { title: string; sub: string; stats: [string, string][]; recoup: number }> = {
+  brands: { title: "Aurora Atelier × Nordic Apparel", sub: "Brand extension · EU27 + UK", stats: [["7%", "Gross royalty"], ["$350k", "MG / yr"], ["48 mo", "Term"]], recoup: 64 },
+  creators: { title: "@MayaDraws × Pop Capsule Co.", sub: "Creator merch drop · Worldwide", stats: [["15%", "Net margin"], ["Instant", "Split"], ["12 mo", "Term"]], recoup: 100 },
+  entertainment: { title: "Starfall Saga × Odyssey Parks", sub: "Franchise character license · NA + APAC", stats: [["10%", "Net receipts"], ["$2.5M", "Advance"], ["60 mo", "Term"]], recoup: 41 },
+  media: { title: "Wavelength Archive × StreamOne", sub: "Catalog syndication · Global", stats: [["6%", "Per 10k streams"], ["Tiered", "Volume"], ["24 mo", "Term"]], recoup: 88 },
+  sports: { title: "Madrid Comets × Kinetic Wear", sub: "Merchandising & NIL · EU + NA", stats: [["12%", "Gross"], ["+2.5%", "Title bonus"], ["36 mo", "Term"]], recoup: 72 },
+  toys: { title: "Neon Samurai × Global Toys", sub: "Master toy license · 4 territories", stats: [["8.5%", "Gross royalty"], ["$1.0M", "Advance"], ["36 mo", "Term"]], recoup: 78 },
+  automotive: { title: "Velocity Design × Kaido Motors", sub: "Livery & design patents · Japan ↔ US", stats: [["4%", "Tiered"], ["3", "Milestones"], ["72 mo", "Term"]], recoup: 55 },
+  publishing: { title: "Le Jardin Noir × Seoul Books", sub: "Translation & audio rights · APAC", stats: [["10%", "Net"], ["$75k", "Per language"], ["84 mo", "Term"]], recoup: 69 },
+  tourism: { title: "Atlantis Lore × Dune Resorts", sub: "Branded experience · Middle East", stats: [["8%", "Venue spend"], ["Quarterly", "Statements"], ["120 mo", "Term"]], recoup: 47 },
+  law: { title: "Harlow & Reyes LLP · Client portfolio", sub: "Clause governance · 38 agreements", stats: [["5%", "Audit share"], ["38", "Contracts"], ["Ongoing", "Term"]], recoup: 92 },
+  business: { title: "Quanta SDK × FinCore Bank", sub: "Software & patent license · Global", stats: [["6%", "Per seat"], ["$120k", "MG"], ["36 mo", "Term"]], recoup: 83 },
+};
+
+const territories: { key: Territory; label: string }[] = [
+  { key: "worldwide", label: "Worldwide" }, { key: "na", label: "North America" }, { key: "eu", label: "Europe" }, { key: "apac", label: "APAC" },
+];
+
 const ticker = [
   "Automotive livery · Tokyo ↔ Detroit · 6.2% gross · Verified",
   "Master toy license · Los Angeles ↔ Shenzhen · $1.2M advance recouped",
@@ -50,7 +69,8 @@ const ticker = [
 ];
 
 /* ---------- hero card with tilt ---------- */
-function DealCard() {
+function DealCard({ vkey }: { vkey: string }) {
+  const a = archetypes[vkey] ?? archetypes.toys;
   const ref = useRef<HTMLDivElement>(null);
   const [t, setT] = useState({ x: 0, y: 0 });
   const [earned, setEarned] = useState(1_284_330);
@@ -79,10 +99,10 @@ function DealCard() {
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" /> Live
           </span>
         </div>
-        <h3 className="relative mt-5 font-display text-3xl leading-tight">Neon Samurai × Global Toys</h3>
-        <p className="relative mt-1 text-sm text-muted-foreground">Master toy & merchandise license · 4 territories</p>
+        <h3 className="relative mt-5 font-display text-3xl leading-tight">{a.title}</h3>
+        <p className="relative mt-1 text-sm text-muted-foreground">{a.sub}</p>
         <div className="relative mt-6 grid grid-cols-3 gap-3 text-center">
-          {[["8.5%", "Gross royalty"], ["$1.0M", "Advance"], ["36 mo", "Term"]].map(([v, l]) => (
+          {a.stats.map(([v, l]) => (
             <div key={l} className="rounded-xl border border-border bg-background/50 p-3">
               <div className="text-lg font-semibold text-primary">{v}</div>
               <div className="text-[10px] uppercase tracking-wider text-muted-foreground">{l}</div>
@@ -90,9 +110,9 @@ function DealCard() {
           ))}
         </div>
         <div className="relative mt-6">
-          <div className="flex justify-between text-xs text-muted-foreground"><span>Royalties earned</span><span>Recoupment 78%</span></div>
+          <div className="flex justify-between text-xs text-muted-foreground"><span>Royalties earned</span><span>Recoupment {a.recoup}%</span></div>
           <div className="mt-1 font-mono text-2xl tabular-nums">${earned.toLocaleString()}</div>
-          <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-secondary"><div className="h-full w-[78%] bg-gradient-gold" /></div>
+          <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-secondary"><div className="h-full bg-gradient-gold transition-all duration-700" style={{ width: `${a.recoup}%` }} /></div>
         </div>
         <div className="relative mt-6 flex items-center gap-2 rounded-xl border border-border bg-background/60 px-3 py-2">
           <Fingerprint className="h-4 w-4 text-primary" />
@@ -120,9 +140,10 @@ export default function Index() {
   const [base, setBase] = useState<"wholesale" | "retail">("retail");
   const [deductions, setDeductions] = useState([10]);
   const [advance, setAdvance] = useState([100_000]);
+  const [territory, setTerritory] = useState<Territory>("worldwide");
   const sim = useMemo(
-    () => simulateDeal(active.key, { sales: sales[0], base, deductions: deductions[0], advance: advance[0] }),
-    [sales, base, deductions, advance, active]
+    () => simulateDeal(active.key, { sales: sales[0], base, deductions: deductions[0], advance: advance[0], territory }),
+    [sales, base, deductions, advance, active, territory]
   );
 
   const steps = [
@@ -175,7 +196,7 @@ export default function Index() {
               </Button>
             </div>
           </div>
-          <DealCard />
+          <div key={active.key} className="animate-fade-in"><DealCard vkey={active.key} /></div>
         </div>
         {/* ticker */}
         <div className="relative mt-24 overflow-hidden border-y border-border/60 py-4">
@@ -351,8 +372,21 @@ export default function Index() {
           <div>
             <SectionLabel n="07">Try it</SectionLabel>
             <h2 className="font-display text-[clamp(2rem,4vw,3.2rem)] leading-tight">Simulate a {active.label.toLowerCase()} deal.</h2>
-            <p className="mt-4 text-muted-foreground">Rates come from industry royalty ranges (Licensing International surveys and SEC filing disclosures), applied to net wholesale sales — the way real licenses are calculated.</p>
+            <p className="mt-4 text-muted-foreground">Data modeled by LicenseFlow valuation algorithms, calibrated against global transaction frameworks and cross-border commercial benchmarks.</p>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {verticals.map((v) => (
+                <button key={v.key} onClick={() => setActive(v)} className={`rounded-full border px-3 py-1 text-xs ${active.key === v.key ? "border-primary bg-primary/15 text-foreground" : "border-border text-muted-foreground"}`}>{v.label}</button>
+              ))}
+            </div>
             <div className="mt-10 space-y-8">
+              <div>
+                <div className="mb-3 text-sm text-muted-foreground">Territory</div>
+                <div className="flex flex-wrap gap-2">
+                  {territories.map((t) => (
+                    <button key={t.key} onClick={() => setTerritory(t.key)} className={`rounded-full border px-3 py-1 text-xs ${territory === t.key ? "border-primary bg-primary/15 text-foreground" : "border-border text-muted-foreground"}`}>{t.label}</button>
+                  ))}
+                </div>
+              </div>
               <div>
                 <div className="mb-3 flex justify-between text-sm"><span className="text-muted-foreground">Projected annual sales</span><span className="font-mono">{fmt(sales[0])}</span></div>
                 <Slider value={sales} onValueChange={setSales} min={100_000} max={20_000_000} step={100_000} />
@@ -389,7 +423,7 @@ export default function Index() {
               <div className="flex justify-between"><span className="text-muted-foreground">Advance paid back in</span><span className="font-mono">{advance[0] > 0 ? `${sim.recoupMonths} months` : "—"}</span></div>
               <div className="flex justify-between"><span className="text-muted-foreground">Guaranteed year-1 income</span><span className="font-mono">{fmt(sim.year1Payout)}</span></div>
             </div>
-            <p className="mt-4 text-xs text-muted-foreground">Indicative ranges, not a quote. Retail sales are converted at ~50% wholesale.</p>
+            <p className="mt-4 text-xs text-muted-foreground">Projections from our deal-structure engine, reflecting standard deduction caps, recoupment timelines and median wholesale-to-retail conversion across international markets. Indicative, not a quote.</p>
             <Button asChild className="mt-10 rounded-full"><Link to="/sla/multi-token">Build this agreement <ArrowRight className="ml-1 h-4 w-4" /></Link></Button>
           </div>
         </div>

@@ -18,3 +18,14 @@ describe("simulateDeal", () => {
     expect(s.year1Payout).toBe(200_000);
   });
 });
+
+describe("territory factor", () => {
+  it("North America raises the median toy rate from 9% to 9.9%", () => {
+    const r = simulateDeal("toys", { sales: 1_000_000, base: "wholesale", deductions: 0, advance: 0, territory: "na" });
+    expect(r.band.median).toBe(9.9);
+  });
+  it("Europe lowers it to 8.1%", () => {
+    const r = simulateDeal("toys", { sales: 1_000_000, base: "wholesale", deductions: 0, advance: 0, territory: "eu" });
+    expect(r.band.median).toBe(8.1);
+  });
+});
