@@ -116,11 +116,13 @@ export default function Index() {
   const [active, setActive] = useState(verticals[5]);
   const [step, setStep] = useState(0);
   const [sales, setSales] = useState([2_000_000]);
-  const [split, setSplit] = useState([70]);
-  const sim = useMemo(() => {
-    const royalty = sales[0] * (active.rate / 100);
-    return { royalty, licensor: royalty * (split[0] / 100), partners: royalty * ((100 - split[0]) / 100) };
-  }, [sales, split, active]);
+  const [base, setBase] = useState<"wholesale" | "retail">("retail");
+  const [deductions, setDeductions] = useState([10]);
+  const [advance, setAdvance] = useState([100_000]);
+  const sim = useMemo(
+    () => simulateDeal(active.key, { sales: sales[0], base, deductions: deductions[0], advance: advance[0] }),
+    [sales, base, deductions, advance, active]
+  );
 
   const steps = [
     { icon: Layers, t: "Onboard parties & rights", d: "Licensors, licensees and agents join with one account and switch roles in a click." },
@@ -348,29 +350,45 @@ export default function Index() {
           <div>
             <SectionLabel n="07">Try it</SectionLabel>
             <h2 className="font-display text-[clamp(2rem,4vw,3.2rem)] leading-tight">Simulate a {active.label.toLowerCase()} deal.</h2>
-            <p className="mt-4 text-muted-foreground">Pick an industry above, then move the sliders.</p>
+            <p className="mt-4 text-muted-foreground">Rates come from industry royalty ranges (Licensing International surveys and SEC filing disclosures), applied to net wholesale sales — the way real licenses are calculated.</p>
             <div className="mt-10 space-y-8">
               <div>
                 <div className="mb-3 flex justify-between text-sm"><span className="text-muted-foreground">Projected annual sales</span><span className="font-mono">{fmt(sales[0])}</span></div>
                 <Slider value={sales} onValueChange={setSales} min={100_000} max={20_000_000} step={100_000} />
+                <div className="mt-3 flex gap-2">
+                  {(["retail", "wholesale"] as const).map((b) => (
+                    <button key={b} onClick={() => setBase(b)} className={`rounded-full border px-3 py-1 text-xs ${base === b ? "border-primary bg-primary/15 text-foreground" : "border-border text-muted-foreground"}`}>
+                      {b === "retail" ? "Retail price" : "Wholesale price"}
+                    </button>
+                  ))}
+                </div>
               </div>
               <div>
-                <div className="mb-3 flex justify-between text-sm"><span className="text-muted-foreground">Licensor share</span><span className="font-mono">{split[0]}%</span></div>
-                <Slider value={split} onValueChange={setSplit} min={40} max={100} step={5} />
+                <div className="mb-3 flex justify-between text-sm"><span className="text-muted-foreground">Allowed deductions (returns, discounts)</span><span className="font-mono">{deductions[0]}%</span></div>
+                <Slider value={deductions} onValueChange={setDeductions} min={0} max={15} step={1} />
+              </div>
+              <div>
+                <div className="mb-3 flex justify-between text-sm"><span className="text-muted-foreground">Advance / minimum guarantee</span><span className="font-mono">{fmt(advance[0])}</span></div>
+                <Slider value={advance} onValueChange={setAdvance} min={0} max={2_000_000} step={25_000} />
               </div>
             </div>
           </div>
           <div className="flex flex-col justify-center rounded-3xl border border-border bg-background/70 p-8">
-            <div className="text-sm text-muted-foreground">Annual royalties at {active.rate}%</div>
-            <div className="mt-2 font-display text-6xl text-gradient-gold">{fmt(sim.royalty)}</div>
-            <div className="mt-8 space-y-4">
-              {[["Licensor", sim.licensor, split[0]], ["Partners & agents", sim.partners, 100 - split[0]]].map(([l, v, p]) => (
-                <div key={l as string}>
-                  <div className="flex justify-between text-sm"><span>{l}</span><span className="font-mono">{fmt(v as number)}</span></div>
-                  <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-secondary"><div className="h-full bg-gradient-gold transition-all" style={{ width: `${p}%` }} /></div>
+            <div className="text-sm text-muted-foreground">Annual royalties · median {sim.band.median}% of {fmt(sim.netBase)} net sales</div>
+            <div className="mt-2 font-display text-6xl text-gradient-gold">{fmt(sim.royalties.median)}</div>
+            <div className="mt-6 grid grid-cols-3 gap-3 text-center">
+              {([["Low", sim.band.low, sim.royalties.low], ["Median", sim.band.median, sim.royalties.median], ["High", sim.band.high, sim.royalties.high]] as const).map(([l, p, v]) => (
+                <div key={l} className="rounded-xl border border-border p-3">
+                  <div className="text-xs text-muted-foreground">{l} · {p}%</div>
+                  <div className="mt-1 font-mono text-sm">{fmt(v)}</div>
                 </div>
               ))}
             </div>
+            <div className="mt-6 space-y-2 text-sm">
+              <div className="flex justify-between"><span className="text-muted-foreground">Advance paid back in</span><span className="font-mono">{advance[0] > 0 ? `${sim.recoupMonths} months` : "—"}</span></div>
+              <div className="flex justify-between"><span className="text-muted-foreground">Guaranteed year-1 income</span><span className="font-mono">{fmt(sim.year1Payout)}</span></div>
+            </div>
+            <p className="mt-4 text-xs text-muted-foreground">Indicative ranges, not a quote. Retail sales are converted at ~50% wholesale.</p>
             <Button asChild className="mt-10 rounded-full"><Link to="/sla/multi-token">Build this agreement <ArrowRight className="ml-1 h-4 w-4" /></Link></Button>
           </div>
         </div>
