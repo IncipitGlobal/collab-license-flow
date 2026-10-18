@@ -14,7 +14,9 @@ import { useToast } from "@/hooks/use-toast";
 import { z } from "zod";
 import { RegistryCheck } from "@/components/landing/RegistryCheck";
 
-type Asset = { id: string; name: string; owner: string; channels: string; keywords: string; registration: string; msrp: string };
+type Asset = { id: string; name: string; owner: string; channels: string; keywords: string; registration: string; msrp: string; jurisdiction?: "us" | "eu" | "global"; registrySource?: string; registryStatus?: string; registryUrl?: string };
+const EMPTY_ASSET: Omit<Asset, "id"> = { name: "", owner: "", channels: "", keywords: "", registration: "", msrp: "", jurisdiction: "global", registrySource: "", registryStatus: "", registryUrl: "" };
+const jurFromRegistry = (r: string): "us" | "eu" | "global" => /uspto|us\b/i.test(r) ? "us" : /euipo|eu\b/i.test(r) ? "eu" : "global";
 type Finding = {
   id: string; assetId: string; url: string; marketplace: string; seller: string; email: string; address: string; social: string;
   price: string; threat: "low" | "medium" | "high"; hash: string;
@@ -36,13 +38,15 @@ const STATUS_LABEL: Record<Finding["status"], string> = { detected: "Detected", 
 const STATUS_VARIANT: Record<Finding["status"], "secondary" | "default" | "outline" | "destructive"> = { detected: "secondary", notice_sent: "default", taken_down: "outline", escalated: "destructive" };
 
 function noticeText(a: Asset, f: Finding) {
-  return `CEASE AND DESIST NOTICE\n\nTo: ${f.seller || "Listing operator"}${f.address ? `, ${f.address}` : ""}\nRe: Unauthorized use of "${a.name}"${a.registration ? ` (Reg. ${a.registration})` : ""}\nListing: ${f.url}\n\n${a.owner || "The rights holder"} owns the intellectual property rights in "${a.name}". The listing above offers goods bearing this IP without authorization.\n\nWe demand that you remove the listing and stop all sales within 10 days. Evidence of this listing has been sealed with SHA-256 fingerprint ${f.hash.slice(0, 16)}…\n\nIf the listing is not removed, we reserve the right to file marketplace takedowns and start legal proceedings without further notice.`;
+  const reg = a.registration ? ` (Reg. ${a.registration}${a.registryStatus ? ` — Status: ${a.registryStatus}` : ""})` : "";
+  const src = a.registryUrl ? `\nOfficial registry record${a.registrySource ? ` (${a.registrySource})` : ""}: ${a.registryUrl}` : "";
+  return `CEASE AND DESIST NOTICE\n\nTo: ${f.seller || "Listing operator"}${f.address ? `, ${f.address}` : ""}\nRe: Unauthorized use of "${a.name}"${reg}${src}\nListing: ${f.url}\n\n${a.owner || "The rights holder"} owns the intellectual property rights in "${a.name}". The listing above offers goods bearing this IP without authorization.\n\nWe demand that you remove the listing and stop all sales within 10 days. Evidence of this listing has been sealed with SHA-256 fingerprint ${f.hash.slice(0, 16)}…\n\nIf the listing is not removed, we reserve the right to file marketplace takedowns and start legal proceedings without further notice.`;
 }
 
 export default function BrandProtection() {
   const { toast } = useToast();
   const [data, setData] = useState(load);
-  const [assetForm, setAssetForm] = useState<Omit<Asset, "id">>({ name: "", owner: "", channels: "", keywords: "", registration: "", msrp: "" });
+  const [assetForm, setAssetForm] = useState<Omit<Asset, "id">>(EMPTY_ASSET);
   const [findingFor, setFindingFor] = useState<string | null>(null);
   const [ff, setFf] = useState({ url: "", marketplace: "", seller: "", email: "", address: "", social: "", price: "", threat: "medium" as Finding["threat"] });
   const [notice, setNotice] = useState<{ finding: Finding; text: string } | null>(null);
@@ -74,8 +78,8 @@ export default function BrandProtection() {
   const addAsset = () => {
     const p = assetSchema.safeParse(assetForm);
     if (!p.success) return toast({ title: p.error.issues[0].message, variant: "destructive" });
-    setData((d) => ({ ...d, assets: [{ id: crypto.randomUUID(), ...assetForm }, ...d.assets] }));
-    setAssetForm({ name: "", owner: "", channels: "", keywords: "", registration: "", msrp: "" });
+    setData((d) => ({ ...d, assets: [{ id: crypto.randomUUID(), ...assetForm, jurisdiction: jur }, ...d.assets] }));
+    setAssetForm(EMPTY_ASSET);
   };
 
   const addFinding = async () => {
@@ -121,7 +125,8 @@ export default function BrandProtection() {
                 ))}
               </div>
               <RegistryCheck mark={assetForm.name} jurisdiction={jur} number={assetForm.registration} onApply={(r) => {
-                setAssetForm((f) => ({ ...f, registration: (r.number || f.registration).slice(0, 60), owner: f.owner || (r.owner || "").slice(0, 120) }));
+                const j = jurFromRegistry(r.registry); setJur(j);
+                setAssetForm((f) => ({ ...f, jurisdiction: j, registration: (r.number || f.registration).slice(0, 60), owner: f.owner || (r.owner || "").slice(0, 120), registrySource: r.registry, registryStatus: r.status || "", registryUrl: r.url }));
                 toast({ title: "Registry record applied", description: `${r.registry}${r.number ? ` · ${r.number}` : ""}` });
               }} />
               <Input placeholder="Official price range (e.g. $40–$60)" value={assetForm.msrp} maxLength={40} onChange={(e) => setAssetForm({ ...assetForm, msrp: e.target.value })} />
@@ -138,7 +143,8 @@ export default function BrandProtection() {
                   <CardHeader className="flex flex-row items-start justify-between gap-3 space-y-0">
                     <div className="min-w-0">
                       <CardTitle className="text-lg break-words">{a.name}</CardTitle>
-                      <p className="text-xs text-muted-foreground break-words">{[a.owner, a.registration && `Reg. ${a.registration}`, a.msrp].filter(Boolean).join(" · ")}</p>
+                      <p className="text-xs text-muted-foreground break-words">{[a.owner, a.registration && `Reg. ${a.registration}`, a.registryStatus && `Status: ${a.registryStatus}`, a.registrySource, a.jurisdiction && a.jurisdiction.toUpperCase(), a.msrp].filter(Boolean).join(" · ")}</p>
+                      {a.registryUrl && <a href={a.registryUrl} target="_blank" rel="noreferrer noopener" className="text-xs text-primary underline break-all">Official registry record</a>}
                     </div>
                     <div className="flex flex-wrap gap-2">
                       <Button size="sm" variant="outline" disabled={scanning === a.id} onClick={() => scan(a)}>{scanning === a.id ? <Loader2 className="mr-1 h-4 w-4 animate-spin" /> : <Radar className="mr-1 h-4 w-4" />}Scan now</Button>
