@@ -8,7 +8,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { ShieldAlert, Plus, Send, Gavel, Trash2, Fingerprint } from "lucide-react";
+import { ShieldAlert, Plus, Send, Gavel, Trash2, Fingerprint, Radar, Loader2 } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { z } from "zod";
 
@@ -46,6 +47,27 @@ export default function BrandProtection() {
   const [notice, setNotice] = useState<{ finding: Finding; text: string } | null>(null);
 
   useEffect(() => { localStorage.setItem(KEY, JSON.stringify(data)); }, [data]);
+  useEffect(() => {
+    const b = new URLSearchParams(window.location.search).get("brand");
+    if (b) setAssetForm((f) => ({ ...f, name: b.slice(0, 120) }));
+  }, []);
+
+  const [scanning, setScanning] = useState<string | null>(null);
+  const scan = async (a: Asset) => {
+    setScanning(a.id);
+    const { data: res, error } = await supabase.functions.invoke("counterfeit-scan", { body: { brand: a.name, keywords: a.keywords, official: a.channels } });
+    setScanning(null);
+    if (error || res?.error) return toast({ title: "Scan failed", description: res?.error || error?.message, variant: "destructive" });
+    const known = new Set(data.findings.map((f) => f.url));
+    const fresh = (res.results as { url: string; title: string; marketplace: string }[]).filter((r) => !known.has(r.url));
+    const createdAt = new Date().toISOString();
+    const items: Finding[] = await Promise.all(fresh.map(async (r) => ({
+      id: crypto.randomUUID(), assetId: a.id, url: r.url, marketplace: r.marketplace, seller: r.title.slice(0, 120), email: "", address: "", social: "", price: "",
+      threat: "medium" as const, hash: await sha256(JSON.stringify({ url: r.url, title: r.title, createdAt })), status: "detected" as const, createdAt,
+    })));
+    setData((d) => ({ ...d, findings: [...items, ...d.findings] }));
+    toast({ title: `${items.length} new listing${items.length === 1 ? "" : "s"} found`, description: "Review each one before sending a notice." });
+  };
 
   const addAsset = () => {
     const p = assetSchema.safeParse(assetForm);
@@ -107,7 +129,8 @@ export default function BrandProtection() {
                       <CardTitle className="text-lg break-words">{a.name}</CardTitle>
                       <p className="text-xs text-muted-foreground break-words">{[a.owner, a.registration && `Reg. ${a.registration}`, a.msrp].filter(Boolean).join(" · ")}</p>
                     </div>
-                    <div className="flex gap-2">
+                    <div className="flex flex-wrap gap-2">
+                      <Button size="sm" variant="outline" disabled={scanning === a.id} onClick={() => scan(a)}>{scanning === a.id ? <Loader2 className="mr-1 h-4 w-4 animate-spin" /> : <Radar className="mr-1 h-4 w-4" />}Scan now</Button>
                       <Button size="sm" onClick={() => setFindingFor(a.id)}><Plus className="mr-1 h-4 w-4" />Log listing</Button>
                       <Button size="icon" variant="ghost" aria-label="Remove asset" onClick={() => setData((d) => ({ assets: d.assets.filter((x) => x.id !== a.id), findings: d.findings.filter((f) => f.assetId !== a.id) }))}><Trash2 className="h-4 w-4" /></Button>
                     </div>
