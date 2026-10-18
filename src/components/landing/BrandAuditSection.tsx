@@ -4,6 +4,7 @@ import { ShieldAlert, ArrowRight, Check, Loader2, Download, Radar, Globe2, Shopp
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { z } from "zod";
+import { RegistryCheck } from "./RegistryCheck";
 
 type Jur = "us" | "eu" | "global";
 const JURS: { id: Jur; label: string; registry: string }[] = [
@@ -95,6 +96,7 @@ export function BrandAuditSection() {
             <Input placeholder="Trademark no. or SKU (optional)" value={tm} maxLength={60} onChange={(e) => setTm(e.target.value)} />
             <Input type="number" min={1} max={10000} placeholder="Retail price $" value={msrp} onChange={(e) => setMsrp(Math.max(1, Math.min(10000, Number(e.target.value) || 1)))} />
           </div>
+          <RegistryCheck mark={brand} jurisdiction={jur} number={tm} />
           {err && <p className="text-sm text-destructive">{err}</p>}
           <Button className="w-full rounded-full" onClick={start} disabled={phase >= 0 && phase < 4}>
             <Radar className="mr-2 h-4 w-4" /> {phase >= 0 && phase < 4 ? "Scanning…" : "Run free audit"}
