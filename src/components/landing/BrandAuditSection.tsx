@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { z } from "zod";
 import { RegistryCheck } from "./RegistryCheck";
+import { supabase } from "@/integrations/supabase/client";
 
 type Jur = "us" | "eu" | "global";
 const JURS: { id: Jur; label: string; registry: string }[] = [
@@ -12,11 +13,12 @@ const JURS: { id: Jur; label: string; registry: string }[] = [
   { id: "eu", label: "European Union", registry: "EUIPO" },
   { id: "global", label: "Global", registry: "WIPO Global Brand DB" },
 ];
-const PRESETS = [
-  { brand: "Neon Samurai", domain: "neonsamurai.com", tm: "US 6,112,904", msrp: 49 },
-  { brand: "Luxe Glow", domain: "luxeglow.co", tm: "EUTM 018765432", msrp: 68 },
-  { brand: "Madrid Comets", domain: "madridcomets.es", tm: "", msrp: 95 },
+const PRESETS: { brand: string; domain: string; tm: string; msrp: number; jur: Jur }[] = [
+  { brand: "Gucci", domain: "gucci.com", tm: "", msrp: 650, jur: "eu" },
+  { brand: "Nintendo", domain: "nintendo.com", tm: "", msrp: 60, jur: "global" },
+  { brand: "NFL", domain: "nfl.com", tm: "", msrp: 130, jur: "us" },
 ];
+type LiveHit = { url: string; title: string; snippet: string; marketplace: string };
 const PHASES = [
   { icon: ShieldAlert, label: "Registry verification" },
   { icon: Globe2, label: "Lookalike domain detection" },
@@ -53,6 +55,8 @@ export function BrandAuditSection() {
   const [msrp, setMsrp] = useState(49);
   const [phase, setPhase] = useState(-1); // -1 idle, 0..3 running, 4 done
   const [err, setErr] = useState("");
+  const [live, setLive] = useState<{ hits: LiveHit[]; at: string } | null>(null);
+  const [liveErr, setLiveErr] = useState("");
   const report = useMemo(() => (phase === 4 ? buildReport(brand.trim(), domain, jur, tm.trim(), msrp) : null), [phase, brand, domain, jur, tm, msrp]);
 
   useEffect(() => {
@@ -61,15 +65,18 @@ export function BrandAuditSection() {
     return () => clearTimeout(t);
   }, [phase]);
 
-  const start = () => {
+  const start = async () => {
     const p = schema.safeParse({ brand, domain });
     if (!p.success) return setErr(p.error.issues[0].message);
-    setErr(""); setPhase(0);
+    setErr(""); setLive(null); setLiveErr(""); setPhase(0);
+    const { data, error } = await supabase.functions.invoke("counterfeit-scan", { body: { brand: brand.trim(), official: domain.trim() } });
+    if (error || data?.error) setLiveErr("Live search unavailable right now — showing the sample estimate.");
+    else setLive({ hits: (data?.results || []) as LiveHit[], at: new Date().toLocaleString() });
   };
 
   const exportDossier = () => {
     if (!report) return;
-    const blob = new Blob([JSON.stringify({ brand, domain, jurisdiction: jur, sample: true, ...report }, null, 2)], { type: "application/json" });
+    const blob = new Blob([JSON.stringify({ brand, domain, jurisdiction: jur, liveScan: live ? { checkedAt: live.at, listings: live.hits } : null, sampleEstimate: report }, null, 2)], { type: "application/json" });
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${brand.trim() || "brand"}-audit-dossier.json`; a.click();
   };
 
@@ -84,10 +91,10 @@ export function BrandAuditSection() {
           <div className="flex flex-wrap gap-2">
             <span className="text-xs text-muted-foreground self-center">Try:</span>
             {PRESETS.map((p) => (
-              <Button key={p.brand} size="sm" variant="outline" className="rounded-full" onClick={() => { setBrand(p.brand); setDomain(p.domain); setTm(p.tm); setMsrp(p.msrp); setPhase(-1); }}>{p.brand}</Button>
+              <Button key={p.brand} size="sm" variant="outline" className="rounded-full" onClick={() => { setBrand(p.brand); setDomain(p.domain); setTm(p.tm); setMsrp(p.msrp); setJur(p.jur); setPhase(-1); setLive(null); }}>{p.brand}</Button>
             ))}
           </div>
-          <Input placeholder="Brand or asset name" value={brand} maxLength={80} onChange={(e) => { setBrand(e.target.value); setPhase(-1); }} />
+          <Input placeholder="Brand or asset name" value={brand} maxLength={80} onChange={(e) => { if (PRESETS.some((p) => p.brand === brand)) { setDomain(""); setTm(""); } setBrand(e.target.value); setPhase(-1); setLive(null); }} />
           <Input placeholder="Official website or store (e.g. brand.com)" value={domain} maxLength={120} onChange={(e) => setDomain(e.target.value)} />
           <div className="flex flex-wrap gap-2">
             {JURS.map((j) => <Button key={j.id} size="sm" variant={jur === j.id ? "default" : "outline"} className="rounded-full" onClick={() => setJur(j.id)}>{j.label}</Button>)}
@@ -124,7 +131,7 @@ export function BrandAuditSection() {
             <div>
               <div className="flex items-center justify-between gap-3">
                 <span className="text-sm text-muted-foreground break-words">{brand} · threat score</span>
-                <span className="rounded-full border border-warning/40 bg-warning/10 px-2.5 py-1 text-xs text-warning">Sample report</span>
+                <span className="rounded-full border border-warning/40 bg-warning/10 px-2.5 py-1 text-xs text-warning">Sample estimate</span>
               </div>
               <div className="mt-3 flex items-end gap-3">
                 <span className="font-serif text-7xl">{report.score}</span><span className="pb-3 text-muted-foreground">/ 100 · {report.level}</span>
@@ -135,7 +142,26 @@ export function BrandAuditSection() {
                 <div className="flex justify-between gap-4"><span className="text-muted-foreground">Registry</span><span className="text-right break-words">{report.registry}</span></div>
                 <div className="flex justify-between gap-4"><span className="text-muted-foreground">Lookalike sites</span><span className="text-right font-mono text-xs break-all">{report.domains.join(" · ")}</span></div>
               </div>
-              <ul className="mt-6 space-y-2">
+              <div className="mt-6 flex items-center justify-between gap-3">
+                <span className="text-sm font-medium">Live web scan</span>
+                {live ? <span className="rounded-full border border-success/40 bg-success/10 px-2.5 py-1 text-xs text-success">Live · {live.at}</span>
+                  : liveErr ? null : <span className="flex items-center gap-1 text-xs text-muted-foreground"><Loader2 className="h-3 w-3 animate-spin" /> Searching…</span>}
+              </div>
+              {liveErr && <p className="mt-2 text-xs text-warning">{liveErr}</p>}
+              {live && (live.hits.length === 0 ? <p className="mt-2 text-sm text-muted-foreground">No suspicious public listings found in this quick search.</p> : (
+                <ul className="mt-3 space-y-2">
+                  {live.hits.slice(0, 8).map((h) => (
+                    <li key={h.url} className="rounded-xl border border-border/60 bg-background/40 p-3 text-sm">
+                      <a href={h.url} target="_blank" rel="noopener noreferrer" className="block truncate hover:text-primary">{h.title || h.url}</a>
+                      <p className="text-xs text-muted-foreground break-words">{h.marketplace} · {h.snippet.slice(0, 120)}</p>
+                    </li>
+                  ))}
+                </ul>
+              ))}
+              {live && live.hits.length > 0 && <p className="mt-2 text-xs text-muted-foreground">Real public listings found right now. A match is not proof of counterfeiting — open each link to review.</p>}
+
+              <p className="mt-6 text-sm font-medium">Sample threat view</p>
+              <ul className="mt-3 space-y-2">
                 {report.listings.map((l) => (
                   <li key={l.seller} className="flex items-center justify-between gap-3 rounded-xl border border-border/60 bg-background/40 p-3 text-sm">
                     <div className="min-w-0">
@@ -149,7 +175,11 @@ export function BrandAuditSection() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-4 text-xs text-muted-foreground">Sample report to show what the audit finds. Sellers and listings are illustrative, not a live search of your brand. Live scanning starts when you activate protection.</p>
+              <p className="mt-4 text-xs text-muted-foreground">The threat score, revenue leakage, lookalike sites and sample sellers above are illustrative estimates, not live data.</p>
+              <div className="mt-4 rounded-xl border border-primary/30 bg-primary/5 p-4 text-sm">
+                <p className="font-medium text-primary">24/7 monitoring of the entire web</p>
+                <p className="mt-1 text-muted-foreground">This free audit checks a few major marketplaces. With automated defense on, we screen the entire web around the clock — independent online stores, social media, wholesale sites and marketplaces worldwide — not only the sites listed here.</p>
+              </div>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Button variant="outline" className="rounded-full" onClick={exportDossier}><Download className="mr-1 h-4 w-4" /> Export dossier</Button>
                 <Button asChild className="rounded-full"><Link to={`/brand-protection?brand=${encodeURIComponent(brand.trim())}`}>Activate automated defense <ArrowRight className="ml-1 h-4 w-4" /></Link></Button>
