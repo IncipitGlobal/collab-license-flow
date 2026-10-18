@@ -17,10 +17,10 @@ const REGISTRIES: Record<string, { name: string; sites: string[] }[]> = {
   ],
 };
 
-const NUM = /\b(?:Reg(?:istration)?\.?\s*(?:No\.?|Number)?[:\s#]*|Serial\s*(?:No\.?|Number)?[:\s#]*|EUTM\s*)(\d[\d,]{5,11})\b/i;
+const NUM = /\b(?:Reg(?:istration)?\.?\s*(?:No\.?|Number)?[.:\s#]*|Serial\s*(?:No\.?|Number)?[:\s#]*|EUTM\s*)(\d[\d,]{5,11})\b/i;
 const STATUS = /\b(LIVE|DEAD|Registered|Abandoned|Cancelled|Expired|Pending|Published)\b/i;
 const CLASSES = /\bClass(?:es)?\s*:?\s*((?:\d{1,2}(?:\s*,\s*|\s+and\s+|\s+))*\d{1,2})\b/i;
-const OWNER = /\b(?:Owner|Registrant|Applicant|Holder)\s*[:\-]\s*([A-Z][\w&.,'\- ]{2,80}?)(?:[.;|]|\s{2}|$)/;
+const OWNER = /\b(?:trademark of|Owner|Registrant|Applicant|Holder)\s*[:\-]?\s*([A-Z][\w&.,'\- ]{2,80}?)(?:[.;|]|\s{2}|$)/;
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
