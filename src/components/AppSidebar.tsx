@@ -62,6 +62,7 @@ const licensingItems = [
   { title: "Smart Licensing", url: "/sla", icon: Layers },
   { title: "Smart Multi Licensing", url: "/sla/multi-token", icon: FileCheck },
   { title: "Royalty Builder", url: "/royalty/smart-builder", icon: Building },
+  { title: "Brand Protection", url: "/brand-protection", icon: Layers },
 ]
 
 const royalFinItems = [

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { simulateDeal, type Territory } from "@/lib/dealBenchmarks";
+import { BrandAuditSection } from "@/components/landing/BrandAuditSection";
 import { Link } from "react-router-dom";
 import {
   ArrowRight, ShieldCheck, Brain, Coins, Globe2, FileSignature, Radar, Sparkles,
@@ -434,6 +435,8 @@ export default function Index() {
           </div>
         </div>
       </section>
+
+      <BrandAuditSection />
 
       {/* 9 CTA */}
       <section className="relative overflow-hidden py-36 text-center">
