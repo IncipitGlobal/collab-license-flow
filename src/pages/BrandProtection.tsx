@@ -14,7 +14,9 @@ import { useToast } from "@/hooks/use-toast";
 import { z } from "zod";
 import { RegistryCheck } from "@/components/landing/RegistryCheck";
 
-type Asset = { id: string; name: string; owner: string; channels: string; keywords: string; registration: string; msrp: string };
+type Asset = { id: string; name: string; owner: string; channels: string; keywords: string; registration: string; msrp: string; jurisdiction?: "us" | "eu" | "global"; registrySource?: string; registryStatus?: string; registryUrl?: string };
+const EMPTY_ASSET: Omit<Asset, "id"> = { name: "", owner: "", channels: "", keywords: "", registration: "", msrp: "", jurisdiction: "global", registrySource: "", registryStatus: "", registryUrl: "" };
+const jurFromRegistry = (r: string): "us" | "eu" | "global" => /uspto|us\b/i.test(r) ? "us" : /euipo|eu\b/i.test(r) ? "eu" : "global";
 type Finding = {
   id: string; assetId: string; url: string; marketplace: string; seller: string; email: string; address: string; social: string;
   price: string; threat: "low" | "medium" | "high"; hash: string;
