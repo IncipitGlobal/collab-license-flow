@@ -168,6 +168,7 @@ export default function Index() {
             <a href="#how" className="hover:text-foreground">How it works</a>
             <a href="#ai" className="hover:text-foreground">AI</a>
             <a href="#verticals" className="hover:text-foreground">Industries</a>
+            <a href="#audit" className="hover:text-foreground">Free brand audit</a>
           </nav>
           <Button asChild size="sm" className="rounded-full"><Link to="/dashboard">Launch console</Link></Button>
         </div>
@@ -194,6 +195,9 @@ export default function Index() {
               </Button>
               <Button asChild size="lg" variant="outline" className="rounded-full border-border bg-transparent px-7 hover:bg-secondary">
                 <a href="#sandbox">Simulate a deal</a>
+              </Button>
+              <Button asChild size="lg" variant="outline" className="rounded-full border-primary/50 bg-transparent px-7 hover:bg-secondary">
+                <a href="#audit">Free brand audit</a>
               </Button>
             </div>
           </div>
@@ -367,6 +371,8 @@ export default function Index() {
         </div>
       </section>
 
+      <BrandAuditSection />
+
       {/* 8 sandbox */}
       <section id="sandbox" className="mx-auto max-w-7xl px-6 py-28">
         <div className="reveal grid gap-10 rounded-[2rem] border border-border bg-card/50 p-8 md:p-14 lg:grid-cols-2">
@@ -436,7 +442,6 @@ export default function Index() {
         </div>
       </section>
 
-      <BrandAuditSection />
 
       {/* 9 CTA */}
       <section className="relative overflow-hidden py-36 text-center">
