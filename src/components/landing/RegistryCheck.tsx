@@ -6,7 +6,9 @@ import { supabase } from "@/integrations/supabase/client";
 type Rec = { registry: string; url: string; title: string; snippet: string; number: string | null; status: string | null; classes: string | null; owner: string | null };
 type Res = { checkedAt: string; registries: string[]; found: boolean; numberMatch: boolean | null; records: Rec[] };
 
-export function RegistryCheck({ mark, jurisdiction, number }: { mark: string; jurisdiction: "us" | "eu" | "global"; number?: string }) {
+export type RegistryRecord = Rec;
+
+export function RegistryCheck({ mark, jurisdiction, number, onApply }: { mark: string; jurisdiction: "us" | "eu" | "global"; number?: string; onApply?: (r: Rec) => void }) {
   const [loading, setLoading] = useState(false);
   const [res, setRes] = useState<Res | null>(null);
   const [err, setErr] = useState("");
@@ -58,6 +60,7 @@ export function RegistryCheck({ mark, jurisdiction, number }: { mark: string; ju
                       <span>Classes: <span className="text-foreground">{r.classes || "—"}</span></span>
                       {r.owner && <span className="col-span-2 break-words">Owner: <span className="text-foreground">{r.owner}</span></span>}
                     </div>
+                    {onApply && <Button size="sm" variant="secondary" className="mt-2 h-7 rounded-full text-xs" onClick={() => onApply(r)}>Use this record</Button>}
                   </li>
                 ))}
               </ul>

@@ -12,6 +12,7 @@ import { ShieldAlert, Plus, Send, Gavel, Trash2, Fingerprint, Radar, Loader2 } f
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { z } from "zod";
+import { RegistryCheck } from "@/components/landing/RegistryCheck";
 
 type Asset = { id: string; name: string; owner: string; channels: string; keywords: string; registration: string; msrp: string };
 type Finding = {
@@ -45,6 +46,7 @@ export default function BrandProtection() {
   const [findingFor, setFindingFor] = useState<string | null>(null);
   const [ff, setFf] = useState({ url: "", marketplace: "", seller: "", email: "", address: "", social: "", price: "", threat: "medium" as Finding["threat"] });
   const [notice, setNotice] = useState<{ finding: Finding; text: string } | null>(null);
+  const [jur, setJur] = useState<"us" | "eu" | "global">("global");
 
   useEffect(() => { localStorage.setItem(KEY, JSON.stringify(data)); }, [data]);
   useEffect(() => {
@@ -113,6 +115,15 @@ export default function BrandProtection() {
               <Input placeholder="Official stores / domains" value={assetForm.channels} maxLength={300} onChange={(e) => setAssetForm({ ...assetForm, channels: e.target.value })} />
               <Input placeholder="Keywords to watch" value={assetForm.keywords} maxLength={300} onChange={(e) => setAssetForm({ ...assetForm, keywords: e.target.value })} />
               <Input placeholder="Trademark / registration no." value={assetForm.registration} maxLength={60} onChange={(e) => setAssetForm({ ...assetForm, registration: e.target.value })} />
+              <div className="flex gap-1">
+                {(["global", "us", "eu"] as const).map((j) => (
+                  <Button key={j} type="button" size="sm" variant={jur === j ? "default" : "outline"} className="h-7 flex-1 text-xs" onClick={() => setJur(j)}>{j === "global" ? "Global" : j.toUpperCase()}</Button>
+                ))}
+              </div>
+              <RegistryCheck mark={assetForm.name} jurisdiction={jur} number={assetForm.registration} onApply={(r) => {
+                setAssetForm((f) => ({ ...f, registration: (r.number || f.registration).slice(0, 60), owner: f.owner || (r.owner || "").slice(0, 120) }));
+                toast({ title: "Registry record applied", description: `${r.registry}${r.number ? ` · ${r.number}` : ""}` });
+              }} />
               <Input placeholder="Official price range (e.g. $40–$60)" value={assetForm.msrp} maxLength={40} onChange={(e) => setAssetForm({ ...assetForm, msrp: e.target.value })} />
               <Button className="w-full" onClick={addAsset}><Plus className="mr-1 h-4 w-4" />Add asset</Button>
             </CardContent>
