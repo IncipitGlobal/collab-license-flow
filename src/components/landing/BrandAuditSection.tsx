@@ -12,11 +12,12 @@ const JURS: { id: Jur; label: string; registry: string }[] = [
   { id: "eu", label: "European Union", registry: "EUIPO" },
   { id: "global", label: "Global", registry: "WIPO Global Brand DB" },
 ];
-const PRESETS = [
-  { brand: "Neon Samurai", domain: "neonsamurai.com", tm: "US 6,112,904", msrp: 49 },
-  { brand: "Luxe Glow", domain: "luxeglow.co", tm: "EUTM 018765432", msrp: 68 },
-  { brand: "Madrid Comets", domain: "madridcomets.es", tm: "", msrp: 95 },
+const PRESETS: { brand: string; domain: string; tm: string; msrp: number; jur: Jur }[] = [
+  { brand: "Gucci", domain: "gucci.com", tm: "", msrp: 650, jur: "eu" },
+  { brand: "Nintendo", domain: "nintendo.com", tm: "", msrp: 60, jur: "global" },
+  { brand: "NFL", domain: "nfl.com", tm: "", msrp: 130, jur: "us" },
 ];
+type LiveHit = { url: string; title: string; snippet: string; marketplace: string };
 const PHASES = [
   { icon: ShieldAlert, label: "Registry verification" },
   { icon: Globe2, label: "Lookalike domain detection" },
