@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { z } from "zod";
 import { RegistryCheck } from "./RegistryCheck";
+import { supabase } from "@/integrations/supabase/client";
 
 type Jur = "us" | "eu" | "global";
 const JURS: { id: Jur; label: string; registry: string }[] = [
@@ -54,6 +55,8 @@ export function BrandAuditSection() {
   const [msrp, setMsrp] = useState(49);
   const [phase, setPhase] = useState(-1); // -1 idle, 0..3 running, 4 done
   const [err, setErr] = useState("");
+  const [live, setLive] = useState<{ hits: LiveHit[]; at: string } | null>(null);
+  const [liveErr, setLiveErr] = useState("");
   const report = useMemo(() => (phase === 4 ? buildReport(brand.trim(), domain, jur, tm.trim(), msrp) : null), [phase, brand, domain, jur, tm, msrp]);
 
   useEffect(() => {
@@ -62,10 +65,13 @@ export function BrandAuditSection() {
     return () => clearTimeout(t);
   }, [phase]);
 
-  const start = () => {
+  const start = async () => {
     const p = schema.safeParse({ brand, domain });
     if (!p.success) return setErr(p.error.issues[0].message);
-    setErr(""); setPhase(0);
+    setErr(""); setLive(null); setLiveErr(""); setPhase(0);
+    const { data, error } = await supabase.functions.invoke("counterfeit-scan", { body: { brand: brand.trim(), official: domain.trim() } });
+    if (error || data?.error) setLiveErr("Live search unavailable right now — showing the sample estimate.");
+    else setLive({ hits: (data?.results || []) as LiveHit[], at: new Date().toLocaleString() });
   };
 
   const exportDossier = () => {
