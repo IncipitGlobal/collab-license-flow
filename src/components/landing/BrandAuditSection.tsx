@@ -76,7 +76,7 @@ export function BrandAuditSection() {
 
   const exportDossier = () => {
     if (!report) return;
-    const blob = new Blob([JSON.stringify({ brand, domain, jurisdiction: jur, sample: true, ...report }, null, 2)], { type: "application/json" });
+    const blob = new Blob([JSON.stringify({ brand, domain, jurisdiction: jur, liveScan: live ? { checkedAt: live.at, listings: live.hits } : null, sampleEstimate: report }, null, 2)], { type: "application/json" });
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${brand.trim() || "brand"}-audit-dossier.json`; a.click();
   };
 
@@ -91,10 +91,10 @@ export function BrandAuditSection() {
           <div className="flex flex-wrap gap-2">
             <span className="text-xs text-muted-foreground self-center">Try:</span>
             {PRESETS.map((p) => (
-              <Button key={p.brand} size="sm" variant="outline" className="rounded-full" onClick={() => { setBrand(p.brand); setDomain(p.domain); setTm(p.tm); setMsrp(p.msrp); setPhase(-1); }}>{p.brand}</Button>
+              <Button key={p.brand} size="sm" variant="outline" className="rounded-full" onClick={() => { setBrand(p.brand); setDomain(p.domain); setTm(p.tm); setMsrp(p.msrp); setJur(p.jur); setPhase(-1); setLive(null); }}>{p.brand}</Button>
             ))}
           </div>
-          <Input placeholder="Brand or asset name" value={brand} maxLength={80} onChange={(e) => { setBrand(e.target.value); setPhase(-1); }} />
+          <Input placeholder="Brand or asset name" value={brand} maxLength={80} onChange={(e) => { if (PRESETS.some((p) => p.brand === brand)) { setDomain(""); setTm(""); } setBrand(e.target.value); setPhase(-1); setLive(null); }} />
           <Input placeholder="Official website or store (e.g. brand.com)" value={domain} maxLength={120} onChange={(e) => setDomain(e.target.value)} />
           <div className="flex flex-wrap gap-2">
             {JURS.map((j) => <Button key={j.id} size="sm" variant={jur === j.id ? "default" : "outline"} className="rounded-full" onClick={() => setJur(j.id)}>{j.label}</Button>)}
