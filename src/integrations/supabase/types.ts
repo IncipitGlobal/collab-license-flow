@@ -206,6 +206,57 @@ export type Database = {
           },
         ]
       }
+      copyright_registry: {
+        Row: {
+          author: string | null
+          content_hash: string | null
+          created_at: string
+          description: string | null
+          id: string
+          jurisdiction: string | null
+          metadata: Json | null
+          registration_date: string | null
+          registration_number: string | null
+          status: string
+          title: string
+          updated_at: string
+          user_id: string
+          work_type: string
+        }
+        Insert: {
+          author?: string | null
+          content_hash?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          jurisdiction?: string | null
+          metadata?: Json | null
+          registration_date?: string | null
+          registration_number?: string | null
+          status?: string
+          title: string
+          updated_at?: string
+          user_id: string
+          work_type?: string
+        }
+        Update: {
+          author?: string | null
+          content_hash?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          jurisdiction?: string | null
+          metadata?: Json | null
+          registration_date?: string | null
+          registration_number?: string | null
+          status?: string
+          title?: string
+          updated_at?: string
+          user_id?: string
+          work_type?: string
+        }
+        Relationships: []
+      }
       dashboard_layouts: {
         Row: {
           chart_settings: Json

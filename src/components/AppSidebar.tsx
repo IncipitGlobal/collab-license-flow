@@ -20,7 +20,8 @@ import {
   Layers,
   FileCheck,
   Receipt,
-  Wrench
+  Wrench,
+  BookMarked
 } from "lucide-react"
 import { NavLink, useLocation } from "react-router-dom"
 
@@ -63,6 +64,7 @@ const licensingItems = [
   { title: "Smart Multi Licensing", url: "/sla/multi-token", icon: FileCheck },
   { title: "Royalty Builder", url: "/royalty/smart-builder", icon: Building },
   { title: "Brand Protection", url: "/brand-protection", icon: Layers },
+  { title: "Copyright Registry", url: "/copyright-registry", icon: BookMarked },
 ]
 
 const royalFinItems = [
