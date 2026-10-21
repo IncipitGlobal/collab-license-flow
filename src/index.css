@@ -233,6 +233,38 @@
     background: hsl(var(--background));
     color: hsl(var(--foreground));
   }
+  /* Light ivory edition — champagne gold + royal violet (Contra palette) */
+  .playground.pg-light {
+    --background: 40 33% 97%;
+    --foreground: 224 45% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 224 45% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 45% 12%;
+    --primary: 262 72% 52%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 40 82% 44%;
+    --secondary: 40 22% 91%;
+    --secondary-foreground: 224 45% 12%;
+    --muted: 40 20% 93%;
+    --muted-foreground: 224 12% 40%;
+    --accent: 40 85% 38%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 48%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 160 84% 30%;
+    --success-foreground: 0 0% 100%;
+    --warning: 32 90% 42%;
+    --warning-foreground: 0 0% 100%;
+    --info: 210 80% 42%;
+    --info-foreground: 0 0% 100%;
+    --border: 35 18% 85%;
+    --input: 35 18% 85%;
+    --ring: 262 72% 52%;
+    --gradient-gold: linear-gradient(120deg, hsl(40 82% 44%), hsl(30 85% 50%) 45%, hsl(262 72% 52%));
+    --shadow-glow: 0 18px 60px -20px hsl(262 72% 52% / 0.35);
+    --pg-glass-shadow: 0 24px 60px -18px hsl(262 40% 30% / 0.18);
+  }
   .playground .font-display { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; letter-spacing: -0.02em; }
   .playground .font-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 }
@@ -245,7 +277,7 @@
     border: 1px solid hsl(var(--foreground) / 0.1);
     box-shadow:
       inset 0 1px 0 0 hsl(var(--foreground) / 0.12),
-      0 24px 60px -12px hsl(230 40% 2% / 0.7);
+      var(--pg-glass-shadow, 0 24px 60px -12px hsl(230 40% 2% / 0.7));
   }
   .pg-glass-soft {
     background: hsl(var(--card) / 0.4);
@@ -281,4 +313,12 @@
 @keyframes pg-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 @media (prefers-reduced-motion: reduce) {
   .pg-radar-sweep, .pg-pulse-dot, .pg-shimmer { animation: none; }
+}
+
+.playground.pg-light .pg-glass { background: hsl(var(--card) / 0.72); border-color: hsl(var(--foreground) / 0.08); }
+.playground.pg-light.pg-ambient {
+  background-image:
+    radial-gradient(60% 50% at 15% 10%, hsl(40 85% 55% / 0.16), transparent 70%),
+    radial-gradient(50% 45% at 85% 20%, hsl(262 72% 60% / 0.14), transparent 70%),
+    radial-gradient(45% 40% at 50% 100%, hsl(30 85% 60% / 0.10), transparent 70%);
 }
