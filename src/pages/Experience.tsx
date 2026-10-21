@@ -216,17 +216,15 @@ function BrandDefenseEngine() {
     if (!scanning) return;
     const id = setInterval(() => {
       if (Math.random() < 0.7) {
-        setFindings((f) => [
-          {
-            id: idRef.current++,
-            marketplace: MARKETPLACES[Math.floor(Math.random() * MARKETPLACES.length)],
-            title: ITEMS[Math.floor(Math.random() * ITEMS.length)],
-            priceDelta: -(35 + Math.round(Math.random() * 50)),
-            risk: 55 + Math.round(Math.random() * 44),
-            status: "flagged",
-          },
-          ...f,
-        ].slice(0, 6));
+        const finding: Finding = {
+          id: idRef.current++,
+          marketplace: MARKETPLACES[Math.floor(Math.random() * MARKETPLACES.length)],
+          title: ITEMS[Math.floor(Math.random() * ITEMS.length)],
+          priceDelta: -(35 + Math.round(Math.random() * 50)),
+          risk: 55 + Math.round(Math.random() * 44),
+          status: "flagged",
+        };
+        setFindings((f) => [finding, ...f].slice(0, 6));
       }
     }, 1400);
     return () => clearInterval(id);
