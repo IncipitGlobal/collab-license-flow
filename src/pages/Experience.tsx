@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import {
   ArrowLeft, ArrowRight, FileSignature, Radar, Coins, Fingerprint, Lock, Unlock,
   CheckCircle2, Circle, Play, RotateCcw, ShieldAlert, Gavel, Handshake, Globe2,
-  Sparkles, Clock, UserRound,
+  Sparkles, Clock, UserRound, Sun, Moon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
@@ -491,9 +491,11 @@ type EngineKey = (typeof ENGINES)[number]["key"];
 
 export default function Experience() {
   const [engine, setEngine] = useState<EngineKey>("sla");
+  const [light, setLight] = useState(() => typeof window !== "undefined" && localStorage.getItem("pg-theme") === "light");
+  useEffect(() => { localStorage.setItem("pg-theme", light ? "light" : "dark"); }, [light]);
 
   return (
-    <div className="playground pg-ambient min-h-screen">
+    <div className={cn("playground pg-ambient min-h-screen transition-colors duration-500", light && "pg-light")}>
       {/* header */}
       <header className="sticky top-0 z-20 border-b border-border/60 bg-background/70 backdrop-blur-xl">
         <div className="mx-auto flex h-14 max-w-6xl items-center gap-4 px-4">
@@ -505,6 +507,14 @@ export default function Experience() {
             <span className="font-display text-lg">LicenseFlow Playground</span>
           </div>
           <div className="flex-1" />
+          <button
+            onClick={() => setLight((v) => !v)}
+            aria-label={light ? "Switch to dark obsidian" : "Switch to light ivory"}
+            className="pg-glass-soft flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
+          >
+            {light ? <Moon className="h-3.5 w-3.5" /> : <Sun className="h-3.5 w-3.5" />}
+            <span className="hidden sm:inline">{light ? "Dark obsidian" : "Light ivory"}</span>
+          </button>
           <Link to="/auth">
             <Button size="sm" className="bg-gradient-gold font-semibold text-primary-foreground hover:opacity-90">
               Open the product <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
