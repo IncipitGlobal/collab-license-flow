@@ -170,6 +170,7 @@ export default function Index() {
             <a href="#verticals" className="hover:text-foreground">Industries</a>
             <a href="#audit" className="hover:text-foreground">Free brand audit</a>
             <Link to="/experience" className="text-primary hover:text-primary/80">Playground</Link>
+            <Link to="/studio" className="text-primary hover:text-primary/80">Studio</Link>
           </nav>
           <Button asChild size="sm" className="rounded-full"><Link to="/dashboard">Launch console</Link></Button>
         </div>
