@@ -489,9 +489,6 @@ const ENGINES = [
 
 type EngineKey = (typeof ENGINES)[number]["key"];
 
-/** Scroll corridor (px) over which the canvas dissolves from obsidian to ivory. */
-const GLIDE_START = 120;
-const GLIDE_END = 420;
 
 export default function Experience() {
   const [engine, setEngine] = useState<EngineKey>("sla");
@@ -515,7 +512,6 @@ export default function Experience() {
     localStorage.setItem("pg-theme", next);
     setManual(next);
   };
-  const resetAuto = () => { localStorage.removeItem("pg-theme"); setManual(null); };
 
   return (
     <div className={cn("playground pg-stage relative min-h-screen", light && "pg-light")}>
@@ -523,7 +519,7 @@ export default function Experience() {
       <div aria-hidden className="pg-canvas pg-canvas-dark" />
       <div
         aria-hidden
-        className={cn("pg-canvas pg-canvas-light", manual && "pg-canvas-fade")}
+        className={"pg-canvas pg-canvas-light pg-canvas-fade"}
         style={{ opacity: lightOpacity }}
       />
       <div className="relative z-10">
@@ -538,11 +534,6 @@ export default function Experience() {
             <span className="font-display text-lg">LicenseFlow Playground</span>
           </div>
           <div className="flex-1" />
-          {manual && (
-            <button onClick={resetAuto} className="hidden font-mono text-[10px] uppercase tracking-wider text-muted-foreground hover:text-foreground sm:inline">
-              Auto
-            </button>
-          )}
           <button
             onClick={toggle}
             aria-label={light ? "Switch to dark obsidian" : "Switch to light ivory"}
