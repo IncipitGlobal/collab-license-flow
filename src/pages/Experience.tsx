@@ -489,13 +489,68 @@ const ENGINES = [
 
 type EngineKey = (typeof ENGINES)[number]["key"];
 
+/** Scroll corridor (px) over which the canvas dissolves from obsidian to ivory. */
+const GLIDE_START = 120;
+const GLIDE_END = 420;
+
 export default function Experience() {
   const [engine, setEngine] = useState<EngineKey>("sla");
-  const [light, setLight] = useState(() => typeof window !== "undefined" && localStorage.getItem("pg-theme") === "light");
-  useEffect(() => { localStorage.setItem("pg-theme", light ? "light" : "dark"); }, [light]);
+  // null = automatic scroll glide; "light" | "dark" = user's locked choice
+  const [manual, setManual] = useState<"light" | "dark" | null>(() => {
+    if (typeof window === "undefined") return null;
+    const v = localStorage.getItem("pg-theme");
+    return v === "light" || v === "dark" ? v : null;
+  });
+  const [glide, setGlide] = useState(0); // 0 = dark, 1 = light
+  useEffect(() => {
+    if (manual) return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const p = (window.scrollY - GLIDE_START) / (GLIDE_END - GLIDE_START);
+      setGlide(Math.min(1, Math.max(0, p)));
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
+  }, [manual]);
+
+  // Hysteresis: tokens flip at 60% going down, 40% going up — no strobing near the threshold.
+  const [autoLight, setAutoLight] = useState(false);
+  useEffect(() => {
+    if (glide > 0.6) setAutoLight(true);
+    else if (glide < 0.4) setAutoLight(false);
+  }, [glide]);
+
+  const light = manual ? manual === "light" : autoLight;
+  const lightOpacity = manual ? (light ? 1 : 0) : glide;
+
+  // Keep overscroll / rubber-band area matched to the canvas.
+  useEffect(() => {
+    const prev = document.body.style.backgroundColor;
+    document.body.style.transition = "background-color 700ms cubic-bezier(0.4,0,0.2,1)";
+    document.body.style.backgroundColor = light ? "hsl(40 33% 97%)" : "hsl(228 30% 4%)";
+    return () => { document.body.style.backgroundColor = prev; };
+  }, [light]);
+
+  const toggle = () => {
+    const next = light ? "dark" : "light";
+    localStorage.setItem("pg-theme", next);
+    setManual(next);
+  };
+  const resetAuto = () => { localStorage.removeItem("pg-theme"); setManual(null); };
 
   return (
-    <div className={cn("playground pg-ambient min-h-screen transition-colors duration-500", light && "pg-light")}>
+    <div className={cn("playground pg-stage relative min-h-screen", light && "pg-light")}>
+      {/* dual-layer canvas: GPU opacity crossfade */}
+      <div aria-hidden className="pg-canvas pg-canvas-dark" />
+      <div
+        aria-hidden
+        className={cn("pg-canvas pg-canvas-light", manual && "pg-canvas-fade")}
+        style={{ opacity: lightOpacity }}
+      />
+      <div className="relative z-10">
       {/* header */}
       <header className="sticky top-0 z-20 border-b border-border/60 bg-background/70 backdrop-blur-xl">
         <div className="mx-auto flex h-14 max-w-6xl items-center gap-4 px-4">
@@ -507,8 +562,13 @@ export default function Experience() {
             <span className="font-display text-lg">LicenseFlow Playground</span>
           </div>
           <div className="flex-1" />
+          {manual && (
+            <button onClick={resetAuto} className="hidden font-mono text-[10px] uppercase tracking-wider text-muted-foreground hover:text-foreground sm:inline">
+              Auto
+            </button>
+          )}
           <button
-            onClick={() => setLight((v) => !v)}
+            onClick={toggle}
             aria-label={light ? "Switch to dark obsidian" : "Switch to light ivory"}
             className="pg-glass-soft flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
           >
@@ -584,6 +644,7 @@ export default function Experience() {
           <p className="mt-8 font-mono text-[11px] text-muted-foreground">LicenseFlow · The operating system for global IP licensing</p>
         </section>
       </main>
+      </div>
     </div>
   );
 }
