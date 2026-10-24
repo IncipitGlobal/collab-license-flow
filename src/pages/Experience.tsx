@@ -489,42 +489,15 @@ const ENGINES = [
 
 type EngineKey = (typeof ENGINES)[number]["key"];
 
-/** Scroll corridor (px) over which the canvas dissolves from obsidian to ivory. */
-const GLIDE_START = 120;
-const GLIDE_END = 420;
 
 export default function Experience() {
   const [engine, setEngine] = useState<EngineKey>("sla");
-  // null = automatic scroll glide; "light" | "dark" = user's locked choice
-  const [manual, setManual] = useState<"light" | "dark" | null>(() => {
-    if (typeof window === "undefined") return null;
-    const v = localStorage.getItem("pg-theme");
-    return v === "light" || v === "dark" ? v : null;
+  const [manual, setManual] = useState<"light" | "dark">(() => {
+    if (typeof window === "undefined") return "dark";
+    return localStorage.getItem("pg-theme") === "light" ? "light" : "dark";
   });
-  const [glide, setGlide] = useState(0); // 0 = dark, 1 = light
-  useEffect(() => {
-    if (manual) return;
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const p = (window.scrollY - GLIDE_START) / (GLIDE_END - GLIDE_START);
-      setGlide(Math.min(1, Math.max(0, p)));
-    };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => { window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
-  }, [manual]);
-
-  // Hysteresis: tokens flip at 60% going down, 40% going up — no strobing near the threshold.
-  const [autoLight, setAutoLight] = useState(false);
-  useEffect(() => {
-    if (glide > 0.6) setAutoLight(true);
-    else if (glide < 0.4) setAutoLight(false);
-  }, [glide]);
-
-  const light = manual ? manual === "light" : autoLight;
-  const lightOpacity = manual ? (light ? 1 : 0) : glide;
+  const light = manual === "light";
+  const lightOpacity = light ? 1 : 0;
 
   // Keep overscroll / rubber-band area matched to the canvas.
   useEffect(() => {
@@ -539,7 +512,6 @@ export default function Experience() {
     localStorage.setItem("pg-theme", next);
     setManual(next);
   };
-  const resetAuto = () => { localStorage.removeItem("pg-theme"); setManual(null); };
 
   return (
     <div className={cn("playground pg-stage relative min-h-screen", light && "pg-light")}>
@@ -547,7 +519,7 @@ export default function Experience() {
       <div aria-hidden className="pg-canvas pg-canvas-dark" />
       <div
         aria-hidden
-        className={cn("pg-canvas pg-canvas-light", manual && "pg-canvas-fade")}
+        className={"pg-canvas pg-canvas-light pg-canvas-fade"}
         style={{ opacity: lightOpacity }}
       />
       <div className="relative z-10">
@@ -562,11 +534,6 @@ export default function Experience() {
             <span className="font-display text-lg">LicenseFlow Playground</span>
           </div>
           <div className="flex-1" />
-          {manual && (
-            <button onClick={resetAuto} className="hidden font-mono text-[10px] uppercase tracking-wider text-muted-foreground hover:text-foreground sm:inline">
-              Auto
-            </button>
-          )}
           <button
             onClick={toggle}
             aria-label={light ? "Switch to dark obsidian" : "Switch to light ivory"}
