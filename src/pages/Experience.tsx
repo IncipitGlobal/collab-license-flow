@@ -495,36 +495,12 @@ const GLIDE_END = 420;
 
 export default function Experience() {
   const [engine, setEngine] = useState<EngineKey>("sla");
-  // null = automatic scroll glide; "light" | "dark" = user's locked choice
-  const [manual, setManual] = useState<"light" | "dark" | null>(() => {
-    if (typeof window === "undefined") return null;
-    const v = localStorage.getItem("pg-theme");
-    return v === "light" || v === "dark" ? v : null;
+  const [manual, setManual] = useState<"light" | "dark">(() => {
+    if (typeof window === "undefined") return "dark";
+    return localStorage.getItem("pg-theme") === "light" ? "light" : "dark";
   });
-  const [glide, setGlide] = useState(0); // 0 = dark, 1 = light
-  useEffect(() => {
-    if (manual) return;
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const p = (window.scrollY - GLIDE_START) / (GLIDE_END - GLIDE_START);
-      setGlide(Math.min(1, Math.max(0, p)));
-    };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => { window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
-  }, [manual]);
-
-  // Hysteresis: tokens flip at 60% going down, 40% going up — no strobing near the threshold.
-  const [autoLight, setAutoLight] = useState(false);
-  useEffect(() => {
-    if (glide > 0.6) setAutoLight(true);
-    else if (glide < 0.4) setAutoLight(false);
-  }, [glide]);
-
-  const light = manual ? manual === "light" : autoLight;
-  const lightOpacity = manual ? (light ? 1 : 0) : glide;
+  const light = manual === "light";
+  const lightOpacity = light ? 1 : 0;
 
   // Keep overscroll / rubber-band area matched to the canvas.
   useEffect(() => {
