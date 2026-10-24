@@ -507,20 +507,29 @@ export default function Experience() {
     return () => { document.body.style.backgroundColor = prev; };
   }, [light]);
 
+  const [switching, setSwitching] = useState(false);
   const toggle = () => {
+    if (switching) return;
     const next = light ? "dark" : "light";
     localStorage.setItem("pg-theme", next);
-    setManual(next);
+    setSwitching(true);
+    window.setTimeout(() => setManual(next), 350);
+    window.setTimeout(() => setSwitching(false), 750);
   };
 
   return (
     <div className={cn("playground pg-stage relative min-h-screen", light && "pg-light")}>
-      {/* dual-layer canvas: GPU opacity crossfade */}
+      {/* canvas layers: dark base, light fade, grey bridge during switching */}
       <div aria-hidden className="pg-canvas pg-canvas-dark" />
       <div
         aria-hidden
         className={"pg-canvas pg-canvas-light pg-canvas-fade"}
         style={{ opacity: lightOpacity }}
+      />
+      <div
+        aria-hidden
+        className="pg-canvas pg-canvas-grey"
+        style={{ opacity: switching ? 1 : 0 }}
       />
       <div className="relative z-10">
       {/* header */}
