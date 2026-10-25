@@ -9,6 +9,8 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
+import heroImg from "@/assets/landing-hero.jpg";
+import breakRetail from "@/assets/landing-break-retail.jpg";
 
 /* ---------- reveal on scroll ---------- */
 function useReveal() {
@@ -159,7 +161,7 @@ export default function Index() {
   ];
 
   return (
-    <div className="landing min-h-screen overflow-x-hidden">
+    <div className="landing landing-grain min-h-screen overflow-x-hidden">
       {/* nav */}
       <header className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/70 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
@@ -181,9 +183,9 @@ export default function Index() {
       </header>
 
       {/* 1 hero */}
-      <section className="relative pt-32 pb-20 md:pt-40">
-        <div className="landing-grid absolute inset-0" />
-        <div className="absolute left-1/2 top-24 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-primary/10 blur-[140px]" />
+      <section className="relative overflow-hidden pt-32 pb-20 md:pt-40">
+        <img src={heroImg} alt="Sunlit design gallery with iconic products displayed in glass vitrines" width={1920} height={1088} className="landing-kenburns absolute inset-0 h-full w-full object-cover" />
+        <div className="landing-hero-fade absolute inset-0" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-16 px-6 lg:grid-cols-[1.15fr_1fr]">
           <div className="animate-fade-in">
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-3 py-1 text-xs text-muted-foreground">
@@ -353,11 +355,22 @@ export default function Index() {
         </div>
       </section>
 
+      {/* full-bleed cinematic break */}
+      <section aria-label="Licensed products in the world" className="relative h-[70vh] min-h-[420px] overflow-hidden">
+        <img src={breakRetail} alt="Luxury flagship storefront at dusk with glowing window displays" loading="lazy" width={1920} height={832} className="landing-kenburns absolute inset-0 h-full w-full object-cover" />
+        <div className="landing-break-fade absolute inset-0" />
+        <div className="relative mx-auto flex h-full max-w-7xl items-end px-6 pb-16">
+          <p className="reveal max-w-2xl font-display text-[clamp(2rem,4.5vw,3.6rem)] leading-[1.05] text-primary-foreground">
+            Every window, every shelf, every drop — <em>a license behind it.</em>
+          </p>
+        </div>
+      </section>
+
       {/* 7 verticals */}
       <section id="verticals" className="mx-auto max-w-7xl px-6 py-28">
         <div className="reveal">
           <SectionLabel n="06">Industries</SectionLabel>
-          <h2 className="max-w-3xl font-display text-[clamp(2.2rem,4.5vw,3.8rem)] leading-tight">Eleven industries. One shared language for IP.</h2>
+          <h2 className="max-w-3xl font-display text-[clamp(2.2rem,4.5vw,3.8rem)] leading-tight">Thirteen industries. One shared language for IP.</h2>
         </div>
         <div className="reveal mt-12 flex flex-wrap gap-2">
           {verticals.map((v) => (
