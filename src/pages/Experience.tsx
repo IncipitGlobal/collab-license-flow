@@ -492,45 +492,17 @@ type EngineKey = (typeof ENGINES)[number]["key"];
 
 export default function Experience() {
   const [engine, setEngine] = useState<EngineKey>("sla");
-  const [manual, setManual] = useState<"light" | "dark">(() => {
-    if (typeof window === "undefined") return "dark";
-    return localStorage.getItem("pg-theme") === "light" ? "light" : "dark";
-  });
-  const light = manual === "light";
-  const lightOpacity = light ? 1 : 0;
+  const light = true;
 
-  // Keep overscroll / rubber-band area matched to the canvas.
   useEffect(() => {
     const prev = document.body.style.backgroundColor;
-    document.body.style.transition = "background-color 700ms cubic-bezier(0.4,0,0.2,1)";
-    document.body.style.backgroundColor = light ? "hsl(40 33% 97%)" : "hsl(228 30% 4%)";
+    document.body.style.backgroundColor = "hsl(40 33% 97%)";
     return () => { document.body.style.backgroundColor = prev; };
-  }, [light]);
-
-  const [switching, setSwitching] = useState(false);
-  const toggle = () => {
-    if (switching) return;
-    const next = light ? "dark" : "light";
-    localStorage.setItem("pg-theme", next);
-    setSwitching(true);
-    window.setTimeout(() => setManual(next), 350);
-    window.setTimeout(() => setSwitching(false), 750);
-  };
+  }, []);
 
   return (
     <div className={cn("playground pg-stage relative min-h-screen", light && "pg-light")}>
-      {/* canvas layers: dark base, light fade, grey bridge during switching */}
-      <div aria-hidden className="pg-canvas pg-canvas-dark" />
-      <div
-        aria-hidden
-        className={"pg-canvas pg-canvas-light pg-canvas-fade"}
-        style={{ opacity: lightOpacity }}
-      />
-      <div
-        aria-hidden
-        className="pg-canvas pg-canvas-grey"
-        style={{ opacity: switching ? 1 : 0 }}
-      />
+      <div aria-hidden className="pg-canvas pg-canvas-light" style={{ opacity: 1 }} />
       <div className="relative z-10">
       {/* header */}
       <header className="sticky top-0 z-20 border-b border-border/60 bg-background/70 backdrop-blur-xl">
@@ -543,14 +515,6 @@ export default function Experience() {
             <span className="font-display text-lg">LicenseFlow Playground</span>
           </div>
           <div className="flex-1" />
-          <button
-            onClick={toggle}
-            aria-label={light ? "Switch to dark obsidian" : "Switch to light ivory"}
-            className="pg-glass-soft flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
-          >
-            {light ? <Moon className="h-3.5 w-3.5" /> : <Sun className="h-3.5 w-3.5" />}
-            <span className="hidden sm:inline">{light ? "Dark obsidian" : "Light ivory"}</span>
-          </button>
           <Link to="/auth">
             <Button size="sm" className="bg-gradient-gold font-semibold text-primary-foreground hover:opacity-90">
               Open the product <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
