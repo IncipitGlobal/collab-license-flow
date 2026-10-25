@@ -47,7 +47,7 @@ async function sha256(text: string) {
 type Phase = "closed" | "unlocking" | "open";
 
 export default function Studio() {
-  const [light, setLight] = useState(() => (typeof window === "undefined" ? true : localStorage.getItem("st-theme") !== "dark"));
+  const light = true;
   const [phase, setPhase] = useState<Phase>("closed");
   const [selected, setSelected] = useState<Asset | null>(null);
   const [hashes, setHashes] = useState<Record<string, string>>({});
@@ -55,7 +55,6 @@ export default function Studio() {
   const sceneRef = useRef<HTMLDivElement>(null);
   const vaultSection = useRef<HTMLElement>(null);
 
-  useEffect(() => { localStorage.setItem("st-theme", light ? "light" : "dark"); }, [light]);
   useEffect(() => { document.title = "Studio — The IP Asset Vault · LicenseFlow"; }, []);
 
   useEffect(() => {
@@ -97,11 +96,6 @@ export default function Studio() {
           <Link to="/" className="font-display text-2xl">LicenseFlow <span className="font-mono text-xs uppercase tracking-[0.3em] text-muted-foreground">/ studio</span></Link>
           <div className="flex items-center gap-2">
             <Link to="/experience" className="hidden rounded-full px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground sm:block">Playground</Link>
-            <button onClick={() => setLight((v) => !v)} aria-label={light ? "Switch to dark obsidian" : "Switch to light ivory"}
-              className="flex items-center gap-2 rounded-full border border-border px-3 py-1.5 text-sm hover:bg-secondary">
-              {light ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
-              <span className="hidden sm:inline">{light ? "Dark obsidian" : "Light ivory"}</span>
-            </button>
           </div>
         </div>
       </header>
