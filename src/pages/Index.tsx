@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 import {
   ArrowRight, ShieldCheck, Brain, Coins, Globe2, FileSignature, Radar, Sparkles,
   Building2, UserRound, Clapperboard, Radio, Trophy, Blocks, Car, BookOpen, Plane, Scale, Briefcase,
-  Check, X, Fingerprint, Layers, Gauge,
+  Check, X, Fingerprint, Layers, Gauge, UtensilsCrossed, Ticket,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
@@ -39,6 +39,8 @@ const verticals = [
   { key: "tourism", label: "Tourism", icon: Plane, deal: "Branded experiences & destinations", model: "Revenue share per venue", rule: "Venue rights per territory", rate: 11 },
   { key: "law", label: "Law Firms", icon: Scale, deal: "Clause governance for clients", model: "Portfolio-wide audit fees", rule: "Tamper-proof signed records", rate: 5 },
   { key: "business", label: "Businesses", icon: Briefcase, deal: "Software, patents & B2B licensing", model: "Seat-based + 6% usage", rule: "Breach detection & escalation", rate: 6 },
+  { key: "food", label: "Food & Beverage", icon: UtensilsCrossed, deal: "Co-branded CPG & grocery lines", model: "MG + 5% net wholesale", rule: "Quality & regulatory audit trail", rate: 5 },
+  { key: "events", label: "Events", icon: Ticket, deal: "Touring exhibitions & live experiences", model: "Deposit + 12% gate + merch split", rule: "City exclusivity radius enforced", rate: 12 },
 ];
 
 
@@ -54,6 +56,8 @@ const archetypes: Record<string, { title: string; sub: string; stats: [string, s
   tourism: { title: "Atlantis Lore × Dune Resorts", sub: "Branded experience · Middle East", stats: [["8%", "Venue spend"], ["Quarterly", "Statements"], ["120 mo", "Term"]], recoup: 47 },
   law: { title: "Harlow & Reyes LLP · Client portfolio", sub: "Clause governance · 38 agreements", stats: [["5%", "Audit share"], ["38", "Contracts"], ["Ongoing", "Term"]], recoup: 92 },
   business: { title: "Quanta SDK × FinCore Bank", sub: "Software & patent license · Global", stats: [["6%", "Per seat"], ["$120k", "MG"], ["36 mo", "Term"]], recoup: 83 },
+  food: { title: "Maison Truffe × Global Beverage Co.", sub: "Co-branded artisanal line · NA + EU", stats: [["5%", "Net wholesale"], ["$200k", "MG / yr"], ["36 mo", "Term"]], recoup: 58 },
+  events: { title: "Mythos Arena × Global Venues Group", sub: "Touring immersive exhibition · 6 cities", stats: [["12%", "Gate"], ["$750k", "Deposit"], ["24 mo", "Term"]], recoup: 66 },
 };
 
 const territories: { key: Territory; label: string }[] = [

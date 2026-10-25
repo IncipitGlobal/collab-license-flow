@@ -14,6 +14,8 @@ export const BENCHMARKS: Record<string, Band> = {
   tourism: { low: 5, median: 8, high: 12 },
   law: { low: 3, median: 5, high: 8 },
   business: { low: 3, median: 6, high: 10 },
+  food: { low: 3, median: 5, high: 8 },
+  events: { low: 8, median: 12, high: 16 },
 };
 
 /** Wholesale price is typically ~50% of retail. */
