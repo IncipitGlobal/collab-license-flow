@@ -386,7 +386,7 @@ function RoyalFinEngine() {
           <span className="relative font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">Deal parameters</span>
 
           <div className="relative mt-4 flex flex-wrap gap-1.5">
-            {Object.keys(BENCHMARKS).slice(0, 6).map((k) => (
+            {["toys","brands","sports","entertainment","publishing","food","events","creators"].map((k) => (
               <button key={k} onClick={() => setVertical(k)}
                 className={cn("rounded-full border px-3 py-1 text-xs capitalize transition-all",
                   vertical === k ? "border-primary bg-primary/15 text-primary" : "border-border bg-background/40 text-muted-foreground hover:border-primary/40")}>
