@@ -47,7 +47,7 @@ async function sha256(text: string) {
 type Phase = "closed" | "unlocking" | "open";
 
 export default function Studio() {
-  const [light, setLight] = useState(() => (typeof window === "undefined" ? true : localStorage.getItem("st-theme") !== "dark"));
+  const light = true;
   const [phase, setPhase] = useState<Phase>("closed");
   const [selected, setSelected] = useState<Asset | null>(null);
   const [hashes, setHashes] = useState<Record<string, string>>({});
@@ -55,7 +55,6 @@ export default function Studio() {
   const sceneRef = useRef<HTMLDivElement>(null);
   const vaultSection = useRef<HTMLElement>(null);
 
-  useEffect(() => { localStorage.setItem("st-theme", light ? "light" : "dark"); }, [light]);
   useEffect(() => { document.title = "Studio — The IP Asset Vault · LicenseFlow"; }, []);
 
   useEffect(() => {
