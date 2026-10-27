@@ -223,24 +223,25 @@ export default function Index() {
       </section>
 
       {/* 2 problem */}
-      <section id="problem" className="mx-auto max-w-7xl px-6 py-28">
+      <section id="problem" className="relative mx-auto max-w-7xl px-6 py-28">
+        <div aria-hidden className="problem-glow pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[28rem] w-[28rem] -translate-x-1/2 -translate-y-1/3 rounded-full bg-primary/10 blur-3xl" />
         <div className="reveal">
           <SectionLabel n="01">The problem</SectionLabel>
           <h2 className="max-w-3xl font-display text-[clamp(2.2rem,4.5vw,3.8rem)] leading-tight">
-            A <span className="text-gradient-gold">$300B+</span> licensing market still runs on email, PDFs and trust.
+            A <span className="text-gradient-gold problem-shimmer">$300B+</span> licensing market still runs on email, PDFs and trust.
           </h2>
         </div>
         <div className="mt-14 grid gap-6 md:grid-cols-2">
-          <div className="reveal rounded-3xl border border-border bg-card/50 p-8">
+          <div className="reveal rounded-3xl border border-border bg-card/50 p-8 transition-all duration-500 hover:-translate-y-1 hover:shadow-lg">
             <div className="mb-6 text-sm uppercase tracking-widest text-muted-foreground">Yesterday</div>
-            {["Months of redlines over Word documents", "Quarterly royalty PDFs nobody can verify", "Breaches discovered a year too late", "Every industry, a different broker chain"].map((t) => (
-              <div key={t} className="flex items-start gap-3 border-t border-border py-4 text-muted-foreground"><X className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />{t}</div>
+            {["Months of redlines over Word documents", "Quarterly royalty PDFs nobody can verify", "Breaches discovered a year too late", "Every industry, a different broker chain"].map((t, i) => (
+              <div key={t} className="problem-row group flex items-start gap-3 rounded-lg border-t border-border py-4 text-muted-foreground transition-all duration-300 hover:bg-background/40 hover:pl-2" style={{ animationDelay: `${i * 120}ms` }}><X className="mt-0.5 h-4 w-4 shrink-0 text-destructive transition-transform duration-300 group-hover:rotate-90" /><span className="transition-all group-hover:line-through group-hover:decoration-destructive/40">{t}</span></div>
             ))}
           </div>
-          <div className="reveal rounded-3xl border border-primary/30 bg-gradient-to-br from-primary/10 to-transparent p-8 shadow-glow">
+          <div className="reveal problem-glow-card rounded-3xl border border-primary/30 bg-gradient-to-br from-primary/10 to-transparent p-8 shadow-glow transition-all duration-500 hover:-translate-y-1">
             <div className="mb-6 text-sm uppercase tracking-widest text-primary">With LicenseFlow</div>
-            {["Agreements drafted together, live, in days", "Royalties calculated and visible in real time", "Compliance checked automatically, every 6 hours", "One platform for every vertical and territory"].map((t) => (
-              <div key={t} className="flex items-start gap-3 border-t border-border py-4"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />{t}</div>
+            {["Agreements drafted together, live, in days", "Royalties calculated and visible in real time", "Compliance checked automatically, every 6 hours", "One platform for every vertical and territory"].map((t, i) => (
+              <div key={t} className="problem-row group flex items-start gap-3 rounded-lg border-t border-border py-4 transition-all duration-300 hover:bg-background/40 hover:pl-2" style={{ animationDelay: `${i * 120 + 200}ms` }}><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary transition-transform duration-300 group-hover:scale-125" />{t}</div>
             ))}
           </div>
         </div>
