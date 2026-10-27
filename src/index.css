@@ -208,6 +208,11 @@
   .landing-break-fade {
     background: linear-gradient(180deg, hsl(var(--background)) 0%, transparent 22%, transparent 55%, hsl(224 45% 8% / 0.55) 100%);
   }
+  .landing-caption-scrim {
+    background:
+      radial-gradient(70% 80% at 15% 100%, hsl(224 45% 8% / 0.55), transparent 70%),
+      linear-gradient(0deg, hsl(224 45% 8% / 0.35), transparent);
+  }
   .landing-kenburns { animation: landing-kenburns 24s ease-in-out infinite alternate; }
 }
 @keyframes landing-kenburns { from { transform: scale(1.04); } to { transform: scale(1.12) translateX(-1.5%); } }
