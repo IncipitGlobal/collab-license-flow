@@ -10,6 +10,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import heroImg from "@/assets/landing-hero.jpg";
+import breakCulture from "@/assets/landing-break-culture.jpg";
 import breakRetail from "@/assets/landing-break-retail.jpg";
 
 /* ---------- reveal on scroll ---------- */
@@ -461,6 +462,17 @@ export default function Index() {
         </div>
       </section>
 
+
+      {/* full-bleed cinematic break: culture */}
+      <section aria-label="Stadiums, runways and exhibitions" className="relative h-[70vh] min-h-[420px] overflow-hidden">
+        <img src={breakCulture} alt="Stadium at sunset, a fashion runway and a sculpture exhibition hall" loading="lazy" width={1920} height={832} className="landing-kenburns absolute inset-0 h-full w-full object-cover" />
+        <div className="landing-break-fade absolute inset-0" />
+        <div className="relative mx-auto flex h-full max-w-7xl items-end px-6 pb-16">
+          <p className="reveal max-w-2xl font-display text-[clamp(2rem,4.5vw,3.6rem)] leading-[1.05] text-primary-foreground">
+            From arenas to runways to galleries — <em>every right, commanded.</em>
+          </p>
+        </div>
+      </section>
 
       {/* 9 CTA */}
       <section className="relative overflow-hidden py-36 text-center">
