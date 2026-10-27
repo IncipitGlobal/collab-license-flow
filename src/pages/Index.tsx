@@ -348,10 +348,14 @@ export default function Index() {
             { icon: Radar, t: "Breaches resolve themselves", d: "Minor, material and critical breaches follow approval chains and escalate on their own." },
             { icon: Gauge, t: "Simulate before you sign", d: "Model years of revenue under every rate change before a single signature." },
           ].map(({ icon: I, t, d }) => (
-            <div key={t} className="reveal bg-background p-10">
-              <I className="h-7 w-7 text-primary" />
-              <h3 className="mt-6 font-display text-3xl">{t}</h3>
-              <p className="mt-3 max-w-md leading-relaxed text-muted-foreground">{d}</p>
+            <div key={t} className="reveal diff-card group relative overflow-hidden bg-background p-10 transition-colors duration-500 hover:bg-card/60">
+              <span aria-hidden className="diff-sheen pointer-events-none absolute inset-0" />
+              <span aria-hidden className="absolute left-0 top-0 h-px w-0 bg-gradient-to-r from-primary to-accent transition-all duration-700 group-hover:w-full" />
+              <div className="relative inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-primary/20 bg-primary/5 transition-all duration-500 group-hover:-translate-y-1 group-hover:rotate-[-6deg] group-hover:border-primary/50 group-hover:shadow-glow">
+                <I className="diff-icon h-6 w-6 text-primary" />
+              </div>
+              <h3 className="relative mt-6 font-display text-3xl transition-transform duration-500 group-hover:translate-x-1">{t}</h3>
+              <p className="relative mt-3 max-w-md leading-relaxed text-muted-foreground">{d}</p>
             </div>
           ))}
         </div>
