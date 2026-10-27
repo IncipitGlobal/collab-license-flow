@@ -467,6 +467,7 @@ export default function Index() {
       <section aria-label="Stadiums, runways and exhibitions" className="relative h-[70vh] min-h-[420px] overflow-hidden">
         <img src={breakCulture} alt="Stadium at sunset, a fashion runway and a sculpture exhibition hall" loading="lazy" width={1920} height={832} className="landing-kenburns absolute inset-0 h-full w-full object-cover" />
         <div className="landing-break-fade absolute inset-0" />
+        <div aria-hidden className="landing-caption-scrim absolute inset-x-0 bottom-0 h-3/5" />
         <div className="relative mx-auto flex h-full max-w-7xl items-end px-6 pb-16">
           <p className="reveal max-w-2xl font-display text-[clamp(2rem,4.5vw,3.6rem)] leading-[1.05] text-primary-foreground">
             From arenas to runways to galleries — <em>every right, commanded.</em>
