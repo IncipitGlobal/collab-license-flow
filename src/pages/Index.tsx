@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { simulateDeal, type Territory } from "@/lib/dealBenchmarks";
 import { BrandAuditSection } from "@/components/landing/BrandAuditSection";
+import { HowItWorksSection } from "@/components/landing/HowItWorksSection";
 import { Link } from "react-router-dom";
 import {
   ArrowRight, ShieldCheck, Brain, Coins, Globe2, FileSignature, Radar, Sparkles,
@@ -283,26 +284,7 @@ export default function Index() {
           <SectionLabel n="03">How it works</SectionLabel>
           <h2 className="max-w-3xl font-display text-[clamp(2.2rem,4.5vw,3.8rem)] leading-tight">An agreement that keeps working after the signature.</h2>
         </div>
-        <div className="mt-14 grid gap-10 lg:grid-cols-[1fr_1.2fr]">
-          <div className="space-y-3">
-            {steps.map((s, i) => (
-              <button key={s.t} onClick={() => setStep(i)}
-                className={`reveal flex w-full items-center gap-4 rounded-2xl border p-5 text-left transition-all ${step === i ? "border-primary/50 bg-primary/10" : "border-border bg-card/40 hover:border-primary/30"}`}>
-                <span className={`font-mono text-sm ${step === i ? "text-primary" : "text-muted-foreground"}`}>0{i + 1}</span>
-                <span className="text-lg font-medium">{s.t}</span>
-              </button>
-            ))}
-          </div>
-          <div key={step} className="reveal is-visible relative animate-fade-in overflow-hidden rounded-3xl border border-border bg-card/60 p-10">
-            <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-accent/10 blur-3xl" />
-            {(() => { const I = steps[step].icon; return <I className="relative h-12 w-12 text-accent" />; })()}
-            <h3 className="relative mt-8 font-display text-4xl">{steps[step].t}</h3>
-            <p className="relative mt-4 max-w-md text-lg leading-relaxed text-muted-foreground">{steps[step].d}</p>
-            <div className="relative mt-10 flex gap-2">
-              {steps.map((_, i) => <span key={i} className={`h-1 flex-1 rounded-full ${i <= step ? "bg-gradient-gold" : "bg-secondary"}`} />)}
-            </div>
-          </div>
-        </div>
+        <HowItWorksSection />
       </section>
 
       {/* 5 AI */}
